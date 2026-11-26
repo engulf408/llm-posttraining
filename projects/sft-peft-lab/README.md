@@ -2,7 +2,7 @@
 
 > **一句话**：在单卡 RTX 5070 12G 上，用 GSM8K 系统对比 **LoRA（rank 16/64）/ DoRA / AdaLoRA / QLoRA / 全参** 与 **适配位置（all-linear / attention / MLP / q,v）**，回答"后训练 SFT 该选哪种 PEFT、加在哪、rank 多大、代价是什么"。
 >
-> **最终结果**：基座 39.88% → 最佳 LoRA r16 **53.68%**（A1 两 seed 均值 53.11；格式错误率 92.4% → 1.9%）；**LoRA r16 与全参无显著差异**；只适配 MLP 与 A1 均值差 −0.34（1σ 内，参数仅 55%）；**AdaLoRA 修正剪枝后仍低 4.3 点且训练 2.6 倍（有效负结果）**。
+> **最终结果**：基座 39.88% → 最佳 LoRA r16 **53.68%**（A1 两 seed 均值 53.11；格式错误率 92.4% → 1.9%）；**LoRA r16 与全参未观察到显著差异（n=2，SE≈1.4 点）**；只适配 MLP 与 A1 均值差 −0.34（1σ 内，参数仅 55%）；**AdaLoRA 修正剪枝后仍低 4.28 点且训练 2.6 倍（有效负结果）**。
 >
 > 📄 报告：`reports/report_v2.md` ｜ 主表：`results/main_table.md` ｜ 评测方法：`docs/评测指标与评测任务构建.md`
 
@@ -256,8 +256,8 @@ type outputs\a1_lora_r16_all\run_config.json
 ### 3.2 结论（面试可直接讲）
 
 1. **SFT 的第一效果是"学会格式"**：基座 92.4% 输出没有 `####`，准确率 39.88% 是兜底抽取撑起来的；A1 后格式错误率 1.9%、输出长度 291→128、准确率 +13.8 点。
-2. **简单 LoRA r16 ≈ 全参**：A1 两 seed 均值 53.11（标准差约 0.8），全参 52.54、r64 53.53、DoRA 52.62 都在 1.4σ 内 → 没有显著差异；但全参显存高 1GB、r64 参数 4 倍。
-3. **AdaLoRA 是有效的负结果**：前两版 47.76% 无效（两个 bug 叠加：① `tfinal` 被当成绝对停止步，peft 语义是"最后保留 N 步"，裁剪窗口为空；② 训练循环没调 `model.base_model.update_and_allocate(step)`，peft 不会自动剪枝）。修复后剪枝确实发生（kept-rank 6272→3136，平均 rank 16.0），但有效结果 **48.82%**（相对 A1 均值 −4.29）、训练 **39.9 min（2.6×）** → 不划算。
+2. **简单 LoRA r16 ≈ 全参**：A1 两 seed 均值 53.11（σ≈0.80），全参 52.54、r64 53.53、DoRA 52.62 与均值差 ≤0.57 点（≤0.71σ）→ **未观察到显著差异（n=2，SE≈1.4 点）**；但全参显存高 1GB、r64 参数 4 倍。
+3. **AdaLoRA 是有效的负结果**：第一版 47.76% 无效（第二版修复前被终止，未评测）；两个 bug 叠加：① `tfinal` 被当成绝对停止步，peft 语义是"最后保留 N 步"，裁剪窗口为空；② 训练循环没调 `model.base_model.update_and_allocate(step)`，peft 不会自动剪枝。修复后剪枝确实发生（kept-rank 6272→3136，平均 rank 16.0），但有效结果 **48.82%**（相对 A1 均值 −4.28，约 3×SE）、训练 **39.9 min（2.6×）** → 不划算。
 4. **QLoRA 换显存不换效果**：3.58GB（省 39%），但准确率 −2.8、格式错误率 3.56%、训练最慢（4bit 反量化）。
 5. **MLP 适配是关键**：只加 MLP 与 A1 均值差 −0.34（1σ 内；参数 55%）；只加 attention −2.16；只加 q,v −3.75。
 6. **遗忘没有"LoRA 一定更少"**：全参 +1.4%、LoRA +2.2%、rank64 +6.0%；AdaLoRA +0.5% 最少但它是"学得少也忘得少"。
@@ -631,7 +631,9 @@ if args.max_steps:
     total_steps = args.max_steps
     epochs_run = math.ceil(args.max_steps / steps_per_epoch)
 else:
-    total_steps = steps_per_epoch * args.epochs
+    # ⚠️ 实际优化步数 = floor(micro-batch 总数 / grad_accum)
+    # micro 计数跨 epoch 连续，余数会累积，所以不能用 ceil(batches/accum) * epochs
+    total_steps = max(1, (len(loader) * args.epochs) // args.grad_accum)
     epochs_run = args.epochs
 ...
 warmup = max(1, int(total_steps * args.warmup_ratio))
@@ -642,9 +644,9 @@ def lr_lambda(step):
     return 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * prog))
 ```
 
-- **作用**：算出"优化步数"，供 warmup/cosine 与 AdaLoRA 的 `total_step` 使用；最终 lr 衰减到 10%。
+- **作用**：算出"实际优化步数"，供 warmup/cosine 与 AdaLoRA 的 `total_step` 使用；最终 lr 衰减到 10%。本项目 7273 条 / batch4 / accum8 / 2 epoch：`ceil(1819/8)*2=456` 是名义值，实际 `floor(1819*2/8)=454`（本项目早期版本用了 ceil，A4 修正时改为 floor；其余组历史 metrics 仍记 456，实际执行同为 454）。
 - **调试点**：
-  - `steps_per_epoch` 用的是"batch 数 / grad_accum"，如果 dataloader 最后不满一个 accum 会被丢弃（drop_last=False 但不满就丢弃最后几个 micro-batch）；
+  - `steps_per_epoch` 用的是"batch 数 / grad_accum"，如果 dataloader 最后不满一个 accum 会被丢弃（drop_last=False 但不满就丢弃最后几个 micro-batch），跨 epoch 余数会累积；
   - 打印 lr 出现 0 或突变 → 检查 total_steps/warmup 是否被 `max_steps` 覆盖。
 
 #### 代码块 6：训练循环

@@ -1,0 +1,62 @@
+﻿projects\sft-peft-lab\README.md:260: 3. **AdaLoRA 是有效的负结果**：前两版 47.76% 无效（两个 bug 叠加：① `tfinal` 被当成绝对停止步，peft 语义是"最后保留 N 步"，裁剪窗口为空；② 训练循环没调 `model.base_model.update_and_allocate(step)`，peft 不会自动剪枝）。修复后剪枝确实发生（kept-rank 6272→3136，平均 rank 16.0），但有效结果 **48.82%**（相对 A1 均值 −4.29）、训练 **39.9 min（2.6×）** → 不划算。
+projects\sft-peft-lab\README.md:260: 3. **AdaLoRA 是有效的负结果**：前两版 47.76% 无效（两个 bug 叠加：① `tfinal` 被当成绝对停止步，peft 语义是"最后保留 N 步"，裁剪窗口为空；② 训练循环没调 `model.base_model.update_and_allocate(step)`，peft 不会自动剪枝）。修复后剪枝确实发生（kept-rank 6272→3136，平均 rank 16.0），但有效结果 **48.82%**（相对 A1 均值 −4.29）、训练 **39.9 min（2.6×）** → 不划算。
+projects\sft-peft-lab\README.md:5: > **最终结果**：基座 39.88% → 最佳 LoRA r16 **53.68%**（A1 两 seed 均值 53.11；格式错误率 92.4% → 1.9%）；**LoRA r16 与全参无显著差异**；只适配 MLP 与 A1 均值差 −0.34（1σ 内，参数仅 55%）；**AdaLoRA 修正剪枝后仍低 4.3 点且训练 2.6 倍（有效负结果）**。
+projects\sft-peft-lab\README.md:792: - token 计数口径：`mask[:, 1:]` 比 `mask.sum()` 少每块 1 个 token（我们 A4 的 951770 vs 其他 953871 就是这个差，0.2%，不影响排序）。
+projects\sft-peft-lab\README.md:619: - **`tfinal` 语义理解错**（我们踩过）：把 `tfinal` 当"绝对停止步"写成 406，会让 `total_step-tfinal=50 < tinit=100`，裁剪窗口为空、AdaLoRA 退化成 rank=init_r 的 LoRA，结果无效。正确写法是 `tfinal=50`（最后 50 步）——现在代码会直接报错拦截非法配置；
+projects\sft-peft-lab\README.md:260: 3. **AdaLoRA 是有效的负结果**：前两版 47.76% 无效（两个 bug 叠加：① `tfinal` 被当成绝对停止步，peft 语义是"最后保留 N 步"，裁剪窗口为空；② 训练循环没调 `model.base_model.update_and_allocate(step)`，peft 不会自动剪枝）。修复后剪枝确实发生（kept-rank 6272→3136，平均 rank 16.0），但有效结果 **48.82%**（相对 A1 均值 −4.29）、训练 **39.9 min（2.6×）** → 不划算。
+projects\sft-peft-lab\README.md:5: > **最终结果**：基座 39.88% → 最佳 LoRA r16 **53.68%**（A1 两 seed 均值 53.11；格式错误率 92.4% → 1.9%）；**LoRA r16 与全参无显著差异**；只适配 MLP 与 A1 均值差 −0.34（1σ 内，参数仅 55%）；**AdaLoRA 修正剪枝后仍低 4.3 点且训练 2.6 倍（有效负结果）**。
+projects\sft-peft-lab\README.md:259: 2. **简单 LoRA r16 ≈ 全参**：A1 两 seed 均值 53.11（标准差约 0.8），全参 52.54、r64 53.53、DoRA 52.62 都在 1.4σ 内 → 没有显著差异；但全参显存高 1GB、r64 参数 4 倍。
+projects\sft-peft-lab\README.md:262: 5. **MLP 适配是关键**：只加 MLP 与 A1 均值差 −0.34（1σ 内；参数 55%）；只加 attention −2.16；只加 q,v −3.75。
+projects\sft-peft-lab\reports\report_v2.md:60: 前两版（47.76%）均无效，原因是**两个独立的 bug 叠加**：
+projects\sft-peft-lab\reports\report_v2.md:122: | **A4 前两版 47.76% 无效** | ① `tfinal` 语义理解错导致裁剪窗口为空；② 训练循环未调 `update_and_allocate`（peft 不会自动剪枝） | 两处修复后重跑：剪枝成功（rank 32→16），有效结果 48.82% |
+projects\sft-peft-lab\reports\report_v2.md:60: 前两版（47.76%）均无效，原因是**两个独立的 bug 叠加**：
+projects\sft-peft-lab\reports\report_v2.md:122: | **A4 前两版 47.76% 无效** | ① `tfinal` 语义理解错导致裁剪窗口为空；② 训练循环未调 `update_and_allocate`（peft 不会自动剪枝） | 两处修复后重跑：剪枝成功（rank 32→16），有效结果 48.82% |
+projects\sft-peft-lab\reports\report_v2.md:12: 2. **简单 LoRA r=16 与全参无显著差异**：A1 两 seed 53.68/52.54（均值 **53.11**，σ≈0.80）；A2 +0.42、A3 −0.49、A6 −0.57 均在 1σ 内。**表述为"未观察到显著差异"（n=2，SE≈1.4 点），不宣称"相等"**；
+projects\sft-peft-lab\reports\report_v2.md:154: - 发现"简单 LoRA r=16 与全参无显著差异"（A1 两 seed 均值 53.11，全参 52.54；n=2，SE≈1.4 点，表述为未观察到显著差异），QLoRA 显存降 39% 但掉 2.8 点，AdaLoRA 修正剪枝后仍低 4.3 点且训练 2.6 倍——给出算力受限下的选型结论。
+projects\sft-peft-lab\reports\report_v2.md:25: | 训练 | max_len 768，有效 batch 32，2 epoch（其他组 456 步；A4 修正后实际优化步数 454，micro-batch 余数会累积），bf16，cosine + 3% warmup，grad ckpt |
+projects\sft-peft-lab\reports\report_v2.md:61: 1. **`tfinal` 语义**：按"绝对停止步"填成 `total_steps-50=406`，而 peft 的语义是"最后保留 N 步"（判断 `global_step < total_step - tfinal`），导致 `total_step - tfinal = 50 < tinit = 100`，裁剪窗口为空；
+projects\sft-peft-lab\reports\report_v2.md:104: | A1 | 20.406（953871 tok） | 20.405（951770 tok） | 0.005（0.02%） |
+projects\sft-peft-lab\reports\report_v2.md:13: 3. **AdaLoRA 是有效的负结果**：修正两个 bug 后剪枝成功（rank 32→16，kept 6272→3136，最终平均 rank 16.0），但 48.82%（相对 A1 均值 **−4.29**，约 3σ），训练 39.9 min（2.6× A1）——0.6B/GSM8K/2 epoch 下动态 rank 分配 + 正交正则不划算；
+projects\sft-peft-lab\reports\report_v2.md:64: 两版实际都等价于 rank=32 的 LoRA + 正交正则。修复后（`tfinal=50`、每优化步调 `update_and_allocate`、合法性校验、实际步数 454、metrics 记录 rank）：**剪枝确实发生**——kept-rank sum 6272 → 5972（step 110）→ 3136（step 400），最终平均 rank **16.0**（target 16）。但有效结果仍是 **48.82%**（相对 A1 均值 **−4.29**，约 3σ），训练 **39.9 min（2.6× A1）**。**结论：0.6B/GSM8K/2 epoch 下，AdaLoRA 的动态 rank 分配 + 正交正则不划算。这是有效的负结果，也留下了"第三方库不会自动做某事"的调试案例。**
+projects\sft-peft-lab\reports\report_v2.md:16: 6. **遗忘**（ppl 相对基座 19.970）：A4 +0.5% < B3 +0.9% < A6 +1.4% < A3/A1 +2.2% < B2 +2.4% < B1 +2.5% < A5 +4.3% < A2 +6.0%——"LoRA 比全参忘得少"不成立；rank 越大漂移越大；**AdaLoRA 学得最少也忘得最少，不能当优点**；
+projects\sft-peft-lab\reports\report_v2.md:82: | B3 MLP-only | 20.160 | +0.9% |
+projects\sft-peft-lab\reports\report_v2.md:95: - 只改 MLP 的 B3 遗忘最少（+0.9%）且任务效果相对 A1 均值仅 −0.34（1σ 内），是参数受限时的最优折中。
+projects\sft-peft-lab\reports\report_v2.md:155: - 通过适配位置消融定位 MLP 层为数学推理关键：仅适配 MLP（55% 参数）与 A1 均值差 −0.34（1σ 内），仅 q,v 掉 3.8 点；并用通用语料 ppl 给出遗忘排序（MLP-only +0.9%、全参 +1.4%、rank64 +6.0%、AdaLoRA +0.5% 但任务最差）。
+projects\sft-peft-lab\reports\report_v2.md:104: | A1 | 20.406（953871 tok） | 20.405（951770 tok） | 0.005（0.02%） |
+projects\sft-peft-lab\reports\report_v2.md:9: 单卡 RTX 5070 12G，Qwen3-0.6B-Base，GSM8K SFT，10 组配置 + 全参对照 + 第二 seed。主要发现：
+projects\sft-peft-lab\reports\report_v2.md:106: 因此 10 组 ppl 可直接比较；A4 只能用新口径（AdaLoRA 带 labels forward 会报错），其 20.064 与上表同口径。审计指出的"旧口径可能低估 0.66%"理论上限未在实际数据中出现（旧值是 loss 按 token 数加权，权重与 token 数一致，数学上近似等价）。
+projects\sft-peft-lab\reports\report_v2.md:153: - 在 Qwen3-0.6B-Base 上完成 GSM8K SFT 系统消融（LoRA rank、DoRA、AdaLoRA、QLoRA、全参、适配位置共 10 组 + 第二 seed），单卡 12G 全流程自建；最佳配置 pass@1 39.9%→53.7%，格式错误率 92.4%→1.9%。
+projects\sft-peft-lab\reports\report_v2.md:60: 前两版（47.76%）均无效，原因是**两个独立的 bug 叠加**：
+projects\sft-peft-lab\reports\report_v2.md:64: 两版实际都等价于 rank=32 的 LoRA + 正交正则。修复后（`tfinal=50`、每优化步调 `update_and_allocate`、合法性校验、实际步数 454、metrics 记录 rank）：**剪枝确实发生**——kept-rank sum 6272 → 5972（step 110）→ 3136（step 400），最终平均 rank **16.0**（target 16）。但有效结果仍是 **48.82%**（相对 A1 均值 **−4.29**，约 3σ），训练 **39.9 min（2.6× A1）**。**结论：0.6B/GSM8K/2 epoch 下，AdaLoRA 的动态 rank 分配 + 正交正则不划算。这是有效的负结果，也留下了"第三方库不会自动做某事"的调试案例。**
+projects\sft-peft-lab\reports\report_v2.md:122: | **A4 前两版 47.76% 无效** | ① `tfinal` 语义理解错导致裁剪窗口为空；② 训练循环未调 `update_and_allocate`（peft 不会自动剪枝） | 两处修复后重跑：剪枝成功（rank 32→16），有效结果 48.82% |
+projects\sft-peft-lab\reports\report_v2.md:12: 2. **简单 LoRA r=16 与全参无显著差异**：A1 两 seed 53.68/52.54（均值 **53.11**，σ≈0.80）；A2 +0.42、A3 −0.49、A6 −0.57 均在 1σ 内。**表述为"未观察到显著差异"（n=2，SE≈1.4 点），不宣称"相等"**；
+projects\sft-peft-lab\reports\report_v2.md:13: 3. **AdaLoRA 是有效的负结果**：修正两个 bug 后剪枝成功（rank 32→16，kept 6272→3136，最终平均 rank 16.0），但 48.82%（相对 A1 均值 **−4.29**，约 3σ），训练 39.9 min（2.6× A1）——0.6B/GSM8K/2 epoch 下动态 rank 分配 + 正交正则不划算；
+projects\sft-peft-lab\reports\report_v2.md:15: 5. **MLP 适配是关键**：仅 MLP 52.77%（相对 A1 均值 −0.34，1σ 内；参数仅 55%）；仅 attention −2.16，仅 q,v −3.75；
+projects\sft-peft-lab\reports\report_v2.md:56: A1 两个 seed：53.68%、52.54%（均值 53.11，σ≈0.80）。A2 53.53（+0.42）、A3 52.62（−0.49）、A6 52.54（−0.57）与 A1 均值差均 ≤0.57 点，在 1σ 内，**未观察到加大 rank、换 DoRA 或全参优于 LoRA r=16 的证据**；而 A2 参数是 4 倍、DoRA 训练慢 68%、全参显存高 1GB。注意：A1 只有 2 个 seed（σ 的 1 个自由度），1319 题准确率 SE≈1.4 点，故严格统计检验不成立，表述使用"未观察到显著差异"。结论：该设定下 r=16 all-linear 是性价比最优解。
+projects\sft-peft-lab\reports\report_v2.md:64: 两版实际都等价于 rank=32 的 LoRA + 正交正则。修复后（`tfinal=50`、每优化步调 `update_and_allocate`、合法性校验、实际步数 454、metrics 记录 rank）：**剪枝确实发生**——kept-rank sum 6272 → 5972（step 110）→ 3136（step 400），最终平均 rank **16.0**（target 16）。但有效结果仍是 **48.82%**（相对 A1 均值 **−4.29**，约 3σ），训练 **39.9 min（2.6× A1）**。**结论：0.6B/GSM8K/2 epoch 下，AdaLoRA 的动态 rank 分配 + 正交正则不划算。这是有效的负结果，也留下了"第三方库不会自动做某事"的调试案例。**
+projects\sft-peft-lab\reports\report_v2.md:72: 仅 MLP 52.77%（相对 A1 均值 −0.34，1σ 内；参数仅 55%）；仅 attention 50.95%（−2.16）；仅 q,v 49.36%（−3.75）。结合 Qwen3 的 SwiGLU 结构（`down(silu(gate(x)) * up(x))`），数学推理更依赖 MLP 层表示变换。**参数受限时优先 MLP 适配。**
+projects\sft-peft-lab\reports\report_v2.md:95: - 只改 MLP 的 B3 遗忘最少（+0.9%）且任务效果相对 A1 均值仅 −0.34（1σ 内），是参数受限时的最优折中。
+projects\sft-peft-lab\reports\report_v2.md:134: - 单底座、单任务、2 epoch；只有 A1 有 2 个 seed（σ≈0.80），其余配置（含修正后的 A4）均 1 个 seed；1319 题 SE≈1.4 点，统计表述统一用"未观察到显著差异"；
+projects\sft-peft-lab\reports\report_v2.md:155: - 通过适配位置消融定位 MLP 层为数学推理关键：仅适配 MLP（55% 参数）与 A1 均值差 −0.34（1σ 内），仅 q,v 掉 3.8 点；并用通用语料 ppl 给出遗忘排序（MLP-only +0.9%、全参 +1.4%、rank64 +6.0%、AdaLoRA +0.5% 但任务最差）。
+projects\sft-peft-lab\results\main_table.md:25: 2. **简单 LoRA r16 与全参无显著差异**：A2 +0.42、A3 −0.49、A6 −0.57（均在 1σ 内）；A1 只有 2 个 seed，**表述为"未观察到显著差异"而非"证明相等"**（n=2，SE≈1.4 点）。
+projects\sft-peft-lab\results\main_table.md:17: | B2 | LoRA | 16/32 | attn | 1e-4 | 4.59M (0.76%) | 50.95% | −2.16 | 1.82% | 128.4 | 20.448 (+2.4%) | 16.8 min | 5.73 | 0.4061 | 掉 2.2 点 |
+projects\sft-peft-lab\results\main_table.md:32: 9. **ppl 口径统一说明**：新口径（token-shift，951770 tokens）与旧口径（labels，953871 tokens）实测差异可忽略——同一模型 A1 旧 20.406 vs 新 20.405、base 旧 19.970 vs 新 19.970（差 <0.01%）。故 10 组 ppl 可直接比较；A4 使用新口径 20.064。
+projects\sft-peft-lab\results\main_table.md:26: 3. **AdaLoRA 是有效的负结果**：修好剪枝后 48.82%（相对 A1 均值 **−4.29**，约 3σ），训练 39.9 min（2.6× A1）；剪枝本身成功（rank 32→16，kept 6272→3136，最终平均 rank 16.0）。**结论：0.6B/GSM8K/2 epoch 下动态 rank 分配 + 正交正则不划算。**
+projects\sft-peft-lab\results\main_table.md:18: | B3 | LoRA | 16/32 | mlp | 1e-4 | 5.51M (0.92%) | 52.77% | −0.34 | 2.05% | 127.1 | 20.160 (+0.9%) | 13.1 min | 5.75 | 0.3998 | 98.3% 效果、55% 参数、遗忘最少（除 A4） |
+projects\sft-peft-lab\results\main_table.md:29: 6. **遗忘排序**（ppl 相对基座 19.970）：A4 +0.5% < B3 +0.9% < A6 +1.4% < A3 +2.2% ≈ A1 +2.2% < B2 +2.4% < B1 +2.5% < A5 +4.3% < A2 +6.0%。"LoRA 比全参忘得少"不成立；rank 越大漂移越大；**AdaLoRA 学得最少也忘得最少，不能当优点**。
+projects\sft-peft-lab\results\main_table.md:15: | A6 | 全参 | — | — | 2e-5 | 596.05M (100%) | 52.54% | −0.57 | 2.27% | 127.9 | 20.252 (+1.4%) | 14.9 min | 6.78 | 0.3675 | 同 A1₂ 准确率；推理最快 |
+projects\sft-peft-lab\results\main_table.md:32: 9. **ppl 口径统一说明**：新口径（token-shift，951770 tokens）与旧口径（labels，953871 tokens）实测差异可忽略——同一模型 A1 旧 20.406 vs 新 20.405、base 旧 19.970 vs 新 19.970（差 <0.01%）。故 10 组 ppl 可直接比较；A4 使用新口径 20.064。
+projects\sft-peft-lab\results\main_table.md:4: > 统计口径：1319 题准确率标准误 ≈ **1.4 点**；A1 有 2 个 seed（53.68 / 52.54，均值 **53.11**，σ≈0.80），其余配置均 1 seed。**Δ 全部相对 A1 均值 53.11**。
+projects\sft-peft-lab\results\main_table.md:25: 2. **简单 LoRA r16 与全参无显著差异**：A2 +0.42、A3 −0.49、A6 −0.57（均在 1σ 内）；A1 只有 2 个 seed，**表述为"未观察到显著差异"而非"证明相等"**（n=2，SE≈1.4 点）。
+projects\sft-peft-lab\results\main_table.md:26: 3. **AdaLoRA 是有效的负结果**：修好剪枝后 48.82%（相对 A1 均值 **−4.29**，约 3σ），训练 39.9 min（2.6× A1）；剪枝本身成功（rank 32→16，kept 6272→3136，最终平均 rank 16.0）。**结论：0.6B/GSM8K/2 epoch 下动态 rank 分配 + 正交正则不划算。**
+projects\sft-peft-lab\results\main_table.md:28: 5. **MLP 适配是关键**：只加 MLP 52.77%（−0.34，1σ 内；参数仅 55%）；只加 attention −2.16；只加 q,v −3.75。
+projects\sft-peft-lab\results\summary.md:8: | lora_r64_all_lr0.0001_seed42 | lora | 64 | all | 0.0001 | 40.37M | 6.27 | 20.1 | 0.3278456046245992 |
+projects\sft-peft-lab\results\summary.md:11: | lora_r16_attn_lr0.0001_seed42 | lora | 16 | attn | 0.0001 | 4.59M | 5.73 | 16.8 | 0.4060636553913355 |
+projects\sft-peft-lab\docs\评测指标与评测任务构建.md:263: 2. **seed 方差**：A1 两次 53.68/52.54 → 标准差 ~0.8；A2 53.53、A3 52.62、A6 52.54 都在 1.4σ 内 → 我们说"无显著差异"，而不是"LoRA 更好"。
+projects\sft-peft-lab\docs\评测指标与评测任务构建.md:319: - [x] ppl 分母口径：旧版（labels）与新 token-shift 版差 2101 个 token（≈chunk 数），但实测同一模型 ppl 差 <0.01%（base 19.970/19.970、A1 20.406/20.405），10 组可直接比较；仅 base/A1/A4 用新脚本重跑，其余 7 组沿用旧值
+projects\sft-peft-lab\docs\评测指标与评测任务构建.md:205: | B3 MLP-only | 20.160 | +0.9% |
+projects\sft-peft-lab\docs\评测指标与评测任务构建.md:319: - [x] ppl 分母口径：旧版（labels）与新 token-shift 版差 2101 个 token（≈chunk 数），但实测同一模型 ppl 差 <0.01%（base 19.970/19.970、A1 20.406/20.405），10 组可直接比较；仅 base/A1/A4 用新脚本重跑，其余 7 组沿用旧值
+projects\sft-peft-lab\docs\评测指标与评测任务构建.md:263: 2. **seed 方差**：A1 两次 53.68/52.54 → 标准差 ~0.8；A2 53.53、A3 52.62、A6 52.54 都在 1.4σ 内 → 我们说"无显著差异"，而不是"LoRA 更好"。
+README.md:37: 3. 12 月上旬投递日常实习（用简历 v1 + 项目 1 结果）；项目 2 出第一版后更新简历 v2。
+TEAM.md:53: - **文档准确性**：README 代码块与源码是否一致、命令能否执行、待办/待重跑标记是否一致；
+TEAM.md:85: - 项目 1（`projects/sft-peft-lab`）：A0–A6 + B1–B3 + 第二 seed 完成；**A4 AdaLoRA 已修正并重跑出有效结果**（454 步、剪枝 rank 32→16、最终平均 rank 16.0、48.82%）；ppl 口径已对账（旧/新差 <0.01%，10 组可比）；4 份文档已同步到 v3 数据；

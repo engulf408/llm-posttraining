@@ -96,7 +96,7 @@ def main():
     ]
     for e in sorted(evals, key=lambda x: str(x.get("timestamp", ""))):
         lines.append(
-            f"| {e.get('tag','')} | {e.get('adapter') or 'base'} | {e.get('n','')} | "
+            f"| {e.get('tag','')} | {e.get('adapter') or e.get('model') or 'base'} | {e.get('n','')} | "
             f"{e.get('accuracy',0):.2%} | {e.get('format_error_rate',0):.2%} | "
             f"{e.get('avg_output_tokens',0):.1f} | {e.get('elapsed_seconds','')} |"
         )
@@ -105,7 +105,7 @@ def main():
     if ppls:
         lines += ["## 通用 ppl（遗忘）", "", "| tag | adapter | tokens | ppl |", "|---|---|---|---|"]
         for r in ppls:
-            lines.append(f"| {r.get('tag','')} | {r.get('adapter') or 'base'} | {r.get('tokens','')} | {r.get('ppl',0):.3f} |")
+            lines.append(f"| {r.get('tag','')} | {r.get('adapter') or r.get('model') or 'base'} | {r.get('tokens','')} | {r.get('ppl',0):.3f} |")
         lines.append("")
 
     out = Path(args.out)

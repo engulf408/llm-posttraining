@@ -20,13 +20,13 @@
 | tag | adapter | n | accuracy | format_err | avg_len | 耗时(s) |
 |---|---|---|---|---|---|---|
 | a1 | outputs/a1_lora_r16_all | 1319 | 53.68% | 1.90% | 127.9 | 1169.8 |
-| base | base | 1319 | 39.88% | 92.42% | 291.2 | 1101.7 |
+| base | D:\models\Qwen3-0.6B-Base | 1319 | 39.88% | 92.42% | 291.2 | 1101.7 |
 | a2_lora_r64_all | outputs/a2_lora_r64_all | 1319 | 53.53% | 1.14% | 126.0 | 1102.8 |
 | a3_dora_r16_all | outputs/a3_dora_r16_all | 1319 | 52.62% | 1.97% | 128.0 | 2287.5 |
 | b1_qv | outputs/b1_qv | 1319 | 49.36% | 2.50% | 129.6 | 891.0 |
 | b2_attn | outputs/b2_attn | 1319 | 50.95% | 1.82% | 128.4 | 1013.3 |
 | b3_mlp | outputs/b3_mlp | 1319 | 52.77% | 2.05% | 127.1 | 952.4 |
-| a6_full | base | 1319 | 52.54% | 2.27% | 127.9 | 660.1 |
+| a6_full | outputs/a6_full | 1319 | 52.54% | 2.27% | 127.9 | 660.1 |
 | a5_qlora | outputs/a5_qlora_r16_all | 1319 | 50.34% | 3.56% | 140.0 | 1213.8 |
 | a1_seed43 | outputs/a1_seed43 | 1319 | 52.54% | 2.20% | 130.2 | 1092.9 |
 | a3_dora_merged | outputs/a3_dora_r16_all | 1319 | 53.22% | 2.20% | 129.2 | 670.0 |
@@ -41,8 +41,8 @@
 | a3 | outputs/a3_dora_r16_all | 953871 | 20.403 |
 | a4_adalora | outputs/a4_adalora_r32to16 | 951770 | 20.064 |
 | a5_qlora | outputs/a5_qlora_r16_all | 953871 | 20.838 |
-| a6_full | base | 953871 | 20.252 |
+| a6_full | outputs/a6_full | 953871 | 20.252 |
 | b1_qv | outputs/b1_qv | 953871 | 20.466 |
 | b2_attn | outputs/b2_attn | 953871 | 20.448 |
 | b3_mlp | outputs/b3_mlp | 953871 | 20.160 |
-| base | base | 951770 | 19.970 |
+| base | D:\models\Qwen3-0.6B-Base | 951770 | 19.970 |
