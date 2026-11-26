@@ -20,7 +20,7 @@
 | 臂 | 内容 | 起点/数据 | 训练预算（租用） |
 |---|---|---|---|
 | A（SFT 基线） | 项目 1 A1，不训练 | — | 0 |
-| B（DPO） | 自生成偏好对（v0.3 设计）+ DPO β=0.1 | A1；1k prompt × k=8 离线采样 | 数据生成 1–1.5h + 训练 1–2h |
+| B（DPO） | 自生成偏好对（v0.3 设计）+ DPO β=0.1 | A1；1k prompt × k=8 离线采样 | 数据生成 1–1.5h（**若复用 P0 raw pairs 则只计 shadow 1–1.5h，租用只计训练 1–2h**）+ 训练 1–2h |
 | C（GRPO） | 在线 rollout G=8 + 规则 reward + PPO-clip + KL | A1；每步 rollout 同 1k prompt 池 | 6h（gate 后可能 4–8h） |
 | D（BC 对照） | 对"做对的样本"继续 SFT（response-only loss），1 epoch | 同 B 的 chosen 数据 | 2–3h 本地/租用 |
 
@@ -31,7 +31,7 @@ GRPO 可选消融（仅余量）：no-KL；DPO 迭代/refresh 仅在设计里讨
 1. **同起点**：A/B/C/D 全部从 A1 初始化；ref=冻结 A1。
 2. **同题池**：1k GSM8K train prompts（不含 dev/test）；**主表不做 per-arm 过滤**；dev 200 只用于超参与过滤统计。
 3. **同 reward 语义**：只按"最终答案是否正确"给 0/1（严格抽取 `#### 数字`），两臂一致；格式错误 = 0 分。
-4. **等算力（主）**：**端到端 6 GPU h/臂**，含 DPO 的离线数据生成（1–1.5h）+ 训练，或 GRPO 的 rollout+训练；**不含评测**；若某臂提前完成则报实际用量，不额外补数据。
+4. **等算力（主）**：**端到端 6 GPU h/臂（6h 封顶）**，含 DPO 的离线数据生成（1–1.5h）+ 训练，或 GRPO 的 rollout+训练；**不含评测**。若 DPO 提前完成（2–3h），用剩余预算做更多 epoch/β 小扫，取"6h 封顶下最好结果"；主指标写 **pass@1@6h-cap + 实际用时**，避免被读成"DPO 只用了 3h vs GRPO 6h"。
 5. **等样本（副）**：两臂各约 **1M 生成 token**：
    - DPO：1k prompt×8 样本×avg 150 tok ≈ **1.2M**（一次离线）；
    - GRPO：每步 8 prompt×8 rollout×avg 200 tok ≈ **12.8k token/步** → 1M ≈ **78 步**。
@@ -39,7 +39,7 @@ GRPO 可选消融（仅余量）：no-KL；DPO 迭代/refresh 仅在设计里讨
 
 | 口径 | DPO 臂 | GRPO 臂 |
 |---|---|---|
-| 等样本（~1M token） | 1.2M token 离线数据 + 训练 1 epoch | 78 步（每步 12.8k token） |
+| 等样本（~1M token） | 1.2M token 离线数据 + 训练 1 epoch | 78 步（每步 12.8k token）；**从 6h GRPO run 的第 78 步存档取 checkpoint（save_every=1 或按 token 预算停）** |
 | 等算力（6h 端到端） | 数据生成 1–1.5h + 训练至 6h 内完成（epoch/早停控制） | rollout+训练至 6h（约 150–300 步，按实测 step time 定） |
 
 7. **KL 对齐**（G4）：GRPO 报 k3-KL（每步）；DPO 报**隐含 KL**（`log πθ/πref` 在 chosen/rejected 上的均值与分位数），两臂都报"偏离 ref 的程度"。
@@ -70,7 +70,7 @@ GRPO 可选消融（仅余量）：no-KL；DPO 迭代/refresh 仅在设计里讨
 | 指标 | 说明 |
 |---|---|
 | GSM8K test pass@1 | greedy；1319 题，SE≈1.4 |
-| pass@4 / pass@8 | **只跑最终 checkpoint**；T=0.8、top_p=0.95、每 prompt 8 采样；1319×8≈2.1M token≈1.6h/checkpoint/臂（4090 HF） |
+| pass@4 / pass@8 | **只跑最终 checkpoint**；T=0.8、top_p=0.95、每 prompt 8 采样；1319×8≈2.1M token≈1.6h/checkpoint/臂（4090 HF）；**8 采样方差大，报 bootstrap CI** |
 | MATH-500 pass@1 | 可选（预算允许时） |
 | 质量 | 格式错误率、平均长度、zero-var、熵、KL、reward 曲线、训练稳定性 |
 | 效率 | 达到 pass@1=55% 所需 GPU h / 生成 token（未达到则报终点差异） |
@@ -84,7 +84,7 @@ GRPO 可选消融（仅余量）：no-KL；DPO 迭代/refresh 仅在设计里讨
 | C GRPO（0.6B） | 6（gate 后 4–8） |
 | pass@k 最终评测（2 臂） | 3–4 |
 | D BC 对照 | 0（本地 2–3h） |
-| **R1′ 新增合计** | **10–14** |
+| **R1′ 新增合计** | **10–14**（复用 P0 raw 时 9–13） |
 | 方案 v3 原有租用（P1+P2+评测） | 30–43 |
 | **总计** | **40–57h ×1.2 = 48–68h ≤80h**；成本 ≤¥140 |
 
