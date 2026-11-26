@@ -80,10 +80,10 @@ Lead 的义务：
 - 每个审计任务/实验任务都建 shared task（含 write_scopes 与验收标准），claim → 完成 → complete；
 - 写入范围重叠时以 task 的 write_scopes 为准（Auditor 不碰 Lead 的写范围，反之亦然）。
 
-## 当前状态快照（2026-11-26 21:15）
+## 当前状态快照（2026-11-26 21:20）
 
-- 项目 1（`projects/sft-peft-lab`）：A0–A6 + B1–B3 + 第二 seed 完成；**A4 AdaLoRA 已修正并重跑出有效结果**（454 步、剪枝 rank 32→16、最终平均 rank 16.0、48.82%）；ppl 口径已对账（旧/新差 <0.01%，10 组可比）；4 份文档已同步到 v3 数据；
-- 第一次审计：有条件通过（报告 `reviews/audit_20261126-1937_project1_state.md`）；处理情况：① A4 两个 bug 已修+验证；② ppl 口径已对账并文档化；③ 统计口径统一为 baseline=A1 均值 53.11、"未观察到显著差异（n=2, SE≈1.4）"；④ 文档已同步；⑤ lr sweep 记为局限、判分器边界已声明、git 已初始化；
-- 第二次审计：task-3（闭环验收）待 auditor 执行，A4+ppl+文档已完成、task-2 完成后解锁；
-- 版本控制：首提交 `bf680e7`；v3 文档将再次提交；
-- 项目 2（GRPO × LoRA）：未开始。
+- 项目 1（`projects/sft-peft-lab`）：A0–A6 + B1–B3 + 第二 seed 完成；**A4 AdaLoRA 已修正并重跑出有效结果**（454 步、剪枝 rank 32→16、最终平均 rank 16.0、48.82%）；ppl 口径已对账（旧/新差 <0.01%，10 组可比）；文档同步到 v3；
+- 第一轮审计：有条件通过（`reviews/audit_20261126-1937_project1_state.md`）→ 已整改；
+- 第二轮审计：**通过（无阻塞项）**（`reviews/audit_20261126-2118_a4_rerun_round2.md`）——A4 数据四路独立验证一致、ppl 对账成立、P1–P10 文档修正全部核实；
+- 版本控制：`bf680e7`（初始/旧值）→ `173227c`（v3）→ `a756aae`（P1–P10 整改）；
+- 项目 2（GRPO × LoRA）：未开始，可启动（用 A1 适配器冷启动）。
