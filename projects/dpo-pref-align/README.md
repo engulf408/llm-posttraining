@@ -1,7 +1,7 @@
-# 项目 2 设计 v0.2：DPO 直接偏好优化 —— 偏好数据构造 × LoRA 结构 × 长度偏置
+# 项目 2 设计 v0.3：DPO 直接偏好优化 —— 偏好数据构造 × LoRA 结构 × 长度偏置
 
-> 状态：**设计稿 v0.2，已按设计审计（v0.1 不通过，B1–B11）修订，待复审**（闭环规则见 `TEAM.md`）
-> 审计记录：`reviews/audit_20261126-2130_project2_dpo_design.md`（v0.1 不通过，11 项阻塞）；本版逐项回应见 §8
+> 状态：**设计稿 v0.3，已按设计复审 R1–R3 修订，待最终复审**（闭环规则见 `TEAM.md`）
+> 审计记录：`reviews/audit_20261126-2130_project2_dpo_design.md`（v0.1 不通过，B1–B11）；`reviews/audit_20261126-2134_project2_dpo_design_round2.md`（v0.2 不通过，R1–R3，本版回应见 §8.1）
 > 底座：Qwen3-0.6B-Base；策略起点：项目 1 的 A1 SFT 适配器（LoRA r16，GSM8K 53.68/52.54）
 > 算力：本机 RTX 5070 12G（DPO 无 rollout，显存/时间远低于 GRPO）
 > 目标：数据构造 + 偏好优化 + PEFT 结构 + 失效分析；与项目 1 组成「SFT → 偏好对齐」两阶段叙事。
@@ -35,7 +35,7 @@
 - **RQ1（数据）**：A1 自采样 + 规则标注的偏好对，能让 DPO 学到什么？数据量、格式匹配、长度平衡如何影响 pair accuracy 与下游准确率？
 - **RQ2（β/ref）**：β ∈ {0.05, 0.1, 0.5} 如何影响 margin、长度、遗忘与过优化？ref=A1 vs ref=base 有何区别？
 - **RQ3（LoRA 结构）**：DPO 阶段 rank（16/64）与放置（all-linear/MLP-only）是否延续项目 1 的"rank 饱和、MLP 关键"结论？DPO 对结构是否更敏感？
-- **RQ4（失效模式）**：是否出现 chosen logprob 下降、长度膨胀/长度偏好、偏好对过拟合？R-DPO（长度正则）与 CPO-NLL（chosen NLL 项）能否缓解？
+- **RQ4（失效模式）**：是否出现 chosen logprob 下降、长度膨胀/长度偏好、偏好对过拟合？R-DPO（长度正则）与 DPO+NLL（chosen NLL 项）能否缓解？
 - **RQ5（与项目 1 衔接）**：DPO 后 GSM8K pass@1、格式错误率、通用 ppl 相对 SFT 如何变化？"偏好对齐 vs 任务能力"是否冲突？
 
 ## 3. 实验设计
@@ -44,7 +44,7 @@
 
 - 基座：`D:/models/Qwen3-0.6B-Base`（本地）
 - 策略：base + 从 A1 适配器初始化的 **可训练 LoRA**（`outputs/a1_lora_r16_all`）
-- 参考：**冻结的 A1**；实现推荐 **离线预计算 ref log-prob**（只加载一次 ref，算完即卸载；20k pairs×2 序列约 10–15 分钟），训练时只加载 policy → 省 ~1.2GB 显存与约 1/3 时间。若不做预计算，则用"base 共享 + 双 LoRA adapter（policy 可训练、ref 冻结）"，不要加载两份 base。
+- 参考：**冻结的 A1**；实现推荐 **离线预计算 ref log-prob**（只加载一次 ref，算完即卸载；按本项目 3–5k 对 ×2 序列约 10–15 分钟，与 §3.7 的 0.2–0.5h 一致），训练时只加载 policy → 省 ~1.2GB 显存与约 1/3 时间。若不做预计算，则用"base 共享 + 双 LoRA adapter（policy 可训练、ref 冻结）"，不要加载两份 base。
 - 对照：ref=base 一组（E5），用于看"KL 锚点"变化。
 
 ### 3.2 偏好数据构造（v0.2，含数据有效性控制）
@@ -80,12 +80,12 @@
 | 组 | 变量 | 训练配置数 | 评测 |
 |---|---|---|---|
 | E0 | SFT（A1），不训练 | 0 | dev pairs + GSM8K + ppl（基线） |
-| E0b | **继续 SFT/BC on chosen**（同 pairs、同步数、无 ref） | 1 | 用来把"DIO 效应"与"多训 800 步"分开 |
+| E0b | **继续 SFT/BC on chosen**（同 pairs、同步数、无 ref） | 1 | 用来把"DPO 效应"与"多训 800 步"分开 |
 | E1 | DPO β ∈ {0.05, 0.1, 0.5} | 3 | dev pairs 全量；GSM8K 只测 β=0.1 |
-| E2 | LoRA r64（A1 零填充扩展 + alpha 按 scaling 换算）/ r16 MLP-only（取 A1 的 MLP 子集） | 3（含 r16 基线复用 E1 β=0.1） | 每组先测 E0'（各自结构初始化）基线，结论报"相对各自 init 的 Δ" |
-| E3 | 数据量 1k vs 3k pairs（长度平衡采样） | 1–2 | dev pairs（含 length-matched 子集） |
-| E4 | R-DPO / CPO-NLL（β=0.1 固定） | 2 | dev pairs + Δlogp/长度 |
-| E5 | ref=base（β=0.1） | 1 | dev pairs + Δlogp |
+| E2 | LoRA r64（A1 零填充扩展 + **alpha=128**，保持 alpha/r=2.0）/ r16 MLP-only（取 A1 的 MLP 子集） | 3（含 r16 基线复用 E1 β=0.1） | 每组先测 E0'（各自结构初始化）基线，结论报"相对各自 init 的 Δ" |
+| E3 | 数据量 1k vs 全量（预计 2–4k pairs）；长度平衡**只做评测分层**，不混入数据组 | 1–2 | dev pairs（含 length-matched 子集） |
+| E4 | R-DPO / DPO+NLL（β=0.1 固定） | 2 | dev pairs + Δlogp/长度 |
+| E5 | ref=base（β=0.1） | 1 | dev pairs + Δlogp；**报告 ref=base 的初始 pair acc（≠50%，因 ref 不同初始 margin 非零）** |
 
 > 说明：E2 的 r16 all-linear 即 E1 β=0.1，不重复训练；总训练配置 ≈ 1(E0b)+3(E1)+2(E2 新增)+1–2(E3)+2(E4)+1(E5) = **10–11 组**；另加 lr 小扫（500 对×200 步，3 组，可复用）。
 
@@ -95,7 +95,7 @@
 |---|---|
 | DPO loss | `L_DPO = -E[log σ(β·Δ)]`，`Δ = log(πθ(yw|x)/πref(yw|x)) − log(πθ(yl|x)/πref(yl|x))` |
 | R-DPO | `L = -log σ(β·Δ + α·(|yw| − |yl|))`，α≈0.01（Park et al., 2024 长度正则；α 小扫 {0.005, 0.01, 0.02}） |
-| CPO-NLL | `L = L_DPO + λ·NLL_chosen`（NLL 在 response token 上平均，λ=0.1；λ 小扫 {0.05, 0.1, 0.2}）。注意：CPO 原文（Xu et al., 2024）是 uniform-reference + BC 正则，此处只借用"NLL 项"，命名上写作 **DPO+NLL**，不混称 CPO |
+| DPO+NLL | `L = L_DPO + λ·NLL_chosen`（NLL 在 response token 上平均，λ=0.1；λ 小扫 {0.05, 0.1, 0.2}）。注意：CPO 原文（Xu et al., 2024）是 uniform-reference + BC 正则，此处只借用"NLL 项"，命名上写作 **DPO+NLL**，不混称 CPO |
 | β | 0.1 默认；E1 扫 0.05/0.1/0.5 |
 | lr | {5e-5, 1e-4, 3e-4}（LoRA DPO，500 对 × 200 步小扫） |
 | batch | 2–4 对 × grad_accum 4–8 |
@@ -104,6 +104,8 @@
 | seeds | 主配置 42；关键配置（E0b、E1 β=0.1、E4 各一）补 seed 43 |
 | 记录 | loss、margin、chosen/rejected `Δlogp`、长度、显存、时长、ref 预计算耗时 |
 
+**logprob 计算口径（实现时固定）**：只在 **response token** 上求和/平均（prompt token 用 mask 排除，与项目 1 的 response-only 一致）；超长时**优先截断 prompt**，保证 chosen/rejected 的 response 完整；长度一律按 response token 计；chosen/rejected 使用同一截断规则。
+
 ### 3.5 评测协议（含指标定义修正 B7）
 
 1. **Pair accuracy（主指标）**：dev held-out pairs 上 `P(r(x,yw) > r(x,yl))`，`r = β·log(πθ/πref)`；**tie 记 0.5**（初始化时 margin=0 → 50%）。附加 **win-rate**（不含 tie 的胜率）报告。
@@ -111,7 +113,7 @@
    - 最小可检测效应（MDE）：dev 约 600–800 pairs、SE≈1.8%，只宣称 CI 下界 >50% 的结论。
    - **语义边界**：pair acc 只反映"自采样分布内的排序能力"，不等于人类偏好/对齐质量；报告里明确写。
 2. **长度匹配子集**：把 dev pairs 按 |len_w − len_l| 分桶，主表额外报 **长度匹配子集（差值在 25% 分位内）的 pair acc**，作为 B2 的修正项。
-3. **能力层**：GSM8K test 1319 题 pass@1/格式错误率/长度（greedy，沿用项目 1 脚本）；**只对 E0、E0b、E1 β=0.1、E2 最优、E4 最优 5–6 个配置跑 test**，其余用 dev 200 题快速看趋势。
+3. **能力层**：GSM8K test 1319 题 pass@1/格式错误率/长度（greedy，沿用项目 1 脚本）；**只对 E0、E0b、E1 β=0.1、E2/E4 的最优（按 dev pair acc 在评测前选定）5–6 个配置跑 test**，其余用 dev 200 题快速看趋势。
 4. **泛化**：held-out 中文语料 ppl（沿用 `eval_ppl.py`）。
 5. **失效分析**：chosen/rejected 的 `Δlogp`（相对 init）、长度分布、长度与隐式 reward 相关性、格式层错误率。
 6. **效率**：训练时长/显存；推理侧 DPO 不增加开销（无 ref 推理）。
@@ -119,10 +121,10 @@
 
 ### 3.6 预注册判定标准（修正 B10）
 
-以 E0（SFT）为基线，DPO 配置分三档：
-- **成功**：dev pair acc ≥ 55% 且 bootstrap CI 下界 >50%；GSM8K non-inferior（≥ 53.68 − 1.4 = 52.3）；ppl ≤ base+2%；
-- **权衡**：pair acc 显著提升但 GSM8K 掉 1.4–2.8 点，或 ppl +2%~+5% → 报告"对齐-能力权衡"，不宣布"更好"；
-- **失败/负结果**：pair acc <52%（CI 含 50%）、GSM8K 掉 >2.8 点、或 ppl >+5% → 写负结果与失效分析（也是有效交付）。
+以 **E0（SFT/A1，ppl=20.405）** 为基线（注意 E0 本身相对基座 A0=19.970 已是 +2.18%，所以不能用 A0 当 ppl 判据）：
+- **成功**：dev pair acc ≥ 55% 且 bootstrap CI 下界 >50%；GSM8K non-inferior（≥ 53.68 − 1.4 = 52.3）；ppl ≤ **20.81**（= E0 20.405 × 1.02；相对 A0 为 +4.2%）；
+- **权衡**：pair acc 显著提升但 GSM8K 掉 1.4–2.8 点，或 ppl **20.81–21.43**（相对 E0 +2%~+5%）→ 报告"对齐-能力权衡"，不宣布"更好"；
+- **失败/负结果**：pair acc <52%（CI 含 50%）、GSM8K 掉 >2.8 点、或 ppl **>21.43**（相对 E0 >+5%）→ 写负结果与失效分析（也是有效交付）。
 每条结论必须带 n、CI、seed 数；不达标不写成"提升"。
 
 ### 3.7 算力预算（修正 B9）
@@ -140,11 +142,11 @@
 
 若超预算的砍法顺序：E3 数据量（-1 组）→ E2 r64（-1）→ GSM8K test 再减 1 组 → 采样 k 从 8 降到 6。
 
-## 4. 代码结构（v0.2）
+## 4. 代码结构（v0.3）
 
 ```
 projects/dpo-pref-align/
-├── README.md                  ← 本设计稿 v0.2
+├── README.md                  ← 本设计稿 v0.3
 ├── data/
 │   ├── sample_preferences.py  ← A1 采样 → raw_samples.jsonl（含全部元数据）
 │   ├── build_pairs.py         ← raw → 偏好对（format-matched / 长度平衡 / 难度分层可重放）
@@ -179,11 +181,11 @@ projects/dpo-pref-align/
 | dev 乐观偏差 | dev 用项目 1 未训练的 200 题；test prompts 永不参与采样/选参 |
 | 12G 显存 | ref 离线预计算（推荐）或 base 共享+双 LoRA；batch 2、max_len 640 兜底 |
 | 无 LLM judge | 客观指标（pair acc/GSM8K/ppl/长度）；不宣称人类偏好胜率 |
-| 结构初始化不可比 | r64 零填充+alpha scaling；MLP-only 取 A1 MLP 子集；每组先测 E0' 并报相对 init Δ |
+| 结构初始化不可比 | r64 零填充+alpha=128（保 alpha/r=2.0）；MLP-only 取 A1 MLP 子集；每组先测 E0' 并报相对 init Δ |
 
 ## 7. 交付物与简历 bullet 草案
 
-- 交付：偏好数据 pipeline（raw 可重放）、DPO/R-DPO/DPO+NLL 手写实现与单测、10–11 组实验、四层评测、主表、报告、README（逐块讲解）、2 轮审计闭环。
+- 交付：偏好数据 pipeline（raw 可重放）、DPO/R-DPO/DPO+NLL 手写实现与单测、10–11 组实验、四层评测、主表、报告、README（逐块讲解）、**4 个审计点闭环（数据/主实验/完整表/终版）**。
 - 简历 bullet（数字待填）：
   1. 基于 SFT 模型拒绝采样构造 `__` 条 format-matched 偏好对（raw 可重放），从零实现 DPO/R-DPO/DPO+NLL；dev pair accuracy `__%`（bootstrap 95% CI `__–__`），GSM8K pass@1 `__%→__%`。
   2. 消融 β（3 档）、参考模型（SFT vs base）、LoRA 结构与数据量，给出 12G 单卡 DPO 配置建议；报告长度匹配子集以排除长度混淆。
@@ -208,6 +210,15 @@ projects/dpo-pref-align/
 | 建议 | 抽取器污染 | §3.2 严格抽取器 + 人工抽检 20–50 对 |
 | 建议 | lr | §3.4 {5e-5,1e-4,3e-4} |
 | 建议 | typo | "DIO" → "DPO" 已修 |
+
+### 8.1 复审 R1–R3 修订（v0.3）
+
+| # | 复审阻塞项 | v0.3 修订 |
+|---|---|---|
+| R1 | ppl 判据对象错（写成相对 base=A0，而 E0/A1 本身 +2.18%） | §3.6 改为以 **E0（20.405）** 为基准：成功 ≤20.81、权衡 20.81–21.43、失败 >21.43，并注明 E0 相对 A0 +2.18% |
+| R2 | 仍有 2 处把 GRPO 指标当项目 2 交付 | 项目 1 README §8 改为 DPO 指标（pass@k 标注"可选/非主指标"）；评测文档 §1.8 标题改"原 GRPO 要用；DPO 下为可选补充" |
+| R3 | §3.1 仍写 20k pairs，与 §3.7 的 3–5k 不一致 | §3.1 改为"按本项目 3–5k 对 ×2 序列约 10–15 分钟（与 §3.7 的 0.2–0.5h 一致）" |
+| 建议 | DIO typo / CPO-NLL 命名 / "2 轮审计" / E3 3k / r64 alpha / logprob mask / E5 初始 pair acc / test 选择规则 | 已逐项修：§2 RQ4、§3.3 E2/E3/E5、§3.4 DPO+NLL + logprob 口径、§3.5 test 选择规则、§7 改为 4 个审计点 |
 
 ## 9. 参考文献（实现时核对原文）
 

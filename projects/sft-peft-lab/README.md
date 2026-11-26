@@ -974,5 +974,5 @@ python src/summarize_results.py
 
 - **冷启动模型**：`outputs/a1_lora_r16_all`（LoRA r16，GSM8K 53.68%）。项目 2（DPO）用它做初始策略。
 - **可复用的评测**：`src/eval_gsm8k.py`（每 N 步在 dev 200 题上评）、`utils.py` 的答案抽取、`summarize_results.py` 的汇总。
-- **需要新增的评测**：pass@k / maj@k、reward/长度/熵/KL 曲线、zero-variance 组比例、reward hacking 抽检（见 `docs/评测指标与评测任务构建.md` 第 8 节）。
+- **需要新增的评测（DPO）**：dev pair accuracy（tie=0.5，prompt 级 cluster bootstrap）、隐式 reward margin、chosen/rejected Δlogp、长度匹配子集；pass@k / reward 曲线 / zero-variance 等 GRPO 指标仅作可选/历史参考（见 `docs/评测指标与评测任务构建.md` 第 8 节，已标注 superseded）。
 - **参考文档**：`reports/report_v2.md`（结果与失败案例）、`docs/评测指标与评测任务构建.md`（指标口径与面试讲法）。
