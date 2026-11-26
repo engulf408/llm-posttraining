@@ -4,9 +4,9 @@
   "adapter": null,
   "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
   "docs": 2000,
-  "tokens": 953871,
-  "ppl": 19.97037159836834,
-  "elapsed_seconds": 72.4,
-  "peak_mem_gb": 8.96,
-  "timestamp": "2026-11-25 19:27:34"
+  "tokens": 951770,
+  "ppl": 19.969784205339366,
+  "elapsed_seconds": 95.2,
+  "peak_mem_gb": 6.91,
+  "timestamp": "2026-11-26 20:42:58"
 }

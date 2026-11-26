@@ -26,25 +26,15 @@
 | 底座模型 | 已定 `Qwen/Qwen3-0.6B-Base`（备选 `Qwen/Qwen2.5-1.5B-Instruct`），决策与下载命令见项目 1 手册 §2.1 |
 | 路线图 | v2 已完成（7 周寒假冲刺版） |
 | 项目 1 手册 | 已完成，随时可以开跑 |
-| 项目 1 代码 | **全部完成并整理**：A0–A6 + B1–B3 + 第二 seed + 遗忘 ppl + merge 评测；README 已重写（代码逐块讲解 + debug 手册），中间产物已清理，保留 A1 适配器给项目 2 冷启动 |
+| 项目 1 代码 | **全部完成并通过两轮审计闭环**：A0–A6 + B1–B3 + 第二 seed + 统一 ppl + merge 评测；A4 AdaLoRA 修复两个 bug 后 valid（48.82%，剪枝 rank 32→16）；报告 v3、README 重写（逐块代码讲解 + debug 手册），中间产物已清理，保留 A1 适配器给项目 2 冷启动 |
 | 项目 2 设计 | 已在路线图中，待项目 1 完成后细化 |
 | 投递 | 计划 12 月上旬用简历 v1 开始投日常实习 |
 
 ## 下一步（按顺序）
 
-1. **明天先跑 A4 重训**（配置已修正 `tfinal` 语义，命令见下），约 45 分钟：
-   ```powershell
-   conda activate qwen
-   cd projects/sft-peft-lab
-   python src/train_sft.py --config configs/a4_adalora.yaml
-   python src/eval_gsm8k.py --model D:/models/Qwen3-0.6B-Base --adapter outputs/a4_adalora_r32to16 --tag a4_adalora --save-preds
-   python src/eval_ppl.py  --model D:/models/Qwen3-0.6B-Base --adapter outputs/a4_adalora_r32to16 --file data/general_holdout.jsonl --tag a4_adalora
-   python src/summarize_results.py
-   ```
-   跑完更新 `results/main_table.md` 与 `reports/report_v2.md` 的 AdaLoRA 部分。
-2. 读 `reports/report_v2.md`，把简历 bullet 落到简历；准备项目 1 的 3/10 分钟讲稿与手撕（MHA/LoRA/GRPO loss）。
-3. 启动项目 2（GRPO × LoRA）：用项目 1 的 A1 SFT 模型做冷启动，沿用手册的评测与记录流程。
-4. 12 月上旬投递日常实习（用简历 v1 + 项目 1 结果）；项目 2 出第一版后更新简历 v2。
+1. **项目 1 已完成**（A4 修正后有效、ppl 口径对账、文档同步、两轮审计闭环）——读 `reports/report_v2.md`（v3 数据），把简历 bullet 落到简历；准备项目 1 的 3/10 分钟讲稿与手撕（MHA/LoRA/GRPO loss）。
+2. 启动项目 2（GRPO × LoRA）：用项目 1 的 A1 SFT 模型做冷启动，沿用手册的评测与记录流程；每批交付物走 auditor 审计闭环（见 `TEAM.md`）。
+3. 12 月上旬投递日常实习（用简历 v1 + 项目 1 结果）；项目 2 出第一版后更新简历 v2。
 
 ## 关键约束（写进所有决策）
 

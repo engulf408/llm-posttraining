@@ -1,12 +1,12 @@
 {
   "tag": "a4_adalora",
-  "model": "D:/models/Qwen3-0.6B-Base",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
   "adapter": "outputs/a4_adalora_r32to16",
   "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
   "docs": 2000,
   "tokens": 951770,
-  "ppl": 20.060195502040997,
-  "elapsed_seconds": 109.9,
-  "peak_mem_gb": 6.99,
-  "timestamp": "2026-11-25 20:18:28"
+  "ppl": 20.064223593618696,
+  "elapsed_seconds": 133.1,
+  "peak_mem_gb": 6.95,
+  "timestamp": "2026-11-26 20:52:30"
 }

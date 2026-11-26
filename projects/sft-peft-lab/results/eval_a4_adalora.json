@@ -1,14 +1,14 @@
 {
   "tag": "a4_adalora",
-  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "model": "D:/models/Qwen3-0.6B-Base",
   "adapter": "outputs/a4_adalora_r32to16",
   "merged": false,
   "data": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\processed\\test.jsonl",
   "n": 1319,
-  "accuracy": 0.47763457164518575,
-  "format_error_rate": 0.017437452615617893,
-  "avg_output_tokens": 125.33055344958302,
-  "elapsed_seconds": 1170.4,
-  "peak_mem_gb": 2.47,
-  "timestamp": "2026-11-25 18:09:55"
+  "accuracy": 0.488248673237301,
+  "format_error_rate": 0.02047005307050796,
+  "avg_output_tokens": 126.71266110689916,
+  "elapsed_seconds": 1401.4,
+  "peak_mem_gb": 2.44,
+  "timestamp": "2026-11-26 20:38:39"
 }
