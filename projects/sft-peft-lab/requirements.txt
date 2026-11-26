@@ -1,0 +1,11 @@
+# 项目 1：PEFT 家族 SFT 消融（Qwen3-0.6B-Base）
+# 本机 5070 12G 可跑 LoRA/DoRA/AdaLoRA；全参、QLoRA 建议租 4090。
+torch>=2.4
+transformers>=4.51.0
+peft>=0.12.0
+accelerate>=0.30
+datasets>=2.16
+pyyaml>=6.0
+tqdm>=4.65
+# QLoRA 需要（Windows/Blackwell 可能装不上，可只在 Linux 4090 上装）
+# bitsandbytes>=0.43

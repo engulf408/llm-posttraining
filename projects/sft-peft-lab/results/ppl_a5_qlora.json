@@ -1,0 +1,12 @@
+{
+  "tag": "a5_qlora",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "adapter": "outputs/a5_qlora_r16_all",
+  "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
+  "docs": 2000,
+  "tokens": 953871,
+  "ppl": 20.837525623572542,
+  "elapsed_seconds": 98.8,
+  "peak_mem_gb": 9.0,
+  "timestamp": "2026-11-25 19:37:01"
+}

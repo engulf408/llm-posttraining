@@ -1,0 +1,14 @@
+{
+  "tag": "a6_full",
+  "model": "outputs/a6_full",
+  "adapter": null,
+  "merged": false,
+  "data": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\processed\\test.jsonl",
+  "n": 1319,
+  "accuracy": 0.5253980288097043,
+  "format_error_rate": 0.022744503411675512,
+  "avg_output_tokens": 127.90598938589841,
+  "elapsed_seconds": 660.1,
+  "peak_mem_gb": 2.38,
+  "timestamp": "2026-11-25 18:36:03"
+}

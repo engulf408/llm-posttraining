@@ -1,0 +1,15 @@
+﻿# 顶层 .gitignore（仓库根 = 工作区根）
+.idea/
+__pycache__/
+*.pyc
+*.log
+
+# 模型/训练产物
+projects/*/outputs/
+projects/*/data/processed/
+projects/*/data/raw/
+projects/*/data/general_holdout.jsonl
+
+# 系统/临时
+.DS_Store
+tmp/

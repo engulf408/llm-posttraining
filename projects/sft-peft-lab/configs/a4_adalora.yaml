@@ -1,0 +1,19 @@
+# A4：AdaLoRA（init_r=32 → target_r=16，基于 SVD 重要性的 rank 预算分配）
+model: D:/models/Qwen3-0.6B-Base
+data_dir: data/processed
+method: adalora
+r: 16                 # target_r
+init_r: 32
+tinit: 100            # 前 100 步保持 init_r=32（warmup，不剪枝）
+tfinal: 50            # 最后 50 步固定为 target_r=16（final fine-tuning）；不是绝对停止步！
+alpha: 32
+dropout: 0.05
+targets: all
+lr: 1.0e-4
+epochs: 2
+batch_size: 4
+grad_accum: 8
+max_len: 768
+seed: 42
+save_dir: outputs/a4_adalora_r32to16
+metrics: results/metrics.jsonl

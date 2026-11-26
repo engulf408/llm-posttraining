@@ -1,0 +1,14 @@
+{
+  "tag": "a1",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "adapter": "outputs/a1_lora_r16_all",
+  "merged": false,
+  "data": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\processed\\test.jsonl",
+  "n": 1319,
+  "accuracy": 0.5367702805155421,
+  "format_error_rate": 0.018953752843062926,
+  "avg_output_tokens": 127.9461713419257,
+  "elapsed_seconds": 1169.8,
+  "peak_mem_gb": 2.42,
+  "timestamp": "2026-11-24 20:44:23"
+}

@@ -1,0 +1,16 @@
+# A3：DoRA r=16（权重分解）
+model: D:/models/Qwen3-0.6B-Base
+data_dir: data/processed
+method: dora
+r: 16
+alpha: 32
+dropout: 0.05
+targets: all
+lr: 1.0e-4
+epochs: 2
+batch_size: 4
+grad_accum: 8
+max_len: 768
+seed: 42
+save_dir: outputs/a3_dora_r16_all
+metrics: results/metrics.jsonl

@@ -1,0 +1,16 @@
+# A2：LoRA r=64，验证 rank 的边际收益
+model: D:/models/Qwen3-0.6B-Base
+data_dir: data/processed
+method: lora
+r: 64
+alpha: 128
+dropout: 0.05
+targets: all
+lr: 1.0e-4
+epochs: 2
+batch_size: 4
+grad_accum: 8
+max_len: 768
+seed: 42
+save_dir: outputs/a2_lora_r64_all
+metrics: results/metrics.jsonl

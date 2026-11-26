@@ -1,0 +1,14 @@
+{
+  "tag": "b1_qv",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "adapter": "outputs/b1_qv",
+  "merged": false,
+  "data": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\processed\\test.jsonl",
+  "n": 1319,
+  "accuracy": 0.4935557240333586,
+  "format_error_rate": 0.025018953752843062,
+  "avg_output_tokens": 129.63153904473086,
+  "elapsed_seconds": 891.0,
+  "peak_mem_gb": 2.41,
+  "timestamp": "2026-11-24 23:38:50"
+}

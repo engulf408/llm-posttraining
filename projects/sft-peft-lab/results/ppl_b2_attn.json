@@ -1,0 +1,12 @@
+{
+  "tag": "b2_attn",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "adapter": "outputs/b2_attn",
+  "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
+  "docs": 2000,
+  "tokens": 953871,
+  "ppl": 20.447988127691183,
+  "elapsed_seconds": 91.7,
+  "peak_mem_gb": 8.98,
+  "timestamp": "2026-11-25 19:41:26"
+}

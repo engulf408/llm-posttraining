@@ -1,0 +1,12 @@
+{
+  "tag": "a3",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "adapter": "outputs/a3_dora_r16_all",
+  "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
+  "docs": 2000,
+  "tokens": 953871,
+  "ppl": 20.403262565689595,
+  "elapsed_seconds": 224.0,
+  "peak_mem_gb": 9.0,
+  "timestamp": "2026-11-25 19:35:05"
+}

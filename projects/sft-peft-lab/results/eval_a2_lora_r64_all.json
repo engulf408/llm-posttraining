@@ -1,0 +1,14 @@
+{
+  "tag": "a2_lora_r64_all",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "adapter": "outputs/a2_lora_r64_all",
+  "merged": false,
+  "data": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\processed\\test.jsonl",
+  "n": 1319,
+  "accuracy": 0.535253980288097,
+  "format_error_rate": 0.011372251705837756,
+  "avg_output_tokens": 126.0470053070508,
+  "elapsed_seconds": 1102.8,
+  "peak_mem_gb": 2.52,
+  "timestamp": "2026-11-24 21:49:40"
+}

@@ -1,0 +1,12 @@
+{
+  "tag": "b3_mlp",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "adapter": "outputs/b3_mlp",
+  "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
+  "docs": 2000,
+  "tokens": 953871,
+  "ppl": 20.15984651755678,
+  "elapsed_seconds": 94.9,
+  "peak_mem_gb": 8.98,
+  "timestamp": "2026-11-25 19:43:09"
+}

@@ -1,0 +1,35 @@
+==============================================================================
+PART A  ppl 的 tokens 字段差异来源（用本地 tokenizer 复算 chunk 数）
+==============================================================================
+docs=2000
+sum(len(ids)) 全 token=953958   [旧 ppl 文件的 tokens 字段=953871]
+chunk 数=2101  [新旧 tokens 差=953871-951770=2101]
+sum(len(chunk)-1)=951770  [新 ppl 文件 tokens 字段=951770]
+被跳过的 <16 token chunk 数=11
+结论：旧版 tokens = 全 token（含每段首 token）；新版 tokens = 全 token - chunk 数（首 token 无法被预测）。差值 2188 == chunk 数 2101: False
+=> 除 A4 外的 9 个 ppl 文件由旧版 eval_ppl.py 生成（报告 §5 也承认 A4 的 ppl 因 AdaLoRA bug 改成了手动 NLL），
+   A4 的 ppl 由新版生成。两版 tokens 口径不同，直接横比 A4 的 +0.5% 结论不可靠。
+   若旧版只是分母多算了 chunk 数（分子 nll 正确），则旧 ppl 相对新版口径低估约 0.229% 量级（ppl_new ≈ ppl_old^(full/shift)）。
+   base: old=19.970372 -> 折算到相同口径 ≈ 20.108310
+   a4  (新版口径) = 20.060196；折算后 base 与 a4 对比 = -0.24%
+
+==============================================================================
+PART B  答案抽取规则（utils.extract_pred）的歧义/误匹配风险
+==============================================================================
+全部预测条数=15828
+输出中出现 >=2 个 '#### 数字' 的条数=9（多 #### 时取最后一个）
+出现 '#### 数字.' / '#### 数字、' / '#### 数字 中文' 这类 标题/序号 形式的条数=926；其中被判 correct 的=11
+例子(name,id,pred,gold)=[('eval_a2_lora_r64_all.preds.jsonl', 8474, '2', '2'), ('eval_a4_adalora.preds.jsonl', 7610, '29.00', '29'), ('eval_a4_adalora.preds.jsonl', 7857, '32', '32'), ('eval_a4_adalora.preds.jsonl', 8111, '12.00', '12'), ('eval_a4_adalora.preds.jsonl', 8144, '4.0', '4')]
+
+==============================================================================
+PART C  判分规则边界
+==============================================================================
+  pred='18'     gold='18.0'   -> True  (期望 True) OK
+  pred='1,234'  gold='1234'   -> False  (期望 True) <<< 不一致
+  pred='18.'    gold='18'     -> True  (期望 True) OK
+  pred='018'    gold='18'     -> True  (期望 True) OK
+  pred='-3'     gold='3'      -> False  (期望 False) OK
+  pred='5%'     gold='5'      -> False  (期望 True) <<< 不一致
+  pred='abc'    gold='5'      -> False  (期望 False) OK
+  pred=None     gold='5'      -> False  (期望 False) OK
+  pred='5'      gold=None     -> False  (期望 False) OK

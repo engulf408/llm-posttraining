@@ -1,0 +1,14 @@
+{
+  "tag": "b3_mlp",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "adapter": "outputs/b3_mlp",
+  "merged": false,
+  "data": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\processed\\test.jsonl",
+  "n": 1319,
+  "accuracy": 0.5276724791508719,
+  "format_error_rate": 0.02047005307050796,
+  "avg_output_tokens": 127.05610310841547,
+  "elapsed_seconds": 952.4,
+  "peak_mem_gb": 2.37,
+  "timestamp": "2026-11-25 00:41:58"
+}

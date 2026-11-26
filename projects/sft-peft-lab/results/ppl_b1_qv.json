@@ -1,0 +1,12 @@
+{
+  "tag": "b1_qv",
+  "model": "D:\\models\\Qwen3-0.6B-Base",
+  "adapter": "outputs/b1_qv",
+  "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
+  "docs": 2000,
+  "tokens": 953871,
+  "ppl": 20.465701727178644,
+  "elapsed_seconds": 78.3,
+  "peak_mem_gb": 8.97,
+  "timestamp": "2026-11-25 19:39:46"
+}

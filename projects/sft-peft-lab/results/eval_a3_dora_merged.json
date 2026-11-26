@@ -1,0 +1,14 @@
+{
+  "tag": "a3_dora_merged",
+  "model": "D:/models/Qwen3-0.6B-Base",
+  "adapter": "outputs/a3_dora_r16_all",
+  "merged": true,
+  "data": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\processed\\test.jsonl",
+  "n": 1319,
+  "accuracy": 0.5322213798332069,
+  "format_error_rate": 0.021986353297952996,
+  "avg_output_tokens": 129.18650492797573,
+  "elapsed_seconds": 670.0,
+  "peak_mem_gb": 2.4,
+  "timestamp": "2026-11-25 20:29:46"
+}

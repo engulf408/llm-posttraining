@@ -1,0 +1,189 @@
+==============================================================================
+SECTION 0  数据规模
+==============================================================================
+train=7273 dev=200 test=1319  (报告声称 7273/200/1319)
+dev∩train id 交集=0  train ids 连续=False  test ids 连续=True
+dev+train 是否覆盖原 train 全集：7473，重叠=0
+test id 范围 7473..8791；train id 范围 0..7472
+test 中答案无 #### 数字的条数=0
+train 答案最短字符数=50；train 中答案文本<4 字符的条数=0
+
+==============================================================================
+SECTION 1  eval_*.json 独立重算（accuracy / format_error / 判分 / gold / id）
+==============================================================================
+[a1] json: n=1319 acc=0.5367702805155421 fmt_err=0.018953752843062926 avg_len=127.9461713419257
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.536770 -> 53.68%  |  json=0.536770 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.536770 (708/1319)
+   重算 format_error_rate=0.018954 -> 1.90% | json=0.018954 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[a1_seed43] json: n=1319 acc=0.5253980288097043 fmt_err=0.021986353297952996 avg_len=130.23730098559514
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.525398 -> 52.54%  |  json=0.525398 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.525398 (693/1319)
+   重算 format_error_rate=0.021986 -> 2.20% | json=0.021986 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[a2_lora_r64_all] json: n=1319 acc=0.535253980288097 fmt_err=0.011372251705837756 avg_len=126.0470053070508
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.535254 -> 53.53%  |  json=0.535254 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.535254 (706/1319)
+   重算 format_error_rate=0.011372 -> 1.14% | json=0.011372 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[a3_dora_merged] json: n=1319 acc=0.5322213798332069 fmt_err=0.021986353297952996 avg_len=129.18650492797573
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.532221 -> 53.22%  |  json=0.532221 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.532221 (702/1319)
+   重算 format_error_rate=0.021986 -> 2.20% | json=0.021986 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[a3_dora_r16_all] json: n=1319 acc=0.5261561789234268 fmt_err=0.019711902956785442 avg_len=128.02274450341167
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.526156 -> 52.62%  |  json=0.526156 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.526156 (694/1319)
+   重算 format_error_rate=0.019712 -> 1.97% | json=0.019712 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[a4_adalora] json: n=1319 acc=0.47763457164518575 fmt_err=0.017437452615617893 avg_len=125.33055344958302
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.477635 -> 47.76%  |  json=0.477635 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.477635 (630/1319)
+   重算 format_error_rate=0.017437 -> 1.74% | json=0.017437 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[a5_qlora] json: n=1319 acc=0.5034116755117514 fmt_err=0.0356330553449583 avg_len=140.04624715693708
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.503412 -> 50.34%  |  json=0.503412 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.503412 (664/1319)
+   重算 format_error_rate=0.035633 -> 3.56% | json=0.035633 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[a6_full] json: n=1319 acc=0.5253980288097043 fmt_err=0.022744503411675512 avg_len=127.90598938589841
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.525398 -> 52.54%  |  json=0.525398 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.525398 (693/1319)
+   重算 format_error_rate=0.022745 -> 2.27% | json=0.022745 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[b1_qv] json: n=1319 acc=0.4935557240333586 fmt_err=0.025018953752843062 avg_len=129.63153904473086
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.493556 -> 49.36%  |  json=0.493556 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.493556 (651/1319)
+   重算 format_error_rate=0.025019 -> 2.50% | json=0.025019 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[b2_attn] json: n=1319 acc=0.5094768764215315 fmt_err=0.01819560272934041 avg_len=128.40181956027294
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.509477 -> 50.95%  |  json=0.509477 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.509477 (672/1319)
+   重算 format_error_rate=0.018196 -> 1.82% | json=0.018196 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[b3_mlp] json: n=1319 acc=0.5276724791508719 fmt_err=0.02047005307050796 avg_len=127.05610310841547
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.527672 -> 52.77%  |  json=0.527672 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.527672 (696/1319)
+   重算 format_error_rate=0.020470 -> 2.05% | json=0.020470 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=0 pred_vs_utils=0 format_ok=0
+[base] json: n=1319 acc=0.39878695981804396 fmt_err=0.9241849886277483 avg_len=291.24715693707356
+   preds: n=1319 ids唯一=True 顺序与test一致=True 覆盖test全id=True
+   重算 acc(用 preds.correct)=0.398787 -> 39.88%  |  json=0.398787 | 差异=0.00e+00
+   重算 acc(独立判分 pred vs gold)=0.398787 (526/1319)
+   重算 format_error_rate=0.924185 -> 92.42% | json=0.924185 | 差异=0.00e+00
+   不一致计数: correct=0 gold=0 pred_vs_文档规则=39 pred_vs_utils=0 format_ok=0
+   pred(文档规则)不一致例子: [(7475, '120000', '80000', '\n### 步骤3：计算利润\n\n最后，我们需要计算Josh在这次交易中赚了多少钱。利润是总价值减去初始价格。\n\n\\[ \\text{利润} = 200,000 - 80,000 = 120,000 \\]\n\n所以，Josh在这次交易中赚了 $120,000。\n\n### 最终答案\n\nJosh在这次交易中赚了 $120,000。'), (7488, '3', '96', '- $8,000 = $96\n\n#### 3. 利润比较\n\n- 珠宝计划的利润：$125\n- 电子设备计划的利润：$96\n\n因此，珠宝计划的利润更高。\n\n### 最终答案\n\n#### 珠宝计划的利润为 $125\n#### 电子设备计划的利润为 $96\n\n由于题目要求选择购买计划，且珠宝计划的利润更高，因此选择珠宝计划。'), (7525, '2', '1', '题，Uriah 需要移除 15 磅的重量。因此，我们需要找到 \\( W - 7.5 \\) 磅中需要移除的玩具重量。\n\n#### 第五步：计算需要移除的玩具数量\n\n每件玩具重 \\( \\frac{1}{2} \\) 磅。因此，移除的玩具数量为：\n\n\\[\n\\frac{W - 7.5}{\\frac{1}{2}} = 2(W - ')]
+
+==============================================================================
+SECTION 2  ppl_*.json 核对
+==============================================================================
+[a1] docs=2000 tokens=953871 ppl=20.406050 adapter=outputs/a1_lora_r16_all file=general_holdout.jsonl
+[a2] docs=2000 tokens=953871 ppl=21.165834 adapter=outputs/a2_lora_r64_all file=general_holdout.jsonl
+[a3] docs=2000 tokens=953871 ppl=20.403263 adapter=outputs/a3_dora_r16_all file=general_holdout.jsonl
+[a4_adalora] docs=2000 tokens=951770 ppl=20.060196 adapter=outputs/a4_adalora_r32to16 file=general_holdout.jsonl
+[a5_qlora] docs=2000 tokens=953871 ppl=20.837526 adapter=outputs/a5_qlora_r16_all file=general_holdout.jsonl
+[a6_full] docs=2000 tokens=953871 ppl=20.252347 adapter=None file=general_holdout.jsonl
+[b1_qv] docs=2000 tokens=953871 ppl=20.465702 adapter=outputs/b1_qv file=general_holdout.jsonl
+[b2_attn] docs=2000 tokens=953871 ppl=20.447988 adapter=outputs/b2_attn file=general_holdout.jsonl
+[b3_mlp] docs=2000 tokens=953871 ppl=20.159847 adapter=outputs/b3_mlp file=general_holdout.jsonl
+[base] docs=2000 tokens=953871 ppl=19.970372 adapter=None file=general_holdout.jsonl
+tokens 取值集合=[951770, 953871]；若多于 1 个值，说明不同代码版本/不同分词结果 -> ppl 不可直接横比
+   a1: ppl=20.406050  相对base=+2.18%
+   a2: ppl=21.165834  相对base=+5.99%
+   a3: ppl=20.403263  相对base=+2.17%
+   a4_adalora: ppl=20.060196  相对base=+0.45%
+   a5_qlora: ppl=20.837526  相对base=+4.34%
+   a6_full: ppl=20.252347  相对base=+1.41%
+   b1_qv: ppl=20.465702  相对base=+2.48%
+   b2_attn: ppl=20.447988  相对base=+2.39%
+   b3_mlp: ppl=20.159847  相对base=+0.95%
+   base: ppl=19.970372  相对base=+0.00%
+
+==============================================================================
+SECTION 3  metrics.jsonl 训练记录核对
+==============================================================================
+记录数=10
+  lora_r16_all_lr0.0001_seed42         method=lora     steps=456 trainable=10.09M (1.67%) loss=0.3736 15.2min peak=5.82GB save_dir=a1_lora_r16_all
+  lora_r64_all_lr0.0001_seed42         method=lora     steps=456 trainable=40.37M (6.34%) loss=0.3278 20.1min peak=6.27GB save_dir=a2_lora_r64_all
+  dora_r16_all_lr0.0001_seed42         method=dora     steps=456 trainable=10.44M (1.72%) loss=0.3723 25.5min peak=5.82GB save_dir=a3_dora_r16_all
+  lora_r16_qv_lr0.0001_seed42          method=lora     steps=456 trainable=2.29M (0.38%) loss=0.3666 28.5min peak=5.7GB save_dir=b1_qv
+  lora_r16_attn_lr0.0001_seed42        method=lora     steps=456 trainable=4.59M (0.76%) loss=0.4061 16.8min peak=5.73GB save_dir=b2_attn
+  lora_r16_mlp_lr0.0001_seed42         method=lora     steps=456 trainable=5.51M (0.92%) loss=0.3998 13.1min peak=5.75GB save_dir=b3_mlp
+  adalora_r16_all_lr0.0001_seed42      method=adalora  steps=456 trainable=20.19M (3.28%) loss=0.4647 21.5min peak=5.97GB save_dir=a4_adalora_r32to16
+  full_r16_all_lr2e-05_seed42          method=full     steps=456 trainable=596.05M (100.00%) loss=0.3675 14.9min peak=6.78GB save_dir=a6_full
+  qlora_r16_all_lr0.0001_seed42        method=qlora    steps=456 trainable=10.09M (2.62%) loss=0.3963 29.6min peak=3.58GB save_dir=a5_qlora_r16_all
+  lora_r16_all_lr0.0001_seed43         method=lora     steps=456 trainable=10.09M (1.67%) loss=0.3826 14.0min peak=5.82GB save_dir=a1_seed43
+按 save_dir 去重后=10 条（summarize_results.py 的去重 key 就是 save_dir）
+按 run_id 组数=10；run_id 重名组: []
+
+==============================================================================
+SECTION 4  主表/报告/汇总 数字对账（用原始文件重算后检查字符串是否出现）
+==============================================================================
+A0     acc=39.88%   fmt=92.42%  avg=291.2  ppl=19.970   params=—       ratio=—      —min loss=— mem=—GB  -> 表/报告缺失: 全部命中
+A1     acc=53.68%   fmt=1.90%   avg=127.9  ppl=20.406   params=10.09M  ratio=1.67%  15.2min loss=0.3736 mem=5.82GB  -> 表/报告缺失: 全部命中
+A1s43  acc=52.54%   fmt=2.20%   avg=130.2  ppl=—        params=10.09M  ratio=1.67%  14.0min loss=0.3826 mem=5.82GB  -> 表/报告缺失: 全部命中
+A2     acc=53.53%   fmt=1.14%   avg=126.0  ppl=21.166   params=40.37M  ratio=6.34%  20.1min loss=0.3278 mem=6.27GB  -> 表/报告缺失: 全部命中
+A3     acc=52.62%   fmt=1.97%   avg=128.0  ppl=20.403   params=10.44M  ratio=1.72%  25.5min loss=0.3723 mem=5.82GB  -> 表/报告缺失: 全部命中
+A3m    acc=53.22%   fmt=2.20%   avg=129.2  ppl=—        params=10.44M  ratio=1.72%  25.5min loss=0.3723 mem=5.82GB  -> 表/报告缺失: [('avg', '129.2'), ('avg', '129.2')]
+A4     acc=47.76%   fmt=1.74%   avg=125.3  ppl=20.060   params=20.19M  ratio=3.28%  21.5min loss=0.4647 mem=5.97GB  -> 表/报告缺失: [('fmt', '1.74%'), ('avg', '125.3'), ('ppl', '20.060')]
+A5     acc=50.34%   fmt=3.56%   avg=140.0  ppl=—        params=10.09M  ratio=2.62%  29.6min loss=0.3963 mem=3.58GB  -> 表/报告缺失: 全部命中
+A6     acc=52.54%   fmt=2.27%   avg=127.9  ppl=20.252   params=596.05M ratio=100.00% 14.9min loss=0.3675 mem=6.78GB  -> 表/报告缺失: [('ratio', '100.00%')]
+B1     acc=49.36%   fmt=2.50%   avg=129.6  ppl=20.466   params=2.29M   ratio=0.38%  28.5min loss=0.3666 mem=5.70GB  -> 表/报告缺失: 全部命中
+B2     acc=50.95%   fmt=1.82%   avg=128.4  ppl=20.448   params=4.59M   ratio=0.76%  16.8min loss=0.4061 mem=5.73GB  -> 表/报告缺失: 全部命中
+B3     acc=52.77%   fmt=2.05%   avg=127.1  ppl=20.160   params=5.51M   ratio=0.92%  13.1min loss=0.3998 mem=5.75GB  -> 表/报告缺失: 全部命中
+
+A1 两 seed: 53.68% / 52.54%  均值=53.11%  样本标准差(ddof=1)=0.804 点  极差=1.14 点
+  报告声称 '均值 53.11，标准差约 0.8'；声称 A2/A3/A6 '与A1均值差≤1.1点、约1.4σ内'
+    A2 53.53%  相对A1均值差=-0.42点 (+0.52σ)  相对A1_seed42差=+0.15点 (+0.19σ)
+    A3 52.62%  相对A1均值差=+0.49点 (+0.61σ)  相对A1_seed42差=+1.06点 (+1.32σ)
+    A6 52.54%  相对A1均值差=+0.57点 (+0.71σ)  相对A1_seed42差=+1.14点 (+1.41σ)
+    A5 QLoRA: 相对A1均值差=+2.77 相对A1_seed42差=+3.34  文档声称=-2.8
+    B1: 相对A1均值差=+3.75 相对A1_seed42差=+4.32  文档声称=-4.3
+    B2: 相对A1均值差=+2.16 相对A1_seed42差=+2.73  文档声称=-2.7
+    B3: 相对A1均值差=+0.34 相对A1_seed42差=+0.91  文档声称=-0.9
+
+==============================================================================
+SECTION 5  summary.md 是否能由当前 results/ 经 summarize_results.py 重新生成
+==============================================================================
+当前 eval_*.json 的 tag=['a1', 'a1_seed43', 'a2_lora_r64_all', 'a3_dora_merged', 'a3_dora_r16_all', 'a4_adalora', 'a5_qlora', 'a6_full', 'b1_qv', 'b2_attn', 'b3_mlp', 'base']
+summary.md 中的 tag 集合=['a1', 'a1_seed43', 'a2', 'a2_lora_r64_all', 'a3', 'a3_dora_merged', 'a3_dora_r16_all', 'a4_adalora', 'a5_qlora', 'a6_full', 'b1_qv', 'b2_attn', 'b3_mlp', 'base', 'smoke_adapter', 'smoke_base']
+summary.md 出现但 results/ 中已无对应文件的 tag=['a2', 'a3', 'smoke_adapter', 'smoke_base']
+summary.md 训练表行数(含表头)=12；当前 metrics.jsonl 按 save_dir 去重后应=10 条
+summary.md 是否包含 smoke 条目=True；当前 results/ 是否有 smoke 结果文件=False
+
+==============================================================================
+SECTION 6  13-gram 污染独立重算（复刻并独立实现 check_contamination 逻辑）
+==============================================================================
+题干 13-gram 重叠率=0.2274% (3/1319)  [文档声称 0.23%]
+题干+答案 13-gram 重叠率=0.7582% (10/1319)  [文档声称 0.76%]
+
+==============================================================================
+SECTION 7  报告结论的具体数字核对
+==============================================================================
+基座 acc=39.88% (报告 39.88%)  A1 acc=53.68% (报告 53.68%)  Δ=+13.80点 (报告 +13.8)
+基座 fmt_err=92.42% (报告 92.4%)  A1 fmt_err=1.90% (报告 1.9%)
+长度 基座=291.2 (报告 291)  A1=127.9 (报告 128)
+QLoRA 显存 3.58 vs A1 5.82 -> -38.5% (报告 -39%)
+B3 MLP 相对 A1_seed42 = 98.31% (报告 98.3%)；参数 5.51/10.09=54.5% (报告 55%)
+A3 merge 后评测 670.0s=11.2min，未 merge 2287.5s=38.1min，加速=3.41x (报告 3.4x)
+A6 评测 660.1s=11.0min；A1 1169.8s=19.5min -> A1/A6=1.77x (报告 1.7–3.5x)
+报告称训练 '2 epoch（456 步）'；数据 7273，batch4 accum8：len(loader)=ceil(7273/4)=1819，实际每epoch优化步=floor(1819/8)=227，2 epoch 实际=454 步，名义 total_steps=ceil(len/8)*2=456 步
+实际丢掉的 micro-batch：每 epoch 1819 - 1816 个，即 1816/1819 覆盖训练集
+
+==============================================================================
+SECTION 8  旧 A4 无效记录/文件残留
+==============================================================================
+metrics.jsonl 中 adalora 记录时间=['2026-11-25 17:50:16']
+results/ 中 a4 文件: ['eval_a4_adalora.json', 'eval_a4_adalora.preds.jsonl', 'ppl_a4_adalora.json']
+results/ 中 smoke 文件: []

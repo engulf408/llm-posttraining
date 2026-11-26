@@ -1,0 +1,20 @@
+# 训练产物
+outputs/
+*.pth
+*.pt
+*.ckpt
+
+# 数据（用 data/prepare_gsm8k.py / make_general_holdout.py 重新生成）
+data/raw/
+data/processed/
+data/general_holdout.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# 临时
+*.log
+tmp/

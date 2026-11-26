@@ -1,0 +1,21 @@
+# 项目 1：PEFT 家族 SFT 消融（Qwen3-0.6B-Base）
+# 所有方法共用的基础配置；命令行参数优先级高于 yaml。
+
+model: D:/models/Qwen3-0.6B-Base     # 也可以写 Qwen/Qwen3-0.6B-Base（配合 HF_ENDPOINT）
+data_dir: data/processed
+
+# 训练超参（公平性协议：除 method 相关项外全部固定）
+epochs: 2
+batch_size: 4
+grad_accum: 8
+max_len: 768
+warmup_ratio: 0.03
+weight_decay: 0.01
+grad_clip: 1.0
+grad_ckpt: true
+attn_implementation: sdpa
+seed: 42
+log_every: 10
+
+# 输出
+metrics: results/metrics.jsonl

@@ -1,0 +1,13 @@
+# A6：全参微调（对照上界；12G 会 OOM，请租 24G 跑）
+model: D:/models/Qwen3-0.6B-Base
+data_dir: data/processed
+method: full
+lr: 2.0e-5
+epochs: 2
+batch_size: 2
+grad_accum: 16
+max_len: 768
+grad_ckpt: true
+seed: 42
+save_dir: outputs/a6_full
+metrics: results/metrics.jsonl
