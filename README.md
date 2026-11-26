@@ -28,13 +28,13 @@
 | 路线图 | v2 已完成（7 周寒假冲刺版） |
 | 项目 1 手册 | 已完成，随时可以开跑 |
 | 项目 1 代码 | **已完成，两轮审计通过（第二轮无阻塞项）**：A0–A6 + B1–B3 + 第二 seed + 统一 ppl + merge 评测；A4 AdaLoRA 修复两个 bug 后 valid（48.82%，剪枝 rank 32→16）；报告 v3/README/主表已同步；闭环报告 `reviews/audit_20261126-2118_a4_rerun_round2.md`；保留 A1 适配器给项目 2 冷启动 |
-| 项目 2 设计 | 已改为 **DPO 直接偏好优化**（设计稿 `projects/dpo-pref-align/README.md` v0.2，auditor 复审中；原 GRPO 方案 superseded） |
+| 项目 2 设计 | 已改为 **DPO 直接偏好优化**（设计稿 `projects/dpo-pref-align/README.md` **v0.3**，设计审计已通过 2026-11-26；原 GRPO 方案 superseded） |
 | 投递 | 计划 12 月上旬用简历 v1 开始投日常实习 |
 
 ## 下一步（按顺序）
 
 1. **项目 1 已完成（两轮审计通过）**：读 `reports/report_v2.md`（v3 数据），把简历 bullet 落到简历；准备项目 1 的 3/10 分钟讲稿与手撕（MHA/LoRA/DPO loss 手撕同步准备）。
-2. 启动项目 2（**DPO 直接偏好优化**，不用 GRPO）：用项目 1 的 A1 SFT 模型做冷启动，设计稿 `projects/dpo-pref-align/README.md`（v0.2，审计通过后开工）；每批交付物走 auditor 审计闭环（见 `TEAM.md`）。
+2. 启动项目 2（**DPO 直接偏好优化**，不用 GRPO）：用项目 1 的 A1 SFT 模型做冷启动，设计稿 `projects/dpo-pref-align/README.md` **v0.3（设计审计已通过，可开工）**；每批交付物走 auditor 审计闭环（见 `TEAM.md`）。
 3. 12 月上旬投递日常实习（用简历 v1 + 项目 1 结果）；项目 2 出第一版后更新简历 v2。
 
 ## 关键约束（写进所有决策）
