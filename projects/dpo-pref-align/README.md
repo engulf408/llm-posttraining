@@ -1,5 +1,7 @@
 # 项目 2 设计 v0.3：DPO 直接偏好优化 —— 偏好数据构造 × LoRA 结构 × 长度偏置
 
+> ⚠️ **2026-11-27 起被《项目 2.0 设计 v0.5》取代**（`docs/项目2.0设计_新数据主线_SFT重跑_RLHF三方法_v0.5.md`）。按学生技术边界 C1：**R-DPO/CPO-NLL/DPO+NLL 等变体不实现**；本文件仅保留"偏好数据构造 + 标准 DPO 细节"作参考，执行以 v0.5 为准。
+
 > 状态：**设计稿 v0.3，已按设计复审 R1–R3 修订，待最终复审**（闭环规则见 `TEAM.md`）
 > 审计记录：`reviews/audit_20261126-2130_project2_dpo_design.md`（v0.1 不通过，B1–B11）；`reviews/audit_20261126-2134_project2_dpo_design_round2.md`（v0.2 不通过，R1–R3，本版回应见 §8.1）
 > 底座：Qwen3-0.6B-Base；策略起点：项目 1 的 A1 SFT 适配器（LoRA r16，GSM8K 53.68/52.54）
