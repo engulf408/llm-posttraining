@@ -1,6 +1,6 @@
 """13-gram 污染检查（word 口径，项目 1 一致）：E vs 训练/调参组。
 
-当前 processed schema 用 `prompt`（不是 `question`）；输出 data/processed/contamination_word13.json。
+当前 processed schema 用 `prompt`（不是 `question`）；输出 data/processed/contamination_word13_recomputed.json。
 P0 报告以 data/processed/contamination_13gram.json（数据管线生成）为准；本脚本提供独立复算。
 """
 
@@ -54,7 +54,7 @@ def main():
             "question_overlap_ratio": hit_rows_q / max(1, len(e_rows)),
         })
     report = {"n": N, "tokenization": "re.findall(r'[a-z0-9]+', text.lower())", "eval_group": "E", "pairs": pairs}
-    write_json(PROC / "contamination_word13.json", report)
+    write_json(PROC / "contamination_word13_recomputed.json", report)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

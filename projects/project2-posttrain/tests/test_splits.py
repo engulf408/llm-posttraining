@@ -202,3 +202,15 @@ def test_hash_rule_sensitivity() -> None:
     assert row_hash(base) == row_hash(make("What   is 1+1? ", "2"))
     assert row_hash(base) != row_hash(make("What is 1+1?", "3"))
     assert row_hash(base) != row_hash(make("What is 1+2?", "2"))
+
+
+def test_a6p_derived_subset_and_zero_leakage(hashes: dict[str, set[str]]) -> None:
+    """A6P 是 A 的设计内子采样臂；E/G/H/B 与 A6P 必须为 0。"""
+    assert len(hashes["A"] & hashes["A6P"]) == 1599
+    for other in ("E", "G", "H", "B"):
+        assert not (hashes[other] & hashes["A6P"]), f"{other} 与 A6P 有交集"
+    report = json.loads((PROCESSED / "hash_intersection.json").read_text(encoding="utf-8"))
+    assert report["expected_extra_nonzero_pairs"]["A&A6P"] == 1599
+    assert report["extra_nonzero_pairs"] == {}
+    assert report["question_extra_nonzero_pairs"] == {}
+    assert "derived subsample" in report["design_note"]

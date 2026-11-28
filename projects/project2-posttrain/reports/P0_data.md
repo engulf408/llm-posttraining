@@ -21,7 +21,7 @@
 | A6 vs A6′ | **+0.0400%**（≤1%） |
 | A–H hash 交集 | row-hash 28 对全 0；question-key 28 对全 0 |
 | 13-gram（E vs A/B/G/A6/A6′） | 最高 **0.474%**（A full），无原题泄漏迹象 |
-| 测试 | `pytest tests/test_splits.py -q` → **13 passed in 1.90s** |
+| 测试 | `pytest tests/test_splits.py -q` → **14 passed** |
 | 数据规模 | raw parquet 缓存 **1.15 GB**；processed **66.1 MB**（均 gitignored） |
 
 **没有使用 GSM8K fallback 伪造 A/B/G/H**。当前 A/B/C/D/F/G/H/A6/A6′ 全部为设计来源的真实数据；E 少 LiveMathBench 200。
@@ -138,7 +138,7 @@
 ```powershell
 cd projects/project2-posttrain
 E:\anaconda\envs\qwen\python.exe -m pytest tests\test_splits.py -q
-# 13 passed in 1.90s
+# 14 passed
 ```
 
 覆盖：

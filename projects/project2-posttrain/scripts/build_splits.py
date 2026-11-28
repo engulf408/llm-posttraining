@@ -476,17 +476,27 @@ def main(argv: Sequence[str] | None = None) -> int:
         for right in GROUPS[i + 1 :]:
             pairs[f"{left}&{right}"] = len(group_hashes[left] & group_hashes[right])
 
+    a6p_hashes = {row_hash(row) for row in a6p_rows}
     extra_pairs = {
         "E&A6": len(group_hashes["E"] & {row_hash(row) for row in a6}),
-        "E&A6P": len(group_hashes["E"] & {row_hash(row) for row in a6p_rows}),
+        "E&A6P": len(group_hashes["E"] & a6p_hashes),
         "G&A6": len(group_hashes["G"] & {row_hash(row) for row in a6}),
+        "G&A6P": len(group_hashes["G"] & a6p_hashes),
         "H&A6": len(group_hashes["H"] & {row_hash(row) for row in a6}),
+        "H&A6P": len(group_hashes["H"] & a6p_hashes),
         "B&A6": len(group_hashes["B"] & {row_hash(row) for row in a6}),
+        "B&A6P": len(group_hashes["B"] & a6p_hashes),
         "A&A6": len(group_hashes["A"] & {row_hash(row) for row in a6}),
-        "A6&A6P": len({row_hash(row) for row in a6} & {row_hash(row) for row in a6p_rows}),
+        "A&A6P": len(group_hashes["A"] & a6p_hashes),  # 设计内：A6P 是 A 的子采样臂
+        "A6&A6P": len({row_hash(row) for row in a6} & a6p_hashes),
     }
     nonzero = {key: value for key, value in pairs.items() if value}
-    extra_nonzero = {key: value for key, value in extra_pairs.items() if value}
+    # A6P 是 A 的派生臂：A&A6P 预期非零，其余 A6P 额外互斥必须为 0
+    expected_extra_nonzero = {"A&A6P": extra_pairs["A&A6P"]}
+    extra_nonzero = {
+        key: value for key, value in extra_pairs.items()
+        if value and key not in expected_extra_nonzero
+    }
 
     # 题目级（不含答案）互斥：比 row_hash 更严格，防“同题不同答案”跨组
     group_qkeys = {group: {question_key(row) for row in rows} for group, rows in group_rows.items()}
@@ -494,17 +504,26 @@ def main(argv: Sequence[str] | None = None) -> int:
     for i, left in enumerate(GROUPS):
         for right in GROUPS[i + 1 :]:
             q_pairs[f"{left}&{right}"] = len(group_qkeys[left] & group_qkeys[right])
+    a6p_qkeys = {question_key(row) for row in a6p_rows}
     q_extra = {
         "E&A6": len(group_qkeys["E"] & {question_key(row) for row in a6}),
-        "E&A6P": len(group_qkeys["E"] & {question_key(row) for row in a6p_rows}),
+        "E&A6P": len(group_qkeys["E"] & a6p_qkeys),
         "G&A6": len(group_qkeys["G"] & {question_key(row) for row in a6}),
+        "G&A6P": len(group_qkeys["G"] & a6p_qkeys),
         "H&A6": len(group_qkeys["H"] & {question_key(row) for row in a6}),
+        "H&A6P": len(group_qkeys["H"] & a6p_qkeys),
         "B&A6": len(group_qkeys["B"] & {question_key(row) for row in a6}),
+        "B&A6P": len(group_qkeys["B"] & a6p_qkeys),
         "A&A6": len(group_qkeys["A"] & {question_key(row) for row in a6}),
-        "A6&A6P": len({question_key(row) for row in a6} & {question_key(row) for row in a6p_rows}),
+        "A&A6P": len(group_qkeys["A"] & a6p_qkeys),  # 设计内
+        "A6&A6P": len({question_key(row) for row in a6} & a6p_qkeys),
     }
     q_nonzero = {key: value for key, value in q_pairs.items() if value}
-    q_extra_nonzero = {key: value for key, value in q_extra.items() if value}
+    q_expected_extra_nonzero = {"A&A6P": q_extra["A&A6P"]}
+    q_extra_nonzero = {
+        key: value for key, value in q_extra.items()
+        if value and key not in q_expected_extra_nonzero
+    }
 
     hash_report = {
         "seed": args.seed,
@@ -513,11 +532,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         "pairs": pairs,
         "extra_pairs": extra_pairs,
         "nonzero_pairs": nonzero,
+        "expected_extra_nonzero_pairs": expected_extra_nonzero,
         "extra_nonzero_pairs": extra_nonzero,
         "question_pairs": q_pairs,
         "question_extra_pairs": q_extra,
         "question_nonzero_pairs": q_nonzero,
+        "question_expected_extra_nonzero_pairs": q_expected_extra_nonzero,
         "question_extra_nonzero_pairs": q_extra_nonzero,
+        "design_note": "A6P is a derived subsample of A (A&A6P>0 by design, not leakage); E/G/H/B vs A6P must be 0. LiveMathBench rebuild must preserve this report.",
     }
     write_json(OUT / "hash_intersection.json", hash_report)
     if nonzero:
