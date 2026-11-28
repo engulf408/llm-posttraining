@@ -1,6 +1,8 @@
 {
-  "timestamp": "2026-11-28 17:55:55",
+  "timestamp": "2026-11-28 18:02:30",
   "gpu": "NVIDIA GeForce RTX 5070",
   "mode": "forward_17b",
-  "status": "skipped: weights not ready (model.safetensors missing/incomplete)"
+  "status": "ok",
+  "peak_gpu_gb": 3.22,
+  "seconds": 0.62
 }
