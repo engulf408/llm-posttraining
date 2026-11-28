@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 import json
 import sys
 import time
@@ -14,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from src.common import read_jsonl  # noqa: E402
 from src.eval_verifier import backend_info, verify  # noqa: E402
 
-MODEL = "D:/models/Qwen3-0.6B-Base"
+MODEL = os.environ.get("PROJECT2_MODEL_06B", "D:/models/Qwen3-0.6B-Base")
 PROMPT = "问题：{q}\n请逐步推理，并在最后一行以 #### 给出最终答案。\n答案："
 OUT = ROOT / "results" / "smoke"
 
@@ -30,7 +32,7 @@ def main(n: int = 10):
     correct, preds = 0, []
     t0 = time.time()
     for r in rows:
-        x = tok(PROMPT.format(q=r["question"]), return_tensors="pt").to("cuda")
+        x = tok(r.get("prompt") or PROMPT.format(q=r["question"]), return_tensors="pt").to("cuda")
         with torch.no_grad():
             y = model.generate(**x, max_new_tokens=256, do_sample=False, pad_token_id=tok.pad_token_id)
         text = tok.decode(y[0][x["input_ids"].shape[1]:], skip_special_tokens=True)

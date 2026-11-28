@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+import os
+
 import copy
 import json
 import sys
@@ -21,8 +23,8 @@ from src.common import read_jsonl  # noqa: E402
 from src.grpo import group_advantages, grpo_loss  # noqa: E402
 from src.ppo import compute_gae, ppo_loss  # noqa: E402
 
-MODEL = "D:/models/Qwen3-0.6B-Base"
-DATA = Path("C:/Users/33709/Desktop/大模型后训练实习/projects/sft-peft-lab/data/processed/train.jsonl")
+MODEL = os.environ.get("PROJECT2_MODEL_06B", "D:/models/Qwen3-0.6B-Base")
+DATA = Path(os.environ.get("PROJECT2_SMOKE_DATA", "C:/Users/33709/Desktop/大模型后训练实习/projects/sft-peft-lab/data/processed/train.jsonl"))
 OUT = ROOT / "results" / "smoke"
 PROMPT = "问题：{q}\n请逐步推理，并在最后一行以 #### 给出最终答案。\n答案："
 
@@ -74,9 +76,9 @@ def run(mode: str, steps: int = 2):
     for step in range(steps):
         group_logps, group_rewards, group_masks, seq_values = [], [], [], []
         for row in rows:
-            prompt = PROMPT.format(q=row["question"])
-            gold = str(row["gold"])
-            cands = [row["answer"], "答案是 0。\n#### 0"]
+            prompt = row.get("prompt") or PROMPT.format(q=row["question"])
+            gold = str(row.get("gold") or row.get("answer"))
+            cands = [row.get("response") or row.get("answer"), "答案是 0。\n#### 0"]
             rewards = [1.0 if f"#### {gold}" in c else 0.0 for c in cands]
             logps, vals_list, hidden_list = [], [], []
             for c in cands:

@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+import os
+
 import argparse
 import copy
 import json
@@ -21,11 +23,11 @@ sys.path.insert(0, str(ROOT))
 from src.common import read_jsonl  # noqa: E402
 from src.dpo_loss import dpo_accuracy, dpo_loss  # noqa: E402
 
-MODEL = "D:/models/Qwen3-0.6B-Base"
-MODEL_17B = "D:/models/Qwen3-1.7B-Base"
+MODEL = os.environ.get("PROJECT2_MODEL_06B", "D:/models/Qwen3-0.6B-Base")
+MODEL_17B = os.environ.get("PROJECT2_MODEL_17B", "D:/models/Qwen3-1.7B-Base")
 SMOKE_DIR = ROOT / "results" / "smoke"
 PROMPT_TEMPLATE = "问题：{q}\n请逐步推理，并在最后一行以 #### 给出最终答案。\n答案："
-DATA = Path("C:/Users/33709/Desktop/大模型后训练实习/projects/sft-peft-lab/data/processed/train.jsonl")
+DATA = Path(os.environ.get("PROJECT2_SMOKE_DATA", "C:/Users/33709/Desktop/大模型后训练实习/projects/sft-peft-lab/data/processed/train.jsonl"))
 
 
 def peak_gb() -> float:
@@ -75,8 +77,7 @@ def lora_model(model, r=16, alpha=32):
     return model
 
 
-def make_sft_batch(tok, question, answer, max_len=1024):
-    prompt = PROMPT_TEMPLATE.format(q=question)
+def make_sft_batch(tok, prompt, answer, max_len=1024):
     p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
     a_ids = tok(answer, add_special_tokens=False)["input_ids"] + [tok.eos_token_id]
     ids = (p_ids + a_ids)[:max_len]
@@ -94,7 +95,9 @@ def run_lora(qlora: bool, steps: int, out: dict):
     losses = []
     model.train()
     for i, row in enumerate(rows):
-        batch = {k: v.to("cuda") for k, v in make_sft_batch(tok, row["question"], row["answer"]).items()}
+        prompt = row.get("prompt") or PROMPT_TEMPLATE.format(q=row["question"])
+        answer = row.get("response") or row.get("answer")
+        batch = {k: v.to("cuda") for k, v in make_sft_batch(tok, prompt, answer).items()}
         out_ = model(**batch)
         loss = out_.loss
         loss.backward()
@@ -141,8 +144,8 @@ def run_dpo(steps: int, out: dict, beta: float = 0.1):
     losses = []
     policy.train()
     for row in rows:
-        prompt = PROMPT_TEMPLATE.format(q=row["question"])
-        chosen = row["answer"]
+        prompt = row.get("prompt") or PROMPT_TEMPLATE.format(q=row["question"])
+        chosen = row.get("response") or row.get("answer")
         rejected = "答案是 0。\n#### 0"
         pc = _logprob_resp(policy, tok, prompt, chosen)
         pr = _logprob_resp(policy, tok, prompt, rejected)

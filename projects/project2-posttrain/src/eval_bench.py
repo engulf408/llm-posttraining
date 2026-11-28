@@ -1,0 +1,84 @@
+"""P1 benchmark/dev 评测（HF generate 批量；vLLM 后续替换）。
+
+用法：
+  python src/eval_bench.py --model /workspace/models/Qwen3-0.6B-Base-ms \
+      --adapter /workspace/outputs/a1_lora_r16 --data data/processed/C.jsonl \
+      --out results/eval_a1_C.json --batch-size 8 --max-new-tokens 512
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from eval_verifier import backend_info, verify  # noqa: E402
+
+
+def read_jsonl(path):
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(x) for x in f if x.strip()]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--adapter", default=None)
+    ap.add_argument("--data", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--max-new-tokens", type=int, default=512)
+    ap.add_argument("--limit", type=int, default=0)
+    args = ap.parse_args()
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    rows = read_jsonl(args.data)
+    if args.limit:
+        rows = rows[: args.limit]
+    tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=False)
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    tok.padding_side = "left"
+    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16,
+                                                 device_map={"": 0}, trust_remote_code=False)
+    if args.adapter:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, args.adapter)
+    model.eval()
+    preds = []
+    t0 = time.time()
+    for i in range(0, len(rows), args.batch_size):
+        batch = rows[i : i + args.batch_size]
+        prompts = [r.get("prompt") or r.get("question") for r in batch]
+        enc = tok(prompts, return_tensors="pt", padding=True, truncation=True, max_length=1024).to("cuda")
+        with torch.inference_mode():
+            out = model.generate(**enc, max_new_tokens=args.max_new_tokens, do_sample=False,
+                                 pad_token_id=tok.pad_token_id)
+        new = out[:, enc["input_ids"].shape[1]:]
+        texts = tok.batch_decode(new, skip_special_tokens=True)
+        for r, text in zip(batch, texts):
+            ok, norm_gold = verify(text, r.get("answer") or r.get("gold") or "")
+            preds.append({"id": r.get("id"), "ok": bool(ok), "gold_norm": norm_gold,
+                          "pred": text[:2000], "prompt": prompts[batch.index(r)][:200]})
+        print(f"eval {len(preds)}/{len(rows)} elapsed={time.time()-t0:.1f}s", flush=True)
+    correct = sum(p["ok"] for p in preds)
+    out = {"model": args.model, "adapter": args.adapter, "data": args.data,
+           "n": len(preds), "pass@1": correct / max(1, len(preds)),
+           "format_rate": sum(1 for p in preds if "####" in p["pred"] or "\\boxed" in p["pred"]) / max(1, len(preds)),
+           "seconds": round(time.time() - t0, 1), "backend": backend_info(), "preds": preds}
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    (Path(args.out).with_suffix(".preds.jsonl")).write_text(
+        "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in preds), encoding="utf-8")
+    print(json.dumps({k: v for k, v in out.items() if k != "preds"}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

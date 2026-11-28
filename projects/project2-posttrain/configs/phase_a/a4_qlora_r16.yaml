@@ -1,0 +1,17 @@
+model: /workspace/models/Qwen3-0.6B-Base-ms
+data: /workspace/project2-posttrain/data/processed/A.jsonl
+method: qlora
+r: 16
+alpha: 32
+dropout: 0.05
+lr: 1.0e-4
+epochs: 2
+batch_size: 2
+grad_accum: 16
+max_len: 1024
+warmup_ratio: 0.03
+weight_decay: 0.0
+grad_ckpt: true
+seed: 42
+save_dir: /workspace/outputs/a4_qlora_r16
+metrics: /workspace/results/metrics.jsonl
