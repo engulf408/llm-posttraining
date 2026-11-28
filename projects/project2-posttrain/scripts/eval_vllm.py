@@ -46,7 +46,8 @@ def main():
     if args.limit:
         rows = rows[: args.limit]
     llm = LLM(model=args.model, dtype="bfloat16", max_model_len=2048, enable_lora=bool(args.adapter),
-              max_lora_rank=64, gpu_memory_utilization=args.gpu_memory_utilization, trust_remote_code=False)
+              max_lora_rank=64, gpu_memory_utilization=args.gpu_memory_utilization, enforce_eager=True,
+              trust_remote_code=False)
     sp = SamplingParams(n=args.n_samples, temperature=0.0 if args.n_samples == 1 else 0.8,
                         top_p=0.95, max_tokens=args.max_tokens)
     lora = LoRARequest("sft", 1, args.adapter) if args.adapter else None

@@ -100,6 +100,11 @@ def build_model(cfg):
                                                      device_map={"": 0}, trust_remote_code=False)
     if cfg.get("grad_ckpt", True):
         model.gradient_checkpointing_enable()
+    if cfg.get("init_adapter"):
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, cfg["init_adapter"], is_trainable=True)
+        model.enable_input_require_grads()
+        return tok, model
     if cfg.get("method") in ("lora", "qlora", "dora"):
         from peft import LoraConfig, get_peft_model
 
