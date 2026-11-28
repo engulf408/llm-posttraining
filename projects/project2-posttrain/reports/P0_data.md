@@ -49,7 +49,7 @@
 | GSM8K（train+test） | ok | 8,792 | 7,473 A6 + 1,319 E | 1.1s | `A6_gsm8k.jsonl` e7f58bd0805d / `test_gsm8k.jsonl` 9a10ddaf10ef |
 | MATH-500 | ok | 500 | 500 | <0.1s | `test_math500.jsonl` 991a2ed310df |
 | GSM-Symbolic main | ok | 5,000 | 500（seed42） | <0.1s | `test_gsmsymbolic.jsonl` b82d103f8522 |
-| LiveMathBench En | **ok（ModelScope 官方镜像）** | 200 | 200 | ~1s | 202412 En 140 + 202505/all_en 100，去重 seed42 |
+| LiveMathBench En | **ok（ModelScope 官方镜像）** | 240（unique 220） | 200 | ~1s | 202412 En 140 + 202505/all_en 100，去重 220，seed42 取 200；sha256 785dbf2e |
 | DeepMath-103K（shard 0/1） | ok | 20,606 | 20,606 | 0.9s | `rlhf_deepmath.jsonl` d7d143ab67be |
 | MATH train（7 科） | ok | 7,500 | 7,496 | 0.4s | `rlhf_math.jsonl` 69e8c651625b |
 | OpenThoughts3 math（shard 25/26/27） | ok | 30,000 math | **11,366** | 86.6s | `sft_ot3_math.jsonl` 4a4994a0f381 |
@@ -183,20 +183,13 @@ E:\anaconda\envs\qwen\python.exe -m pytest tests\test_splits.py -q
 - [x] `scripts/build_splits.py`：A–H 题级互斥 + 13-gram + A6/A6′ token 预算。
 - [x] `scripts/measure_token_budget.py`：可复用 Qwen token 统计（`tokenizers`，无 torch 依赖）。
 - [x] `data/DATA_CARD.md`：repo/license/revision pin、raw sha256、行数、长度、seed、A–H 交集、G/H 排除、token 预算、blocker。
-- [x] `tests/test_splits.py`：13 passed。
+- [x] `tests/test_splits.py`：14 passed。
 - [x] `reports/P0_data.md`：本文件。
 - [x] 未改 `docs/design/current/`、`src/`、`configs/`；未 git commit。
 - [x] LiveMathBench En 200（ModelScope 官方镜像；HF gated 403 仅影响 HF 直下）。
 
 ## 10. 下一步（给 Lead）
 
-1. **LiveMathBench**：在 HF 页面申请 `opencompass/LiveMathBench` access；拿到 token 后：
-   ```powershell
-   $env:HF_TOKEN="hf_..."
-   python scripts\download_data.py --only livemathbench
-   python scripts\build_splits.py
-   python -m pytest tests\test_splits.py -q
-   ```
-   E 应变为 2,519，DATA_CARD 的 E 行与 13-gram 同步更新。
+1. **LiveMathBench**：**已用官方 ModelScope 镜像补齐 200**（HF gated 403 仅影响 HF 直下；不伪造）；E=2,519，DATA_CARD/13-gram 已同步。若未来拿到 HF access，可再用 `python scripts\download_data.py --only livemathbench` 复核同一官方 pin；当前无需。复现：`python scripts\prepare_livemathbench.py` → `python scripts\build_splits.py`。
 2. 若需要 A 更接近 15k：加 OT3 shard 28/29（`--ot3-shards 25,26,27,28,29`），重建；Token 预算脚本会自动重算。
 3. 训练前冻结本 DATA_CARD 的 revision/sha；P1 报告只引用 `data/processed/*.jsonl`，不再改切分。
