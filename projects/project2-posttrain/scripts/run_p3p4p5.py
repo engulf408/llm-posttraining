@@ -173,6 +173,7 @@ def main():
         run([sys.executable, "scripts/eval_ppl.py", "--model", str(ROOT / "models/Qwen3-0.6B-Base-ms"),
              "--adapter", ad, "--data", "data/processed/F.jsonl", "--out", str(RES / f"p5_ppl_{name}.json")],
             f"p5_ppl_{name}.log")
+    run([sys.executable, "scripts/aggregate_results.py"], "aggregate_results.log")
     MARKER.write_text(json.dumps({"selected": sel, "pairs06": str(pairs06), "pairs17": str(pairs17)},
                                  ensure_ascii=False, indent=2), encoding="utf-8")
     log("ALL_4090_EXPERIMENTS_DONE")
