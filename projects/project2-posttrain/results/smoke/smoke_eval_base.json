@@ -1,0 +1,84 @@
+{
+  "model": "D:/models/Qwen3-0.6B-Base",
+  "n": 10,
+  "pass@1": 0.3,
+  "seconds": 55.3,
+  "backend": {
+    "backend": "math_verify",
+    "math_verify_available": true,
+    "math_verify_version": "0.9.0",
+    "math_verify_parse_timeout": null,
+    "math_verify_dependencies": {
+      "latex2sympy2_extended": "1.11.0",
+      "antlr4-python3-runtime": "4.13.2"
+    },
+    "sympy_version": "1.14.0",
+    "fallback_reason": null,
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "timeout_note": "math_verify timeout disabled (parsing_timeout=None / timeout_seconds=None) because Windows multiprocessing spawn fails in this environment; parsing still uses math_verify in-process."
+  },
+  "preds": [
+    {
+      "id": "gsm8k_train_4884",
+      "ok": true,
+      "gold_norm": "150",
+      "pred": "James需要支付200元的费用，他的朋友将支付200元的25%，即50元。因此，James需要支付200 - 50 = 150元。所以，James需要支付150元。"
+    },
+    {
+      "id": "gsm8k_train_4649",
+      "ok": false,
+      "gold_norm": "36",
+      "pred": "120\n\n### 问题分析\n\n我们需要计算机器在8分钟内可以填充多少个150个罐子，然后根据这个比例来确定填充675个罐子所需的时间。\n\n### 步骤1：计算每8分钟填充的罐子数量\n\n机器每8分钟可以填充150个罐子。因此，每分钟可以填充的罐子数量为：\n\n\\[ \\frac{150 \\text{个罐子}}{8 \\text{分钟}} = 18.75 \\text{个罐子/分钟} \\]\n\n### 步骤2：计算填充675个罐子所需的时间\n\n机器每分钟可以填充18.75个罐子，因此填充675个罐子所需的时间为：\n\n\\[ \\frac{675 \\text{个罐子}}{18.75 \\text{个罐子/分钟}} "
+    },
+    {
+      "id": "gsm8k_train_6052",
+      "ok": false,
+      "gold_norm": "1800",
+      "pred": "1900\n\n### 问题分析\n\n首先，我们需要明确题目中给出的信息：\n\n1. **鸡的数量**：Mr. Valentino有200只鸡。\n2. **鸭子的数量**：鸭子的数量是鸡的两倍。\n3. **鹅的数量**：鹅的数量是鸭子的三倍。\n\n我们的目标是计算Mr. Valentino农场上所有鸟的总数。\n\n### 步骤一：计算鸭子的数量\n\n题目中提到，鸭子的数量是鸡的两倍。因此，我们可以用鸡的数量乘以2来得到鸭子的数量。\n\n\\[\n\\text{鸭子的数量} = 2 \\times \\text{鸡的数量} = 2 \\times 200 = 400\n\\]\n\n### 步骤二：计算鹅的数量\n\n题目中提到，鹅的"
+    },
+    {
+      "id": "gsm8k_train_2552",
+      "ok": false,
+      "gold_norm": "60",
+      "pred": "Dina has 40 dolls.\n\n### 问题分析\n\n我们有以下信息：\n\n1. **Dina 有 Ivy 的两倍数量的 dolls。**\n2. **2/3 的 Ivy 的 dolls 是收藏版。**\n3. **Ivy 有 20 个收藏版 dolls。**\n\n我们的目标是找出 Dina 有多少个 dolls。\n\n### 步骤 1：确定 Ivy 的总 dolls 数量\n\n根据信息 2，2/3 的 Ivy 的 dolls 是收藏版。这意味着 Ivy 总共有：\n\n\\[ \\text{Ivy 的总 dolls} = \\frac{2}{3} \\times \\text{Ivy 的收藏版 dolls} \\"
+    },
+    {
+      "id": "gsm8k_train_3031",
+      "ok": true,
+      "gold_norm": "432",
+      "pred": "Tall Tuna has 288 fish, and together they have 432 fish.\n\n### 问题分析：\n1. **已知条件**：\n   - Jerk Tuna 有 144 颗鱼。\n   - Tall Tuna 有 Jerk Tuna 的两倍多。\n\n2. **求解过程**：\n   - 首先，计算 Tall Tuna 的鱼的数量：\n     \\[\n     \\text{Tall Tuna} = 2 \\times \\text{Jerk Tuna} = 2 \\times 144 = 288\n     \\]\n   - 然后，计算他们两人的总鱼数：\n     \\[\n    "
+    },
+    {
+      "id": "gsm8k_train_7063",
+      "ok": false,
+      "gold_norm": "1250",
+      "pred": "1000\n\n### 问题分析\n\n我们需要计算Facebook在2020年为所有女性母亲员工提供的奖金总额，然后计算每个女性母亲员工的奖金金额。\n\n1. **总员工数**：3,300人\n2. **男性员工数**：总员工数的一半，即1,650人\n3. **女性员工数**：总员工数减去男性员工数，即1,650人\n4. **非母亲女性员工数**：1,200人\n5. **母亲女性员工数**：女性员工数减去非母亲女性员工数，即1,650 - 1,200 = 450人\n6. **奖金总额**：25%的Facebook年度收入，即25% × $5,000,000 = $1,250,000\n7. **每个女性母"
+    },
+    {
+      "id": "gsm8k_train_2792",
+      "ok": false,
+      "gold_norm": "35",
+      "pred": "100\n\n### 问题分析\n\nLiam有20个艺术套件，每个套件有2个学生共享。从这些套件中，一半的学生制作了3幅作品，另一半的学生制作了4幅作品。我们需要计算整个班级总共制作了多少幅艺术作品。\n\n### 步骤1：确定学生数量和套件数量\n\n- 总学生数：10人\n- 总套件数：20个\n\n### 步骤2：计算制作3幅作品的学生数量\n\n- 总套件数：20个\n- 每个套件有2个学生\n- 所有学生总数：10人\n- 制作3幅作品的学生数量：\\( \\frac{10}{2} = 5 \\) 人\n\n### 步骤3：计算制作4幅作品的学生数量\n\n- 总套件数：20个\n- 每个套件有2个学生\n- 所有学生总数：10人"
+    },
+    {
+      "id": "gsm8k_train_5760",
+      "ok": true,
+      "gold_norm": "24",
+      "pred": "$38\n\n### 问题分析\n\n我们需要计算购买两个冰激凌桶和10罐果汁的总费用。具体步骤如下：\n\n1. **计算冰激凌桶的费用**：\n   - 每个冰激凌桶的原价是$12。\n   - 优惠后每个冰激凌桶的价格是$12 - $2 = $10。\n   - 两个冰激凌桶的总费用是 $10 × 2 = $20。\n\n2. **计算果汁的费用**：\n   - 每5罐果汁的价格是$2。\n   - 10罐果汁的总费用是 $2 × (10 ÷ 5) = $4。\n\n3. **计算总费用**：\n   - 总费用 = 冰激凌桶的费用 + 果汁的费用 = $20 + $4 = $24。\n\n### 最终答案\n\n\\boxe"
+    },
+    {
+      "id": "gsm8k_train_3439",
+      "ok": false,
+      "gold_norm": "20",
+      "pred": "Lewis found 16 items."
+    },
+    {
+      "id": "gsm8k_train_3081",
+      "ok": false,
+      "gold_norm": "15",
+      "pred": "15\n\n### 问题分析\n\n首先，我们需要明确问题中的已知条件和未知数。\n\n1. **已知条件：**\n   - 一个豌豆苗的面积是另一个豌豆苗的两倍。\n   - 一个豌豆苗的六分之一是5平方英尺。\n\n2. **未知数：**\n   - 一个豌豆苗的总面积。\n\n### 步骤一：确定一个豌豆苗的面积\n\n已知一个豌豆苗的六分之一是5平方英尺。设一个豌豆苗的面积为 \\( x \\) 平方英尺。\n\n根据已知条件：\n\\[\n\\frac{1}{6}x = 5\n\\]\n\n解这个方程，求出 \\( x \\)：\n\\[\nx = 5 \\times 6 = 30\n\\]\n\n所以，一个豌豆苗的面积是30平方英尺。\n\n### 步骤二："
+    }
+  ],
+  "note": "base model, HF generate, smoke only"
+}
