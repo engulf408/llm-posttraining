@@ -1,0 +1,8 @@
+method: ppo
+lr: 5.0e-06
+pilot_steps: 100
+tuning_split: TUNE-H
+selection_metric: pass@1_mean_k2
+seed: 42
+budget_minutes: 50
+note: P0 脚手架；实际步数由 P0 实测 step time 换算；等方法 GPU 预算 2.5h±10%

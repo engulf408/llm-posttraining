@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-28 16:59:53",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "mode": "dpo",
+  "steps": 3,
+  "first_loss": 0.6931471824645996,
+  "last_loss": 0.41935330629348755,
+  "peak_gpu_gb": 2.77,
+  "seconds": 2.3,
+  "note": "synthetic rejected; smoke only"
+}

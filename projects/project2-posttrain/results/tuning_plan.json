@@ -1,0 +1,72 @@
+{
+  "frozen_date": "2026-11-28",
+  "per_method_gpu_hours": 2.5,
+  "tolerance": 0.1,
+  "methods": {
+    "sft": {
+      "configs": [
+        "configs\\tuning\\sft_lr1_5.0e-05.yaml",
+        "configs\\tuning\\sft_lr2_1.0e-04.yaml",
+        "configs\\tuning\\sft_lr3_2.0e-04.yaml"
+      ],
+      "per_config_gpu_minutes": [
+        45,
+        55
+      ],
+      "method_total_gpu_hours": [
+        2.25,
+        2.75
+      ]
+    },
+    "dpo": {
+      "configs": [
+        "configs\\tuning\\dpo_lr1_2.0e-05.yaml",
+        "configs\\tuning\\dpo_lr2_5.0e-05.yaml",
+        "configs\\tuning\\dpo_lr3_1.0e-04.yaml"
+      ],
+      "per_config_gpu_minutes": [
+        45,
+        55
+      ],
+      "method_total_gpu_hours": [
+        2.25,
+        2.75
+      ]
+    },
+    "grpo": {
+      "configs": [
+        "configs\\tuning\\grpo_lr1_5.0e-06.yaml",
+        "configs\\tuning\\grpo_lr2_1.0e-05.yaml",
+        "configs\\tuning\\grpo_lr3_2.0e-05.yaml"
+      ],
+      "per_config_gpu_minutes": [
+        45,
+        55
+      ],
+      "method_total_gpu_hours": [
+        2.25,
+        2.75
+      ]
+    },
+    "ppo": {
+      "configs": [
+        "configs\\tuning\\ppo_lr1_5.0e-06.yaml",
+        "configs\\tuning\\ppo_lr2_1.0e-05.yaml",
+        "configs\\tuning\\ppo_lr3_2.0e-05.yaml"
+      ],
+      "per_config_gpu_minutes": [
+        45,
+        55
+      ],
+      "method_total_gpu_hours": [
+        2.25,
+        2.75
+      ]
+    }
+  },
+  "total_gpu_hours": [
+    9.0,
+    11.0
+  ],
+  "note": "每方法 3 个 lr；同 G/H 调参集、同指标、paired bootstrap CI；test 不参与"
+}

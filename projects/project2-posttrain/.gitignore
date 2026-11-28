@@ -1,0 +1,20 @@
+# 项目 2 局部忽略
+.pytest_cache/
+__pycache__/
+*.pyc
+*.log
+
+# 数据（只保留 DATA_CARD 和小样本 fixtures）
+data/raw/
+data/processed/
+data/fixtures/*.large.jsonl
+
+# 训练产物/检查点
+results/checkpoints/
+results/**/*.safetensors
+results/**/*.pt
+results/**/*.bin
+results/**/judge_cache/
+
+# 本地临时
+tmp/

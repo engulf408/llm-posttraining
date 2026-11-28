@@ -1,0 +1,11 @@
+{
+  "mode": "grpo",
+  "steps": 2,
+  "losses": [
+    -0.9998000264167786,
+    -0.9998000264167786
+  ],
+  "peak_gpu_gb": 2.71,
+  "seconds": 9.1,
+  "note": "toy loss/backward smoke; no on-policy rollout"
+}

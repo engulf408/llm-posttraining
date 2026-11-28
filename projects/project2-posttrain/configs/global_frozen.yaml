@@ -1,0 +1,103 @@
+# 项目 2.0 B3c 全局冻结口径（P0 版；实验值以该文件为准）
+# 冻结日期：2026-11-28；来源：docs/design/current/ 的 B3c v2 + 调参协议 v4
+# 注意：lr 是调参前的占位默认值；P0 调参后由 scripts/tuning/*.yaml 覆盖并记录。
+
+project: project2.0-b3c
+frozen_date: "2026-11-28"
+seed: 42
+seed_second: 43
+
+model:
+  qwen3_0_6b_base: "D:/models/Qwen3-0.6B-Base"
+  qwen3_1_7b_base: "D:/models/Qwen3-1.7B-Base"   # P0 本地未下载；租卡时再拉
+  dtype: bf16
+  trust_remote_code: false
+
+data:
+  processed_dir: data/processed
+  raw_dir: data/raw
+  groups: [A, B, C, D, E, F, G, H]
+  # A=SFT 主池, B=RLHF 池, C=selection dev 300, D=RLHF dev 300,
+  # E=test, F=ppl, G=SFT tuning 200, H=RLHF tuning 150
+  groups_note: "A–H 题级 hash 两两=0；G 不进训练，H 不进训练/N1/评测；E 只评一次"
+  prompt_template: "问题：{question}\n请逐步推理，并在最后一行以 #### 给出最终答案。\n答案："
+
+sft:
+  method: lora
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  targets: all
+  lr: 1.0e-4          # 调参占位；A1 选中后冻结
+  epochs: 2
+  batch_size: 4
+  grad_accum: 8
+  max_len: 1024
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  grad_checkpoint: true
+  response_only_loss: true
+  qlora:
+    load_in_4bit: true
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_use_double_quant: true
+    bnb_4bit_compute_dtype: bf16
+
+dpo:
+  beta: 0.1
+  lr: 5.0e-5
+  batch_pairs: 2
+  grad_accum: 4
+  epochs: 1
+  max_len: 1024
+  ref_model: "frozen_sft"
+
+grpo:
+  group_size: 8
+  lr: 1.0e-5
+  kl_coef: 0.02
+  clip: 0.2
+  max_len: 1024
+  rollout_decode: {temperature: 0.8, top_p: 0.95, max_new_tokens: 1024}
+
+ppo:
+  lr: 1.0e-5
+  kl_coef: 0.02
+  clip: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  gae_gamma: 1.0
+  gae_lambda: 0.95
+  max_len: 1024
+  rollout_decode: {temperature: 0.8, top_p: 0.95, max_new_tokens: 1024}
+
+tuning:
+  # 每方法 3 个 lr 配置；每方法目标 2.5 GPU-h（2.25–2.75，±10%）
+  grids:
+    sft: [5.0e-5, 1.0e-4, 2.0e-4]
+    dpo: [2.0e-5, 5.0e-5, 1.0e-4]
+    grpo: [5.0e-6, 1.0e-5, 2.0e-5]
+    ppo: [5.0e-6, 1.0e-5, 2.0e-5]
+  per_method_gpu_hours: 2.5
+  tolerance: 0.10
+  selection: "dev metric + paired bootstrap CI; tie -> smaller lr"
+  splits: {sft: G, rlhf: H}
+
+evaluation:
+  math_verify_version: "PIN_AT_P0"
+  benchmark_subsets:
+    gsm8k: test_1319
+    math500: 500
+    gsm_symbolic: 500_seed42
+    livemathbench: 200_seed42
+  pass_at_k: [1, 4, 8]
+  ppl_corpus: F_2000
+
+budget:
+  main_pre_1_2_hours: [59.5, 82.5]
+  tuning_hours: [9, 11]
+  pilot_1_7b_hours: [1, 2]
+  total_pre_1_2_hours: [69.5, 95.5]
+  margin: 1.2
+  soft_cap_hours: 116
+  cost_cap_cny: 400

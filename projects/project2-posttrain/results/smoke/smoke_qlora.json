@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-11-28 16:59:41",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "mode": "qlora",
+  "steps": 3,
+  "first_loss": 0.6144552826881409,
+  "last_loss": 0.7464186549186707,
+  "peak_gpu_gb": 1.35,
+  "seconds": 1.5
+}
