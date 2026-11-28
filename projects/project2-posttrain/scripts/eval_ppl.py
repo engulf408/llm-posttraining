@@ -44,7 +44,7 @@ def main():
     nll, ntok = 0.0, 0
     with torch.inference_mode():
         for r in rows:
-            text = r.get("prompt", "") + r.get("response", "")
+            text = r.get("text") or (r.get("prompt", "") + r.get("response", ""))
             enc = tok(text, return_tensors="pt", truncation=True, max_length=args.max_len).to("cuda")
             out = model(**enc, labels=enc["input_ids"])
             cnt = int(enc["attention_mask"].sum().item())
