@@ -1,0 +1,13 @@
+model: /workspace/models/Qwen3-0.6B-Base-ms
+sft_adapter: /workspace/outputs/a1_lora_r16
+data: /workspace/project2-posttrain/data/processed/B.jsonl
+save_dir: /workspace/outputs/p3_grpo_06b
+batch_prompts: 2
+group_size: 8
+max_steps: 250
+max_new_tokens: 512
+max_len: 1024
+lr: 1.0e-5
+clip: 0.2
+kl_coef: 0.02
+seed: 42
