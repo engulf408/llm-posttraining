@@ -1,0 +1,11 @@
+model: /workspace/models/Qwen3-0.6B-Base-ms
+sft_adapter: /workspace/outputs/a1_lora_r16
+pairs: /workspace/scratch/pairs_smoke3.jsonl
+beta: 0.1
+lr: 5.0e-5
+epochs: 1
+batch_size: 1
+grad_accum: 1
+max_len: 512
+weight_decay: 0.0
+save_dir: /workspace/outputs/smoke_dpo_06b
