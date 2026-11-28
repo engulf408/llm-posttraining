@@ -142,6 +142,10 @@ def main():
         "p3_grpo": str(OUT / "p3_grpo_06b"),
         "p3_ppo": str(OUT / "p3_ppo_06b"),
         "p3_bc": str(OUT / "p3_bc_06b"),
+        "a6_gsm8k": str(OUT / "a6_gsm8k_lora_r16"),
+        "a6p_ot3": str(OUT / "a6p_ot3_lora_r16"),
+        "a2_lora_r64": str(OUT / "a2_lora_r64"),
+        "a3_dora_r16": str(OUT / "a3_dora_r16"),
     }
     for name, ad in arms.items():
         for src in ("gsm8k_test", "math500", "gsmsymbolic", "livemathbench"):
@@ -165,9 +169,10 @@ def main():
             run([str(VLLM), "scripts/eval_vllm.py", "--model", str(model), "--adapter", ad,
                  "--data", "data/processed/E.jsonl", "--out", str(out), "--n-samples", "1",
                  "--source", src], f"p5_{name}_{src}.log")
-    run([sys.executable, "scripts/eval_ppl.py", "--model", str(ROOT / "models/Qwen3-0.6B-Base-ms"),
-         "--adapter", adapter, "--data", "data/processed/F.jsonl", "--out", str(RES / "p5_ppl_selected.json")],
-        "p5_ppl.log")
+    for name, ad in arms.items():
+        run([sys.executable, "scripts/eval_ppl.py", "--model", str(ROOT / "models/Qwen3-0.6B-Base-ms"),
+             "--adapter", ad, "--data", "data/processed/F.jsonl", "--out", str(RES / f"p5_ppl_{name}.json")],
+            f"p5_ppl_{name}.log")
     MARKER.write_text(json.dumps({"selected": sel, "pairs06": str(pairs06), "pairs17": str(pairs17)},
                                  ensure_ascii=False, indent=2), encoding="utf-8")
     log("ALL_4090_EXPERIMENTS_DONE")
