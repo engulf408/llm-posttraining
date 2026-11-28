@@ -167,9 +167,10 @@ def run_dpo(steps: int, out: dict, beta: float = 0.1):
 
 
 def run_forward_17b(out: dict):
-    if not Path(MODEL_17B).exists():
+    weights = Path(MODEL_17B) / "model.safetensors"
+    if not weights.exists() or weights.stat().st_size < 100_000_000:
         out["mode"] = "forward_17b"
-        out["status"] = "skipped: model not local"
+        out["status"] = "skipped: weights not ready (model.safetensors missing/incomplete)"
         return
     tok = load_tokenizer(MODEL_17B)
     model = load_model(MODEL_17B, qlora=False)
