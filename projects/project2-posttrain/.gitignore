@@ -18,3 +18,4 @@ results/**/judge_cache/
 
 # 本地临时
 tmp/
+server_artifacts/
