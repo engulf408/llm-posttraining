@@ -17,7 +17,7 @@ wait_a2() {
 }
 
 run_arm() {
-  name="$1"; cfg="$2"; out="$3"
+  name="$1"; cfg="$2"
   log "START train $name"
   python src/train_sft.py --config "$cfg" > "/workspace/logs/${name}.log" 2>&1
   rc=$?
