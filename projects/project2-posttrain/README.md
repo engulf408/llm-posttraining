@@ -1,6 +1,6 @@
 # 项目 2.0 代码骨架（project2-posttrain）
 
-> **状态（2026-11-28）：P0 本地完成（真实数据 A–H/A6/A6′、1.7B 前向；唯一缺口 LiveMathBench 200 gated）；未租卡、未跑正式训练。**
+> **状态（2026-11-28）：P0 本地完成（真实数据 A–H/A6/A6′ + LiveMathBench 200、1.7B 前向）；未租卡、未跑正式训练。**
 > 建立：2026-11-28（架构重排）；执行依据：`docs/design/current/` 的 4 份冻结设计（见 `docs/design/FROZEN.md`）。
 > P0 结果：`reports/P0.md`；数据卡：`data/DATA_CARD.md`；单测 200 passed；0.6B LoRA/QLoRA/DPO/GRPO-toy/PPO-toy 冒烟通过。
 > 本目录只提供**目录与接口落点**，不包含任何实验方案内容；方案以冻结设计为准。

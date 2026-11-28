@@ -1,7 +1,7 @@
 # P0 数据报告 — 项目 2.0（2026-11-28）
 
 > 状态：**P0 数据管线完成**；A–H + A6/A6′ 已用真实公开数据生成，测试通过。
-> 唯一未闭合项：LiveMathBench En 200（gated，403）——已记录，不伪造，E 暂为 2319 题。
+> LiveMathBench En 200 已通过官方 ModelScope 镜像补齐；E=2,519；无数据 blocker。
 > 配套：`data/DATA_CARD.md`、`data/processed/splits_manifest.json`、`data/processed/token_budget.json`。
 
 ## 1. 结论摘要
@@ -12,7 +12,7 @@
 | RLHF 池 B | **5,000**（DeepMath） |
 | selection dev C | **300**（DeepMath held-out） |
 | RLHF dev D | **300**（DeepMath 200 + MATH-train 100） |
-| test E | **2,319**（GSM8K 1319 + MATH-500 500 + GSM-Symbolic 500；LiveMathBench 缺 200） |
+| test E | **2,519**（GSM8K 1319 + MATH-500 500 + GSM-Symbolic 500 + LiveMathBench En 200） |
 | PPL F | **2,000** 段（Wikipedia-zh） |
 | SFT tuning G | **200** 题（OT3，整题留出） |
 | RLHF tuning H | **150**（DeepMath，整题留出） |
@@ -20,11 +20,11 @@
 | A6′ | **1,599** 行 / **910,541** response tokens |
 | A6 vs A6′ | **+0.0400%**（≤1%） |
 | A–H hash 交集 | row-hash 28 对全 0；question-key 28 对全 0 |
-| 13-gram（E vs A/B/G/A6/A6′） | 最高 **0.474%**（A full），无原题泄漏迹象 |
+| 13-gram（E vs A/B/G/A6/A6′） | 最高 **0.516%**（A full），无原题泄漏迹象 |
 | 测试 | `pytest tests/test_splits.py -q` → **14 passed** |
 | 数据规模 | raw parquet 缓存 **1.15 GB**；processed **66.1 MB**（均 gitignored） |
 
-**没有使用 GSM8K fallback 伪造 A/B/G/H**。当前 A/B/C/D/F/G/H/A6/A6′ 全部为设计来源的真实数据；E 少 LiveMathBench 200。
+**没有使用 GSM8K fallback 伪造 A/B/G/H**。当前 A/B/C/D/E/F/G/H/A6/A6′ 全部为设计来源的真实数据；E=2,519（含 LiveMathBench En 200）。
 
 > 17:07 早期 fallback 文件已清理；P0 权威报告以本文件、`hash_intersection.json`、`contamination_13gram.json`、`splits_manifest.json`、`token_budget.json` 为准。
 
@@ -49,7 +49,7 @@
 | GSM8K（train+test） | ok | 8,792 | 7,473 A6 + 1,319 E | 1.1s | `A6_gsm8k.jsonl` e7f58bd0805d / `test_gsm8k.jsonl` 9a10ddaf10ef |
 | MATH-500 | ok | 500 | 500 | <0.1s | `test_math500.jsonl` 991a2ed310df |
 | GSM-Symbolic main | ok | 5,000 | 500（seed42） | <0.1s | `test_gsmsymbolic.jsonl` b82d103f8522 |
-| LiveMathBench En | **failed（403 gated）** | 0 | 0 | 7.9s | — |
+| LiveMathBench En | **ok（ModelScope 官方镜像）** | 200 | 200 | ~1s | 202412 En 140 + 202505/all_en 100，去重 seed42 |
 | DeepMath-103K（shard 0/1） | ok | 20,606 | 20,606 | 0.9s | `rlhf_deepmath.jsonl` d7d143ab67be |
 | MATH train（7 科） | ok | 7,500 | 7,496 | 0.4s | `rlhf_math.jsonl` 69e8c651625b |
 | OpenThoughts3 math（shard 25/26/27） | ok | 30,000 math | **11,366** | 86.6s | `sft_ot3_math.jsonl` 4a4994a0f381 |
@@ -107,17 +107,17 @@
 
 ### 4.4 13-gram（word 13-gram，项目 1 口径）
 
-`data/processed/contamination_13gram.json`；E=2,319：
+`data/processed/contamination_13gram.json`；E=2,519：
 
 | ref | 题干重叠 | 题干+答案重叠 |
 |---|---:|---:|
-| A | 8 行 / 0.345% | 11 行 / 0.474% |
+| A | 9 行 / 0.357% | 13 行 / 0.516% |
 | B | 1 / 0.043% | 1 / 0.043% |
 | G | 0 / 0.000% | 0 / 0.000% |
 | A6 | 3 / 0.129% | 3 / 0.129% |
 | A6′ | 1 / 0.043% | 2 / 0.086% |
 
-结论：最高 0.474%，低于项目 1 的 2% 警告线；共享的是通用数学句式，不是同题。E 与所有训练组题级 hash=0。
+结论：最高 0.516%，低于项目 1 的 2% 警告线；共享的是通用数学句式，不是同题。E 与所有训练组题级 hash=0。
 
 ## 5. A6 / A6′ token 预算
 
@@ -148,7 +148,7 @@ E:\anaconda\envs\qwen\python.exe -m pytest tests\test_splits.py -q
 3. G 不在 A/B/A6/A6′；H 不在 A/B/C/D/E/A6/A6′；E 不在 A/B/G/H/A6/A6′；
 4. A6/A6′ token 差 ≤1%（并用 tokenizer 复核记录值）；
 5. 行数与 manifest 一致；schema/prompt 模板正确；
-6. E ≥2,319 且 ≤2,519；F=2,000；13-gram 报告存在；
+6. E = 2,519；F=2,000；13-gram 报告存在；
 7. hash 规则单测（空白归一、答案/题干敏感）。
 
 ## 7. 耗时
@@ -165,7 +165,7 @@ E:\anaconda\envs\qwen\python.exe -m pytest tests\test_splits.py -q
 
 | # | 问题 | 影响 | 处理 / 最小可执行 fallback |
 |---|---|---|---|
-| 1 | `opencompass/LiveMathBench` gated auto，下载 403 | E 少 En 200 | **不伪造**；E 先 2,319。Lead 申请 access 后 `--only livemathbench` 再重建 E |
+| 1 | `opencompass/LiveMathBench` HF gated auto 403 | 已用官方 ModelScope 镜像补 200 | E=2,519；来源/license/revision 记录；不伪造 |
 | 2 | `HuggingFaceH4/MATH-500` 卡片无 license 字段 | license 待复核 | 按上游 MATH 记 MIT，DATA_CARD 标“待官方复核” |
 | 3 | `hendrycks/competition_math` 在 mirror 403 | MATH train 不可用原 repo | 用同源 MIT 的 `EleutherAI/hendrycks_math`，7 科 parquet |
 | 4 | `huggingface.co` 直连超时；mirror API 偶发 429 | 下载慢/API 元数据失败 | 全部走 `HF_ENDPOINT=https://hf-mirror.com`；pin 写死；API 失败则回退 pin |
@@ -186,7 +186,7 @@ E:\anaconda\envs\qwen\python.exe -m pytest tests\test_splits.py -q
 - [x] `tests/test_splits.py`：13 passed。
 - [x] `reports/P0_data.md`：本文件。
 - [x] 未改 `docs/design/current/`、`src/`、`configs/`；未 git commit。
-- [ ] LiveMathBench En 200（等 Lead 的 HF access）。
+- [x] LiveMathBench En 200（ModelScope 官方镜像；HF gated 403 仅影响 HF 直下）。
 
 ## 10. 下一步（给 Lead）
 

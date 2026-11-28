@@ -1,6 +1,6 @@
 # DATA_CARD — 项目 2.0 P0 数据管线
 
-> 状态：**P0 完成（2026-11-28）**。除 LiveMathBench（gated，403）外，全部数据已真实下载/过滤/切分；无 fallback、无伪造行。
+> 状态：**P0 完成（2026-11-28）**。全部数据已真实下载/过滤/切分；LiveMathBench En 200 通过官方 ModelScope 镜像补齐；无 fallback、无伪造行。
 > 生成链路：`scripts/download_data.py` → `scripts/build_splits.py`；seed=42；所有产物可由下方命令复现。
 > 设计依据：`docs/design/current/项目2.0设计_新数据主线_SFT重跑_RLHF三方法_v0.5.3.md` §2/§3，
 > `docs/design/current/项目2.0_PlanB3c_逻辑驱动_100h_v2.md` §3.1，`项目2.0_PlanB3c_调参协议_v4.md` §2.2。
@@ -19,14 +19,14 @@
 | SFT 对照 | `openai/gsm8k`（main） | A6；GSM8K test → E | MIT | `740312add88f781978c0658806c59bc2815b9866` | ✅ train 7473 / test 1319 |
 | 主评测 | `HuggingFaceH4/MATH-500` | E | 数据集卡未标 license；上游 MATH 为 MIT（P0 待补官方 LICENSE 复核） | `6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be` | ✅ 500 |
 | 主评测 | `apple/GSM-Symbolic` | E（main 500 子集，seed 42） | CC-BY-NC-ND-4.0（仅评测） | `93b5b3758d9d9841ffe81d6cd2ae2b030685b078` | ✅ 5000→500 |
-| 主评测 | `opencompass/LiveMathBench` | E（En 200） | CC-BY-4.0（gated auto） | `ea05b95ab431f3ef3900ce86f864451cf5bcd699` | ⛔ 403；P0 blocker |
+| 主评测 | `opencompass/LiveMathBench` | E（En 200） | CC-BY-4.0（仅评测；ModelScope 官方镜像） | `ea05b95ab431f3ef3900ce86f864451cf5bcd699`（HF pin） | ✅ 200（202412 En 140 + 202505/all_en 100，去重后 seed42 取 200） |
 | PPL | `wikimedia/wikipedia`（20231101.zh） | F | CC-BY-SA-3.0（以数据集卡为准） | `b04c8d1ceb2f5cd4588862100d08de323dccfbaa` | ✅ 2000 段 |
 
 补充说明：
 
 - 设计文档写的 `hendrycks/competition_math` 在 mirror 上返回 **403 Access disabled**；改用同源、可访问、MIT 的 `EleutherAI/hendrycks_math`（MATH train 七个学科），已在 DATA_CARD 和报告中记录，不改变 MATH train 的语义。
 - `MATH-500` 的 HF 卡片没有 `license:` 字段；P0 不臆造 license，按上游 `hendrycks/competition_math` 的 MIT 记录为“待官方复核”。
-- `LiveMathBench` 是 `gated=auto`：未授权 token 下载返回 403。**没有伪造 200 行**；E 暂为 2319 题。
+- `LiveMathBench` HF repo 为 `gated=auto`（403）；P0 使用**官方 ModelScope 镜像** `opencompass/LiveMathBench`（license CC-BY-4.0，仅评测），取 202412 英文 5 文件（140）+ 202505/all_en（100），去重后 seed42 抽样 200；E=2519。来源记录见 `data/raw/livemathbench_source.json`。
 
 ## 2. 统一 schema 与 prompt 模板
 
@@ -85,8 +85,8 @@ prompt 一律使用项目 1 的模板（`projects/sft-peft-lab/src/utils.py`）�
 | GSM8K test | 1319 | 1319 | `####` gold 可抽 |
 | MATH-500 | 500 | 500 | `answer`；空则从 `solution` 的 boxed 抽 |
 | GSM-Symbolic main | 5000 | 500 | `random.Random(42).sample(5000, 500)`，可复现 |
-| LiveMathBench En | gated | 0 | 403，未伪造 |
-| **E 合计** | — | **2319** | LiveMathBench 到位后 +200 |
+| LiveMathBench En | ModelScope 官方镜像 | 200 | 202412 En + 202505/all_en，去重 seed42 |
+| **E 合计** | — | **2519** | 全部到位 |
 
 ### 3.6 Wikipedia-zh（PPL）
 
@@ -104,7 +104,7 @@ prompt 一律使用项目 1 的模板（`projects/sft-peft-lab/src/utils.py`）�
 | B | **5,000** | DeepMath | 5,000 | 3–5k 目标取上界；C/D/H/A 题已先排除 |
 | C | **300** | DeepMath held-out | 300 | selection dev；与 B/D/H/A 题级互斥 |
 | D | **300** | DeepMath 200 + MATH-train 100 | 300 | RLHF dev；与 B/C/H/A 互斥 |
-| E | **2,319** | GSM8K test + MATH-500 + GSM-Symbolic 500 | 2,319 | 只评测；绝不进训练 |
+| E | **2,519** | GSM8K test + MATH-500 + GSM-Symbolic 500 + LiveMathBench En 200 | 2,519 | 只评测；绝不进训练 |
 | F | **2,000** | Wikipedia-zh | 2,000 | PPL held-out |
 | G | **200** | OT3 math | 200 | SFT tuning 200 **题**；不进任何训练 |
 | H | **150** | DeepMath | 150 | RLHF tuning 150；不进训练/N1/评测 |
@@ -130,24 +130,24 @@ prompt 一律使用项目 1 的模板（`projects/sft-peft-lab/src/utils.py`）�
 
 ### 4.2 13-gram 污染检查（word 13-gram，项目 1 口径）
 
-`data/processed/contamination_13gram.json`（E=2319 题；ref = A/B/G/A6/A6′）：
+`data/processed/contamination_13gram.json`（E=2519 题；ref = A/B/G/A6/A6′）：
 
 | ref | 题干重叠行 | 题干比例 | 题干+答案重叠行 | full 比例 |
 |---|---:|---:|---:|---:|
-| A（OT3） | 8 | 0.345% | 11 | 0.474% |
-| B（DeepMath） | 1 | 0.043% | 1 | 0.043% |
+| A（OT3） | 9 | 0.357% | 13 | 0.516% |
+| B（DeepMath） | 1 | 0.040% | 1 | 0.040% |
 | G（OT3 tune） | 0 | 0.000% | 0 | 0.000% |
-| A6（GSM8K） | 3 | 0.129% | 3 | 0.129% |
-| A6′（OT3） | 1 | 0.043% | 2 | 0.086% |
+| A6（GSM8K） | 3 | 0.119% | 3 | 0.119% |
+| A6′（OT3） | 1 | 0.040% | 2 | 0.079% |
 
 - 口径：`re.findall(r"[a-z0-9]+", text.lower())` 后取 13-gram 集合；题干与“题干+answer/response”两档。
-- 结论：最高 0.474%（A full），远低于项目 1 的 2% 警告线；共享 n-gram 主要是通用数学句式，不是原题泄漏。E 与所有训练/调参组题级 hash 均为 0。
+- 结论：最高 0.516%（A full），远低于项目 1 的 2% 警告线；共享 n-gram 主要是通用数学句式，不是原题泄漏。E 与所有训练/调参组题级 hash 均为 0。
 
 ## 5. G/H 排除声明
 
 - **G（TUNE-G，200 题）**：从 OT3 SFT 池按题留出；不进入 A/B/C/D/H/A6/A6′ 任何训练，只用于 SFT lr 选择（3 配置，G 上 greedy pass@1 + 格式错误率）。G 的题在 A 中整题移除。
 - **H（TUNE-H，150 prompt）**：从 DeepMath 按题留出；不进入 A/B/C/D/E/A6/A6′，不进入 N1 候选池，不用于主表/评测；只用于 DPO/GRPO/PPO 的 lr 选择（H×k=2）。
-- **E（MATH-TEST，2,319）**：只用于最终评测；不从 test 选点、不调参、不进训练。
+- **E（MATH-TEST，2,519）**：只用于最终评测；不从 test 选点、不调参、不进训练。
 - 代码断言在 `tests/test_splits.py`；`hash_intersection.json` 同时保存 row-hash 与 question-key 两级报告。
 
 ## 6. A6 / A6′ token 预算（Qwen3 tokenizer）
@@ -174,7 +174,7 @@ prompt 一律使用项目 1 的模板（`projects/sft-peft-lab/src/utils.py`）�
 | B | 5,000 | 91.0 / 80 / 681 | answer 3.45 / 2 / 73 |
 | C | 300 | 89.8 / 79 / 272 | answer 3.26 / 2 / 37 |
 | D | 300 | 96.7 / 80 / **1673** | answer 3.93 / 2 / 60 |
-| E | 2,319 | 83.3 / 76 / 810 | answer 2.79 / 2 / 32 |
+| E | 2,519 | 83.3 / 76 / 810 | answer 2.79 / 2 / 32 |
 | F | 2,000 | — | text 278.7 / 212 / 1736 |
 | G | 200 | 99.3 / 88 / 404 | answer 4.38 / 2 / 49 |
 | H | 150 | 92.9 / 83 / 278 | answer 3.13 / 2 / 12 |
@@ -198,6 +198,7 @@ prompt 一律使用项目 1 的模板（`projects/sft-peft-lab/src/utils.py`）�
 | `test_gsm8k.jsonl` | 1,319 | 563,611 | `9a10ddaf10ef049d1f1b541fc30b562f84a28f8538246e53db9b9a07e71f6ba5` |
 | `test_math500.jsonl` | 500 | 193,065 | `991a2ed310df27ec9a4fa0e8b2e7dbe1c45008ec29a9e6a2065e8af55c6f5459` |
 | `test_gsmsymbolic.jsonl` | 500 | 219,577 | `b82d103f85227c32d6341c2e8cb2b17fc26e4d52de246a89901f02ec337434a8` |
+| `test_livemathbench.jsonl` | 200 | 103,592 | `785dbf2e2c3c943abf21c613de7fd83515b7ac2f16bcda7b12839b382b227455` |
 | `ppl_wikipedia_zh.jsonl` | 2,000 | 2,037,077 | `108e50931151b9f445bbd3fde3cfc954d4ab53ce5cee7f55e96476bab608ed6f` |
 
 raw parquet 缓存 `data/raw/hf/` 约 **1.15 GB**（OT3 3 shards、DeepMath 2 shards、MATH 7 科、GSM8K、MATH-500、GSM-Symbolic），不入库。
@@ -210,7 +211,7 @@ raw parquet 缓存 `data/raw/hf/` 约 **1.15 GB**（OT3 3 shards、DeepMath 2 sh
 | B | `B.jsonl` | `MATH-RLHF-TRAIN.jsonl` | 5,000 |
 | C | `C.jsonl` | `MATH-SELDEV.jsonl` | 300 |
 | D | `D.jsonl` | `MATH-RLHFDEV.jsonl` | 300 |
-| E | `E.jsonl` | `MATH-TEST.jsonl` | 2,319 |
+| E | `E.jsonl` | `MATH-TEST.jsonl` | 2,519 |
 | F | `F.jsonl` | `MATH-PPL.jsonl` | 2,000 |
 | G | `G.jsonl` | `TUNE-G.jsonl` | 200 |
 | H | `H.jsonl` | `TUNE-H.jsonl` | 150 |
@@ -221,7 +222,7 @@ raw parquet 缓存 `data/raw/hf/` 约 **1.15 GB**（OT3 3 shards、DeepMath 2 sh
 
 ## 9. 已知问题 / blocker（P0 收口）
 
-1. **LiveMathBench En 200 未下载**：`opencompass/LiveMathBench` `gated=auto`，未授权 token 下载 403。E 当前 2,319 题；需 Lead 在 HF 页面申请 access 后重跑 `--only livemathbench` 并重建 E（+200）。
+- **无数据 blocker**。LiveMathBench En 200 已通过官方 ModelScope 镜像补齐（HF gated 403 仅影响 HF 直下；不伪造）；E=2,519。
 2. **MATH-500 license 未在数据集卡声明**：按上游 MATH 的 MIT 记录，P0 标记“待官方复核”；不用于商业用途。
 3. **OT3 长 CoT 截断**：full response p50≈14.5k tokens，P0 按 SFT max_len=1024 截到 ≤850；A/G/A6′ 的 response 是“答案附近尾段/总结段 + #### answer”，不是全量 CoT。RQ1b 解释时必须写“OT3 截断配方”，不能写成原始全量 CoT。
 4. **A 组只有 10,900 行**（设计 10–15k 下沿）：OT3 3 个 math shard 可抽答案 11,373；题级去重 + G 200 后 10,900。若需更高样本量，加 OT3 shard 28/29 后重建即可，脚本已参数化。
