@@ -124,7 +124,8 @@ prompt 一律使用项目 1 的模板（`projects/sft-peft-lab/src/utils.py`）�
 
 - A–H **28 对**：`pairs` 全 0；`nonzero_pairs = {}`；
 - A–H **题目级 28 对**：`question_pairs` 全 0；`question_nonzero_pairs = {}`；
-- 额外断言（E/G/H/B/A vs A6/A6′）：`extra_pairs` / `question_extra_pairs` 全 0。
+- 额外断言（**E/G/H/B vs A6/A6′**）：`extra_pairs` / `question_extra_pairs` 全 0；`A6 vs A6′ = 0`（GSM8K vs OT3）。
+- **A6′ 是 A 的子采样臂（设计内派生），不是独立数据组**：`A ∩ A6′ = 1599`，这是预期行为，不是泄漏；泄漏判定用 `E/G/H/B vs A6/A6′`。A–H 八组仍两两=0。
 - 关键额外断言：`E vs A/B/G/H/A6/A6′ = 0`；`G vs A/B/A6/A6′ = 0`；`H vs A/B/C/D/E/A6/A6′ = 0`。
 
 ### 4.2 13-gram 污染检查（word 13-gram，项目 1 口径）

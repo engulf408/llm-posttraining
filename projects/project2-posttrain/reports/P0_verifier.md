@@ -9,7 +9,7 @@
 - 两套 **代码路径独立** 的 verifier 已实现：训练 reward（stdlib-only）与评测 math_verify
   （含独立 sympy/正则 fallback）。
 - 单测：`tests/test_verifiers.py` **173 passed / 0 failed**（1.1 s）；项目 2 全部测试
-  **188 passed / 0 failed**。
+  **199 passed / 0 failed**。
 - 标准 case **61 个**：reward 与 eval(math_verify) **61/61 一致（100%）**；eval fallback
   也 **61/61 一致**。
 - `math_verify` **0.9.0 安装成功**，版本通过 `importlib.metadata` 记录，无安装 blocker。
@@ -148,7 +148,7 @@ E:\anaconda\envs\qwen\python.exe -m pytest tests/test_verifiers.py -q
 # 173 passed in 1.11s
 
 E:\anaconda\envs\qwen\python.exe -m pytest tests -q
-# 188 passed in 3.72s（含项目 2 其他 P0 测试）
+# 199 passed in 3.72s（含项目 2 其他 P0 测试）
 ```
 
 | 测试组 | 数量/结果 |
@@ -272,7 +272,7 @@ cd C:\Users\33709\Desktop\大模型后训练实习\projects\project2-posttrain
 # 单测（173 passed）
 E:\anaconda\envs\qwen\python.exe -m pytest tests/test_verifiers.py -q
 
-# 项目 2 全量测试（188 passed）
+# 项目 2 全量测试（199 passed）
 E:\anaconda\envs\qwen\python.exe -m pytest tests -q
 
 # 后端/版本

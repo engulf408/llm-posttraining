@@ -2,10 +2,10 @@
   "mode": "ppo",
   "steps": 2,
   "losses": [
-    -0.5770225524902344,
-    -0.5877852439880371
+    -0.6390255689620972,
+    -0.6462230682373047
   ],
   "peak_gpu_gb": 2.71,
-  "seconds": 3.6,
+  "seconds": 2.2,
   "note": "toy loss/backward smoke; no on-policy rollout"
 }

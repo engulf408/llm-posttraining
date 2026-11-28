@@ -204,7 +204,6 @@ def main():
         path = SMOKE_DIR / f"smoke_{m}.json"
         path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
         print(json.dumps(out, ensure_ascii=False, indent=2), flush=True)
-    (SMOKE_DIR / "smoke_all.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

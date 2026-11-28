@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-11-28 16:59:28",
+  "timestamp": "2026-11-28 17:45:23",
   "gpu": "NVIDIA GeForce RTX 5070",
   "mode": "lora",
-  "steps": 2,
+  "steps": 3,
   "first_loss": 0.5548295378684998,
-  "last_loss": 0.7488155364990234,
-  "peak_gpu_gb": 1.47,
-  "seconds": 2.7
+  "last_loss": 0.6552544236183167,
+  "peak_gpu_gb": 1.61,
+  "seconds": 1.3
 }

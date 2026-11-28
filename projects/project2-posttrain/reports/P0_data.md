@@ -26,7 +26,7 @@
 
 **没有使用 GSM8K fallback 伪造 A/B/G/H**。当前 A/B/C/D/F/G/H/A6/A6′ 全部为设计来源的真实数据；E 少 LiveMathBench 200。
 
-> 目录里的 `data/processed/contamination_report.json`、`data/processed/split_report.json` 是 **17:07 早期 fallback 版遗留**（Lead/另一路生成），数字已过期，不作为 P0 结论。P0 权威报告以本文件、`hash_intersection.json`、`contamination_13gram.json`、`splits_manifest.json`、`token_budget.json` 为准。
+> 17:07 早期 fallback 文件已清理；P0 权威报告以本文件、`hash_intersection.json`、`contamination_13gram.json`、`splits_manifest.json`、`token_budget.json` 为准。
 
 ## 2. 环境与网络
 
