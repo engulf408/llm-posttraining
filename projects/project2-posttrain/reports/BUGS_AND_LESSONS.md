@@ -133,6 +133,25 @@
 - **修法**：`run_p5_only.py` 对已存在且有效的 `p5_*.json` 直接 SKIP；只补缺失项。
 - **教训**：长时间评测要做幂等/resume，按输出文件跳过。
 
+### B16. vLLM 不支持 DoRA：A3 评测报 `vLLM does not yet support DoRA`
+
+- **症状**：P5 评到 `a3_dora_r16` 时 vLLM 启动/加载 adapter 失败：
+  `ValueError: vLLM does not yet support DoRA.`
+- **根因**：A3 是 DoRA（`use_dora=True`），vLLM 0.34 的 LoRA 加载器只支持普通 LoRA；之前 0.6B 的 DPO/GRPO/BC 都是普通 LoRA，所以没暴露。
+- **修法**：
+  1. 写 `scripts/merge_adapter.py`，用 PEFT `merge_and_unload()` 把 A3 DoRA 合并进 `Qwen3-0.6B-Base-ms`，输出 `/workspace/models/Qwen3-0.6B-Base-ms-a3-merged`；
+  2. P5 对 A3 用 merged base、不传 `--adapter`；
+  3. 其他非 DoRA 臂仍用 vLLM LoRA。
+- **验证**：merged 目录 1.2GB，A3 GSM8K 评测正常启动；P5-only 续跑。
+- **教训**：PEFT 方法要区分 LoRA/DoRA；vLLM 评测前先确认 adapter 类型，DoRA 先 merge 再评。
+
+### B17. P5 重跑时旧 vLLM EngineCore 残留 20GB
+
+- **症状**：P5 第一次失败后重跑，GPU 仍有 20.9GB 被 `VLLM::EngineCore` 占用，新 eval 报 “No available memory for the cache blocks”。
+- **根因**：vLLM 子进程异常退出时 EngineCore 没被父进程回收，显存未释放；`nvidia-smi` 仍显示旧 PID。
+- **修法**：`nvidia-smi` 查 PID，`kill` 残留 EngineCore，确认显存回到 ~1MiB 再启动新 eval；P5-only 前先确保 GPU 空闲。
+- **教训**：vLLM 失败后必须做 GPU 清理检查，不能直接重跑。
+
 ### B15. SSH 连接偶发被关闭
 
 - **症状**：多次 `Connection closed by 117.50.190.229`，重连后训练/队列仍在。

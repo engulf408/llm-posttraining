@@ -56,9 +56,17 @@ def main():
             if out.exists():
                 log(f"SKIP existing {out}")
                 continue
-            run([str(VLLM), "scripts/eval_vllm.py", "--model", str(ROOT / "models/Qwen3-0.6B-Base-ms"),
-                 "--adapter", ad, "--data", "data/processed/E.jsonl", "--out", str(out),
-                 "--n-samples", "1", "--source", src], f"p5_{name}_{src}.log")
+            if name == "a3_dora_r16":
+                # vLLM 不支持 DoRA；用合并后的 base
+                cmd = [str(VLLM), "scripts/eval_vllm.py",
+                       "--model", str(ROOT / "models/Qwen3-0.6B-Base-ms-a3-merged"),
+                       "--data", "data/processed/E.jsonl", "--out", str(out),
+                       "--n-samples", "1", "--source", src]
+            else:
+                cmd = [str(VLLM), "scripts/eval_vllm.py", "--model", str(ROOT / "models/Qwen3-0.6B-Base-ms"),
+                       "--adapter", ad, "--data", "data/processed/E.jsonl", "--out", str(out),
+                       "--n-samples", "1", "--source", src]
+            run(cmd, f"p5_{name}_{src}.log")
     # pass@8：主臂
     for name, ad in (("selected_sft", adapter), ("p3_dpo", str(OUT / "p3_dpo_06b")),
                      ("p3_grpo", str(OUT / "p3_grpo_06b")), ("p3_ppo", str(OUT / "p3_ppo_06b"))):
