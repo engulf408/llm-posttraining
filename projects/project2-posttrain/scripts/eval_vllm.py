@@ -5,11 +5,18 @@ import argparse
 import json
 import math
 import sys
+
+sys.set_int_max_str_digits(0)
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from eval_verifier import verify  # noqa: E402
+
+
+def _ok(pred, gold):
+    r = verify(pred, gold)
+    return bool(r[0]) if isinstance(r, tuple) else bool(r)
 
 
 def read_jsonl(path):
@@ -57,7 +64,7 @@ def main():
         outs = llm.generate([r["prompt"] for r in chunk], sp, lora_request=lora)
         for r, o in zip(chunk, outs):
             texts = [x.text for x in o.outputs]
-            oks = [bool(verify(t, r.get("answer") or "")) for t in texts]
+            oks = [_ok(t, r.get("answer") or "") for t in texts]
             results.append({"id": r.get("id"), "source": r.get("source"), "prompt": r["prompt"],
                             "gold": r.get("answer"), "outputs": texts, "oks": oks})
         print(f"eval {min(start+args.chunk, len(rows))}/{len(rows)}", flush=True)
