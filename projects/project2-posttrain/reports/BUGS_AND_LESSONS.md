@@ -152,6 +152,30 @@
 - **修法**：`nvidia-smi` 查 PID，`kill` 残留 EngineCore，确认显存回到 ~1MiB 再启动新 eval；P5-only 前先确保 GPU 空闲。
 - **教训**：vLLM 失败后必须做 GPU 清理检查，不能直接重跑。
 
+### B18. 平台侧容器重启，kill 掉所有 nohup 任务（P5 中断）
+
+- **症状**：P5 在 13:10（UTC）还在跑 A3 LiveMathBench；13:33 再看时 `ps` 显示容器 `START 13:33`，`run_p5_only`、watchdog 全部消失，P5 中断、`ALL_4090_EXPERIMENTS_DONE` 未写。
+- **根因**：Compshare **平台侧容器重启**（主机维护/迁移/重启），不是训练脚本崩溃；容器内 `nohup` 不能跨容器重启存活。
+- **修法**：
+  1. 用 API `RunCompShareInstanceCommand` 重启 `run_p5_only.py`（幂等 skip 已有结果）与 watchdog；
+  2. 用 `setsid` + 绝对路径 `/usr/local/miniconda3/envs/py312/bin/python` 启动，避免 API shell 退出时清理同进程组；
+  3. P5 输出文件都在 `/workspace`，重启后不丢，靠 `run_p5_only` 的 SKIP 续跑。
+- **验证**：`pgrep -af run_p5_only` 与 `auto_shutdown_watchdog` 均存在；P5 从 A3 LiveMathBench 继续，已有结果未重跑。
+- **教训**：长实验必须有**幂等 resume + 结果落盘**；不要假设 `nohup` 跨平台重启；平台重启后先查 `ps START` 和 marker，再判断任务是否还在。
+
+### B19. Compshare `RunCompShareInstanceCommand` 的参数/引号坑
+
+- **症状**：
+  - 用 `UHostId` 调 API 报 `request is invalid`；实际参数是 **`InstanceId`**；
+  - 带单引号的复杂命令（`pgrep -af 'a|b'`、`bash -c 'source ...'`）被 API shell 解析后引号丢失，报 `eval_vllm: command not found`、`source: filename argument required`；
+  - 普通命令（`echo`/`date`/`tail`）正常。
+- **根因**：API 的 command 执行 shell 对引号/多行处理与本地 SSH 不同；`source` 需要 bash 交互环境，直接绝对路径 python 更稳。
+- **修法**：
+  - 参数用 `InstanceId`；
+  - 避免引号：用 `pgrep -af run_p5_only`、直接 Python 绝对路径、简单单行；
+  - 后台启动用 `setsid nohup ... &`，并验证 `pgrep`。
+- **教训**：远程命令 API 不是 SSH；复杂脚本先写文件再 `bash script.sh`，不要塞多层引号。
+
 ### B15. SSH 连接偶发被关闭
 
 - **症状**：多次 `Connection closed by 117.50.190.229`，重连后训练/队列仍在。
