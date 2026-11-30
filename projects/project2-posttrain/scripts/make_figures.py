@@ -189,7 +189,7 @@ plt.close(fig)
 # ---------------------------------------------------------------------------
 # Fig 5: PPL on F group
 # ---------------------------------------------------------------------------
-names = ["GRPO", "Selected SFT", "DPO", "BC", "PPO"]
+names = ["GRPO", "SFT（选中）", "DPO", "BC", "PPO"]
 vals = [16.451, 16.475, 16.478, 16.815, 17.301]
 colors = [GREEN, BLUE, ORANGE, TEAL, GREY]
 fig, ax = plt.subplots(figsize=(8.2, 3.9))
