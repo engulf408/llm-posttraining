@@ -19,7 +19,7 @@
 ## 1. 目标结构（推荐：B-lite，分项但不动大数据）
 
 ```text
-大模型后训练实习/
+大模型后训练项目/
 ├─ README.md                     # 工作区索引：项目列表 + 当前状态 + 入口
 ├─ TEAM.md                       # 团队/分工
 ├─ docs/                         # 跨项目共享：design/current、FROZEN、roadmap

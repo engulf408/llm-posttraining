@@ -148,7 +148,7 @@ python src/eval_ppl.py --model D:/models/Qwen3-0.6B-Base --adapter outputs/a1_lo
 python src/summarize_results.py
 ```
 
-## 9. 简历 bullet（v3 定稿数字）
+## 9. 总结 bullet（v3 定稿数字）
 
 - 在 Qwen3-0.6B-Base 上完成 GSM8K SFT 系统消融（LoRA rank、DoRA、AdaLoRA、QLoRA、全参、适配位置，共 9 组配置含全参 + 1 个第二 seed = 10 次训练），单卡 12G 全流程自建；最佳配置 pass@1 39.9%→53.7%，格式错误率 92.4%→1.9%。
 - 发现"简单 LoRA r=16 与全参未观察到显著差异"（A1 两 seed 均值 53.11，全参 52.54；n=2，SE≈1.4 点），QLoRA 显存降 39% 但掉 2.8 点，AdaLoRA 修正剪枝后仍低 4.28 点且训练 2.6 倍——给出算力受限下的选型结论。

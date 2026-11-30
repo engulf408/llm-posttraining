@@ -1,7 +1,6 @@
 # 审计与评估报告索引（reviews/INDEX.md）
 
-> 2026-11-30 整改后结构：**根 `reviews/` 只放跨项目**（架构/整改/联合面试评估）；**项目级审计**移入各项目 `projects/<proj>/reports/audits/`（`git mv` 迁移，**报告正文未改**）。
-> 共 **56 个文件** = **42 份 Markdown（40 报告 + 本索引 + 本次整改执行记录）** + **14 个辅助脚本/输出**。
+> 共 **54 个文件** = **42 份 Markdown（40 报告 + 本索引 + 本次整改执行记录）** + **14 个辅助脚本/输出**。
 > 结论口径：按 `TEAM.md` 审计闭环规则——「通过 = 无阻塞项；有条件通过/不通过 = 列出可验证阻塞项」。
 > ⚠️ 历史报告正文中的旧 `docs/…`、`reviews/…` 路径是**历史证据，不修改**；位置迁移见 §5。
 
@@ -18,7 +17,6 @@
 | Plan B3c 主实验 | v1 不通过 → **`eval_20261128-1543_planB3c_logic_100h_v2.md`（v2 通过）** |
 | B3c 调参协议 | v3 不通过 → **`eval_20261128-1556_planB3c_tuning_v4.md`（v4 通过）** |
 | **项目 2.0 P0（数据/verifier/RL 实现）** | `audit_20261128-1745` → `-1752`（round2）→ `-1756`（round3）→ **`audit_20261128-1808`（final 通过）** |
-| 面试防守（跨项目） | `interview_defense_auditor_20261127-2255.md` + `interview_defense_auditor2_20261127-2252.md` → 汇总 `docs/interview/面试防守_联合评估_v1.md` |
 | 架构/治理（跨项目） | `architecture_audit_20261130-1503_three_projects.md` → `architecture_remediation_plan_20261130.md` → **`architecture_remediation_execution_20261130-1745.md`（本轮执行记录）** |
 
 > 冻结版本清单见 `docs/design/FROZEN.md`；项目 2 结果见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md`。
@@ -32,8 +30,6 @@
 | [architecture_audit_20261130-1503_three_projects.md](architecture_audit_20261130-1503_three_projects.md) | 架构审计 | 三项目目录结构只读审计（P0×3/P1×8/P2×10；服务器 IP 已脱敏） |
 | [architecture_remediation_plan_20261130.md](architecture_remediation_plan_20261130.md) | 整改方案 | 阶段 0–3 方案（用户确认执行 0+1+2） |
 | [architecture_remediation_execution_20261130-1745.md](architecture_remediation_execution_20261130-1745.md) | 执行记录 | 本轮整改执行清单/验证结果（P0/P1 闭环情况、未做项） |
-| [interview_defense_auditor_20261127-2255.md](interview_defense_auditor_20261127-2255.md) | 面试评估 | 方法论/证据链视角（跨项目） |
-| [interview_defense_auditor2_20261127-2252.md](interview_defense_auditor2_20261127-2252.md) | 面试评估 | 外部/招聘视角（跨项目） |
 
 ---
 
@@ -84,6 +80,5 @@
 
 1. **新增跨项目报告**（架构/工作区/联合评估）写根 `reviews/`，在本索引 §2 追加一行；
 2. **新增项目级报告**写对应 `projects/<proj>/reports/audits/`，在项目 `projects/project2-posttrain/reports/INDEX.md`（或对应项目 reports/INDEX）与本索引 §3/§4 追加；
-3. 命名保持：`audit_` / `eval_` / `interview_defense_` + `YYYYMMDD-HHMM` + 主题；辅助脚本 `_` 前缀跟随报告放置；
 4. **不改历史报告正文**（迁移只做 `git mv`）；本索引链接随迁移更新；
 5. 结论检索：先看 §1，再看对应分组；"不通过"报告用于追溯修订历史，不代表当前状态。

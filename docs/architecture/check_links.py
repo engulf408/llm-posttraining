@@ -64,7 +64,6 @@ def is_must(rel: str) -> bool:
         return True
     if rel.startswith("docs/design/current/") or rel.startswith("docs/architecture/"):
         return True
-    if rel.startswith("docs/notes/"):
         return True
     if re.match(r"^projects/[^/]+/README\.md$", rel):
         return True

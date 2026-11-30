@@ -1,7 +1,7 @@
 # 项目 1 实验手册：PEFT 家族 SFT 消融（Qwen3-0.6B-Base / 单卡 12G）
 
 > 状态：可执行版。按"冒烟测试 → 小规模调参 → 主实验 → 补充实验"的顺序做，不要一上来跑全量。
-> 对应简历项目名建议：**《Qwen3-0.6B-Base 上 PEFT 家族 SFT 消融：LoRA/DoRA/AdaLoRA/QLoRA vs 全参》**
+> 对应总结项目名建议：**《Qwen3-0.6B-Base 上 PEFT 家族 SFT 消融：LoRA/DoRA/AdaLoRA/QLoRA vs 全参》**
 > 前置：项目 1 是项目 2（DPO 偏好优化）的基线，最优配置会直接当项目 2 的冷启动模型。
 
 ---
@@ -13,7 +13,7 @@
 | 要回答的问题 | 固定算力预算下，SFT 阶段该选哪种 PEFT？加在哪些层？rank 多大？代价是什么？ |
 | 周期 | 7–9 天（按每天 2–3 小时） |
 | 算力 | 本机 5070 12G 跑 LoRA/DoRA/AdaLoRA；全参和 QLoRA 可租 4090（约 ¥1.2–1.9/时，几小时） |
-| 产物 | 可复现仓库 + 一张结论表 + 一页报告 + 简历 bullet + 3 分钟讲稿 |
+| 产物 | 可复现仓库 + 一张结论表 + 一页报告 + 总结 bullet + 3 分钟讲稿 |
 | 一句话卖点 | "我不是知道 LoRA，我是实测过它和 DoRA/QLoRA/全参在 0.6B 上的代价结构。" |
 
 ---
@@ -30,7 +30,7 @@
 | RQ4 | 变体（DoRA/AdaLoRA/QLoRA）性价比如何？ | H4：DoRA 同 rank 略好但更慢；QLoRA 显存省最多但小模型折损更明显 | 效果-显存-时间三维对比 |
 | RQ5 | 遗忘与部署开销？ | H5：LoRA 遗忘最少，全参遗忘最多；merge 后推理无额外开销 | 通用能力指标 + merge 前后 tokens/s |
 
-> 写假设很重要：面试时你可以说"我预期 X，实测是 Y，因为 Z"。没有假设的实验叫"跑了一下"。
+> 写假设很重要：评审时你可以说"我预期 X，实测是 Y，因为 Z"。没有假设的实验叫"跑了一下"。
 
 ---
 
@@ -87,7 +87,7 @@ print("eos:", tok.eos_token, "| chat_template:", bool(tok.chat_template))
 
 > 注意：`tokenizer.eos_token` 通常是 `<|endoftext|>`，SFT 时把 EOS 加在 response 末尾。base 模型不要用 chat template，用 §3 的纯文本模板。
 - 本地 12G：LoRA/DoRA/AdaLoRA 用 bf16；全参和 QLoRA 建议租 4090 跑（几小时）。
-- 训练框架：直接用 HF `Trainer` 或你课程里手写的 PyTorch 循环都行；**建议手写**，这样你能在面试里讲清每一步（`loss = model(**batch).loss`，labels 里 prompt 部分是 -100）。
+- 训练框架：直接用 HF `Trainer` 或你课程里手写的 PyTorch 循环都行；**建议手写**，这样你能在评审里讲清每一步（`loss = model(**batch).loss`，labels 里 prompt 部分是 -100）。
 
 ---
 
@@ -177,7 +177,7 @@ print("13-gram 泄漏率:", leak / len(test_solutions))
 
 ### 推荐执行量
 
-- 必做：A0/A1/A2/A3/A6 + B2。**6 组即可支撑一个完整的简历项目。**
+- 必做：A0/A1/A2/A3/A6 + B2。**6 组即可支撑一个完整的总结项目。**
 - 加分：B1/B3（放置结论）、A4/A5（变体）、第二个 seed。
 
 ### 各方法配置代码
@@ -332,9 +332,9 @@ sft-peft-lab/
 
 ---
 
-## 10. 简历 bullet 与 3 分钟讲稿
+## 10. 总结 bullet 与 3 分钟讲稿
 
-**简历（2–3 条）**
+**总结（2–3 条）**
 - 在 Qwen3-0.6B-Base 上系统对比 LoRA（r=8/16/64）、DoRA、AdaLoRA、QLoRA 与全参 SFT 共 `N` 组配置，给出单卡 12G 最优后训练配置，GSM8K 达到全参的 `__%`、显存降低 `__%`。
 - 通过目标模块消融定位 MLP 适配（gate/up/down）对数学推理的关键作用：仅适配 attention 掉 `__` 点，适配 MLP 基本追平 all-linear。
 - 建立统一评测与记录协议（答案抽取/格式错误率/通用 ppl/显存/吞吐），完成 `__` 次可复现实验，仓库一键复现。
@@ -344,7 +344,7 @@ sft-peft-lab/
 
 ---
 
-## 11. 面试追问（准备到能说 30 秒/条）
+## 11. 评审追问（准备到能说 30 秒/条）
 
 1. LoRA 的 A/B 初始化？为什么 B 初始化为 0？α/r 缩放的作用？
 2. rank 怎么选？为什么 rank 不是越大越好？（显存、过拟合、梯度）

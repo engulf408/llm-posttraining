@@ -7,7 +7,7 @@
 项目目录：
 
 ```text
-C:\Users\33709\Desktop\大模型后训练实习\projects\project2-posttrain
+C:\Users\33709\Desktop\大模型后训练项目\projects\project2-posttrain
 ```
 
 PyCharm → Open → 选这个目录。
@@ -24,7 +24,7 @@ E:\anaconda\envs\qwen\python.exe
 命令行：
 
 ```powershell
-cd C:\Users\33709\Desktop\大模型后训练实习\projects\project2-posttrain
+cd C:\Users\33709\Desktop\大模型后训练项目\projects\project2-posttrain
 E:\anaconda\envs\qwen\python.exe src\train_sft.py --config configs\local\debug_a1.yaml --limit 8 --max-steps 1
 ```
 
@@ -36,7 +36,7 @@ E:\anaconda\envs\qwen\python.exe src\train_sft.py --config configs\local\debug_a
 ```powershell
 $env:PROJECT2_MODEL_06B="D:/models/Qwen3-0.6B-Base"
 $env:PROJECT2_MODEL_17B="D:/models/Qwen3-1.7B-Base"
-$env:PROJECT2_SMOKE_DATA="C:/Users/33709/Desktop/大模型后训练实习/projects/project2-posttrain/data/processed/A.jsonl"
+$env:PROJECT2_SMOKE_DATA="C:/Users/33709/Desktop/大模型后训练项目/projects/project2-posttrain/data/processed/A.jsonl"
 E:\anaconda\envs\qwen\python.exe scripts\smoke_0_6b.py --mode lora --steps 3
 ```
 

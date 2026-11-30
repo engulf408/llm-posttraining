@@ -2,7 +2,7 @@
 
 - 审计人：审核智能体（auditor，独立核对；未跑 GPU，无实现代码可读，纯设计评审 + 项目 1 实测数据反推）
 - 审计对象：`projects/dpo-pref-align/README.md`（v0.1，148 行）；约束：RTX 5070 12G、3–4 周、复用项目 1（SFT A1 = 53.68/52.54；1319 题 SE≈1.4 点、2 seeds）
-- 参考：项目 1 的 `results/`（eval_metrics/ppl 原始文件）、`docs/评测指标与评测任务构建.md`、`docs/大模型后训练实习项目路线图.md`、顶层 README/TEAM/对话上下文
+- 参考：项目 1 的 `results/`（eval_metrics/ppl 原始文件）、`docs/评测指标与评测任务构建.md`、`docs/大模型后训练项目项目路线图.md`、顶层 README/TEAM/对话上下文
 - 外部依据：R-DPO（Park et al., 2024, arXiv:2403.19159，α=0.01）与 CPO（Xu et al., ICML 2024, arXiv:2401.08417，uniform-ref + BC/NLL 正则）的损失定义
 - 结论口径：按 TEAM.md 闭环规则，设计审计只有「通过 / 不通过」；不通过需列可验证阻塞项（文件:行 + 期望），修订后再审
 
@@ -69,7 +69,7 @@
 ### B8 [中] 缺关键对照：无法把"DPO 效应"与"额外训练/数据"分开
 
 - 现象：`README.md:61-68` 的实验矩阵有 E0（不训练）、E1–E5，但**没有"同数据、同步数、same LoRA 的继续 SFT/BC（只对 chosen 做 CE）"对照**。DPO 相比 E0 的任何提升都可能来自"多训了 800 步 + 见了 2 万条好样本"，而不是偏好目标本身。
-- 期望：§3.3 增加 **E0b：continued-SFT/BC-on-chosen**（同 pairs、同 token 预算/步数，只对 chosen 做 response-only CE；或直接在 A1 上继续 SFT chosen 1 epoch），作为核心对照；可选加 label-shuffled DPO（把 chosen/rejected 随机交换 50%）作为数据信号 sanity check。简历结论必须用 E0b 区分归因。
+- 期望：§3.3 增加 **E0b：continued-SFT/BC-on-chosen**（同 pairs、同 token 预算/步数，只对 chosen 做 response-only CE；或直接在 A1 上继续 SFT chosen 1 epoch），作为核心对照；可选加 label-shuffled DPO（把 chosen/rejected 随机交换 50%）作为数据信号 sanity check。总结结论必须用 E0b 区分归因。
 
 ### B9 [中] 12G 可行性与时间预算明显乐观（需重算并砍组）
 
@@ -86,12 +86,12 @@
 - 期望：§3.5/§6 加 pre-registered decision matrix（建议阈值）：
   - **成功**：held-out（dev 200 未见过 prompt）format-matched pair acc 相对 E0 提升 ≥ 某阈值（如 ≥60% 或 +5 点）且 prompt 聚类 bootstrap 95% CI 下界 >50%；GSM8K 非劣（Δ ≥ −1.4 点 ≈1 SE）；ppl ≤ +2%；
   - **部分成功/权衡**：pair acc↑ 但 GSM8K 掉 1.4–2.8 点，或 ppl +2%–+5% → 结论只写"对齐-能力权衡"，不写"提升"；
-  - **失败**：pair acc 提升 <2 点或 GSM8K 掉 >2.8 点（>2 SE）或 ppl >+5% → 作为负结果+失效分析交付（仍可写简历，但换叙事）；
+  - **失败**：pair acc 提升 <2 点或 GSM8K 掉 >2.8 点（>2 SE）或 ppl >+5% → 作为负结果+失效分析交付（仍可写总结，但换叙事）；
   - 失败时保留数据/曲线，不删结果。
 
 ### B11 [中] 用户"项目 2 改为 DPO、明确不用 GRPO"的方向变更未传播到文档
 
-- 现象：设计稿 `README.md:25` 写"GRPO 留作后续（有 4090/A100 再做）"，与用户明确要求的"不用 GRPO"冲突；同时以下文档仍以 GRPO 为项目 2：`docs/大模型后训练实习项目路线图.md:16/96/131` 等 **21 处**；顶层 `README.md:37/45`；`TEAM.md:89`；`对话上下文.md:29/38/61`；`projects/sft-peft-lab/README.md:975`；`projects/sft-peft-lab/docs/评测指标与评测任务构建.md:3/295/302`。
+- 现象：设计稿 `README.md:25` 写"GRPO 留作后续（有 4090/A100 再做）"，与用户明确要求的"不用 GRPO"冲突；同时以下文档仍以 GRPO 为项目 2：`docs/大模型后训练项目项目路线图.md:16/96/131` 等 **21 处**；顶层 `README.md:37/45`；`TEAM.md:89`；`对话上下文.md:29/38/61`；`projects/sft-peft-lab/README.md:975`；`projects/sft-peft-lab/docs/评测指标与评测任务构建.md:3/295/302`。
 - 期望：设计稿加 **§0.1 方向变更决策（2026-11-26，用户要求：项目 2 = DPO，不做 GRPO）**，把 `:25` 改为"GRPO 不在本项目范围（仅知识储备/不做交付）"；路线图加"项目 2 已改为 DPO，GRPO 章节为历史方案（superseded）"横幅或直接重写 §4；顶层 README/TEAM/对话上下文/项目 1 README 与评测文档同步改 DPO（或显式标注 superseded），并更新项目中文件名 `grpo-lora-lab` 的引用。
 
 ---
@@ -102,7 +102,7 @@
 2. **S2 判分器边界会影响偏好标签**：项目 1 已确认 `utils.extract_pred` 会把 `#### N. 标题` 里的 N 误当答案（实证 1/1319 假阳性）。偏好数据 pipeline 若直接复用它，chosen/rejected 标签会带同样噪声；建议偏好构造用更严格抽取（要求 `####` 后数字位于行尾/句末），统计歧义样本数，并人工抽检 20–50 对（非 LLM judge，可接受）。
 3. **S3 超参**：lr 扫 {5e-5,1e-4,3e-4}（设计里 2e-5 对 LoRA DPO 偏低）；β 先 0.05/0.1/0.5（1.0 可后移）；epochs 1 + dev pair acc 早停；E3 数据量以 **prompt 数**（1k/3k/全量 6k）+ 固定 M=4 计，不要用 pair 数（pair 数随难度/长度波动）。
 4. **S4 评测效率**：中间评测用 dev 200（~3 分钟/次）代替 GSM8K test；最终 test 只跑关键配置；DPO vs SFT 在 GSM8K 上用配对 McNemar；可选加 maj@8/pass@k 与输出重复率；长度分析统一在 greedy 与 T=0.8 两解码下报告。
-5. **S5 可讲性/报告模板**：预定义 5 张图（pair acc / margin 分布 / 长度 / Δlogp / KL proxy 随 step）+ 数据偏差统计表（长度差、格式率、难度分层），直接服务报告与面试；修 RQ4 的 typo"**DIO** 典型病"→"DPO 典型病"（`README.md:32`）；§7"审计报告（2 轮闭环）"改为与实际一致的 4 个审计点（`README.md:135`）。
+5. **S5 可讲性/报告模板**：预定义 5 张图（pair acc / margin 分布 / 长度 / Δlogp / KL proxy 随 step）+ 数据偏差统计表（长度差、格式率、难度分层），直接服务报告与评审；修 RQ4 的 typo"**DIO** 典型病"→"DPO 典型病"（`README.md:32`）；§7"审计报告（2 轮闭环）"改为与实际一致的 4 个审计点（`README.md:135`）。
 6. **S6 复用项目 1 基建细节**：明确 prompt 模板用 `utils.build_prompt`（训练/评测同源）、数据目录放 `projects/dpo-pref-align/data/`、metrics/eval 文件名规范、每实验 git commit + config tag、记录 seed/sampling config/判分器版本/数据 hash；沿用 `reviews/` 审计闭环。
 7. **S7 许可/伦理**：§8.6 的待答项直接写清：GSM8K（MIT）、Qwen3-0.6B-Base（Apache-2.0），偏好数据由本地模型自生成、无人类受试者/PII；继续保留"不宣称人类偏好胜率"的表述。
 8. **S8 E5 ref=base 的解释**：policy 初始为 A1、ref=base 时初始 margin>0（pair acc ≠50%），需在 E0 里报告 ref=base 下的初始 pair acc（它实际度量"A1 vs base"），与 ref=A1 的 50% tie 基线分开解释。

@@ -12,10 +12,10 @@ import re
 import unicodedata
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\projects\project2-posttrain")
+ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\projects\project2-posttrain")
 PROC = ROOT / "data" / "processed"
 RAW = ROOT / "data" / "raw"
-OUT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\reviews")
+OUT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\reviews")
 TOKENIZER = Path(r"D:\models\Qwen3-0.6B-Base\tokenizer.json")
 
 PROMPT_PREFIX = "问题："

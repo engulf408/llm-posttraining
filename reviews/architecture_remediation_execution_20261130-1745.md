@@ -32,7 +32,7 @@
 |---|---|---|
 | 1.1 | 根 `README.md` 重写 | 真实状态（4090+A100 全部完成）、关键结果表、成项分开的目录树、边界、公开仓库纪律、下一步 |
 | 1.2 | `TEAM.md` 重写 | 角色不变；新增「审计报告放置规则」（根=跨项目、项目级=reports/audits）+「公开仓库纪律」+ 2026-11-30 状态快照 |
-| 1.3 | `docs/00_index.md` 重写 | 5 分钟入口指向新结构（项目 1/项目 2/审计/面试/架构）；项目 2 结果入口（FINAL_RESULTS / aggregated / audits） |
+| 1.3 | `docs/00_index.md` 重写 | 5 分钟入口指向新结构（项目 1/项目 2/审计/评审/架构）；项目 2 结果入口（FINAL_RESULTS / aggregated / audits） |
 | 1.4 | `projects/project2-posttrain/README.md` 重写 | 项目定位/关键结果表/目录职责/复现/数据命名/限制；原先"骨架/P0 未启动/不跑 GPU"等过期表述全部移除 |
 | 1.5 | `reviews/INDEX.md` 重写 | **56 文件**（42 md + 14 辅助）总索引；§2 根跨项目 5 份、§3 项目 1（13 文件）、§4 项目 2（37 文件）；含 P0 4 份与本轮架构审计；迁移说明；维护规则 |
 | 1.6 | `projects/project2-posttrain/reports/INDEX.md` 新建 | P0/P1/P3/P4/P5/最终结果/A100/审计/运维/证据目录的映射（含"阶段名 P0/P1_P5 为历史编号"说明） |
@@ -53,7 +53,7 @@
 | 2.2 | 服务器关键 JSON 入库（决策：只保留 key JSON） | `results/aggregated/a100/`：`a100_grpo_17b_train_record.json`、`_gsm8k.json`（1.39MB）、`_math500.json`（0.61MB）；与 `artifacts/server/a100/` 原件对应（MANIFEST） |
 | 2.3 | `results/` 分层 | `aggregated/`：`FINAL_ALL_RESULTS.json`、`final_summary.json`、`P1_P5_summary.md`（从 reports/ 移入）、`tuning_plan.json`、`a100/`；`raw/README.md`（原始件说明，不入库）；`local/`（`local_metrics.jsonl` 移入，gitignored）；`smoke/` 保持（历史证据） |
 | 2.4 | 项目级审计迁移（`git mv`，**正文零改动**） | 50 文件：项目 1 → `projects/sft-peft-lab/reports/audits/`（13 = 3 报告 + 10 辅助）；项目 2 → `projects/project2-posttrain/reports/audits/`（37 = 33 报告 + 4 辅助）；根 `reviews/` 只剩跨项目 5 份 + INDEX |
-| 2.5 | 根 `reviews/` 结构 | 5 份：架构审计、整改方案、本执行记录、面试联合评估 2 份；`INDEX.md` 重写指向新位置 |
+| 2.5 | 根 `reviews/` 结构 | 5 份：架构审计、整改方案、本执行记录、评审联合评估 2 份；`INDEX.md` 重写指向新位置 |
 | 2.6 | 删除多余占位 `.gitkeep`（目录已填充） | 项目 2 的 configs/data/reports/results/scripts/src 共 6 个 |
 | 2.7 | artifacts/local 小结果 | `artifacts/local/local_debug_a1_train_record.json`（本地 1-step 调试记录，来自被忽略的 outputs/） |
 
@@ -84,7 +84,6 @@
 2. **阶段 3（未做，需用户/Lead 决定）**：configs 路径参数化（`/workspace` → env/root 变量）、`configs/{local,server}` 物理分离、reports 阶段名改 `S0–S6`、scripts 子目录分域（data/train/eval/server）、`docs/ops/` 迁移。当前均保留历史路径 + 说明文档。
 3. **历史链接债**：历史审计/报告正文中的旧 `reviews/…`/`docs/…` 路径保留（历史证据），映射见 `reviews/INDEX.md` §5 与架构审查 §5。
 4. **服务器原始件**：`artifacts/server/`（本地、gitignored）为唯一原始副本；如需要入库请先确认许可/体积（当前决策：不入库）。
-5. **面试文档**：`docs/interview/面试防守_联合评估_v1.md` 写于项目 2 出结果之前，下一步应基于实际结果更新 v2（本轮未改）。
 6. 归档 `projects/archive/` 未动（只读）；项目 1 代码/数据未动。
 
 ## 7. 回滚说明

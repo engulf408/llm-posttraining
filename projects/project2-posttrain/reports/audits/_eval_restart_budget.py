@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\projects\sft-peft-lab")
-OUT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\reviews\_eval_restart_budget_out.txt")
+ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\projects\sft-peft-lab")
+OUT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\reviews\_eval_restart_budget_out.txt")
 L = []
 
 

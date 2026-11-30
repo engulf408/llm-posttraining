@@ -267,7 +267,7 @@ E:\anaconda\envs\qwen\python.exe -m pytest tests -q
 ## 6. 复现命令
 
 ```powershell
-cd C:\Users\33709\Desktop\大模型后训练实习\projects\project2-posttrain
+cd C:\Users\33709\Desktop\大模型后训练项目\projects\project2-posttrain
 
 # 单测（173 passed）
 E:\anaconda\envs\qwen\python.exe -m pytest tests/test_verifiers.py -q

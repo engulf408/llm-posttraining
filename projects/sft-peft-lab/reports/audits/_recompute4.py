@@ -4,8 +4,8 @@ import json
 import subprocess
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\projects\sft-peft-lab")
-OUT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\reviews\_recompute4_out.txt")
+ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\projects\sft-peft-lab")
+OUT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\reviews\_recompute4_out.txt")
 L = []
 
 
@@ -95,7 +95,7 @@ p("=" * 78)
 
 def git_show(rel):
     r = subprocess.run(
-        ["git", "-C", r"C:\Users\33709\Desktop\大模型后训练实习", "show", f"bf680e7:{rel}"],
+        ["git", "-C", r"C:\Users\33709\Desktop\大模型后训练项目", "show", f"bf680e7:{rel}"],
         capture_output=True,
     )
     if r.returncode != 0:

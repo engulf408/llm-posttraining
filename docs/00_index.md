@@ -8,10 +8,9 @@
 
 ## 0. 这个仓库是什么
 
-一位学生冲刺"大模型后训练（SFT / RLHF / RL）"实习的**公开作品集仓库**，包含两个独立项目 + 共享文档：
+一位学生冲刺"大模型后训练（SFT / RLHF / RL）"项目的**公开作品集仓库**，包含两个独立项目 + 共享文档：
 - **项目 1**（`projects/sft-peft-lab/`）：Qwen3-0.6B / GSM8K 上的 PEFT-SFT 消融（A0–A6 + B1–B3 + 双 seed + ppl），两轮独立审计通过；
 - **项目 2.0**（`projects/project2-posttrain/`）：公开新数据主线 → SFT 选优 → 0.6B DPO/PPO/GRPO+BC → 1.7B DPO/GRPO；4090 + A100 完成；
-- 共享：设计冻结（`docs/design/`）、路线图/历史规划、面试防守、架构治理、跨项目审计（根 `reviews/`）。
 
 **如果只读 3 个文件**：`README.md` → 本页 → `docs/design/FROZEN.md`。
 
@@ -24,7 +23,6 @@
 | 1 | `README.md` | 工作区状态、两个项目的关键结果与边界（1 分钟） |
 | 2 | 本页 | 找到你要的入口（1 分钟） |
 | 3 | `docs/design/FROZEN.md` | 哪些文档是权威设计、哪些是历史、改动流程（2 分钟） |
-| 4 | 按角色选：项目 1 → `projects/sft-peft-lab/README.md`；项目 2 → `projects/project2-posttrain/README.md`；面试 → `docs/interview/面试防守_联合评估_v1.md`（1 分钟定位） |
 
 ---
 
@@ -85,43 +83,25 @@
 | 内容 | 路径 |
 |---|---|
 | **总索引（根跨项目 + 两个项目级审计）** | `reviews/INDEX.md` |
-| 根 `reviews/`（仅跨项目） | 架构审计、整改方案/执行记录、面试联合评估 2 份 |
+| 根 `reviews/`（仅跨项目） | 架构审计、整改方案/执行记录、评审联合评估 2 份 |
 | 项目 1 审计 | `projects/sft-peft-lab/reports/audits/` |
 | 项目 2 审计 | `projects/project2-posttrain/reports/audits/`（33 份，含 P0 4 份） |
 
 > 历史报告中的 `docs/…`/`reviews/…` 旧路径属历史证据，不修；旧→新对照见架构审查 §5 与 `reviews/INDEX.md`。
 
-### 2.5 面试准备
-
-| 内容 | 路径 |
-|---|---|
-| **面试防守与项目叙事（联合评估 v1；写于结果之前）** | `docs/interview/面试防守_联合评估_v1.md` |
-| 原始两份审计视角报告 | `reviews/interview_defense_auditor_20261127-2255.md`（方法论）、`reviews/interview_defense_auditor2_20261127-2252.md`（外部/招聘） |
-| 项目 1 讲稿素材 | `projects/sft-peft-lab/reports/report_v2.md`（§8 叙事/边界） |
-
-> 注意：面试文档写于项目 2 出结果之前，**下一步应按实际结果更新为 v2**（PPO 失败/DPO 负结果/GRPO 混合结论）。
-
-### 2.6 路线图与历史决策
-
-| 内容 | 路径 |
-|---|---|
-| 路线图（含大量已 superseded 的 GRPO 内容，注意横幅） | `docs/roadmap/大模型后训练实习项目路线图.md` |
-| 新数据双模型重启方案评估 v1–v3 | `docs/roadmap/方案评估_新数据双模型重启_v1.md`、`v2.md`、`v3.md` |
-| 迁移存档（上一会话上下文/决策/待办） | `docs/notes/对话上下文.md` |
-| 旧 DPO 设计（v0.3，已被 v0.5 取代） | `projects/archive/dpo-pref-align/README.md` |
 
 ---
 
 ## 3. 目录速查
 
 ```
-大模型后训练实习/
+大模型后训练项目/
 ├── README.md / TEAM.md / .gitignore
 ├── docs/
 │   ├── 00_index.md（本页）
 │   ├── architecture/       ← 架构审查 + 链接检查脚本
 │   ├── design/{FROZEN.md,current/,archive/}
-│   ├── roadmap/ interview/ project1/ notes/
+│   ├── roadmap/ review/ project1/ notes/
 ├── projects/
 │   ├── sft-peft-lab/       ← 项目 1（只读）
 │   ├── project2-posttrain/ ← 项目 2（README/configs/src/scripts/tests/data/outputs/results/reports/artifacts）

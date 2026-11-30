@@ -2,7 +2,7 @@
   "tag": "b1_qv",
   "model": "D:\\models\\Qwen3-0.6B-Base",
   "adapter": "outputs/b1_qv",
-  "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
+  "file": "C:\\Users\\33709\\Desktop\\大模型后训练项目\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
   "docs": 2000,
   "tokens": 953871,
   "ppl": 20.465701727178644,

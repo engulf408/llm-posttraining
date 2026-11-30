@@ -2,7 +2,7 @@
 
 - 审计人：项目架构师 / architect（**只读**；未跑训练、未删文件、未改代码/配置；未读取任何凭据内容）
 - 审计时间：2026-11-30 15:03（当前 A100 训练在跑，本审计不涉及 GPU）
-- 审计对象：`C:\Users\33709\Desktop\大模型后训练实习` 的 `projects/sft-peft-lab`、`projects/project2-posttrain`、`projects/archive` + 根目录（README/TEAM/docs/reviews/.idea/散落脚本/.gitignore）
+- 审计对象：`C:\Users\33709\Desktop\大模型后训练项目` 的 `projects/sft-peft-lab`、`projects/project2-posttrain`、`projects/archive` + 根目录（README/TEAM/docs/reviews/.idea/散落脚本/.gitignore）
 - 方法：`git status --short` / `git ls-files` / `git check-ignore` / 目录与文件清单 / 大小统计 / 文件哈希对比 / `fsutil hardlink list` / grep 路径与密钥模式 / 现有 `docs/architecture/check_links.py`（只读运行）。工作区当前 clean（仅 2 个未跟踪文件，见 P0-2/P1-5）。
 
 ## 0. 结论与范围说明
@@ -21,7 +21,7 @@
 
 | 单元 | 定位 | 状态 | 主要证据 |
 |---|---|---|---|
-| `projects/sft-peft-lab` | **项目 1**：Qwen3-0.6B 上 PEFT/SFT 消融（A0–A6、B1–B3、双 seed、ppl、报告），面试简历主资产 | **已完成、冻结、只读**（自架构重排后 0 改动，已核实） | `git log pre-arch-reorg..HEAD -- projects/sft-peft-lab` 为空 |
+| `projects/sft-peft-lab` | **项目 1**：Qwen3-0.6B 上 PEFT/SFT 消融（A0–A6、B1–B3、双 seed、ppl、报告），评审总结主资产 | **已完成、冻结、只读**（自架构重排后 0 改动，已核实） | `git log pre-arch-reorg..HEAD -- projects/sft-peft-lab` 为空 |
 | `projects/project2-posttrain` | **项目 2.0**：新数据主线 → SFT 选优 → DPO/PPO/GRPO + 1.7B 规模观察；当前主线 | **执行中**（4090 P0–P5 完成；A100 1.7B 在跑；本地调试完成） | `reports/P1_P5_summary.md`、`results/final_summary.json`、`server_artifacts/` |
 | `projects/archive` | **归档区**（非项目）：旧 DPO 设计 + 空占位目录 | 只读、无动作 | `projects/archive/README.md` 2 文件 |
 
@@ -66,13 +66,13 @@
 | `project2/README.md:112-115` | "不下载大数据集、不租卡、不跑 GPU…不提前写实验代码" | data/raw 1.23GB、A100 已跑、代码 99 文件 |
 | `docs/00_index.md:4,13,45,56,113,123` | "项目暂停中…项目 2.0 未执行/仅骨架/无实验代码" | 同上 |
 
-- **影响**：新会话/合作者/面试复盘会按"没有结果、P0 未开始"决策，**重复跑实验或重复消耗 GPU**；也可能误判"项目 2 尚未出结果"而错过证据更新。这是当前最容易被用户/面试官直接发现的矛盾。
+- **影响**：新会话/合作者/评审复盘会按"没有结果、P0 未开始"决策，**重复跑实验或重复消耗 GPU**；也可能误判"项目 2 尚未出结果"而错过证据更新。这是当前最容易被用户/评审人直接发现的矛盾。
 - **修复成本**：低（纯文档，1 次状态同步 + 数字/链接引用），但**须 Lead 先确认 A100 真实进度与是否允许在文档中写结果数字**（见 §4 Q1）。
 
 **P0-2｜根目录未跟踪的服务器启动脚本含服务器地址/root/SSH key 路径（仓库污染 + 安全风险）**
 
 - 证据：`_start_d1_a100.py`（根目录，`git status` 未跟踪，gitignore 未覆盖）第 2 行：`connect("117.50.x.x", port=23, username="root", key_filename=<ssh-key-path>, ...)`（IP/路径已脱敏）；第 3 行含服务器训练命令。
-- **影响**：一次 `git add -A` 即把服务器 IP/账号/私钥路径入库；若仓库未来公开（面试作品集常见），属于敏感信息泄露；且它是**一次性的 A100 启动脚本**，不属于任何项目目录，功能上又和 `projects/project2-posttrain/scripts/run_*` 重叠。
+- **影响**：一次 `git add -A` 即把服务器 IP/账号/私钥路径入库；若仓库未来公开（评审作品集常见），属于敏感信息泄露；且它是**一次性的 A100 启动脚本**，不属于任何项目目录，功能上又和 `projects/project2-posttrain/scripts/run_*` 重叠。
 - **注意**：文件本身可能是**当前 A100 任务的启动凭据路径来源/操作记录**——本次只读审计不动它；处置需用户确认（模板化入库 or 移出仓库 or 仅 gitignore）。
 - **同类**：`projects/project2-posttrain/reports/BUGS_AND_LESSONS.md:197` 有服务器 IP `117.50.x.x`（已入库，历史 bug 报告）。发布前建议脱敏（P1-8）——**本轮整改已脱敏**。
 
@@ -87,7 +87,6 @@
 **P1-1｜服务器证据回传不完整，原始评测结果只在服务器（证据链风险）**
 
 - 证据：`server_artifacts/`（50.5MB，已被忽略）只有 `a1/`（adapter + `eval_a1_C.json/preds`）与 `final/`（`summary.json`、`P1_P5_summary.md`、marker）；**`d1/` 为空**；`reports/P1_P5_summary.md` 显示 **60+ 条** eval/ppl 结果，但对应原始 `eval_*.json`/`.preds.jsonl` 未回传；`scripts/aggregate_results.py:6` 写死 `ROOT = Path("/workspace")`（只能服务器跑），且它生成的 `results/summary.json` 被人工改名复制成本地 `results/final_summary.json`（与 `server_artifacts/final/summary.json` 逐字节相同）。
-- **影响**：A100/4090 实例释放后，报告里每个数字**无法本地重算/复核**（对比项目 1 的 `results/eval_*.preds.jsonl` 全部入库）；面试防守要求"每条数字能指到文件"，当前只有聚合表。另 `final_summary` vs `summary` 命名不一致，来源不易追溯。
 - **建议**：定义"轻量证据回传"（eval json / preds / manifest 小文件 → `results/` 入库；adapter/大文件保持忽略），并加同步脚本与说明（方案 A4 / B2）。
 
 **P1-2｜服务器路径 / 本地路径混用与硬编码**
@@ -110,7 +109,7 @@
 - 现状（`projects/project2-posttrain/reports/`，7 个文件 + `.gitkeep`）：`P0.md`、`P0_data.md`、`P0_verifier.md`（P0 报告 3 份）；`P1_P5_summary.md`（P1–P5 自动汇总 1 份）；`BUGS_AND_LESSONS.md`、`LOCAL_DEBUG.md`（运维/调试文档）；`ALL_4090_EXPERIMENTS_DONE.json`（完成 marker）。**无 P1/P2/P3/P4/P5 独立报告、无 INDEX.md**。
 - 对应审计：`reviews/audit_20261128-1745/1752/1756/1808_project2_p0*.md`（4 份 P0 审计，均通过）；报告与审计之间**无交叉引用**（grep `reviews/` 在 project2 reports 中 0 命中）。
 - README §3 的目录树**未包含** `tests/`、`server_artifacts/`、`.run/`、`.pytest_cache`；`reports/` 的职责（实验报告 vs 运维文档）未定义。
-- **影响**：面试/复盘找证据需人肉翻 8+4 个文件；"P1/P3/P4/P5 做了什么"只有一张聚合表，**没有阶段结论/失败分析报告**（PPO 全 0 的失败分析只在 BUGS 文档里）。
+- **影响**：评审/复盘找证据需人肉翻 8+4 个文件；"P1/P3/P4/P5 做了什么"只有一张聚合表，**没有阶段结论/失败分析报告**（PPO 全 0 的失败分析只在 BUGS 文档里）。
 - **建议**：新增 `reports/INDEX.md`（阶段 → 报告/审计/结果文件映射），并把运维文档移到项目内 `docs/ops/`（方案 B）或加 `reports/ops/` 子目录（方案 A 变体）。
 
 **P1-5｜本地调试产物污染工作区：`results/local_metrics.jsonl` 未跟踪且未忽略**
@@ -130,7 +129,7 @@
 **P1-7｜project2 缺依赖/环境锁定文件（项目 1 有 `requirements.txt`）**
 
 - 证据：`projects/project2-posttrain/` 根只有 `README.md`、`.gitignore`（无 `requirements.txt`/`pyproject.toml`/`environment.yml`）；项目 1 有 `requirements.txt`（340B）。project2 实际需要 transformers/torch/peft/datasets/accelerate/math-verify/vLLM/paramiko/compshare SDK 等，且服务器有 **3 套环境**（本地 `qwen` py3.11、A100 py3.12、vLLM 独立 venv，见 `reports/BUGS_AND_LESSONS.md:5` 与 `scripts/setup_a100.sh`）。
-- **影响**：复现/换机需要从报告叙述反推版本；面试"可复现"会被追问。
+- **影响**：复现/换机需要从报告叙述反推版本；评审"可复现"会被追问。
 - **建议**：新增 `requirements.txt`（分 core/server/vllm 三组或 `requirements/*.txt`）+ README 环境段（最小改动即可）。
 
 **P1-8｜已入库的历史报告含服务器公网 IP（发布前脱敏）**
@@ -162,7 +161,7 @@
 
 ### 方案 A：最小改动（推荐；约 1–2h，无需 GPU/无需改代码路径）
 
-适用于"近期要投递/继续实验，先把入口与索引修对"：
+适用于"近期要交付/继续实验，先把入口与索引修对"：
 
 1. **状态同步（P0-1/P0-3）**：更新 `README.md`、`TEAM.md`（状态快照与 reviews 计数）、`projects/project2-posttrain/README.md`（标题/状态/§2 已完成项/§5 约束）、`docs/00_index.md` 的项目 2 段；`reviews/INDEX.md` 追加 4 份 P0 审计 + 2 辅助 + 「项目 2.0 P0」审计链 + 修正计数（53 文件/38 报告/14 辅助）。
 2. **报告索引（P1-4）**：新增 `projects/project2-posttrain/reports/INDEX.md`：P0（3 份报告→4 份审计）、P1–P5（→`P1_P5_summary.md` + 各结果文件）、运维文档（LOCAL_DEBUG/BUGS_AND_LESSONS）、marker 来源说明；README 加链接。
@@ -192,7 +191,6 @@
 
 ## 4. 需要用户拍板的问题（3–5 个）
 
-1. **项目 2 的真实进度与文档口径**：是否确认"4090 P0–P5 已完成、A100 1.7B D1/GRPO 进行中、本地调试完成"？入口文档（根 README/TEAM/00_index/project2 README）是否立即按"已有部分结果（P1–P5 聚合）+ A100 进行中"更新？是否允许在 README/报告中写具体数字（涉及面试防守 R1 边界）？
 2. **服务器证据策略**：是否要求把服务器上的 `eval_*.json`/`.preds.jsonl`/manifest 等**小文件回传并入库**（建立同步脚本/流程），还是接受"只保留 summary/P1_P5_summary，原始证据随服务器释放丢弃"？这决定 P1-1 是修还是记录接受。
 3. **路径参数化**：configs 中的 `/workspace/...` 与 `D:/models`、`C:/Users/...` 是**保持现状只补说明**（方案 A），还是**参数化 + `configs/server|local` 分离**（方案 B）？另：`tests/` 依赖项目 1 数据是否改为项目 2 自带 fixtures（需复制少量数据入库，用户是否同意）？
 4. **仓库公开与敏感信息**：`_start_d1_a100.py`（服务器 IP/root/SSH key 路径）与 `BUGS_AND_LESSONS.md` 中的服务器 IP 如何处理——移出仓库/模板化 + 报告脱敏，还是仅本地 gitignore？**仓库未来是否会公开**（决定脱敏严格度与是否清理历史 commit 中的 IP——历史 commit 里已有该 IP，彻底清除需改写历史，用户需明确）。
@@ -202,9 +200,8 @@
 
 ## 5. 不建议动的部分（避免过度重排）
 
-1. **`projects/sft-peft-lab/`（项目 1）全部**：已完成/冻结/两轮审计通过；`data/` 混放脚本是历史布局，改动会破坏结果引用与面试数字证据链。
+1. **`projects/sft-peft-lab/`（项目 1）全部**：已完成/冻结/两轮审计通过；`data/` 混放脚本是历史布局，改动会破坏结果引用与评审数字证据链。
 2. **`docs/design/current/` + `docs/design/FROZEN.md`**：设计冻结区，不改内容；只更新入口索引文档。
-3. **`reviews/` 历史报告正文**：38 份历史报告（32 份设计/评估 + 4 份 P0 审计 + 2 份面试评估 = 38，另有 INDEX 与 14 个辅助文件）是历史证据，只允许更新 `reviews/INDEX.md` 索引行，不改报告内容/文件名。
 4. **`projects/archive/`**：只读归档（2 文件 + 空目录），保持现状即可；`grpo-lora-lab` 空目录无文件，无需处理。
 5. **实验产物与数据物理位置**：`data/raw`（1.23GB）、`data/processed`（66MB）、`outputs/`（53.7MB）、`server_artifacts/`（50.5MB）均已被 ignore；除非选方案 B，否则不搬动（搬动收益低、破坏硬链接/路径引用风险高）。
 6. **configs 的 `/workspace` 路径**：若选方案 A，保持原样（它们是可工作的历史配置），只加说明；不要为了"好看"重写已验证的配置。

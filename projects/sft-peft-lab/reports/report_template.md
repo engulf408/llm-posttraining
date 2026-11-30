@@ -105,7 +105,7 @@ python src/train_sft.py --config configs/a1_lora_r16_all.yaml
 python src/eval_gsm8k.py --model D:/models/Qwen3-0.6B-Base --adapter outputs/a1_lora_r16_all --tag a1
 ```
 
-## 10. 简历 bullet（定稿）
+## 10. 总结 bullet（定稿）
 
 - 
 - 

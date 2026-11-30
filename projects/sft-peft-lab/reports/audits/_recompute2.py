@@ -4,9 +4,9 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\projects\sft-peft-lab")
+ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\projects\sft-peft-lab")
 RES = ROOT / "results"
-OUT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\reviews\_recompute2_out.txt")
+OUT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\reviews\_recompute2_out.txt")
 L = []
 
 

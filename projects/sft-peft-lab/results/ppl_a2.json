@@ -2,7 +2,7 @@
   "tag": "a2",
   "model": "D:\\models\\Qwen3-0.6B-Base",
   "adapter": "outputs/a2_lora_r64_all",
-  "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
+  "file": "C:\\Users\\33709\\Desktop\\大模型后训练项目\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
   "docs": 2000,
   "tokens": 953871,
   "ppl": 21.165834249296868,

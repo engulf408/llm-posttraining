@@ -18,7 +18,7 @@
 
 - 用户明确要求：**项目 2 围绕 DPO 直接偏好优化，不使用 GRPO**。
 - 因此本设计取代此前的 GRPO × LoRA 方案。原 GRPO 相关内容仅在以下文档中作为历史参考保留并标注 **superseded**：
-  `docs/大模型后训练实习项目路线图.md`（项目 2 节）、顶层 `README.md`、`TEAM.md`、`对话上下文.md`、项目 1 `README.md`、`docs/评测指标与评测任务构建.md` 中的 GRPO 评测扩展段。
+  `docs/大模型后训练项目项目路线图.md`（项目 2 节）、顶层 `README.md`、`TEAM.md`、`对话上下文.md`、项目 1 `README.md`、`docs/评测指标与评测任务构建.md` 中的 GRPO 评测扩展段。
 - 理由（详见 §1）：DPO 在 12G 本地、无 RL 基础设施、复用用户已有 PEFT/数据结构的能力约束下，工程风险与算力成本显著更低，且"偏好数据构造 + 失效分析"本身是后训练岗位的核心工作。
 
 ## 1. DPO vs GRPO（选型依据）
@@ -173,7 +173,7 @@ projects/dpo-pref-align/
 | W1 | 数据 pipeline（采样→raw→pairs→统计）+ DPO loss 单测 + 冒烟（500 对×200 步）+ E0 基线 | 数据统计 + 单测 + 冒烟报告（审计点 1） |
 | W2 | lr 小扫 + E1 β + E0b 对照 | 主表 v1（审计点 2） |
 | W3 | E2 结构 + E3 数据 + E4 变体 + E5 ref 对照；失效分析 | 完整主表（审计点 3） |
-| W4 | 报告/README/简历 bullet；闭环复审 | 终版报告（审计点 4，通过后定稿） |
+| W4 | 报告/README/总结 bullet；闭环复审 | 终版报告（审计点 4，通过后定稿） |
 
 ## 6. 风险与 Plan B
 
@@ -187,10 +187,10 @@ projects/dpo-pref-align/
 | 无 LLM judge | 客观指标（pair acc/GSM8K/ppl/长度）；不宣称人类偏好胜率 |
 | 结构初始化不可比 | r64 零填充+alpha=128（保 alpha/r=2.0）；MLP-only 取 A1 MLP 子集；每组先测 E0' 并报相对 init Δ |
 
-## 7. 交付物与简历 bullet 草案
+## 7. 交付物与总结 bullet 草案
 
 - 交付：偏好数据 pipeline（raw 可重放）、DPO/R-DPO/DPO+NLL 手写实现与单测、10–11 组实验、四层评测、主表、报告、README（逐块讲解）、**4 个审计点闭环（数据/主实验/完整表/终版）**。
-- 简历 bullet（数字待填）：
+- 总结 bullet（数字待填）：
   1. 基于 SFT 模型拒绝采样构造 `__` 条 format-matched 偏好对（raw 可重放），从零实现 DPO/R-DPO/DPO+NLL；dev pair accuracy `__%`（bootstrap 95% CI `__–__`），GSM8K pass@1 `__%→__%`。
   2. 消融 β（3 档）、参考模型（SFT vs base）、LoRA 结构与数据量，给出 12G 单卡 DPO 配置建议；报告长度匹配子集以排除长度混淆。
   3. 复现并分析 DPO 失效（chosen Δlogp `__`、长度膨胀 `__`），用长度正则/NLL 项缓解；给出偏好数据长度偏差量化证据。

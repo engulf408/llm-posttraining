@@ -1,4 +1,4 @@
-"""汇总 results/ 下的训练与评测结果，生成 markdown 表格（用于报告和简历整理）。
+"""汇总 results/ 下的训练与评测结果，生成 markdown 表格（用于报告和总结整理）。
 
 结果文件约定：
   - 训练：results/metrics.jsonl 或 results/*metrics*.jsonl（每行一条）

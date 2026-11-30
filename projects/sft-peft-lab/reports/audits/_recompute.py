@@ -5,10 +5,10 @@ import math
 import re
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\projects\sft-peft-lab")
+ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\projects\sft-peft-lab")
 RES = ROOT / "results"
 DATA = ROOT / "data" / "processed"
-OUT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\reviews\_recompute_out.txt")
+OUT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\reviews\_recompute_out.txt")
 L = []
 
 

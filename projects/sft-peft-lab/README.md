@@ -43,7 +43,7 @@ sft-peft-lab/
 │   ├── processed/                   train 7273 / dev 200 / test 1319（生成物，gitignore）
 │   └── general_holdout.jsonl        2000 段中文通用语料（生成物，约 1.4MB）
 ├── docs/
-│   └── 评测指标与评测任务构建.md    指标口径、评测任务构建 SOP、统计显著性、面试讲法
+│   └── 评测指标与评测任务构建.md    指标口径、评测任务构建 SOP、统计显著性、讲解要点
 ├── src/
 │   ├── utils.py                     prompt 模板 / 答案抽取 / 显存统计 / jsonl 工具
 │   ├── train_sft.py                 配置化 SFT（full/lora/dora/adalora/qlora）
@@ -68,7 +68,7 @@ sft-peft-lab/
 │   ├── main_table.md                人工维护的主结果表 + 结论
 │   └── summary.md                   自动汇总（训练/评测/ppl）
 └── reports/
-    ├── report_v2.md                 终版报告（含简历 bullet 定稿数字）
+    ├── report_v2.md                 终版报告（含总结 bullet 定稿数字）
     └── report_template.md           报告模板（项目 2 可复用）
 ```
 
@@ -253,7 +253,7 @@ type outputs\a1_lora_r16_all\run_config.json
 
 \* B1 训练时 GPU 被游戏抢占（tok/s 2600→644），耗时不可比。
 
-### 3.2 结论（面试可直接讲）
+### 3.2 结论（评审可直接讲）
 
 1. **SFT 的第一效果是"学会格式"**：基座 92.4% 输出没有 `####`，准确率 39.88% 是兜底抽取撑起来的；A1 后格式错误率 1.9%、输出长度 291→128、准确率 +13.8 点。
 2. **简单 LoRA r16 ≈ 全参**：A1 两 seed 均值 53.11（σ≈0.80），全参 52.54、r64 53.53、DoRA 52.62 与均值差 ≤0.57 点（≤0.71σ）→ **未观察到显著差异（n=2，SE≈1.4 点）**；但全参显存高 1GB、r64 参数 4 倍。
@@ -975,4 +975,4 @@ python src/summarize_results.py
 - **冷启动模型**：`outputs/a1_lora_r16_all`（LoRA r16，GSM8K 53.68%）。项目 2（DPO）用它做初始策略。
 - **可复用的评测**：`src/eval_gsm8k.py`（每 N 步在 dev 200 题上评）、`utils.py` 的答案抽取、`summarize_results.py` 的汇总。
 - **需要新增的评测（DPO）**：dev pair accuracy（tie=0.5，prompt 级 cluster bootstrap）、隐式 reward margin、chosen/rejected Δlogp、长度匹配子集；pass@k / reward 曲线 / zero-variance 等 GRPO 指标仅作可选/历史参考（见 `docs/评测指标与评测任务构建.md` 第 8 节，已标注 superseded）。
-- **参考文档**：`reports/report_v2.md`（结果与失败案例）、`docs/评测指标与评测任务构建.md`（指标口径与面试讲法）。
+- **参考文档**：`reports/report_v2.md`（结果与失败案例）、`docs/评测指标与评测任务构建.md`（指标口径与讲解要点）。

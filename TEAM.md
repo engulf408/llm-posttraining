@@ -1,7 +1,7 @@
 # 团队协作规则（Lead + Auditor + Architect）
 
 > 本文件定义本会话（及后续恢复会话）的多智能体工作方式。用户要求：**始终维持 Lead + 审核智能体**——主智能体负责项目主线，审核智能体负责独立核对；架构师负责结构/索引/链接治理。
-> 工作区：`C:\Users\33709\Desktop\大模型后训练实习`（git 仓库，**按公开作品集维护**）。所有角色共享文件系统。
+> 工作区：`C:\Users\33709\Desktop\大模型后训练项目`（git 仓库，**按公开作品集维护**）。所有角色共享文件系统。
 > 2026-11-30 起：**项目 1 / 项目 2 成项分开**，根目录只放共享内容；审计报告按「跨项目 vs 项目级」分开放置（见下）。
 
 ## 角色
@@ -17,12 +17,11 @@
 
 - 角色在 DSH 会话内持久存在（teammate durable）；会话结束后需重新 `spawn_teammate` 恢复。
 - 恢复会话时，Lead 第一件事：`list_agents` 检查 auditor/auditor2/architect 是否在；不在则按本文件重建。
-- 恢复时给新成员读：本文件 + `docs/00_index.md`（入口）+ `docs/notes/对话上下文.md`（历史背景）；设计任务加 `docs/design/FROZEN.md`；项目任务加对应项目 `README.md`。
 
 ## 审核触发时机（每完成一个"可验收交付物"就审一次）
 
 1. 新项目/新模块的代码骨架完成后；
-2. 每组关键实验出结果后（或至少每个里程碑：主表完成、报告完成、简历定稿）；
+2. 每组关键实验出结果后（或至少每个里程碑：主表完成、报告完成、报告定稿）；
 3. 文档/README 重大更新后；
 4. 用户提出质疑或数据看起来反常时。
 
@@ -55,7 +54,7 @@ Lead 的义务：
 - **结果一致性**：用原始文件（`projects/<proj>/results/` 的 json/preds/metrics）独立重算指标，与报告/主表数字对账；
 - **结论有效性**：结论是否有数据支撑；显著性/方差/样本量口径；有无过度声明；负结果是否被正确标注；
 - **文档准确性**：README 代码块与源码是否一致、命令能否执行、待办/待重跑标记是否一致；
-- **效果评估**：从"后训练实习项目"视角评估实验设计、覆盖度、说服力，给出改进优先级。
+- **效果评估**：从"后训练项目项目"视角评估实验设计、覆盖度、说服力，给出改进优先级。
 
 ## 写权限与边界
 
@@ -69,11 +68,9 @@ Lead 的义务：
 
 | 类型 | 放置位置 | 索引 |
 |---|---|---|
-| **跨项目**（架构/整改/工作区/联合面试评估） | 根 `reviews/` | 根 `reviews/INDEX.md` |
 | **项目 1 级**（项目 1 代码/结果/文档审计） | `projects/sft-peft-lab/reports/audits/` | 根 `reviews/INDEX.md` §2 链接 |
 | **项目 2 级**（设计评审、P0、结果审计） | `projects/project2-posttrain/reports/audits/` | 根 `reviews/INDEX.md` §3 + `projects/project2-posttrain/reports/INDEX.md` |
 
-- 命名保持：`audit_` / `eval_` / `interview_defense_` + `YYYYMMDD-HHMM` + 主题；辅助复算脚本用 `_` 前缀，跟随对应报告放置。
 - **不改历史报告正文**（迁移只做 `git mv`）；新增报告后更新 `reviews/INDEX.md`（或项目 reports/INDEX）。
 - 历史报告中的旧 `docs/…`、`reviews/…` 路径是历史证据，不修；旧→新映射见 `docs/architecture/项目架构审查_v1.md` §5 与 `reviews/INDEX.md`。
 
@@ -110,5 +107,3 @@ Lead 的义务：
 - **项目 2.0 设计**：已冻结（`docs/design/current/` 4 份，见 `docs/design/FROZEN.md`）；设计审计记录已迁入 `projects/project2-posttrain/reports/audits/`。
 - **项目 2.0 执行**：**已全部结束**——4090 P0–P5（0.6B）+ A100 1.7B GRPO；结果见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md`、`projects/project2-posttrain/results/aggregated/`。无训练在跑、不租卡。
 - **架构**：2026-11-30 执行整改阶段 0+1+2（公开仓库/项目分项）；执行记录 `reviews/architecture_remediation_execution_20261130-1745.md`；依据 `reviews/architecture_audit_20261130-1503_three_projects.md`。
-- **reviews**：根 `reviews/` 只留跨项目（架构审查/整改/面试评估）+ `INDEX.md`；项目级审计分别在两个项目的 `projects/<proj>/reports/audits/`。
-- **下一步**：简历 v2 + 面试防守更新；Phase C（Tier-2）暂不排期。

@@ -5,8 +5,8 @@ import math
 import re
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\projects\sft-peft-lab")
-OUT = Path(r"C:\Users\33709\Desktop\大模型后训练实习\reviews\_recompute3_out.txt")
+ROOT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\projects\sft-peft-lab")
+OUT = Path(r"C:\Users\33709\Desktop\大模型后训练项目\reviews\_recompute3_out.txt")
 L = []
 
 
@@ -114,7 +114,7 @@ p("=" * 78)
 def show_git(path):
     import subprocess
     try:
-        out = subprocess.run(["git", "-C", r"C:\Users\33709\Desktop\大模型后训练实习", "show", f"bf680e7:{path}"],
+        out = subprocess.run(["git", "-C", r"C:\Users\33709\Desktop\大模型后训练项目", "show", f"bf680e7:{path}"],
                              capture_output=True, text=True, check=True)
         return json.loads(out.stdout)
     except Exception as e:

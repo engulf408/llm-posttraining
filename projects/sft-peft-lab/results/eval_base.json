@@ -3,7 +3,7 @@
   "model": "D:\\models\\Qwen3-0.6B-Base",
   "adapter": null,
   "merged": false,
-  "data": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\processed\\test.jsonl",
+  "data": "C:\\Users\\33709\\Desktop\\大模型后训练项目\\projects\\sft-peft-lab\\data\\processed\\test.jsonl",
   "n": 1319,
   "accuracy": 0.39878695981804396,
   "format_error_rate": 0.9241849886277483,

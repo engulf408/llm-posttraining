@@ -2,7 +2,7 @@
   "tag": "a6_full",
   "model": "outputs/a6_full",
   "adapter": null,
-  "file": "C:\\Users\\33709\\Desktop\\大模型后训练实习\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
+  "file": "C:\\Users\\33709\\Desktop\\大模型后训练项目\\projects\\sft-peft-lab\\data\\general_holdout.jsonl",
   "docs": 2000,
   "tokens": 953871,
   "ppl": 20.252346745991982,
