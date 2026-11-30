@@ -3,6 +3,18 @@
 > 生成时间：2026-11-30。数据来源：`results/aggregated/P1_P5_summary.md`（4090 自动汇总）、`artifacts/server/a100/`（A100 GRPO + 评测；入库副本 `results/aggregated/a100/`）。
 > 注意：PPO 为失败负结果；DPO 未带来正向收益；不写“方法有效/规模有效”。
 
+## 图表
+
+图表目录：[`figures/README.md`](figures/README.md)
+
+| 图 | 文件 |
+|---|---|
+| Phase A PEFT/SFT 选型 | [`figures/fig1_p1_peft_cdev.png`](figures/fig1_p1_peft_cdev.png) |
+| P5 0.6B 方法对比 | [`figures/fig2_p5_06b_methods.png`](figures/fig2_p5_06b_methods.png) |
+| 1.7B D1/DPO/GRPO | [`figures/fig3_p5_17b_compare.png`](figures/fig3_p5_17b_compare.png) |
+| pass@1 vs pass@8 | [`figures/fig4_pass1_pass8.png`](figures/fig4_pass1_pass8.png) |
+| PPL | [`figures/fig5_ppl.png`](figures/fig5_ppl.png) |
+
 ## 1. P1 Phase A：0.6B SFT / PEFT 选型
 
 | arm | 方法 | C dev pass@1 | format |

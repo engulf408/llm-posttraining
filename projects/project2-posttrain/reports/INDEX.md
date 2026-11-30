@@ -43,7 +43,21 @@
 - 跨项目审计（架构整改等）在根 `reviews/`：见 [`../../../reviews/INDEX.md`](../../../reviews/INDEX.md)。
 - 历史报告正文中的 `reviews/…`、`docs/…` 旧路径属历史证据，不修改。
 
-## 4. 运维/调试文档
+## 4. 图表（reports/figures/）
+
+由 `scripts/make_figures.py` 生成；数字以 `FINAL_RESULTS_20261130.md` / `results/aggregated/FINAL_ALL_RESULTS.json` 为准。
+
+| 图 | 文件 | 内容 |
+|---|---|---|
+| 1 | [`fig1_p1_peft_cdev.png`](figures/fig1_p1_peft_cdev.png) | Phase A：SFT/PEFT 各臂 C dev pass@1 |
+| 2 | [`fig2_p5_06b_methods.png`](figures/fig2_p5_06b_methods.png) | 0.6B：SFT/DPO/GRPO/BC/PPO 在 4 个 benchmark |
+| 3 | [`fig3_p5_17b_compare.png`](figures/fig3_p5_17b_compare.png) | 1.7B：D1 SFT vs DPO vs GRPO |
+| 4 | [`fig4_pass1_pass8.png`](figures/fig4_pass1_pass8.png) | 0.6B：pass@1 vs pass@8 |
+| 5 | [`fig5_ppl.png`](figures/fig5_ppl.png) | F 组 PPL |
+
+> 图表说明与重新生成命令：`figures/README.md`。
+
+## 5. 运维/调试文档
 
 | 内容 | 路径 |
 |---|---|
@@ -51,7 +65,7 @@
 | 本地 12G 调试流程（PyCharm/单测/冒烟） | [`LOCAL_DEBUG.md`](LOCAL_DEBUG.md) |
 | 4090 实验完成 marker（含选中臂与偏好对路径） | [`ALL_4090_EXPERIMENTS_DONE.json`](ALL_4090_EXPERIMENTS_DONE.json)（服务器绝对路径为历史运行记录） |
 
-## 5. 结果与证据目录
+## 6. 结果与证据目录
 
 | 目录 | 内容 | 是否入库 |
 |---|---|---|
@@ -62,7 +76,7 @@
 | `../artifacts/server/` | 服务器回传原始件（adapter/大 JSON/评测输出） | ❌ gitignored |
 | `../artifacts/local/` | 本地小结果（如本地 1-step SFT train_record） | ✅ 入库 |
 
-## 6. 维护规则
+## 7. 维护规则
 
 1. 新增报告：实验报告放本目录（`reports/`），项目级审计放 `reports/audits/`；命名沿用现有前缀 + 日期。
 2. 新增证据：可审计的轻量 JSON/汇总放 `results/aggregated/`；大件/原始 preds 放 `artifacts/server/`（不入库），在 `artifacts/MANIFEST.md` 登记。
