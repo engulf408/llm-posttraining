@@ -136,12 +136,19 @@ plt.close(fig)
 # ---- Fig 3: format + length in ONE dual-axis chart --------------------------
 fig, ax = plt.subplots(figsize=(11.8, 5.0))
 x = np.arange(len(CONFIGS))
-ax.bar(x, LEN, color="#9ECAE1", width=0.62, edgecolor="white", label="平均输出长度（左轴）")
+bars_len = ax.bar(x, LEN, color="#9ECAE1", width=0.62, edgecolor="white", label="平均输出长度（左轴）")
+for i, v in enumerate(LEN):
+    ax.text(i, v + 5, f"{v:.1f}", ha="center", va="bottom", fontsize=7)
 ax.set_ylabel("平均输出长度（token）")
 ax.set_ylim(0, 330)
 ax2 = ax.twinx()
 ax2.plot(x, FMT, color=RED, marker="o", linewidth=1.8, markersize=4,
          label="格式错误率（右轴，对数）")
+for i, v in enumerate(FMT):
+    if i == 0:
+        continue
+    ax2.annotate(f"{v:.2f}", (i, v), textcoords="offset points", xytext=(0, 8),
+                 ha="center", fontsize=7, color=RED)
 ax2.set_yscale("log")
 ax2.set_ylim(0.8, 150)
 ax2.set_ylabel("格式错误率（%，对数轴）")
@@ -171,10 +178,15 @@ c = [BLUE] * len(xl)
 if "AdaLoRA（32→16）" in xl:
     c[xl.index("AdaLoRA（32→16）")] = RED
 ax.bar(xl, tv, color=c, edgecolor="white", width=0.62, label="训练时长（左轴）")
+for i, v in enumerate(tv):
+    ax.text(i, v + 0.6, f"{v:.1f}", ha="center", va="bottom", fontsize=7)
 ax.set_ylabel("训练时长（分钟）")
 ax2 = ax.twinx()
 ax2.plot(xl, mv, color=ORANGE, marker="o", linewidth=1.8, markersize=4,
          label="峰值显存（右轴）")
+for i, v in enumerate(mv):
+    ax2.annotate(f"{v:.2f}", (i, v), textcoords="offset points", xytext=(0, 8),
+                 ha="center", fontsize=7, color="#B5651D")
 ax2.set_ylabel("峰值显存（GB）")
 ax2.grid(False)
 rotate_xlabels(ax, rotation=30, fontsize=7)
