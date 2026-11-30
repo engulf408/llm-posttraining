@@ -27,7 +27,7 @@ MODEL = os.environ.get("PROJECT2_MODEL_06B", "D:/models/Qwen3-0.6B-Base")
 MODEL_17B = os.environ.get("PROJECT2_MODEL_17B", "D:/models/Qwen3-1.7B-Base")
 SMOKE_DIR = ROOT / "results" / "smoke"
 PROMPT_TEMPLATE = "问题：{q}\n请逐步推理，并在最后一行以 #### 给出最终答案。\n答案："
-DATA = Path(os.environ.get("PROJECT2_SMOKE_DATA", "C:/Users/33709/Desktop/大模型后训练实习/projects/sft-peft-lab/data/processed/train.jsonl"))
+DATA = Path(os.environ.get("PROJECT2_SMOKE_DATA", str(ROOT / "data" / "fixtures" / "gsm8k_dev_sample.jsonl")))
 
 
 def peak_gb() -> float:

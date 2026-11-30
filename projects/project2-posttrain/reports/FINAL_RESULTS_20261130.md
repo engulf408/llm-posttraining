@@ -1,6 +1,6 @@
 # 项目 2.0 最终结果汇总（4090 P1–P5 + A100 1.7B GRPO）
 
-> 生成时间：2026-11-30。数据来源：`reports/P1_P5_summary.md`（4090 自动汇总）、`server_artifacts/a100/`（A100 GRPO + 评测）。
+> 生成时间：2026-11-30。数据来源：`results/aggregated/P1_P5_summary.md`（4090 自动汇总）、`artifacts/server/a100/`（A100 GRPO + 评测；入库副本 `results/aggregated/a100/`）。
 > 注意：PPO 为失败负结果；DPO 未带来正向收益；不写“方法有效/规模有效”。
 
 ## 1. P1 Phase A：0.6B SFT / PEFT 选型

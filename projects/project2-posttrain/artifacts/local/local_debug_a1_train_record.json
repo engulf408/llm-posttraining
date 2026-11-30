@@ -1,0 +1,13 @@
+{
+  "run": "outputs\\local_debug_a1",
+  "config": "configs\\local\\debug_a1.yaml",
+  "steps": 1,
+  "first_loss": 0.6316824555397034,
+  "last_loss": 0.6316824555397034,
+  "avg_last20": 0.6316824555397034,
+  "peak_gpu_gb": 1.87,
+  "seconds": 5.1,
+  "rows": 8,
+  "max_len": 512,
+  "seed": 42
+}

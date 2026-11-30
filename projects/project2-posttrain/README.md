@@ -1,120 +1,93 @@
-# 项目 2.0 代码骨架（project2-posttrain）
+# 项目 2.0：Qwen3 0.6B/1.7B 数学推理后训练（project2-posttrain）
 
-> **状态（2026-11-28）：P0 本地完成（真实数据 A–H/A6/A6′ + LiveMathBench 200、1.7B 前向）；未租卡、未跑正式训练。**
-> 建立：2026-11-28（架构重排）；执行依据：`docs/design/current/` 的 4 份冻结设计（见 `docs/design/FROZEN.md`）。
-> P0 结果：`reports/P0.md`；数据卡：`data/DATA_CARD.md`；单测 200 passed；0.6B LoRA/QLoRA/DPO/GRPO-toy/PPO-toy 冒烟通过。
-> 本目录只提供**目录与接口落点**，不包含任何实验方案内容；方案以冻结设计为准。
+> **状态（2026-11-30）：实验全部完成**——4090 24G 跑完 P0–P5（0.6B 全流程 + D1 1.7B SFT/DPO），A100 80G 跑完 1.7B GRPO；**无训练在跑、不租卡**。
+> 数据：公开数据主线（OT3 / DeepMath / MATH / GSM8K / GSM-Symbolic / LiveMathBench），题级互斥切分 + 两套 verifier；详见 `data/DATA_CARD.md`。
+> 设计：`docs/design/current/` 的 4 份冻结设计（见 `docs/design/FROZEN.md`）；项目设计审计记录在本目录 `reports/audits/`。
+> **最终结果**：`reports/FINAL_RESULTS_20261130.md`（人读）+ `results/aggregated/FINAL_ALL_RESULTS.json`（机读）。
 
 ---
 
-## 1. 权威设计（先读）
+## 1. 项目定位与边界
 
-| 顺序 | 文档 | 内容 |
-|---|---|---|
-| 1 | [`../../docs/design/current/项目2.0设计_新数据主线_SFT重跑_RLHF三方法_v0.5.3.md`](../../docs/design/current/项目2.0设计_新数据主线_SFT重跑_RLHF三方法_v0.5.3.md) | 数据来源/license/revision、DATA_CARD、题级切分、统一口径表、评测标准（基线） |
-| 2 | [`../../docs/design/current/项目2.0_PlanB3c_逻辑驱动_100h_v2.md`](../../docs/design/current/项目2.0_PlanB3c_逻辑驱动_100h_v2.md) | 当前主实验方案：RQ1–RQ4、实验矩阵、100h 预算、砍序 |
-| 3 | [`../../docs/design/current/项目2.0_PlanB3c_调参协议_v4.md`](../../docs/design/current/项目2.0_PlanB3c_调参协议_v4.md) | 每方法等 GPU 预算调参、G/H 调参集、150×k=2 + CI |
-| 4 | [`../../docs/design/current/项目2.0_PhaseC_RLAIF与整体架构_v1.6.md`](../../docs/design/current/项目2.0_PhaseC_RLAIF与整体架构_v1.6.md) | Tier-2 Phase C + 五层架构 / P0–P6 / 接口定义 |
+- **RQ1**：0.6B 上 PEFT 选型（LoRA r16/r64/DoRA/QLoRA + 数据对照 A6/A6′）；
+- **RQ2**：0.6B 上 DPO / GRPO / PPO + BC 归因（规则 reward、可验证数学任务）；
+- **RQ3**：1.7B 上 DPO（self-sampled offline）vs GRPO（on-policy）的规模观察；
+- **定位**：**工程选型 + 证据链 + 失败分析**；不宣称新方法/排名/可外推；PPO 与 DPO 的负结果如实写。
+- 学生边界：仅标准 PEFT + 标准 RLHF（DPO/PPO/GRPO），不做变体、不训练 RM、不微调 judge；Phase C（RLAIF）为 Tier-2，**未执行**。
 
-其他入口：`../../docs/00_index.md`（5 分钟导读）、`../../docs/design/FROZEN.md`（冻结声明/变更流程）、`../../docs/architecture/项目架构审查_v1.md`（目录设计/命名规范/迁移映射）。
+## 2. 关键结果（pass@1；数字全部可在本仓库溯源）
 
-## 2. 五层架构 ↔ 本目录落点
+| 实验臂 | GSM8K (1319) | MATH-500 (500) | GSM-Symbolic (500) | LiveMathBench (200) |
+|---|---:|---:|---:|---:|
+| 选中 SFT（A2 LoRA r64，0.6B） | 0.6156 | 0.348 | 0.578 | 0.080 |
+| GRPO 0.6B | **0.6224** | 0.366 | 0.546 | 0.075 |
+| DPO 0.6B | 0.2676 | 0.162 | 0.196 | 0.060 |
+| PPO 0.6B | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| BC 0.6B | 0.6194 | 0.390 | 0.554 | 0.080 |
+| D1 SFT（1.7B） | **0.7862** | 0.484 | **0.772** | **0.105** |
+| P4 1.7B DPO | 0.4261 | 0.250 | 0.386 | 0.045 |
+| **1.7B GRPO（A100）** | 0.7703 | **0.526** | — | — |
 
-| 层 | 落点 | P0/P1 起应产出的文件（待建；设计已定义，尚未实现） |
-|---|---|---|
-| **L1 数据层** | `data/`、`scripts/` | 待建：`data/DATA_CARD.md`、`scripts/split_*.py`（题级切分 + hash 交集断言）、数据统计 |
-| **L2 SFT 层** | `configs/`、`src/`、`scripts/`、`results/` | 待建：`configs/global_frozen.yaml`、`configs/<臂>.yaml`、`src/train_sft.py`、`results/metrics.jsonl` |
-| **L3 RL/对齐层** | `src/`、`configs/`、`results/` | 待建：`src/dpo_loss.py`（仅标准 DPO）、`src/grpo.py`、`src/ppo.py`、各臂 results |
-| **L4 评测层** | `src/`、`scripts/`、`results/`、`reports/` | 待建：`src/eval_*.py`、`src/reward_verifier.py`、`src/eval_verifier.py`、`results/eval_*.json(.preds.jsonl)` |
-| **L5 证据/审计/面试层** | `reports/`、`../../reviews/` | 实验报告（`reports/`）、审计报告（`reviews/`，走 `TEAM.md` 闭环） |
+- pass@8（GSM8K/MATH-500）：SFT 0.8461/0.558；GRPO 0.6B **0.8560/0.598**；DPO 0.5830/0.408；PPO 0.00076/0.002。
+- 1.7B GRPO：250 步 / 7330.6s≈2.04h / peak 7.57GB / reward_mean 0.231 / zero_var 0.468。
+- **结论边界**：PPO 策略坍缩=失败负结果；DPO 在 0.6B/1.7B 都明显低于 SFT；GRPO 与 SFT/BC 接近（pass@8 略高），1.7B GRPO 为混合结果（MATH-500↑、GSM8K↓）。**不写 SOTA/规模有效/方法排名**。
 
-阶段/产物对照详见 `../../docs/architecture/项目架构审查_v1.md` §2（P0–P6 以 Phase C v1.6 §2.2 为准；注意 B3c v2 的 P1–P5 是预算行编号，不是阶段）。
-
-## 3. 目录与命名约定
+## 3. 目录与职责
 
 ```
 projects/project2-posttrain/
-├── README.md        # 本文件
-├── configs/         # YAML 实验配置（含全局冻结口径 global_frozen.yaml）
-├── src/             # 模型/训练/verifier/评测代码（可复用项目 1 的 utils 思路，但需独立实现）
-├── scripts/         # 数据切分/批量实验/评测/复算脚本
-├── data/            # DATA_CARD.md + 切分产物；大文件（原始/processed）不入库（见根 .gitignore）
-├── results/         # json/jsonl/preds/metrics/judge 缓存；大文件不入库
-└── reports/         # 实验报告（每批次一份，含结论/失败分析/审计点）
+├── README.md            # 本文件（总入口）
+├── requirements.txt     # 依赖/环境说明（本地 CPU / 服务器 / vLLM 三组）
+├── configs/             # 实验配置（local/ 本机；phase_a,p3,p4 服务器 /workspace；tuning/ 调参网格）
+│   └── README.md        # 配置与路径约定
+├── src/                 # 核心库：模型加载/训练(DPO/GRPO/PPO/SFT)/损失/verifier/N1/评测
+├── scripts/             # 数据准备、切分、采样、评测、服务器编排、聚合
+├── tests/               # CPU 单测（losses / n1 / splits / verifiers）
+├── data/                # DATA_CARD + fixtures/（入库小样本）+ raw/、processed/（不入库）
+├── outputs/             # 本地训练产物（不入库）
+├── results/
+│   ├── aggregated/      # 入库证据：FINAL_ALL_RESULTS / final_summary / P1_P5_summary / tuning_plan / a100/
+│   ├── raw/README.md    # 服务器原始 preds/大 JSON 说明（不入库）
+│   ├── local/           # 本地调试指标（不入库）
+│   └── smoke/           # P0 本地冒烟结果（历史证据）
+├── reports/             # 实验报告 + INDEX.md + audits/（项目级审计）+ ops 文档
+│   ├── INDEX.md         # ← 报告/结果/审计的索引（先看这个）
+│   ├── FINAL_RESULTS_20261130.md
+│   ├── P0*.md / BUGS_AND_LESSONS.md / LOCAL_DEBUG.md / ALL_4090_EXPERIMENTS_DONE.json
+│   └── audits/          # 33 份项目级审计/评估 + 复算辅助脚本
+└── artifacts/           # MANIFEST.md + local/（小结果）+ server/（服务器原始大件，不入库）
 ```
 
-- 产物命名建议（待建；P0 时按设计定稿）：`results/<臂>_<seed>_<tag>.json`、`configs/<臂>.yaml`、`data/DATA_CARD.md`。
-- 与项目 1 的关系：可参考 `../sft-peft-lab/src/utils.py`、`../sft-peft-lab/src/eval_gsm8k.py` 等实现，但**本目录独立**，不复用其 results/outputs。
+- **证据分层**：`results/aggregated/` = 入库的可审计数字；`results/raw/`（服务器原始件）与 `artifacts/server/`（adapter/大 JSON）**不入库**，清单见 `artifacts/MANIFEST.md`。
+- **报告索引**：`reports/INDEX.md`（P0/P1–P5/最终结果/审计/运维的映射）。
+- **项目级审计**：`reports/audits/`（设计评审 9 + Phase C 7 + Plan 5 + 旧 DPO 3 + P0 4 + 重启方案 3 + RLHF 2 = 33 份，正文未改）。
 
-## 4. P0 术语/编号约定（冻结期登记；不修改设计）
+## 4. 复现（本地 CPU 可跑的部分）
 
-> 依据：`docs/architecture/项目架构审查_v1.md` §8 D1–D8。
-> 原则：**新文件/配置/报告一律用本表命名**；引用冻结设计或历史文档时保留其原文，并用括号注明旧名；本表不改变任何设计内容。
+```powershell
+cd projects/project2-posttrain
+# 1) 依赖：见 requirements.txt（本地只跑测试/数据准备不需要 GPU 依赖）
+E:\anaconda\envs\qwen\python.exe -m pytest tests -q      # 期望全绿（无 GPU）
+# 2) 数据（需下载；raw/processed 不入库）
+E:\anaconda\envs\qwen\python.exe scripts\download_data.py --only all
+E:\anaconda\envs\qwen\python.exe scripts\build_splits.py
+# 3) 结果复算（基于入库的 aggregated 证据，无需服务器）
+#    见 reports/INDEX.md → results/aggregated/FINAL_ALL_RESULTS.json
+```
 
-### 4.1 阶段 vs 预算编号（D1）
+- 训练/评测的服务器路径约定（`/workspace/...`）见 `configs/README.md`；本机调试见 `reports/LOCAL_DEBUG.md`。
+- 单测不依赖项目 1 的未入库数据：verifier gold 回放使用 `data/fixtures/` 小样本（40 条 dev / 40 条 MATH-500）。
+- `tests/test_splits.py` 需要本地生成 `data/processed/`（无数据时自动 skip）。
 
-| 用途 | P0 约定 | 映射（冻结设计原文） |
-|---|---|---|
-| 阶段 | **S0–S6** | S0=P0 数据/verifier；S1=Phase A（0.6B SFT + D1）；S2=selection+N1；S3=0.6B Phase B；S4=1.7B DPO/GRPO；S5=评测；S6=报告/审计 |
-| 预算行 | **BUD-*** | BUD-DATA、BUD-SFT06、BUD-SFT17、BUD-RL06、BUD-RL17、BUD-EVAL、BUD-N1、BUD-SEED、BUD-TUNE |
-| 文件名 | `stage{N}_*.py` / `bud_*.yaml` | 不再用裸 `P1–P5` / `P0–P6` 作为文件名 |
+## 5. 数据与命名（重要）
 
-### 4.2 实验臂命名（D2）
+- 设计名（canonical）：`MATH-TRAIN / MATH-RLHF-TRAIN / MATH-SELDEV / MATH-RLHFDEV / MATH-TEST / MATH-PPL / TUNE-G / TUNE-H`；
+- 历史短名 `A–H` 是 canonical 名的**硬链接别名**（同一 inode，不占双倍磁盘）；跨机器复制/上传后会变成两份真实拷贝，故**新代码/新报告请用 canonical 名**。详见 `data/README.md`。
+- 题级互斥 + 两套 verifier + 污染检查的完整口径见 `data/DATA_CARD.md`。
 
-| 类别 | P0 约定 | 说明 |
-|---|---|---|
-| SFT | `SFT-A0`（基座，只评测）、`SFT-A1/A2/A3/A4/A6/A6′`、`SFT-D1` | **1.7B SFT 一律写 `SFT-D1`**；不再用 `C1` 表示 1.7B（v0.5.3 旧名） |
-| 0.6B RL | `RL-D`、`RL-G`、`RL-P`、`RL-BC` | D=DPO、G=GRPO、P=PPO、BC=行为克隆 |
-| 1.7B RL | `RL-D1-DPO`、`RL-D1-GRPO` | 不做 1.7B PPO/BC |
-| Phase C | `PC-C0/C1/C2/C3/BC/C1′/BC-AI` | 仅 Tier-2；`C1` 只指 Phase C 臂，不指 1.7B |
-| 学生约束 | `C1-约束` | 指"仅 PEFT+标准 RLHF"的约束，不指实验臂 |
-| 调参组 | `TUNE-G`（SFT 200 条）、`TUNE-H`（RLHF 150 prompt） | 不再用裸 `G/H` 指数据组 |
+## 6. 已知限制 / 失败分析入口
 
-### 4.3 数据组命名（D3）
-
-| 数据线 | P0 全名 | 说明 |
-|---|---|---|
-| 数学主线 | `MATH-TRAIN`、`MATH-RLHF-TRAIN`、`MATH-SELDEV`、`MATH-RLHFDEV`、`MATH-TEST`、`MATH-PPL` | 对应 v0.5.3 的五路切分 |
-| 调参 | `TUNE-G`、`TUNE-H` | G 不进训练；H 不进训练/N1/评测 |
-| Phase C（若做） | `HELP-A` … `HELP-G`、`HELP-TEST` | 与数学线独立，不混用字母 |
-| 断言 | `A–H` 仅作为"八组互斥"的集合称呼 | `DATA_CARD` 写全名；代码变量用 `MATH_*` / `TUNE_*` |
-
-### 4.4 Phase C 预算（D4）
-
-- 当前 B3c 软上限 **116h**；Phase C **不在 B3c 预算内**，旧 v0.5.3 的 80h 路径数字**不再引用**；
-- 若未来要做 Phase C：先写 `PhaseC × B3c 预算对齐` 短文档并审计，再执行；P0 不实现 Phase C 代码。
-
-### 4.5 A0 基座（D5）
-
-- `SFT-A0` 为**只评测、不训练**的基座参照（0 GPU 训练预算）；
-- P0/报告必须给 base 在 `MATH-SELDEV`/`MATH-RLHFDEV` 的 pass@1；若未评测，报告写"基座未评测"，且不得写"相对基座提升"。
-
-### 4.6 DATA_CARD 字段并集（D6）
-
-P0 建卡至少包含：
-`repo_id`、`revision_commit`、`license`、`raw_sha256`、`split_script+seed`、`hash_intersection_report`、`row_counts`、`length_distribution`、`prompt_source`、`response_source`、`TUNE-G/H` 来源与排除声明；
-若未来做 Phase C，再加 `judge_model/version/prompt/temperature/seed`、`cost_cap`。
-
-### 4.7 Phase C 章节顺序（D7）
-
-- Phase C v1.6 的 §1.8–§1.10 在 Part 2 之后，**引用时用章节标题**（如"Phase C §v1.5–v1.6 修订表"），不依赖编号；
-- 阅读顺序以 `docs/00_index.md` 为准；P0 不引用 Phase C 代码。
-
-### 4.8 历史审计记录（D8）
-
-- 历史报告 `reviews/eval_20261127-2335_phaseC_architecture_v16.md` 记录的"v1.6 文件不存在/被覆盖"是**文件落地故障**，不是设计否决；
-- v1.6 后续已由 task-14 复审通过；引用时以 `reviews/INDEX.md` 备注为准，**不引用旧判定的结论**。
-
----
-
-## 5. 当前不做的事（暂停期约束）
-
-1. 不下载大数据集、不租卡、不跑 GPU 训练/评测；
-2. 不提前写实验代码（待用户解除暂停 + P0 明确后按设计实现）；
-3. 不改冻结设计（改动须走 `docs/design/FROZEN.md` §4 流程）；
-4. 不在本目录放实验结果占位数字（防"未出结果先写结果"，见 `docs/interview/面试防守_联合评估_v1.md` R1）。
-
-## 6. 旧项目去向
-
-- 旧 DPO 设计稿（v0.3，已被项目 2.0 v0.5+ 取代）已归档到 [`../archive/dpo-pref-align/README.md`](../archive/dpo-pref-align/README.md)，**不要在此目录继续旧设计**。
-- 归档说明见 [`../archive/README.md`](../archive/README.md)。
+- PPO 策略坍缩（评测全 0）：根因与排查见 `reports/BUGS_AND_LESSONS.md`（P0/P1/P3 章节）；
+- DPO 负结果、GRPO 混合结果：边界写在 `reports/FINAL_RESULTS_20261130.md` §5；
+- 服务器运维（Compshare 自动关机、SSH 断连、vLLM 版本坑）：`reports/BUGS_AND_LESSONS.md`；
+- 复现/版权边界：不随仓库分发服务器原始 preds 与大 JSON（benchmark 输出许可 + 体积），MANIFEST 说明来源与复算路径。

@@ -2,7 +2,7 @@
 
 输出：
 - configs/tuning/{sft,dpo,grpo,ppo}_lr{...}.yaml
-- results/tuning_plan.json
+- results/aggregated/tuning_plan.json（2026-11-30 整改后：证据层集中在 results/aggregated/）
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG_DIR = ROOT / "configs" / "tuning"
-RES = ROOT / "results" / "tuning_plan.json"
+RES = ROOT / "results" / "aggregated" / "tuning_plan.json"
 
 GRIDS = {
     "sft": [5.0e-5, 1.0e-4, 2.0e-4],

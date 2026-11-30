@@ -1,4 +1,11 @@
-"""汇总 P1/P3/P4/P5 结果，生成 JSON + Markdown 摘要。"""
+"""汇总 P1/P3/P4/P5 结果，生成 JSON + Markdown 摘要（服务器脚本）。
+
+本地仓库对应关系（2026-11-30 整改后）：
+- 服务器 `results/summary.json`            ↔ 仓库 `results/aggregated/final_summary.json`
+- 服务器 `reports/P1_P5_summary.md`         ↔ 仓库 `results/aggregated/P1_P5_summary.md`
+- 本脚本写死 `ROOT = /workspace`（Compshare 挂载），本地无法直接重跑；
+  服务器产物回传后在 `artifacts/MANIFEST.md` 登记，证据层见 `results/aggregated/`。
+"""
 from __future__ import annotations
 
 import json

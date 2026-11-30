@@ -1,0 +1,11 @@
+{
+  "run": "/workspace/outputs/p4_grpo_17b",
+  "config": "configs/p4/grpo_17b.yaml",
+  "steps": 250,
+  "first_loss": 1.0437562792731114e-05,
+  "last_loss": -0.0003421306610107422,
+  "reward_mean": 0.231,
+  "zero_var_rate": 0.468,
+  "seconds": 7330.6,
+  "peak_gpu_gb": 7.57
+}

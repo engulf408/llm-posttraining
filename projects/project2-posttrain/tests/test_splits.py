@@ -30,6 +30,13 @@ from src.common import read_jsonl  # noqa: E402
 PROCESSED = ROOT / "data" / "processed"
 GROUPS = ("A", "B", "C", "D", "E", "F", "G", "H")
 
+# 公开仓库不携带 processed 数据（data/processed/ 被 gitignore）；
+# 新机器/CI 未跑 build_splits.py 时整体 skip，而不是误报失败。
+pytestmark = pytest.mark.skipif(
+    not PROCESSED.exists(),
+    reason="需要本地 data/processed（先跑 scripts/download_data.py + scripts/build_splits.py）",
+)
+
 
 def _load_rows(group: str) -> list[dict]:
     path = PROCESSED / f"{group}.jsonl"

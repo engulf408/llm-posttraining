@@ -71,10 +71,10 @@
 
 **P0-2｜根目录未跟踪的服务器启动脚本含服务器地址/root/SSH key 路径（仓库污染 + 安全风险）**
 
-- 证据：`_start_d1_a100.py`（根目录，`git status` 未跟踪，gitignore 未覆盖）第 2 行：`connect("117.50.196.64", port=23, username="root", key_filename=r"C:\Users\33709\.ssh\dsh_gpu", ...)`；第 3 行含服务器训练命令。
+- 证据：`_start_d1_a100.py`（根目录，`git status` 未跟踪，gitignore 未覆盖）第 2 行：`connect("117.50.x.x", port=23, username="root", key_filename=<ssh-key-path>, ...)`（IP/路径已脱敏）；第 3 行含服务器训练命令。
 - **影响**：一次 `git add -A` 即把服务器 IP/账号/私钥路径入库；若仓库未来公开（面试作品集常见），属于敏感信息泄露；且它是**一次性的 A100 启动脚本**，不属于任何项目目录，功能上又和 `projects/project2-posttrain/scripts/run_*` 重叠。
 - **注意**：文件本身可能是**当前 A100 任务的启动凭据路径来源/操作记录**——本次只读审计不动它；处置需用户确认（模板化入库 or 移出仓库 or 仅 gitignore）。
-- **同类**：`projects/project2-posttrain/reports/BUGS_AND_LESSONS.md:197` 有服务器 IP `117.50.190.229`（已入库，历史 bug 报告）。发布前建议脱敏（P1-8）。
+- **同类**：`projects/project2-posttrain/reports/BUGS_AND_LESSONS.md:197` 有服务器 IP `117.50.x.x`（已入库，历史 bug 报告）。发布前建议脱敏（P1-8）——**本轮整改已脱敏**。
 
 **P0-3｜`reviews/INDEX.md` 过期，项目 2 P0 的 4 份审计证据未被索引**
 
@@ -135,7 +135,7 @@
 
 **P1-8｜已入库的历史报告含服务器公网 IP（发布前脱敏）**
 
-- 证据：`projects/project2-posttrain/reports/BUGS_AND_LESSONS.md:197`（`117.50.190.229`）。未发现密码/token/私钥内容（扫描为路径/变量名误报，已逐项确认）。
+- 证据：`projects/project2-posttrain/reports/BUGS_AND_LESSONS.md:197`（`117.50.x.x`，本轮已脱敏）。未发现密码/token/私钥内容（扫描为路径/变量名误报，已逐项确认）。
 - **影响**：仓库若作为作品集公开，暴露租用服务器地址（已释放也建议脱敏）；与 P0-2 同属"发布前卫生"。
 - **建议**：脱敏为 `117.50.x.x` 或"公网 SSH 代理 IP"；`_start_d1_a100.py` 同理（不入库/模板化）。
 

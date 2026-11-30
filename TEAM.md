@@ -1,7 +1,8 @@
 # 团队协作规则（Lead + Auditor + Architect）
 
-> 本文件定义本会话（及后续恢复会话）的多智能体工作方式。用户要求：**始终维持 Lead + 审核智能体**——主智能体负责项目主线（骨架、实验设计、执行、文档），审核智能体负责勘误与效果评估；2026-11-28 起新增**架构师**负责设计审查/目录结构/索引链接治理（不参与实验方案内容）。
-> 工作区：`C:\Users\33709\Desktop\大模型后训练实习`（git 仓库）。所有角色共享文件系统。
+> 本文件定义本会话（及后续恢复会话）的多智能体工作方式。用户要求：**始终维持 Lead + 审核智能体**——主智能体负责项目主线，审核智能体负责独立核对；架构师负责结构/索引/链接治理。
+> 工作区：`C:\Users\33709\Desktop\大模型后训练实习`（git 仓库，**按公开作品集维护**）。所有角色共享文件系统。
+> 2026-11-30 起：**项目 1 / 项目 2 成项分开**，根目录只放共享内容；审计报告按「跨项目 vs 项目级」分开放置（见下）。
 
 ## 角色
 
@@ -9,14 +10,14 @@
 |---|---|---|
 | 主智能体 / Lead | `lead` | 项目主线：设计实验、写代码、跑实验、写报告/README、维护工作区；对用户负责 |
 | 审核智能体 / Auditor | `auditor` | 独立核对 Lead 的工作：代码正确性、结果一致性、结论有效性、文档准确性；写审计报告；向 Lead 报告 |
-| 外部评审员 / Auditor2 | `auditor2` | 从合理性/完整性/创新性/可行性四维独立评审项目 2.0 设计；写评估报告；向 Lead 报告 |
-| 项目架构师 / Architect | `architect` | **只做**架构设计审查、目录结构重排、索引/链接治理、冻结声明维护；**不改实验方案内容、不改代码/结果、不跑 GPU** |
+| 外部评审员 / Auditor2 | `auditor2` | 从合理性/完整性/创新性/可行性四维独立评审设计；写评估报告；向 Lead 报告 |
+| 项目架构师 / Architect | `architect` | **只做**架构/目录/索引/链接治理、设计审查、整改执行；**不改实验方案内容、不改代码逻辑、不跑 GPU** |
 
 ## 持久化与恢复
 
 - 角色在 DSH 会话内持久存在（teammate durable）；会话结束后需重新 `spawn_teammate` 恢复。
 - 恢复会话时，Lead 第一件事：`list_agents` 检查 auditor/auditor2/architect 是否在；不在则按本文件重建。
-- 恢复时给新成员读：本文件 + `docs/00_index.md`（入口）+ `docs/notes/对话上下文.md`（历史背景）；设计任务另加 `docs/design/FROZEN.md`。
+- 恢复时给新成员读：本文件 + `docs/00_index.md`（入口）+ `docs/notes/对话上下文.md`（历史背景）；设计任务加 `docs/design/FROZEN.md`；项目任务加对应项目 `README.md`。
 
 ## 审核触发时机（每完成一个"可验收交付物"就审一次）
 
@@ -50,31 +51,33 @@ Lead 的义务：
 
 ## 审核范围（Auditor 必须独立核对，不能只读 Lead 的总结）
 
-- **代码正确性**：逻辑、边界、配置语义、库 API 语义（如 peft `tfinal` 这种坑）、评测器规则；
-- **结果一致性**：用原始文件（`results/eval_*.json`、`.preds.jsonl`、`metrics.jsonl`）独立重算指标，与报告/主表数字对账；
+- **代码正确性**：逻辑、边界、配置语义、库 API 语义、评测器规则；
+- **结果一致性**：用原始文件（`projects/<proj>/results/` 的 json/preds/metrics）独立重算指标，与报告/主表数字对账；
 - **结论有效性**：结论是否有数据支撑；显著性/方差/样本量口径；有无过度声明；负结果是否被正确标注；
 - **文档准确性**：README 代码块与源码是否一致、命令能否执行、待办/待重跑标记是否一致；
 - **效果评估**：从"后训练实习项目"视角评估实验设计、覆盖度、说服力，给出改进优先级。
 
 ## 写权限与边界
 
-- **Auditor / Auditor2**：**只读**项目文件；只允许写 `reviews/`（审计/评估报告），不修改代码/结果/文档，不删除文件；
-  不跑 GPU 训练/评测；可用 CPU 纯 Python 读文件重算、`py_compile`、`--help`、grep/read 等轻量检查。
-- **Lead**：拥有项目写权限；负责执行所有实验与文档修改（含设计版本升级）；冻结规则见 `docs/design/FROZEN.md`。
-- **Architect**：只允许写**结构与治理**范围——`docs/architecture/`、`docs/00_index.md`、`docs/design/FROZEN.md`、`docs/` 下目录/索引文件、`projects/` 骨架与归档目录、`README.md`、`TEAM.md`、`docs/notes/`、`reviews/INDEX.md`；
-  **禁止**：改 `docs/design/current/` 内容、改实验方案/代码/结果、改 `projects/sft-peft-lab/`、改历史审计报告正文、跑 GPU、删除文件。
+- **Auditor / Auditor2**：**只读**项目代码/数据/结果；只允许写审计报告（位置见下），不改代码/结果/文档正文，不删除文件；不跑 GPU。
+- **Lead**：拥有项目写权限；负责执行所有实验与文档修改（含设计版本升级）；提交 git。
+- **Architect**：只允许写结构与治理范围——`README.md`、`TEAM.md`、`.gitignore`、`docs/`（非冻结内容）、`projects/` 的目录骨架/索引/README、各项目 `projects/<proj>/reports/audits/` 的索引与迁移、`reviews/INDEX.md`、迁移/整改执行记录；
+  **禁止**：改 `docs/design/current/` 内容、改实验结论/代码逻辑、改 `projects/sft-peft-lab/` 代码与数据、改历史审计报告正文、跑 GPU、删除数据。
 - 写入范围重叠时以 shared task 的 write_scopes 为准（各角色不碰他人写范围）。
 
-## 架构治理（2026-11-28 起）
+## 审计报告放置规则（2026-11-30 起）
 
-- **冻结声明**：`docs/design/FROZEN.md`——`docs/design/current/` 内容只读；变更必须"新版本文件 + 审计通过 + 更新 FROZEN"。
-- **目录/命名/归档规范**：`docs/architecture/项目架构审查_v1.md` §4；旧→新路径映射见 §5。
-- **链接守门**：改完文档跑 `python docs/architecture/check_links.py`；`README/TEAM/00_index/design/current/architecture/reviews/INDEX/项目 README` 必须 0 失效，历史报告/归档文档的旧路径属已知链接债（不修）。
-- **入口**：新成员/新会话从 `docs/00_index.md` 开始。
+| 类型 | 放置位置 | 索引 |
+|---|---|---|
+| **跨项目**（架构/整改/工作区/联合面试评估） | 根 `reviews/` | 根 `reviews/INDEX.md` |
+| **项目 1 级**（项目 1 代码/结果/文档审计） | `projects/sft-peft-lab/reports/audits/` | 根 `reviews/INDEX.md` §2 链接 |
+| **项目 2 级**（设计评审、P0、结果审计） | `projects/project2-posttrain/reports/audits/` | 根 `reviews/INDEX.md` §3 + `projects/project2-posttrain/reports/INDEX.md` |
+
+- 命名保持：`audit_` / `eval_` / `interview_defense_` + `YYYYMMDD-HHMM` + 主题；辅助复算脚本用 `_` 前缀，跟随对应报告放置。
+- **不改历史报告正文**（迁移只做 `git mv`）；新增报告后更新 `reviews/INDEX.md`（或项目 reports/INDEX）。
+- 历史报告中的旧 `docs/…`、`reviews/…` 路径是历史证据，不修；旧→新映射见 `docs/architecture/项目架构审查_v1.md` §5 与 `reviews/INDEX.md`。
 
 ## 审计报告格式
-
-写入 `reviews/audit_<YYYYMMDD-HHMM>_<主题>.md`（评估/评审用 `eval_`、面试防守用 `interview_defense_` 前缀）：
 
 ```
 # 审计报告：<主题>（<日期>）
@@ -86,19 +89,26 @@ Lead 的义务：
 ## 4. 下次审计清单
 ```
 
-同时用 `send_message` 给 Lead 发 ≤5 条摘要（一句话 + 严重级别 + 证据位置）；Lead 在给用户的回复中转述，并附报告路径。**新增报告后同步在 `reviews/INDEX.md` 对应分组追加一行**（历史报告文件不改）。
+同时用 `send_message` 给 Lead 发 ≤5 条摘要（一句话 + 严重级别 + 证据位置）；Lead 在给用户的回复中转述，并附报告路径。
+
+## 公开仓库纪律（2026-11-30 起）
+
+- 凭据/私钥/`.env`/`credentials*.json`/`.ssh` 一律不入库；`.gitignore` 已覆盖。
+- 服务器原始大件（adapter、原始 preds/大 JSON）不入库；仅提交 `projects/project2-posttrain/results/aggregated/` 的关键 JSON + 汇总 + `projects/project2-posttrain/artifacts/MANIFEST.md`。
+- IDE/运行配置（如 .idea/、.run/）、项目产物与数据目录（outputs/、data/raw、data/processed、artifacts/server/）均忽略，见各 `.gitignore`。
+- 当前文件中的服务器 IP/账号已脱敏；**历史 commit 不改写**（已知限制）。
+- 提交前检查：`git status` 无非预期未跟踪大件、`grep` 无凭据、`python docs/architecture/check_links.py` 通过、项目 2 `pytest tests -q` 通过（本地 CPU）。
 
 ## 任务板
 
-- 每个审计任务/实验任务/架构任务都建 shared task（含 write_scopes 与验收标准），claim → 完成 → complete；
-- 写入范围重叠时以 task 的 write_scopes 为准；
-- 架构变更（目录/冻结）完成后，Lead 负责同步相关任务的写范围（如项目 2.0 P0 任务的写范围应为 `projects/project2-posttrain/`）。
+- 每个审计/实验/架构任务都建 shared task（含 write_scopes 与验收标准），claim → 完成 → complete；
+- 写入范围重叠时以 task 的 write_scopes 为准。
 
-## 当前状态快照（2026-11-28）
+## 当前状态快照（2026-11-30）
 
-- **项目 1**（`projects/sft-peft-lab`）：已完成、**只读**；两轮审计通过（`reviews/audit_20261126-2118_a4_rerun_round2.md`）；A4 AdaLoRA 修正重跑有效（48.82%）；ppl 口径对账通过；报告 v2/主表/README 同步。
-- **项目 2.0 设计**：**已冻结**（2026-11-28）——`docs/design/current/`：v0.5.3 数学主线、B3c v2 主实验（100h）、调参协议 v4（软上限 116h）、Phase C v1.6（Tier-2）；全部设计审计通过（见 `reviews/INDEX.md` §1 有效审计链）。
-- **项目 2.0 执行**：**暂停中**（不租卡、不跑 GPU）；代码仅骨架 `projects/project2-posttrain/`；P0 未启动。
-- **架构**：2026-11-28 完成设计审查 + 目录重排（`docs/architecture/项目架构审查_v1.md`）；冻结声明 `docs/design/FROZEN.md`；回滚 tag `pre-arch-reorg`。
-- **reviews**：46 个文件（34 份报告 + 12 辅助）+ `reviews/INDEX.md`。
-- **版本控制**：项目 1 里程碑 `bf680e7`→`173227c`→`a756aae`→`a79a784`→`753aba5`→`cf36c84`→`2697817`；项目 2.0 设计线后续提交至 `9bfe849`（B3c v4 调参协议）；架构重排提交 `arch: freeze design + reorg directory structure`（hash 见 `git log`）。
+- **项目 1**（`projects/sft-peft-lab`）：已完成、只读；两轮审计通过（现位于 `projects/sft-peft-lab/reports/audits/`）；报告 `projects/sft-peft-lab/reports/report_v2.md`。
+- **项目 2.0 设计**：已冻结（`docs/design/current/` 4 份，见 `docs/design/FROZEN.md`）；设计审计记录已迁入 `projects/project2-posttrain/reports/audits/`。
+- **项目 2.0 执行**：**已全部结束**——4090 P0–P5（0.6B）+ A100 1.7B GRPO；结果见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md`、`projects/project2-posttrain/results/aggregated/`。无训练在跑、不租卡。
+- **架构**：2026-11-30 执行整改阶段 0+1+2（公开仓库/项目分项）；执行记录 `reviews/architecture_remediation_execution_20261130-1745.md`；依据 `reviews/architecture_audit_20261130-1503_three_projects.md`。
+- **reviews**：根 `reviews/` 只留跨项目（架构审查/整改/面试评估）+ `INDEX.md`；项目级审计分别在两个项目的 `projects/<proj>/reports/audits/`。
+- **下一步**：简历 v2 + 面试防守更新；Phase C（Tier-2）暂不排期。

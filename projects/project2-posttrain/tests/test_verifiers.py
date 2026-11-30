@@ -6,14 +6,15 @@
 - pred parse-fail 与 gold invalid 四态分离；
 - 两套 verifier 在标准 case 上的一致性；
 - math_verify 版本记录与 sympy/正则 fallback；
-- 本地 GSM8K dev.jsonl（项目 1 processed）gold 回放。
+- 本地 GSM8K / MATH-500 **fixtures 小样本** gold 回放（`data/fixtures/`，随仓库分发）。
 
 运行：
     cd projects/project2-posttrain
     E:\\anaconda\\envs\\qwen\\python.exe -m pytest tests/test_verifiers.py -q
 
-数据来源：`projects/sft-peft-lab/data/processed/dev.jsonl`（项目 1 生成，只读；
-不修改、不复制；若文件不存在则 skip 并在报告里说明）。
+数据来源：`data/fixtures/gsm8k_dev_sample.jsonl`（40 条，来自项目 1 GSM8K dev 的只读样本）
+与 `data/fixtures/math500_dev_sample.jsonl`（40 条，来自 MATH-500 test）。
+公开仓库不再依赖项目 1 的 gitignored 数据；fixtures 缺失时相关用例 skip。
 """
 
 from __future__ import annotations
@@ -30,11 +31,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]  # projects/project2-posttrain
 SRC = ROOT / "src"
-WORKSPACE = ROOT.parents[1]  # 大模型后训练实习
-GSM8K_DEV = (
-    WORKSPACE / "projects" / "sft-peft-lab" / "data" / "processed" / "dev.jsonl"
-)
-MATH500_DEV = ROOT / "data" / "raw" / "math500_test.jsonl"
+GSM8K_DEV = ROOT / "data" / "fixtures" / "gsm8k_dev_sample.jsonl"
+MATH500_DEV = ROOT / "data" / "fixtures" / "math500_dev_sample.jsonl"
 
 sys.path.insert(0, str(SRC))
 
