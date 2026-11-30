@@ -38,10 +38,13 @@ def active_jobs():
 
 def stop_instance():
     c = json.load(open(CREDS, encoding="utf-8"))
-    cl = Client({"region": c.get("region") or "cn-wlcb",
+    # StopCompShareInstance 的 Region/Zone 属于 cn-bj2，不是 cn-wlcb；
+    # 只传 UHostId 会报 Zone required，Region 不对会报 Zone not available。
+    cl = Client({"region": "cn-bj2",
                  "public_key": c["public_key"], "private_key": c["private_key"],
                  "base_url": "https://api.compshare.cn"})
-    r = cl.ucompshare().stop_comp_share_instance({"UHostId": c["uhost_id"]})
+    r = cl.ucompshare().stop_comp_share_instance(
+        {"UHostId": c["uhost_id"], "Zone": c.get("zone") or "cn-bj2-03"})
     return r
 
 

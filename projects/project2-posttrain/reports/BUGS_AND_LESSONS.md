@@ -176,6 +176,22 @@
   - 后台启动用 `setsid nohup ... &`，并验证 `pgrep`。
 - **教训**：远程命令 API 不是 SSH；复杂脚本先写文件再 `bash script.sh`，不要塞多层引号。
 
+### B20. 自动关机失败：`StopCompShareInstance` 需要 `Region=cn-bj2` + `Zone=cn-bj2-03`
+
+- **症状**：P5 完成、`ALL_4090_EXPERIMENTS_DONE` 写入后，watchdog 调 `StopCompShareInstance` 失败：
+  - 只传 `UHostId`：`ValidationException: ['the field Zone is required']`；
+  - 用 client 的 `Region=cn-wlcb` + `Zone=cn-bj2-03`：`Params [Zone] not available`；
+  - watchdog 退出，实例继续空转约 11 小时（直到人工发现并停止）。
+- **根因**：Compshare 实例实际在 **cn-bj2 / cn-bj2-03**；SDK client 的 `Region=cn-wlcb` 是文档默认值，但 Stop 的 Zone 校验必须与 Region `cn-bj2` 匹配；只传 UHostId 又不满足必填 Zone。
+- **修法**：
+  ```python
+  cl = Client({"region": "cn-bj2", ...})
+  cl.ucompshare().stop_comp_share_instance(
+      {"UHostId": id, "Zone": "cn-bj2-03"})
+  ```
+  watchdog / `compshare_ctl.py` 都改为 `Region=cn-bj2` + `Zone=cn-bj2-03`；成功后 state=Stopped。
+- **教训**：自动关机链路要**独立演练**（先 dry-run/查 State），不能只在理论脚本里认为对；watchdog 失败必须留下告警，而不是静默退出。
+
 ### B15. SSH 连接偶发被关闭
 
 - **症状**：多次 `Connection closed by 117.50.190.229`，重连后训练/队列仍在。

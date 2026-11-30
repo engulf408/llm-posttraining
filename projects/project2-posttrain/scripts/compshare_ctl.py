@@ -54,7 +54,15 @@ def main():
         else:
             if args.confirm != "STOP":
                 raise SystemExit("refusing stop: pass --confirm STOP")
-            r = svc.stop_comp_share_instance({"UHostId": c["uhost_id"]})
+            # cn-bj2 区域的 Zone，不能用 client 的 cn-wlcb Region
+            stop_client = Client({
+                "region": "cn-bj2",
+                "public_key": c["public_key"],
+                "private_key": c["private_key"],
+                "base_url": "https://api.compshare.cn",
+            })
+            r = stop_client.ucompshare().stop_comp_share_instance(
+                {"UHostId": c["uhost_id"], "Zone": c.get("zone") or "cn-bj2-03"})
             print("stop response", json.dumps(r, ensure_ascii=False))
     except Exception as e:  # noqa: BLE001
         print("ERROR", type(e).__name__, str(e)[:1000], file=sys.stderr)

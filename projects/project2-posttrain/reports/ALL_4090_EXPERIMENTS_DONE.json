@@ -1,0 +1,11 @@
+{
+  "selected": {
+    "arm": "a2_lora_r64",
+    "adapter": "/workspace/outputs/a2_lora_r64",
+    "pass@1": 0.11333333333333333,
+    "format_rate": 0.5733333333333334,
+    "n": 300
+  },
+  "pairs06": "/workspace/data/processed/dpo_pairs_06b.jsonl",
+  "pairs17": "/workspace/data/processed/dpo_pairs_17b.jsonl"
+}
