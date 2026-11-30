@@ -96,7 +96,7 @@ def build_model(cfg):
 
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=cfg.get("grad_ckpt", True))
     else:
-        model = AutoModelForCausalLM.from_pretrained(cfg["model"], dtype=dtype,
+        model = AutoModelForCausalLM.from_pretrained(cfg["model"], torch_dtype=dtype,
                                                      device_map={"": 0}, trust_remote_code=False)
     if cfg.get("grad_ckpt", True):
         model.gradient_checkpointing_enable()

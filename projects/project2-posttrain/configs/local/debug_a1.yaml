@@ -1,0 +1,17 @@
+model: D:/models/Qwen3-0.6B-Base
+data: C:/Users/33709/Desktop/大模型后训练实习/projects/project2-posttrain/data/processed/A.jsonl
+method: lora
+r: 16
+alpha: 32
+dropout: 0.05
+lr: 1.0e-4
+epochs: 1
+batch_size: 1
+grad_accum: 1
+max_len: 512
+warmup_ratio: 0.0
+weight_decay: 0.0
+grad_ckpt: true
+seed: 42
+save_dir: outputs/local_debug_a1
+metrics: results/local_metrics.jsonl
