@@ -103,20 +103,20 @@ def main():
         "build_bc.log")
 
     # ---- P3 DPO ----
-    c = load_yaml(PROJ / "configs/p3/dpo_06b.yaml"); c["sft_adapter"] = adapter
+    c = load_yaml(PROJ / "configs/server/p3/dpo_06b.yaml"); c["sft_adapter"] = adapter
     c["pairs"] = str(pairs06); c["save_dir"] = str(OUT / "p3_dpo_06b")
     write_yaml(GEN / "dpo_06b.yaml", c)
     run([sys.executable, "src/train_dpo.py", "--config", str(GEN / "dpo_06b.yaml")], "p3_dpo_06b.log")
     # ---- P3 GRPO ----
-    c = load_yaml(PROJ / "configs/p3/grpo_06b.yaml"); c["sft_adapter"] = adapter
+    c = load_yaml(PROJ / "configs/server/p3/grpo_06b.yaml"); c["sft_adapter"] = adapter
     write_yaml(GEN / "grpo_06b.yaml", c)
     run([sys.executable, "src/train_grpo.py", "--config", str(GEN / "grpo_06b.yaml")], "p3_grpo_06b.log")
     # ---- P3 PPO ----
-    c = load_yaml(PROJ / "configs/p3/ppo_06b.yaml"); c["sft_adapter"] = adapter
+    c = load_yaml(PROJ / "configs/server/p3/ppo_06b.yaml"); c["sft_adapter"] = adapter
     write_yaml(GEN / "ppo_06b.yaml", c)
     run([sys.executable, "src/train_ppo.py", "--config", str(GEN / "ppo_06b.yaml")], "p3_ppo_06b.log")
     # ---- P3 BC ----
-    c = load_yaml(PROJ / "configs/p3/bc_06b.yaml"); c["init_adapter"] = adapter
+    c = load_yaml(PROJ / "configs/server/p3/bc_06b.yaml"); c["init_adapter"] = adapter
     c["data"] = str(ROOT / "data/processed/bc_06b.jsonl"); c["save_dir"] = str(OUT / "p3_bc_06b")
     write_yaml(GEN / "bc_06b.yaml", c)
     run([sys.executable, "src/train_sft.py", "--config", str(GEN / "bc_06b.yaml"), "--max-steps", "300"], "p3_bc_06b.log")
@@ -130,7 +130,7 @@ def main():
          "--adapter", d1, "--data", "data/processed/B.jsonl", "--out", str(pairs17),
          "--stats", str(ROOT / "data/processed/dpo_pairs_17b_stats.json"), "--k", "8", "--limit", "5000",
          "--gpu-memory-utilization", "0.85"], "sample_pairs_17b_vllm.log")
-    c = load_yaml(PROJ / "configs/p4/dpo_17b.yaml"); c["sft_adapter"] = d1
+    c = load_yaml(PROJ / "configs/server/p4/dpo_17b.yaml"); c["sft_adapter"] = d1
     c["pairs"] = str(pairs17); c["save_dir"] = str(OUT / "p4_dpo_17b")
     write_yaml(GEN / "dpo_17b.yaml", c)
     run([sys.executable, "src/train_dpo.py", "--config", str(GEN / "dpo_17b.yaml")], "p4_dpo_17b.log")

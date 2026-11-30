@@ -1,7 +1,7 @@
 """生成 B3c 调参脚手架：12 个 lr pilot 配置 + 预算计划（不执行训练）。
 
 输出：
-- configs/tuning/{sft,dpo,grpo,ppo}_lr{...}.yaml
+- configs/server/tuning/{sft,dpo,grpo,ppo}_lr{...}.yaml
 - results/aggregated/tuning_plan.json（2026-11-30 整改后：证据层集中在 results/aggregated/）
 """
 

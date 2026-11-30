@@ -11,7 +11,7 @@ while [ ! -f /workspace/outputs/d1_qwen17b_lora_r16/train_record.json ]; do
   sleep 30
 done
 log "D1 ready; start 1.7B GRPO"
-/usr/local/miniconda3/envs/py312/bin/python src/train_grpo.py --config configs/p4/grpo_17b.yaml > /workspace/logs/a100_grpo_17b.log 2>&1
+/usr/local/miniconda3/envs/py312/bin/python src/train_grpo.py --config configs/server/p4/grpo_17b.yaml > /workspace/logs/a100_grpo_17b.log 2>&1
 rc=$?
 if [ $rc -ne 0 ] || [ ! -f /workspace/outputs/p4_grpo_17b/train_record.json ]; then
   log "FAIL GRPO rc=$rc"; exit 2

@@ -2,7 +2,7 @@
 
 数据为 processed schema：`{"prompt","response","answer","group",...}`。
 用法：
-  python src/train_sft.py --config configs/phase_a/a1_lora_r16.yaml
+  python src/train_sft.py --config configs/server/phase_a/a1_lora_r16.yaml
   python src/train_sft.py --config ... --max-steps 10 --limit 32 --save-dir outputs/smoke
 """
 

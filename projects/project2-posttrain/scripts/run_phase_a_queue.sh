@@ -9,7 +9,7 @@ mkdir -p /workspace/logs /workspace/results /workspace/outputs
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a /workspace/logs/phase_a_queue.log; }
 
 wait_a2() {
-  while pgrep -f "train_sft.py --config configs/phase_a/a2_lora_r64.yaml" >/dev/null; do sleep 20; done
+  while pgrep -f "train_sft.py --config configs/server/phase_a/a2_lora_r64.yaml" >/dev/null; do sleep 20; done
   if [ ! -f /workspace/outputs/a2_lora_r64/train_record.json ]; then
     log "A2 missing train_record; abort queue"; exit 2
   fi
@@ -42,14 +42,14 @@ python src/eval_bench.py --model /workspace/models/Qwen3-0.6B-Base-ms \
   > /workspace/logs/eval_a2_lora_r64_C.log 2>&1 || { log "FAIL eval A2"; exit 4; }
 log "DONE eval a2_lora_r64"
 
-run_arm a3_dora_r16 configs/phase_a/a3_dora_r16.yaml
-run_arm a4_qlora_r16 configs/phase_a/a4_qlora_r16.yaml
-run_arm a6_gsm8k_lora_r16 configs/phase_a/a6_gsm8k_lora_r16.yaml
-run_arm a6p_ot3_lora_r16 configs/phase_a/a6p_ot3_lora_r16.yaml
+run_arm a3_dora_r16 configs/server/phase_a/a3_dora_r16.yaml
+run_arm a4_qlora_r16 configs/server/phase_a/a4_qlora_r16.yaml
+run_arm a6_gsm8k_lora_r16 configs/server/phase_a/a6_gsm8k_lora_r16.yaml
+run_arm a6p_ot3_lora_r16 configs/server/phase_a/a6p_ot3_lora_r16.yaml
 
 # D1 1.7B：训练用 1.7B，评测也用 1.7B
 log "START train d1_qwen17b_lora_r16"
-python src/train_sft.py --config configs/phase_a/d1_qwen17b_lora_r16.yaml > /workspace/logs/d1_qwen17b_lora_r16.log 2>&1
+python src/train_sft.py --config configs/server/phase_a/d1_qwen17b_lora_r16.yaml > /workspace/logs/d1_qwen17b_lora_r16.log 2>&1
 rc=$?
 if [ $rc -ne 0 ] || [ ! -f /workspace/outputs/d1_qwen17b_lora_r16/train_record.json ]; then
   log "FAIL train D1 rc=$rc"; exit 3
