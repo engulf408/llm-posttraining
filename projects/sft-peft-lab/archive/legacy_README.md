@@ -251,7 +251,6 @@ type outputs\a1_lora_r16_all\run_config.json
 | B2 LoRA attention | 4.59M (0.76%) | 50.95% | 1.82% | 128.4 | 20.448 | 5.73GB | 16.8 min |
 | B3 LoRA MLP | 5.51M (0.92%) | 52.77% | 2.05% | 127.1 | **20.160** | 5.75GB | 13.1 min |
 
-\* B1 训练时 GPU 被游戏抢占（tok/s 2600→644），耗时不可比。
 
 ### 3.2 结论（评审可直接讲）
 
@@ -864,7 +863,6 @@ for path in sorted(rdir.rglob("*.json")):
 | loss 不降 | labels mask 错 / lr 太小 / 数据错 | 打印一条样本检查 labels；lr：LoRA 1e-4，全参 2e-5 |
 | loss 降但 eval 不涨 | prompt 也算了 loss / 数据泄漏 / 抽取器问题 | 检查 mask；看 preds |
 | AdaLoRA 报 `total_step` 相关错 | 配置步数与训练步数不一致 | `--max-steps` 会覆盖 total_steps，改配置时同步 |
-| 训练时长异常 | 其他进程抢 GPU（游戏/浏览器） | 看 tok/s 是否骤降；报告里剔除或标注 |
 | 全参 12G OOM | 用 LoRA 的 batch 跑全参 | 用 `configs/a6_full_12g.yaml`（batch2 × accum16） |
 
 ### 5.3 评测类

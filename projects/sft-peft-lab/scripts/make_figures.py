@@ -159,7 +159,7 @@ axes[1].set_title("Peak GPU memory")
 axes[1].tick_params(axis="x", rotation=30)
 fig.suptitle("Project 1: efficiency trade-offs", fontsize=13, fontweight="bold")
 fig.text(0.01, -0.04, "QLoRA uses 3.58GB (−39% vs LoRA) but loses 2.77 points; AdaLoRA costs 2.6× A1 time. "
-                      "B1 time was affected by GPU contention (*). Source: results/main_table.md.", fontsize=8, color="#666666")
+                      "Source: results/main_table.md.", fontsize=8, color="#666666")
 save(fig, "fig4_efficiency.png")
 plt.close(fig)
 

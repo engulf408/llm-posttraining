@@ -117,7 +117,6 @@ A2 loss 最低（0.3278）准确率不最高；B1 loss（0.3666）低于 A1（0.
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| B1 训练 28.5 min（异常） | GPU 被游戏抢占，tok/s 2600→644 | 记录并标注，不计入性能比较 |
 | A3 评测 38 min（≈2 倍） | DoRA 未 merge，前向多算 weight norm | 补 merge 后评测（11.2 min） |
 | **A4 第一版 47.76% 无效**（第二版修复前被终止，未评测） | ① `tfinal` 语义理解错导致裁剪窗口为空；② 训练循环未调 `update_and_allocate`（peft 不会自动剪枝） | 两处修复后重跑：剪枝成功（rank 32→16），有效结果 48.82% |
 | A4 ppl 失败 | peft AdaLoRA 带 labels forward 访问 `trainable_adapter_name` 报错 | 改为手动计算 NLL（eval_ppl 已修） |
