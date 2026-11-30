@@ -1,5 +1,8 @@
 """Generate project-1 figures from results/main_table.md (verified final numbers).
 
+图表标签使用“实验配置”而非 A1/A2 代号；格式错误率+输出长度、训练时长+峰值显存
+分别合并为一张双轴图。
+
 Run from projects/sft-peft-lab:
     E:\\anaconda\\envs\\qwen\\python.exe scripts\\make_figures.py
 """
@@ -29,6 +32,8 @@ plt.rcParams.update({
     "figure.dpi": 160,
     "savefig.dpi": 220,
     "font.size": 10,
+    "font.family": ["Microsoft YaHei"],
+    "axes.unicode_minus": False,
     "axes.titlesize": 13,
     "axes.titleweight": "bold",
     "axes.labelsize": 10,
@@ -41,8 +46,6 @@ plt.rcParams.update({
     "legend.frameon": False,
     "figure.facecolor": "white",
     "axes.facecolor": "white",
-    "font.family": ["Microsoft YaHei"],
-    "axes.unicode_minus": False,
     "text.color": TEXT,
     "axes.labelcolor": TEXT,
     "xtick.color": TEXT,
@@ -56,8 +59,27 @@ def save(fig: plt.Figure, name: str) -> None:
     print("wrote", path)
 
 
-CONFIGS = ["A0", "A1", "A1b", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3"]
-METHODS = ["基座", "LoRA r16", "LoRA r16（seed43）", "LoRA r64", "DoRA r16", "AdaLoRA", "QLoRA r16", "全参", "LoRA qv", "LoRA attn", "LoRA MLP"]
+def rotate_xlabels(ax, rotation=28, fontsize=8):
+    ax.tick_params(axis="x", labelsize=fontsize)
+    for label in ax.get_xticklabels():
+        label.set_rotation(rotation)
+        label.set_ha("right")
+
+
+# 实验配置（不再使用 A1/A2 代号）
+CONFIGS = [
+    "基座",
+    "LoRA r16（all）",
+    "LoRA r16（all，seed43）",
+    "LoRA r64（all）",
+    "DoRA r16（all）",
+    "AdaLoRA（32→16）",
+    "QLoRA r16（all）",
+    "全参（lr=2e-5）",
+    "LoRA q/v（r16）",
+    "LoRA attn（r16）",
+    "LoRA MLP（r16）",
+]
 ACC = [39.88, 53.68, 52.54, 53.53, 52.62, 48.82, 50.34, 52.54, 49.36, 50.95, 52.77]
 PPL = [19.970, 20.405, None, 21.166, 20.403, 20.064, 20.838, 20.252, 20.466, 20.448, 20.160]
 FMT = [92.42, 1.90, 2.20, 1.14, 1.97, 2.05, 3.56, 2.27, 2.50, 1.82, 2.05]
@@ -65,25 +87,26 @@ LEN = [291.2, 127.9, 130.2, 126.0, 128.0, 126.7, 140.0, 127.9, 129.6, 128.4, 127
 TIME = [None, 15.2, 14.0, 20.1, 25.5, 39.9, 29.6, 14.9, 28.5, 16.8, 13.1]
 MEM = [2.44, 5.82, 5.82, 6.27, 5.82, 6.19, 3.58, 6.78, 5.70, 5.73, 5.75]
 
+
 # ---- Fig 1: accuracy ---------------------------------------------------------
 colors = [GREY] + [BLUE] * 10
-colors[5] = RED  # A4 AdaLoRA negative result
-fig, ax = plt.subplots(figsize=(9.4, 4.6))
+colors[5] = RED  # AdaLoRA negative result
+fig, ax = plt.subplots(figsize=(9.8, 5.4))
 y = np.arange(len(CONFIGS))
 bars = ax.barh(y, ACC, color=colors, edgecolor="white", height=0.66)
 for b, v in zip(bars, ACC):
     ax.text(v + 0.5, b.get_y() + b.get_height() / 2, f"{v:.2f}%",
             va="center", fontsize=8)
 ax.set_yticks(y)
-ax.set_yticklabels([f"{c}  {m}" for c, m in zip(CONFIGS, METHODS)], fontsize=8)
+ax.set_yticklabels(CONFIGS, fontsize=8)
 ax.invert_yaxis()
 ax.set_xlim(0, 62)
 ax.set_xlabel("GSM8K 准确率（%）")
-ax.set_title("项目 1：GSM8K 准确率（greedy，seed 42）")
-ax.axvline(53.11, color=ORANGE, linestyle="--", linewidth=1.2, label="A1 均值 53.11%")
+ax.set_title("项目 1：各实验配置的 GSM8K 准确率（greedy，seed 42）")
+ax.axvline(53.11, color=ORANGE, linestyle="--", linewidth=1.2, label="LoRA r16 两 seed 均值 53.11%")
 ax.legend(loc="lower right", fontsize=8)
-fig.text(0.01, -0.07, "A4 为已验证的负结果；A3 为未 merge 的 52.62%（merge 后 53.22%）。"
-                      "数据来源：results/main_table.md。", fontsize=8, color="#666666")
+fig.text(0.01, -0.07, "AdaLoRA 为已验证的负结果；DoRA 未 merge 52.62%（merge 后 53.22%）。数据来源：results/main_table.md。",
+         fontsize=8, color="#666666")
 save(fig, "fig1_gsm8k_accuracy.png")
 plt.close(fig)
 
@@ -92,76 +115,75 @@ keep = [i for i, v in enumerate(PPL) if v is not None]
 labels = [CONFIGS[i] for i in keep]
 vals = [PPL[i] for i in keep]
 colors = [GREY] + [BLUE] * (len(labels) - 1)
-colors[labels.index("A4") if "A4" in labels else 0] = RED
-fig, ax = plt.subplots(figsize=(8.6, 4.2))
+if "AdaLoRA（32→16）" in labels:
+    colors[labels.index("AdaLoRA（32→16）")] = RED
+fig, ax = plt.subplots(figsize=(10.4, 4.8))
 bars = ax.bar(labels, vals, color=colors, edgecolor="white", width=0.66)
 for b, v in zip(bars, vals):
     ax.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.3f}",
-            ha="center", va="bottom", fontsize=8)
+            ha="center", va="bottom", fontsize=7)
 ax.axhline(19.970, color=GREY, linestyle="--", linewidth=1.2, label="基座 19.970")
 ax.set_ylim(19.4, 21.6)
 ax.set_ylabel("通用 PPL（越低越好）")
-ax.set_title("项目 1：通用困惑度（PPL）/ 遗忘")
+ax.set_title("项目 1：各实验配置的通用困惑度（PPL）/ 遗忘")
 ax.legend(loc="upper left", fontsize=8)
-fig.text(0.01, -0.08, "PPL 越高表示遗忘越多；A2（r64）遗忘最多，A4 遗忘最少但学得也最少。"
-                      "数据来源：results/main_table.md。", fontsize=8, color="#666666")
+rotate_xlabels(ax, rotation=30, fontsize=7)
+fig.text(0.01, -0.15, "PPL 越高表示遗忘越多；LoRA r64 遗忘最多，AdaLoRA 遗忘最少但学得也最少。数据来源：results/main_table.md。",
+         fontsize=8, color="#666666")
 save(fig, "fig2_ppl.png")
 plt.close(fig)
 
-# ---- Fig 3: format + length --------------------------------------------------
-fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.2))
+# ---- Fig 3: format + length in ONE dual-axis chart --------------------------
+fig, ax = plt.subplots(figsize=(11.8, 5.0))
 x = np.arange(len(CONFIGS))
-b1 = axes[0].bar(x, FMT, color=[GREY] + [BLUE] * 10, edgecolor="white", width=0.66)
-for b, v in zip(b1, FMT):
-    axes[0].text(b.get_x() + b.get_width() / 2, v + (2 if v < 20 else 2),
-                 f"{v:.1f}%", ha="center", va="bottom", fontsize=7)
-axes[0].set_xticks(x)
-axes[0].set_xticklabels(CONFIGS)
-axes[0].set_ylim(0, 105)
-axes[0].set_ylabel("格式错误率（%）")
-axes[0].set_title("格式错误率（SFT 的第一收益）")
-axes[0].annotate("base 92.4%", xy=(0, 92.42), xytext=(1.0, 80),
-                 arrowprops=dict(arrowstyle="->", color=RED, lw=1), color=RED, fontsize=8)
-b2 = axes[1].bar(x, LEN, color=[GREY] + [TEAL] * 10, edgecolor="white", width=0.66)
-for b, v in zip(b2, LEN):
-    axes[1].text(b.get_x() + b.get_width() / 2, v + 3, f"{v:.0f}",
-                 ha="center", va="bottom", fontsize=7)
-axes[1].set_xticks(x)
-axes[1].set_xticklabels(CONFIGS)
-axes[1].set_ylim(0, 330)
-axes[1].set_ylabel("平均输出长度（token）")
-axes[1].set_title("平均输出长度")
-fig.suptitle("项目 1：SFT 首先对齐格式，再提升准确率", fontsize=13, fontweight="bold")
-fig.text(0.01, -0.04, "基座输出长且大多缺少 ####；A1 将长度 291→128、格式错误率 92.4%→1.9%。"
-                      "数据来源：results/main_table.md。", fontsize=8, color="#666666")
+ax.bar(x, LEN, color="#9ECAE1", width=0.62, edgecolor="white", label="平均输出长度（左轴）")
+ax.set_ylabel("平均输出长度（token）")
+ax.set_ylim(0, 330)
+ax2 = ax.twinx()
+ax2.plot(x, FMT, color=RED, marker="o", linewidth=1.8, markersize=4,
+         label="格式错误率（右轴，对数）")
+ax2.set_yscale("log")
+ax2.set_ylim(0.8, 150)
+ax2.set_ylabel("格式错误率（%，对数轴）")
+ax2.grid(False)
+ax.set_xticks(x)
+ax.set_xticklabels(CONFIGS)
+rotate_xlabels(ax, rotation=30, fontsize=7)
+ax.set_title("项目 1：SFT 首先对齐格式，再提升准确率（格式错误率 + 输出长度）")
+ax2.annotate("基座 92.4%", xy=(0, 92.42), xytext=(1.2, 70),
+             arrowprops=dict(arrowstyle="->", color=RED, lw=1),
+             color=RED, fontsize=8)
+lines, labels1 = ax.get_legend_handles_labels()
+lines2, labels2 = ax2.get_legend_handles_labels()
+ax.legend(lines + lines2, labels1 + labels2, loc="upper right", fontsize=8)
+fig.text(0.01, -0.15, "基座输出长且大多缺少 ####；SFT 后格式错误率 92.4%→约 2%，长度 291→约 128。数据来源：results/main_table.md。",
+         fontsize=8, color="#666666")
 save(fig, "fig3_format_length.png")
 plt.close(fig)
 
-# ---- Fig 4: efficiency ------------------------------------------------------
-fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.2))
+# ---- Fig 4: training time + peak memory in ONE dual-axis chart --------------
+fig, ax = plt.subplots(figsize=(11.4, 4.9))
 xk = [i for i, v in enumerate(TIME) if v is not None]
 xl = [CONFIGS[i] for i in xk]
 tv = [TIME[i] for i in xk]
 mv = [MEM[i] for i in xk]
 c = [BLUE] * len(xl)
-if "A4" in xl: c[xl.index("A4")] = RED
-b1 = axes[0].bar(xl, tv, color=c, edgecolor="white", width=0.66)
-for b, v in zip(b1, tv):
-    axes[0].text(b.get_x() + b.get_width() / 2, v + 0.7, f"{v:.1f}",
-                 ha="center", va="bottom", fontsize=8)
-axes[0].set_ylabel("训练时长（分钟）")
-axes[0].set_title("训练时长")
-axes[0].tick_params(axis="x", rotation=30)
-b2 = axes[1].bar(xl, mv, color=[BLUE] * len(xl), edgecolor="white", width=0.66)
-for b, v in zip(b2, mv):
-    axes[1].text(b.get_x() + b.get_width() / 2, v + 0.08, f"{v:.2f}",
-                 ha="center", va="bottom", fontsize=8)
-axes[1].set_ylabel("峰值显存（GB）")
-axes[1].set_title("峰值显存")
-axes[1].tick_params(axis="x", rotation=30)
-fig.suptitle("项目 1：效率权衡", fontsize=13, fontweight="bold")
-fig.text(0.01, -0.04, "QLoRA 用 3.58GB（比 LoRA 少 39%）但准确率低 2.77 个点；AdaLoRA 训练时间是 A1 的 2.6 倍。"
-                      "数据来源：results/main_table.md。", fontsize=8, color="#666666")
+if "AdaLoRA（32→16）" in xl:
+    c[xl.index("AdaLoRA（32→16）")] = RED
+ax.bar(xl, tv, color=c, edgecolor="white", width=0.62, label="训练时长（左轴）")
+ax.set_ylabel("训练时长（分钟）")
+ax2 = ax.twinx()
+ax2.plot(xl, mv, color=ORANGE, marker="o", linewidth=1.8, markersize=4,
+         label="峰值显存（右轴）")
+ax2.set_ylabel("峰值显存（GB）")
+ax2.grid(False)
+rotate_xlabels(ax, rotation=30, fontsize=7)
+ax.set_title("项目 1：效率权衡（训练时长 + 峰值显存）")
+lines, labels1 = ax.get_legend_handles_labels()
+lines2, labels2 = ax2.get_legend_handles_labels()
+ax.legend(lines + lines2, labels1 + labels2, loc="upper left", fontsize=8)
+fig.text(0.01, -0.15, "QLoRA 用 3.58GB（比 LoRA 少 39%）但准确率低 2.77 个点；AdaLoRA 训练时间是 LoRA r16 的 2.6 倍。数据来源：results/main_table.md。",
+         fontsize=8, color="#666666")
 save(fig, "fig4_efficiency.png")
 plt.close(fig)
 

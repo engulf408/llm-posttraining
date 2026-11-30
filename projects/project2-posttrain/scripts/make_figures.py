@@ -76,8 +76,8 @@ def annotate_bars(ax, bars, fmt="{:.3f}", dy=0.006, fontsize=8):
 # ---------------------------------------------------------------------------
 # Fig 1: Phase A PEFT/SFT selection, C dev pass@1
 # ---------------------------------------------------------------------------
-arms = ["A1\nLoRA r16", "A2\nLoRA r64\n(选中)", "A3\nDoRA r16",
-        "A4\nQLoRA r16", "A6\nGSM8K", "A6′\nOT3", "D1\n1.7B LoRA"]
+arms = ["LoRA r16", "LoRA r64\n（选中）", "DoRA r16",
+        "QLoRA r16", "GSM8K", "OT3", "1.7B LoRA"]
 vals = [0.1000, 0.1133, 0.1133, 0.0967, 0.1000, 0.0967, 0.1200]
 colors = [BLUE, RED, BLUE, BLUE, BLUE, BLUE, TEAL]
 
@@ -87,9 +87,9 @@ annotate_bars(ax, bars, fmt="{:.3f}", dy=0.0025)
 ax.set_ylim(0, 0.14)
 ax.set_ylabel("C dev pass@1")
 ax.set_title("阶段 A：SFT/PEFT 选型（C dev，300 题）")
-ax.text(0.01, 0.98, "选中臂：A2（按预注册规则）", transform=ax.transAxes,
+ax.text(0.01, 0.98, "选中配置：LoRA r64（按预注册规则）", transform=ax.transAxes,
         ha="left", va="top", fontsize=8, color="#666666")
-fig.text(0.01, -0.06, "D1 为 1.7B，其余为 0.6B。数据来源：FINAL_RESULTS_20261130.md §1。",
+fig.text(0.01, -0.06, "最后一组为 1.7B LoRA，其余为 0.6B。数据来源：FINAL_RESULTS_20261130.md §1。",
          fontsize=8, color="#666666")
 save(fig, "fig1_p1_peft_cdev.png")
 plt.close(fig)
@@ -97,10 +97,10 @@ plt.close(fig)
 # ---------------------------------------------------------------------------
 # Fig 2: P5 0.6B methods across four benchmarks
 # ---------------------------------------------------------------------------
-methods = ["SFT A2", "DPO 0.6B", "GRPO 0.6B", "BC 0.6B", "PPO 0.6B"]
+methods = ["SFT LoRA r64", "DPO 0.6B", "GRPO 0.6B", "BC 0.6B", "PPO 0.6B"]
 benchmarks = ["GSM8K", "MATH-500", "GSM-Symbolic", "LiveMathBench"]
 data = {
-    "SFT A2":      [0.6156, 0.348, 0.578, 0.080],
+    "SFT LoRA r64": [0.6156, 0.348, 0.578, 0.080],
     "DPO 0.6B":    [0.2676, 0.162, 0.196, 0.060],
     "GRPO 0.6B":   [0.6224, 0.366, 0.546, 0.075],
     "BC 0.6B":     [0.6194, 0.390, 0.554, 0.080],
@@ -129,7 +129,7 @@ plt.close(fig)
 # ---------------------------------------------------------------------------
 # Fig 3: 1.7B comparison (SFT / DPO / GRPO)
 # ---------------------------------------------------------------------------
-labels = ["D1 SFT\n1.7B", "1.7B DPO", "1.7B GRPO"]
+labels = ["1.7B SFT", "1.7B DPO", "1.7B GRPO"]
 gsm = [0.7862, 0.4261, 0.7703]
 math = [0.484, 0.250, 0.526]
 x = np.arange(len(labels))
@@ -145,7 +145,7 @@ ax.set_ylim(0, 0.9)
 ax.set_ylabel("pass@1")
 ax.set_title("P4/P5：1.7B 对比（GSM8K vs MATH-500）")
 ax.legend(ncols=2, loc="upper left")
-fig.text(0.01, -0.06, "1.7B GRPO：GSM8K 略低于 D1，MATH-500 高于 D1，属于混合结果。"
+fig.text(0.01, -0.06, "1.7B GRPO：GSM8K 略低于 1.7B SFT，MATH-500 高于 1.7B SFT，属于混合结果。"
                       "数据来源：FINAL_RESULTS_20261130.md §3–§4。", fontsize=8, color="#666666")
 save(fig, "fig3_p5_17b_compare.png")
 plt.close(fig)
@@ -153,7 +153,7 @@ plt.close(fig)
 # ---------------------------------------------------------------------------
 # Fig 4: pass@1 vs pass@8 (GSM8K / MATH-500)
 # ---------------------------------------------------------------------------
-methods = ["SFT A2", "GRPO 0.6B", "DPO 0.6B", "PPO 0.6B"]
+methods = ["SFT LoRA r64", "GRPO 0.6B", "DPO 0.6B", "PPO 0.6B"]
 colors = [BLUE, GREEN, ORANGE, GREY]
 p1_gsm = [0.6156, 0.6224, 0.2676, 0.0000]
 p8_gsm = [0.8461, 0.8560, 0.5830, 0.00076]
