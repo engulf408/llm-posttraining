@@ -51,6 +51,8 @@ plt.rcParams.update({
     "legend.frameon": False,
     "figure.facecolor": "white",
     "axes.facecolor": "white",
+    "font.family": ["Microsoft YaHei"],
+    "axes.unicode_minus": False,
     "text.color": TEXT,
     "axes.labelcolor": TEXT,
     "xtick.color": TEXT,
@@ -74,7 +76,7 @@ def annotate_bars(ax, bars, fmt="{:.3f}", dy=0.006, fontsize=8):
 # ---------------------------------------------------------------------------
 # Fig 1: Phase A PEFT/SFT selection, C dev pass@1
 # ---------------------------------------------------------------------------
-arms = ["A1\nLoRA r16", "A2\nLoRA r64\n(selected)", "A3\nDoRA r16",
+arms = ["A1\nLoRA r16", "A2\nLoRA r64\n(选中)", "A3\nDoRA r16",
         "A4\nQLoRA r16", "A6\nGSM8K", "A6′\nOT3", "D1\n1.7B LoRA"]
 vals = [0.1000, 0.1133, 0.1133, 0.0967, 0.1000, 0.0967, 0.1200]
 colors = [BLUE, RED, BLUE, BLUE, BLUE, BLUE, TEAL]
@@ -84,10 +86,10 @@ bars = ax.bar(arms, vals, color=colors, width=0.66, edgecolor="white")
 annotate_bars(ax, bars, fmt="{:.3f}", dy=0.0025)
 ax.set_ylim(0, 0.14)
 ax.set_ylabel("C dev pass@1")
-ax.set_title("Phase A: SFT / PEFT selection on C dev (300 questions)")
-ax.text(0.01, 0.98, "selected arm = A2 (pre-registered rule)", transform=ax.transAxes,
+ax.set_title("阶段 A：SFT/PEFT 选型（C dev，300 题）")
+ax.text(0.01, 0.98, "选中臂：A2（按预注册规则）", transform=ax.transAxes,
         ha="left", va="top", fontsize=8, color="#666666")
-fig.text(0.01, -0.06, "D1 is 1.7B; others are 0.6B. Source: FINAL_RESULTS_20261130.md §1.",
+fig.text(0.01, -0.06, "D1 为 1.7B，其余为 0.6B。数据来源：FINAL_RESULTS_20261130.md §1。",
          fontsize=8, color="#666666")
 save(fig, "fig1_p1_peft_cdev.png")
 plt.close(fig)
@@ -117,10 +119,10 @@ ax.set_xticks(x)
 ax.set_xticklabels(benchmarks)
 ax.set_ylim(0, 0.72)
 ax.set_ylabel("pass@1")
-ax.set_title("P5: 0.6B post-training methods on public benchmarks")
+ax.set_title("P5：0.6B 后训练方法在公开基准上的 pass@1")
 ax.legend(ncols=5, loc="upper center", bbox_to_anchor=(0.5, 1.02), fontsize=8)
-fig.text(0.01, -0.06, "PPO collapsed (all 0); this is a negative result, not a plotting omission. "
-                      "Source: FINAL_RESULTS_20261130.md §3.", fontsize=8, color="#666666")
+fig.text(0.01, -0.06, "PPO 坍缩（全部为 0），这是负结果，不是漏画。"
+                      "数据来源：FINAL_RESULTS_20261130.md §3。", fontsize=8, color="#666666")
 save(fig, "fig2_p5_06b_methods.png")
 plt.close(fig)
 
@@ -141,10 +143,10 @@ ax.set_xticks(x)
 ax.set_xticklabels(labels)
 ax.set_ylim(0, 0.9)
 ax.set_ylabel("pass@1")
-ax.set_title("P4/P5: 1.7B comparison (GSM8K vs MATH-500)")
+ax.set_title("P4/P5：1.7B 对比（GSM8K vs MATH-500）")
 ax.legend(ncols=2, loc="upper left")
-fig.text(0.01, -0.06, "1.7B GRPO: GSM8K slightly below D1, MATH-500 above D1; mixed result. "
-                      "Source: FINAL_RESULTS_20261130.md §3–§4.", fontsize=8, color="#666666")
+fig.text(0.01, -0.06, "1.7B GRPO：GSM8K 略低于 D1，MATH-500 高于 D1，属于混合结果。"
+                      "数据来源：FINAL_RESULTS_20261130.md §3–§4。", fontsize=8, color="#666666")
 save(fig, "fig3_p5_17b_compare.png")
 plt.close(fig)
 
@@ -176,11 +178,11 @@ for ax, title, p1, p8 in [
     ax.set_xticklabels(methods, rotation=15, ha="right")
     ax.set_title(title)
     ax.set_ylim(0, 1.02)
-axes[0].set_ylabel("score")
+axes[0].set_ylabel("分数")
 axes[1].legend(ncols=2, loc="upper right")
-fig.suptitle("P5: pass@1 vs pass@8 (0.6B)", fontsize=13, fontweight="bold")
-fig.text(0.01, -0.04, "PPO pass@8 is ~0.0008/0.002 and visually indistinguishable from 0. "
-                      "Source: FINAL_RESULTS_20261130.md §3.", fontsize=8, color="#666666")
+fig.suptitle("P5：pass@1 与 pass@8（0.6B）", fontsize=13, fontweight="bold")
+fig.text(0.01, -0.04, "PPO 的 pass@8 约为 0.0008/0.002，视觉上与 0 无法区分。"
+                      "数据来源：FINAL_RESULTS_20261130.md §3。", fontsize=8, color="#666666")
 save(fig, "fig4_pass1_pass8.png")
 plt.close(fig)
 
@@ -196,10 +198,10 @@ for b, v in zip(bars, vals):
     ax.text(v + 0.02, b.get_y() + b.get_height() / 2, f"{v:.3f}",
             va="center", fontsize=9)
 ax.set_xlim(16.0, 17.55)
-ax.set_xlabel("PPL (lower is better)")
-ax.set_title("P5: perplexity on F group (MATH-PPL)")
-fig.text(0.01, -0.08, "SFT/DPO/GRPO nearly identical; PPO worse (collapsed). "
-                      "Source: FINAL_RESULTS_20261130.md §3.", fontsize=8, color="#666666")
+ax.set_xlabel("PPL（越低越好）")
+ax.set_title("P5：F 组困惑度（MATH-PPL，越低越好）")
+fig.text(0.01, -0.08, "SFT/DPO/GRPO 几乎一致；PPO 明显更差（已坍缩）。"
+                      "数据来源：FINAL_RESULTS_20261130.md §3。", fontsize=8, color="#666666")
 save(fig, "fig5_ppl.png")
 plt.close(fig)
 

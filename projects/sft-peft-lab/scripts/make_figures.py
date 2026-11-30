@@ -41,6 +41,8 @@ plt.rcParams.update({
     "legend.frameon": False,
     "figure.facecolor": "white",
     "axes.facecolor": "white",
+    "font.family": ["Microsoft YaHei"],
+    "axes.unicode_minus": False,
     "text.color": TEXT,
     "axes.labelcolor": TEXT,
     "xtick.color": TEXT,
@@ -54,8 +56,8 @@ def save(fig: plt.Figure, name: str) -> None:
     print("wrote", path)
 
 
-CONFIGS = ["A0", "A1", "A1₂", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3"]
-METHODS = ["base", "LoRA r16", "LoRA r16 s43", "LoRA r64", "DoRA r16", "AdaLoRA", "QLoRA r16", "full FT", "LoRA qv", "LoRA attn", "LoRA MLP"]
+CONFIGS = ["A0", "A1", "A1b", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3"]
+METHODS = ["基座", "LoRA r16", "LoRA r16（seed43）", "LoRA r64", "DoRA r16", "AdaLoRA", "QLoRA r16", "全参", "LoRA qv", "LoRA attn", "LoRA MLP"]
 ACC = [39.88, 53.68, 52.54, 53.53, 52.62, 48.82, 50.34, 52.54, 49.36, 50.95, 52.77]
 PPL = [19.970, 20.405, None, 21.166, 20.403, 20.064, 20.838, 20.252, 20.466, 20.448, 20.160]
 FMT = [92.42, 1.90, 2.20, 1.14, 1.97, 2.05, 3.56, 2.27, 2.50, 1.82, 2.05]
@@ -76,12 +78,12 @@ ax.set_yticks(y)
 ax.set_yticklabels([f"{c}  {m}" for c, m in zip(CONFIGS, METHODS)], fontsize=8)
 ax.invert_yaxis()
 ax.set_xlim(0, 62)
-ax.set_xlabel("GSM8K accuracy (%)")
-ax.set_title("Project 1: GSM8K accuracy (greedy, seed 42)")
-ax.axvline(53.11, color=ORANGE, linestyle="--", linewidth=1.2, label="A1 mean 53.11%")
+ax.set_xlabel("GSM8K 准确率（%）")
+ax.set_title("项目 1：GSM8K 准确率（greedy，seed 42）")
+ax.axvline(53.11, color=ORANGE, linestyle="--", linewidth=1.2, label="A1 均值 53.11%")
 ax.legend(loc="lower right", fontsize=8)
-fig.text(0.01, -0.07, "A4 is a verified negative result; A3 is unmerged 52.62% (merged 53.22%). "
-                      "Source: results/main_table.md.", fontsize=8, color="#666666")
+fig.text(0.01, -0.07, "A4 为已验证的负结果；A3 为未 merge 的 52.62%（merge 后 53.22%）。"
+                      "数据来源：results/main_table.md。", fontsize=8, color="#666666")
 save(fig, "fig1_gsm8k_accuracy.png")
 plt.close(fig)
 
@@ -96,13 +98,13 @@ bars = ax.bar(labels, vals, color=colors, edgecolor="white", width=0.66)
 for b, v in zip(bars, vals):
     ax.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.3f}",
             ha="center", va="bottom", fontsize=8)
-ax.axhline(19.970, color=GREY, linestyle="--", linewidth=1.2, label="base 19.970")
+ax.axhline(19.970, color=GREY, linestyle="--", linewidth=1.2, label="基座 19.970")
 ax.set_ylim(19.4, 21.6)
-ax.set_ylabel("generic PPL (lower is better)")
-ax.set_title("Project 1: generic PPL / forgetting")
+ax.set_ylabel("通用 PPL（越低越好）")
+ax.set_title("项目 1：通用困惑度（PPL）/ 遗忘")
 ax.legend(loc="upper left", fontsize=8)
-fig.text(0.01, -0.08, "Higher PPL = more forgetting. A2 (r64) forgets most; A4 least but also learns least. "
-                      "Source: results/main_table.md.", fontsize=8, color="#666666")
+fig.text(0.01, -0.08, "PPL 越高表示遗忘越多；A2（r64）遗忘最多，A4 遗忘最少但学得也最少。"
+                      "数据来源：results/main_table.md。", fontsize=8, color="#666666")
 save(fig, "fig2_ppl.png")
 plt.close(fig)
 
@@ -116,8 +118,8 @@ for b, v in zip(b1, FMT):
 axes[0].set_xticks(x)
 axes[0].set_xticklabels(CONFIGS)
 axes[0].set_ylim(0, 105)
-axes[0].set_ylabel("format error rate (%)")
-axes[0].set_title("Format error rate (SFT's first gain)")
+axes[0].set_ylabel("格式错误率（%）")
+axes[0].set_title("格式错误率（SFT 的第一收益）")
 axes[0].annotate("base 92.4%", xy=(0, 92.42), xytext=(1.0, 80),
                  arrowprops=dict(arrowstyle="->", color=RED, lw=1), color=RED, fontsize=8)
 b2 = axes[1].bar(x, LEN, color=[GREY] + [TEAL] * 10, edgecolor="white", width=0.66)
@@ -127,11 +129,11 @@ for b, v in zip(b2, LEN):
 axes[1].set_xticks(x)
 axes[1].set_xticklabels(CONFIGS)
 axes[1].set_ylim(0, 330)
-axes[1].set_ylabel("mean output length (tokens)")
-axes[1].set_title("Mean output length")
-fig.suptitle("Project 1: SFT first aligns format, then accuracy", fontsize=13, fontweight="bold")
-fig.text(0.01, -0.04, "Base output is long and mostly lacks ####; A1 cuts length 291→128 and format errors 92.4%→1.9%. "
-                      "Source: results/main_table.md.", fontsize=8, color="#666666")
+axes[1].set_ylabel("平均输出长度（token）")
+axes[1].set_title("平均输出长度")
+fig.suptitle("项目 1：SFT 首先对齐格式，再提升准确率", fontsize=13, fontweight="bold")
+fig.text(0.01, -0.04, "基座输出长且大多缺少 ####；A1 将长度 291→128、格式错误率 92.4%→1.9%。"
+                      "数据来源：results/main_table.md。", fontsize=8, color="#666666")
 save(fig, "fig3_format_length.png")
 plt.close(fig)
 
@@ -147,19 +149,19 @@ b1 = axes[0].bar(xl, tv, color=c, edgecolor="white", width=0.66)
 for b, v in zip(b1, tv):
     axes[0].text(b.get_x() + b.get_width() / 2, v + 0.7, f"{v:.1f}",
                  ha="center", va="bottom", fontsize=8)
-axes[0].set_ylabel("training time (min)")
-axes[0].set_title("Training time")
+axes[0].set_ylabel("训练时长（分钟）")
+axes[0].set_title("训练时长")
 axes[0].tick_params(axis="x", rotation=30)
 b2 = axes[1].bar(xl, mv, color=[BLUE] * len(xl), edgecolor="white", width=0.66)
 for b, v in zip(b2, mv):
     axes[1].text(b.get_x() + b.get_width() / 2, v + 0.08, f"{v:.2f}",
                  ha="center", va="bottom", fontsize=8)
-axes[1].set_ylabel("peak GPU memory (GB)")
-axes[1].set_title("Peak GPU memory")
+axes[1].set_ylabel("峰值显存（GB）")
+axes[1].set_title("峰值显存")
 axes[1].tick_params(axis="x", rotation=30)
-fig.suptitle("Project 1: efficiency trade-offs", fontsize=13, fontweight="bold")
-fig.text(0.01, -0.04, "QLoRA uses 3.58GB (−39% vs LoRA) but loses 2.77 points; AdaLoRA costs 2.6× A1 time. "
-                      "Source: results/main_table.md.", fontsize=8, color="#666666")
+fig.suptitle("项目 1：效率权衡", fontsize=13, fontweight="bold")
+fig.text(0.01, -0.04, "QLoRA 用 3.58GB（比 LoRA 少 39%）但准确率低 2.77 个点；AdaLoRA 训练时间是 A1 的 2.6 倍。"
+                      "数据来源：results/main_table.md。", fontsize=8, color="#666666")
 save(fig, "fig4_efficiency.png")
 plt.close(fig)
 
