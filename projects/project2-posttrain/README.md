@@ -30,7 +30,7 @@
 
 - pass@8（GSM8K/MATH-500）：SFT 0.8461/0.558；GRPO 0.6B **0.8560/0.598**；DPO 0.5830/0.408；PPO 0.00076/0.002。
 - 1.7B GRPO：250 步 / 7330.6s≈2.04h / peak 7.57GB / reward_mean 0.231 / zero_var 0.468。
-- **结论边界**：PPO 策略坍缩=失败负结果；DPO 在 0.6B/1.7B 都明显低于 SFT；GRPO 与 SFT/BC 接近（pass@8 略高），1.7B GRPO 为混合结果（MATH-500↑、GSM8K↓）。**不写 SOTA/规模有效/方法排名**。
+- **结论边界**：PPO 全 0=**实现未按设计验证**（无 ref/KL、每 prompt 单样本 vs G=4/KL=0.02），不能写成 PPO 方法失败；DPO 在 0.6B/1.7B 都明显低于 SFT；GRPO 与 SFT/BC 接近（pass@8 略高），1.7B GRPO 为混合结果（MATH-500↑、GSM8K↓）。**不写 SOTA/规模有效/方法排名**。
 
 ## 3. 目录与职责
 
@@ -88,7 +88,7 @@ E:\anaconda\envs\qwen\python.exe scripts\build_splits.py
 
 ## 6. 已知限制 / 失败分析入口
 
-- PPO 策略坍缩（评测全 0）：根因与排查见 `reports/BUGS_AND_LESSONS.md`（P0/P1/P3 章节）；
+- PPO 全 0：**实现与冻结设计不一致**（无 ref/KL、每 prompt 单样本 vs G=4/KL=0.02），是“实验未验证”，不是 PPO 方法结论；见 `reports/RL_DIAGNOSIS_20261130.md`；
 - DPO 负结果、GRPO 混合结果：边界写在 `reports/FINAL_RESULTS_20261130.md` §5；
 - 服务器运维（Compshare 自动关机、SSH 断连、vLLM 版本坑）：`reports/BUGS_AND_LESSONS.md`；
 - 复现/版权边界：不随仓库分发服务器原始 preds 与大 JSON（benchmark 输出许可 + 体积），MANIFEST 说明来源与复算路径。

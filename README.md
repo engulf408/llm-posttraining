@@ -27,13 +27,13 @@
 | 选中 SFT（A2 LoRA r64，0.6B） | 0.6156 | 0.348 | P1 selection 选中 |
 | GRPO 0.6B | **0.6224** | 0.366 | 与 SFT/BC 接近（pass@8 略高） |
 | DPO 0.6B | 0.2676 | 0.162 | **明显负结果** |
-| PPO 0.6B | 0.0000 | 0.0000 | **策略坍缩，失败负结果** |
+| PPO 0.6B | 0.0000 | 0.0000 | **实现未按设计验证（全 0，不能归因于 PPO 方法）** |
 | BC 0.6B | 0.6194 | 0.390 | 归因对照 |
 | D1 SFT（1.7B） | **0.7862** | 0.484 | — |
 | P4 1.7B DPO | 0.4261 | 0.250 | **DPO 破坏 1.7B 能力** |
 | 1.7B GRPO（A100） | 0.7703 | **0.526** | 混合结果：MATH-500 高于 D1，GSM8K 略低 |
 
-**边界**：不写 SOTA/首次/人类偏好对齐/规模有效；PPO 为失败负结果，DPO 为负结果，GRPO 只能写"接近 SFT/BC，未观察到稳定提升"。详见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md` 与 `projects/project2-posttrain/results/aggregated/FINAL_ALL_RESULTS.json`。
+**边界**：不写 SOTA/首次/人类偏好对齐/规模有效；PPO 全 0 是**实现未按设计验证**（不能写成 PPO 方法失败），DPO 为负结果，GRPO 只能写"接近 SFT/BC，未观察到稳定提升"；单 seed 与预算偏离见项目 2 `projects/project2-posttrain/reports/RL_DIAGNOSIS_20261130.md`。详见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md` 与 `projects/project2-posttrain/results/aggregated/FINAL_ALL_RESULTS.json`。
 
 ## 目录结构（成项分开）
 

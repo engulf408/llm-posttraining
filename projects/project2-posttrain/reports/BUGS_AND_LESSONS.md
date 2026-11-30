@@ -31,7 +31,7 @@
 - **验证**：BC LiveMathBench 重跑成功（pass@1=0.08，format=0.76）。
 - **教训**：数学 verifier 在真实数据上可能遇到极端整数/符号，必须做 overflow 防护。
 
-### B3. PPO 策略坍缩：评测输出全空、四项全 0
+### B3. PPO 实现未验证：评测输出全空、四项全 0
 
 - **症状**：PPO 训练 131 个有效更新步、loss 在 0 附近；评测时 vLLM/HF 输出空字符串，GSM8K/MATH-500/GSM-Symbolic/LiveMathBench 全部 pass@1=0、format=0。
 - **已确认**：
@@ -43,7 +43,7 @@
   2. entropy 项/advantage 估计导致过早确定性；
   3. PPO 训练步数（有效 131 步）和 lr 1e-5 的组合不适合该数据；
   4. value head 与 token-level GAE 的实现仍需逐项复核。
-- **处理**：作为**PPO 失败负结果**保留，不伪造非零；报告里明确写“PPO 未跑出可用策略”。
+- **处理**：不写成“PPO 方法失败”；明确写“**PPO 实现与冻结设计不一致、实验未验证**”（设计要求 G=4/KL=0.02；代码无 ref/KL、每 prompt 单样本）。
 - **教训**：RL 的“跑通”不等于“有效”；必须检查 reward、输出长度/格式、EOS 率，而不只看 loss。
 
 ### B4. A1 全量 SFT OOM：micro-batch 4 × max_len 1024 超出 24G
@@ -211,7 +211,7 @@
 - 偏好对 2,655（format-matched）。
 - DPO：331 步，loss 0.668→0.072，acc_last20 0.85。
 - GRPO：250 步，reward_mean 0.2263，zero-var 0.522（DeepMath 难度高，符合预期）。
-- PPO：131 有效步，训练后策略坍缩，评测全 0（负结果，见 B3）。
+- PPO：131 有效步，训练后全 0；实现与设计不一致（无 ref/KL、每 prompt 单样本），属于**未验证**，见 B3 与 `RL_DIAGNOSIS_20261130.md`。
 - BC：166 步，last loss 0.360。
 
 ### P4
@@ -228,7 +228,7 @@
 | PPO | 0 | 0 | 0 | 0 |
 | BC | 0.6194 | 0.390 | 0.554 | 0.080 |
 
-> DPO 明显低于 SFT/GRPO/BC；PPO 坍缩。这些是当前真实结果，需在报告中如实解释，不能写成“方法有效”。
+> DPO 明显低于 SFT/GRPO/BC；PPO 全 0 是**实现未验证**，不能写成“PPO 方法失败”或“方法有效”。
 
 ## 五、复盘清单 / 下次如何避免
 
@@ -237,7 +237,7 @@
 3. **队列脚本模板化**：参数个数、`set -u`、失败退出、断点续跑。
 4. **vLLM 与训练不并发**：vLLM 启动 profiling 需要稳定空闲显存；失败后清残留 EngineCore。
 5. **长评测幂等**：按输出文件 skip；坏结果删除后重跑，不能混用。
-6. **RL 看 reward/长度/EOS/format**：不能只看 loss；PPO 坍缩就是只看 loss 的反例。
+6. **RL 看 reward/长度/EOS/format**：不能只看 loss；PPO 全 0 就是只看 loss 的反例，但也要先确认实现（ref/KL/G）正确。
 7. **数据 schema 入口断言**：F 组 text、B 组无偏好字段等都要显式处理。
 8. **来源/许可/revision 记录**：LiveMathBench 走 ModelScope 官方镜像；不伪造 gated 数据。
 
@@ -245,6 +245,6 @@
 
 > 2026-11-30 更新：4090 P0–P5 与 A100 1.7B GRPO 已全部结束、实例已关停；最终数字见 `FINAL_RESULTS_20261130.md` 与 `results/aggregated/`。本节保留当时的待办口径供复盘。
 
-- **PPO 坍缩根因**：尚未最终归因；候选为 reward 全 0、entropy/GAE、lr/步数。未重跑救人。
+- **PPO 未验证根因**：实现与设计不一致（无 ref/KL、每 prompt 单样本），且 reward/entropy/EV 曲线缺失；不能作为 PPO 方法结论。
 - **P5**：已完成（A6′/A2/A3/D1/1.7B DPO、pass@8、PPL、汇总均已产出，见 `results/aggregated/P1_P5_summary.md`）。
 - **自动关机**：`ALL_4090_EXPERIMENTS_DONE` 已写（`artifacts/server/final/`）；4090/A100 实例均已停止（见 `results/aggregated/FINAL_ALL_RESULTS.json` 的 `status`）。

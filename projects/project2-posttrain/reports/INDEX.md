@@ -23,6 +23,7 @@
 | 本地调试 | [`LOCAL_DEBUG.md`](LOCAL_DEBUG.md) |
 | 4090 完成 marker | [`ALL_4090_EXPERIMENTS_DONE.json`](ALL_4090_EXPERIMENTS_DONE.json) |
 | **图表** | [`figures/README.md`](figures/README.md)：P1/P5/1.7B/pass@k/PPL 共 5 张 |
+| **RL 诊断** | [`RL_DIAGNOSIS_20261130.md`](RL_DIAGNOSIS_20261130.md)：PPO 实现/DPO 配方/GRPO zero-var/协议限制 |
 
 ## 3. 结果与证据
 

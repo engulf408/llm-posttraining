@@ -36,7 +36,7 @@
     "math500_pass@1": 0.5260
   },
   "caveats": [
-    "PPO collapsed; treat as negative result",
+    "PPO all-zero is an unvalidated implementation (missing ref/KL/group sampling vs design), not a PPO method failure",
     "DPO underperforms SFT/GRPO/BC at both 0.6B and 1.7B",
     "1.7B GRPO: GSM8K slightly below D1, MATH-500 above D1",
     "no SOTA/scale-effect claim"

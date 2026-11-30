@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-11-30",
+  "method": "offline static/code + existing metrics; no GPU",
+  "ppo": {
+    "design": {
+      "group_size": 4,
+      "kl_coef": 0.02,
+      "clip": 0.2,
+      "gae_gamma": 1.0,
+      "gae_lambda": 0.95
+    },
+    "config_has_group_size": false,
+    "config_has_kl_coef": false,
+    "code_has_ref_model": false,
+    "code_has_kl_term": false,
+    "code_has_num_return_sequences": false,
+    "train_record": {
+      "run": "/workspace/outputs/p3_ppo_06b",
+      "steps": 131,
+      "first_loss": null,
+      "last_loss": 0.23833805322647095,
+      "peak_gpu_gb": 3.03,
+      "seconds": 3322.4
+    },
+    "verdict": "PPO 实验与冻结设计不一致（无 ref/KL、每 prompt 单样本）；全 0 不能归因于 PPO 方法。"
+  },
+  "dpo": {
+    "lr": 5e-05,
+    "beta": 0.1,
+    "train_record": {
+      "run": "/workspace/outputs/p3_dpo_06b",
+      "steps": 331,
+      "first_loss": 0.66796875,
+      "last_loss": 0.072265625,
+      "peak_gpu_gb": 3.95,
+      "seconds": 2090.5
+    },
+    "selected_gsm8k": 0.6156178923426838,
+    "dpo_gsm8k": 0.2676269901440485,
+    "bc_gsm8k": 0.6194086429112965,
+    "verdict": "DPO 训练偏好 acc 0.85，但 GSM8K 大幅下降；现有证据指向配方/目标，但缺 margin/β/lr/长度诊断。"
+  },
+  "grpo": {
+    "reward_mean_06b": 0.226,
+    "zero_var_06b": 0.522,
+    "iid_zero_var_06b": 0.1288,
+    "reward_mean_17b": 0.231,
+    "zero_var_17b": 0.468,
+    "iid_zero_var_17b": 0.1223,
+    "verdict": "zero-var 远高于 iid 期望，说明 group 结果按 prompt 聚类（整题全对/全错），大量 rollout 无学习信号。"
+  },
+  "budget": {
+    "design_hours_per_method": 4.0,
+    "actual_seconds": {
+      "a1_lora_r16": 3759.8,
+      "a2_lora_r64": 3661.1,
+      "a3_dora_r16": 6090.7,
+      "a4_qlora_r16": 4458.3,
+      "a6_gsm8k_lora_r16": 2499.8,
+      "a6p_ot3_lora_r16": 536.0,
+      "d1_qwen17b_lora_r16": 3709.2,
+      "p3_bc_06b": 887.2,
+      "p3_dpo_06b": 2090.5,
+      "p3_grpo_06b": 9467.8,
+      "p3_ppo_06b": 3322.4,
+      "p4_dpo_17b": 2346.1,
+      "smoke_a1\r": 16.8,
+      "smoke_bc_06b": 1.4,
+      "smoke_d1_17b": 1.4,
+      "smoke_dpo_06b": 2.1,
+      "smoke_dpo_06b\r": 2.9,
+      "smoke_dpo_17b": 2.1,
+      "smoke_grpo_06b": 33.8,
+      "smoke_ppo_06b": 31.0
+    },
+    "deviation": "DPO/PPO/GRPO 均未达到设计的 4h/臂；tuning 配置未执行。"
+  },
+  "metrics": {
+    "selected_gsm8k": 0.6156178923426838,
+    "dpo_gsm8k": 0.2676269901440485,
+    "grpo_gsm8k": 0.6224412433661866,
+    "ppo_gsm8k": 0.0,
+    "bc_gsm8k": 0.6194086429112965
+  }
+}

@@ -121,7 +121,7 @@ ax.set_ylim(0, 0.72)
 ax.set_ylabel("pass@1")
 ax.set_title("P5：0.6B 后训练方法在公开基准上的 pass@1")
 ax.legend(ncols=5, loc="upper center", bbox_to_anchor=(0.5, 1.02), fontsize=8)
-fig.text(0.01, -0.06, "PPO 坍缩（全部为 0），这是负结果，不是漏画。"
+fig.text(0.01, -0.06, "PPO 实现未按设计跑通（全部为 0），不能归因于 PPO 方法，不是漏画。"
                       "数据来源：FINAL_RESULTS_20261130.md §3。", fontsize=8, color="#666666")
 save(fig, "fig2_p5_06b_methods.png")
 plt.close(fig)
@@ -200,7 +200,7 @@ for b, v in zip(bars, vals):
 ax.set_xlim(16.0, 17.55)
 ax.set_xlabel("PPL（越低越好）")
 ax.set_title("P5：F 组困惑度（MATH-PPL，越低越好）")
-fig.text(0.01, -0.08, "SFT/DPO/GRPO 几乎一致；PPO 明显更差（已坍缩）。"
+fig.text(0.01, -0.08, "SFT/DPO/GRPO 几乎一致；PPO 实现未验证，PPL 更差。"
                       "数据来源：FINAL_RESULTS_20261130.md §3。", fontsize=8, color="#666666")
 save(fig, "fig5_ppl.png")
 plt.close(fig)
