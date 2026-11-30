@@ -8,7 +8,7 @@
 
 ## 0. 这个仓库是什么
 
-一位学生冲刺"大模型后训练（SFT / RLHF / RL）"项目的**公开作品集仓库**，包含两个独立项目 + 共享文档：
+本仓库包含两个独立项目 + 共享文档：
 - **项目 1**（`projects/sft-peft-lab/`）：Qwen3-0.6B / GSM8K 上的 PEFT-SFT 消融（A0–A6 + B1–B3 + 双 seed + ppl），两轮独立审计通过；
 - **项目 2.0**（`projects/project2-posttrain/`）：公开新数据主线 → SFT 选优 → 0.6B DPO/PPO/GRPO+BC → 1.7B DPO/GRPO；4090 + A100 完成；
 
@@ -100,8 +100,8 @@
 ├── docs/
 │   ├── 00_index.md（本页）
 │   ├── architecture/       ← 架构审查 + 链接检查脚本
-│   ├── design/{FROZEN.md,current/,archive/}
-│   ├── roadmap/ project1/
+│   ├── design/{FROZEN.md,current/}
+│   ├── archive/          ← 历史设计/路线（只读）
 ├── projects/
 │   ├── sft-peft-lab/       ← 项目 1（只读）
 │   ├── project2-posttrain/ ← 项目 2（README/configs/src/scripts/tests/data/outputs/results/reports/artifacts）
@@ -116,7 +116,7 @@
 | 讲/写项目 1 | `projects/sft-peft-lab/reports/report_v2.md` + 项目 1 README |
 | 讲/写项目 2 | `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md` + 项目 2 README |
 | 查某实验臂的数字 | `results/aggregated/FINAL_ALL_RESULTS.json` → 报告 → `results/aggregated/P1_P5_summary.md` |
-| 查某轮审计结论 | `reviews/INDEX.md` → 对应项目 `reports/audits/` |
+| 查某轮审计结论 | `reviews/INDEX.md` → 对应项目 `archive/audits/` |
 | 复现项目 2（本地 CPU 测试） | 项目 2 README「复现」段 + `requirements.txt`；`pytest tests -q` |
 | 改设计/加实验 | 先读 `docs/design/FROZEN.md`：必须新版本 + 审计通过（当前无 GPU 计划） |
 | 改目录/加文档 | 先读 `docs/architecture/项目架构审查_v1.md` §4 命名规范；改完跑链接检查 |
@@ -124,4 +124,4 @@
 ## 5. 路径与链接说明
 
 - 入口/索引/冻结设计/项目 README 的链接**必须可解析**（由 `docs/architecture/check_links.py` 检查）。
-- 历史审计报告（各项目 `reports/audits/`）与 `docs/archive/design/`、`docs/archive/roadmap/`、`projects/archive/` 中的旧路径属历史链接债（保留原样），查旧→新用 `reviews/INDEX.md`。
+- 历史审计报告（各项目 `archive/audits/`）与 `docs/archive/design/`、`docs/archive/roadmap/`、`projects/archive/` 中的旧路径属历史链接债（保留原样），查旧→新用 `reviews/INDEX.md`。

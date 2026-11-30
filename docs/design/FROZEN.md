@@ -46,7 +46,7 @@ Phase C（Tier-2，独立）：v1 → v1.1 → … → v1.5 → v1.6            
 ## 4. 变更流程（需要改设计时）
 
 1. 在 `docs/design/` 下**新建**版本文件（保留全部历史版本，不覆盖）；
-2. 跑设计审计（`auditor2` / 外部评审），拿到"通过 + 无阻塞项"的报告（跨项目写根 `reviews/`，项目级写 `projects/<proj>/reports/audits/`）；
+2. 跑设计审计（`auditor2` / 外部评审），拿到"通过 + 无阻塞项"的报告（跨项目写根 `reviews/`，项目级写 `projects/<proj>/archive/audits/`）；
 3. 更新本文件（权威表 + 日期 + 变更记录）与 `reviews/INDEX.md`；
 4. 若涉及新版本晋升 `current/`：旧 current 文档移入 `docs/archive/`（git mv），新版本放入 `current/`，并在本文件记录迁移；
 5. 若涉及目录/接口变更：同步 `docs/architecture/项目架构审查_v1.md` 与 `docs/00_index.md`。
@@ -55,7 +55,7 @@ Phase C（Tier-2，独立）：v1 → v1.1 → … → v1.5 → v1.6            
 
 - `docs/archive/design/` 现存 **18 份**历史版本：新数据主线 v0.1–v0.5.2（7）、Phase C v1–v1.5（6）、PlanB2 v1（1）、PlanB3c v1（1）、调参协议 v3（1）、RLHF 对比 DPO vs GRPO v0.1/v0.2（2）。
 - 归档文档**只读**：不作为执行依据、不再更新、不修正其内部旧路径引用（历史链接债由迁移映射表与 `reviews/INDEX.md` 兜底）。
-- 历史审计报告（根 `reviews/` + 各项目 `reports/audits/`，共 38 份）中引用的旧 `docs/…` 路径同样保留原样；旧→新路径见 `docs/architecture/项目架构审查_v1.md` §5 与 `reviews/INDEX.md`。
+- 历史审计报告（根 `reviews/` + 各项目 `archive/audits/`，共 38 份）中引用的旧 `docs/…` 路径同样保留原样；旧→新路径见 `docs/architecture/项目架构审查_v1.md` §5 与 `reviews/INDEX.md`。
 
 ## 6. 入口
 

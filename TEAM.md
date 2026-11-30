@@ -107,4 +107,4 @@ Lead 的义务：
 - **项目 2.0 设计**：已冻结（`docs/design/current/` 4 份，见 `docs/design/FROZEN.md`）；设计审计记录已迁入 `projects/project2-posttrain/archive/audits/`。
 - **项目 2.0 执行**：**已全部结束**——4090 P0–P5（0.6B）+ A100 1.7B GRPO；结果见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md`、`projects/project2-posttrain/results/aggregated/`。无训练在跑、不租卡。
 - **架构**：2026-11-30 执行整改阶段 0+1+2（公开仓库/项目分项）；执行记录 `reviews/architecture_remediation_execution_20261130-1745.md`；依据 `reviews/architecture_audit_20261130-1503_three_projects.md`。
-- **架构（后续）**：stage3 `configs/{local,server}` 物理分离（commit `c6fe086`，scripts/configs 路径已同步）；privacy 脱敏（commit `0e64ffd`：删除 interview/notes 两类文档，全树去"面试/求职"措辞）。
+- **架构（后续）**：stage3 `configs/{local,server}` 物理分离（commit `c6fe086`，scripts/configs 路径已同步）；privacy 脱敏（commit `0e64ffd`：删除历史文档/个人笔记两类文档，全树去目的性措辞）。
