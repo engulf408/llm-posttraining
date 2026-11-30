@@ -37,29 +37,31 @@
 
 ## 目录结构（成项分开）
 
+> 详细导航见 [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md)。
+
 ```
-大模型后训练项目/
+大模型后训练实习/
 ├── README.md                     ← 本文件：工作区状态与导航
-├── TEAM.md                       ← 协作规则（Lead/Auditor/Architect；审计闭环与放置规则）
-├── .gitignore                    ← 公开仓库卫生：凭据/大件/IDE/服务器原始产物不入库
-├── docs/                         ← 跨项目共享：设计冻结、路线图、治理
-│   ├── 00_index.md               ← 5 分钟新人入口
-│   ├── design/{FROZEN.md,current/,archive/}
-│   ├── architecture/             ← 架构审查 + Markdown 链接检查脚本
-│   ├── roadmap/  project1/
+├── TEAM.md                       ← 协作规则
+├── PROJECT_STRUCTURE.md          ← 干净目录导航
+├── .gitignore
+├── docs/
+│   ├── 00_index.md               ← 5 分钟入口
+│   ├── design/{FROZEN.md,current/}
+│   ├── architecture/             ← 架构审查 + 链接检查
+│   └── archive/                  ← 历史设计版本/路线方案（只读）
 ├── projects/
-│   ├── sft-peft-lab/             ← 项目 1（独立成项，已完成只读；路径保持不变）
-│   │   └── reports/audits/       ← 项目 1 的 3 份审计 + 复算脚本
-│   ├── project2-posttrain/       ← 项目 2（独立成项，已完成）
-│   │   ├── README.md             ← 项目 2 总入口（结果/目录/复现/边界）
-│   │   ├── requirements.txt / configs/ src/ scripts/ tests/
-│   │   ├── data/                 ← DATA_CARD + processed/raw（不入库）+ fixtures/
-│   │   ├── outputs/              ← 训练产物（不入库）
-│   │   ├── results/              ← aggregated/（入库证据）+ smoke/（历史冒烟）+ raw/（说明）+ local/（不入库）
-│   │   ├── reports/              ← 实验报告 + INDEX.md + audits/（33 份项目级审计）
-│   │   └── artifacts/            ← MANIFEST.md + local/（小结果）+ server/（原始大件，不入库）
-│   └── archive/                  ← 历史归档（只读：旧 DPO 设计）
-└── reviews/                      ← 仅跨项目：INDEX.md + 架构审计/整改方案/整改执行记录
+│   ├── sft-peft-lab/             ← 项目 1（独立；已完成）
+│   │   ├── README.md             ← 简洁入口 + 主结果
+│   │   ├── reports/{report_v2.md,figures/}
+│   │   └── archive/              ← 旧 README + 历史审计
+│   ├── project2-posttrain/       ← 项目 2（独立；已完成）
+│   │   ├── README.md
+│   │   ├── results/aggregated/   ← 入库证据
+│   │   ├── reports/{INDEX.md,FINAL_RESULTS_20261130.md,figures/}
+│   │   └── archive/              ← 历史审计（只读）
+│   └── archive/                  ← 旧项目归档
+└── reviews/                      ← 仅跨项目：架构/整改记录
 ```
 
 ## 下一步（按顺序）
@@ -79,6 +81,6 @@
 
 - 新会话先读 `docs/00_index.md`，再读 `docs/design/FROZEN.md`；项目细节读各项目 `README.md`。
 - 修改任何**设计内容**前先读 `docs/design/FROZEN.md`（须新建版本 + 审计通过，禁止原地改 `docs/design/current/`）。
-- 查审计/整改记录先读 `reviews/INDEX.md`（根 `reviews/` 仅跨项目；项目级审计在各项目 `projects/<proj>/reports/audits/`）。
+- 查审计/整改记录先读 `reviews/INDEX.md`（根 `reviews/` 仅跨项目；项目级审计在 `projects/<proj>/archive/audits/`）。
 - 目录/文档规范见 `docs/architecture/项目架构审查_v1.md` §4；改完跑 `python docs/architecture/check_links.py`。
 - 课程代码在另一处本机目录（不在本仓库，仅本地参考）。

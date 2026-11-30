@@ -60,7 +60,7 @@ Lead 的义务：
 
 - **Auditor / Auditor2**：**只读**项目代码/数据/结果；只允许写审计报告（位置见下），不改代码/结果/文档正文，不删除文件；不跑 GPU。
 - **Lead**：拥有项目写权限；负责执行所有实验与文档修改（含设计版本升级）；提交 git。
-- **Architect**：只允许写结构与治理范围——`README.md`、`TEAM.md`、`.gitignore`、`docs/`（非冻结内容）、`projects/` 的目录骨架/索引/README、各项目 `projects/<proj>/reports/audits/` 的索引与迁移、`reviews/INDEX.md`、迁移/整改执行记录；
+- **Architect**：只允许写结构与治理范围——`README.md`、`TEAM.md`、`.gitignore`、`docs/`（非冻结内容）、`projects/` 的目录骨架/索引/README、各项目 `projects/<proj>/archive/audits/` 的索引与迁移、`reviews/INDEX.md`、迁移/整改执行记录；
   **禁止**：改 `docs/design/current/` 内容、改实验结论/代码逻辑、改 `projects/sft-peft-lab/` 代码与数据、改历史审计报告正文、跑 GPU、删除数据。
 - 写入范围重叠时以 shared task 的 write_scopes 为准（各角色不碰他人写范围）。
 
@@ -68,8 +68,8 @@ Lead 的义务：
 
 | 类型 | 放置位置 | 索引 |
 |---|---|---|
-| **项目 1 级**（项目 1 代码/结果/文档审计） | `projects/sft-peft-lab/reports/audits/` | 根 `reviews/INDEX.md` §3 链接 |
-| **项目 2 级**（设计评审、P0、结果审计） | `projects/project2-posttrain/reports/audits/` | 根 `reviews/INDEX.md` §4 + `projects/project2-posttrain/reports/INDEX.md` |
+| **项目 1 级**（项目 1 代码/结果/文档审计） | `projects/sft-peft-lab/archive/audits/` | 根 `reviews/INDEX.md` §3 链接 |
+| **项目 2 级**（设计评审、P0、结果审计） | `projects/project2-posttrain/archive/audits/` | 根 `reviews/INDEX.md` §4 + `projects/project2-posttrain/reports/INDEX.md` |
 
 - **不改历史报告正文**（迁移只做 `git mv`）；新增报告后更新 `reviews/INDEX.md`（或项目 reports/INDEX）。
 - 历史报告中的旧 `docs/…`、`reviews/…` 路径是历史证据，不修；旧→新映射见 `docs/architecture/项目架构审查_v1.md` §5 与 `reviews/INDEX.md`。
@@ -103,8 +103,8 @@ Lead 的义务：
 
 ## 当前状态快照（2026-11-30）
 
-- **项目 1**（`projects/sft-peft-lab`）：已完成、只读；两轮审计通过（现位于 `projects/sft-peft-lab/reports/audits/`）；报告 `projects/sft-peft-lab/reports/report_v2.md`。
-- **项目 2.0 设计**：已冻结（`docs/design/current/` 4 份，见 `docs/design/FROZEN.md`）；设计审计记录已迁入 `projects/project2-posttrain/reports/audits/`。
+- **项目 1**（`projects/sft-peft-lab`）：已完成、只读；两轮审计通过（现位于 `projects/sft-peft-lab/archive/audits/`）；报告 `projects/sft-peft-lab/reports/report_v2.md`。
+- **项目 2.0 设计**：已冻结（`docs/design/current/` 4 份，见 `docs/design/FROZEN.md`）；设计审计记录已迁入 `projects/project2-posttrain/archive/audits/`。
 - **项目 2.0 执行**：**已全部结束**——4090 P0–P5（0.6B）+ A100 1.7B GRPO；结果见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md`、`projects/project2-posttrain/results/aggregated/`。无训练在跑、不租卡。
 - **架构**：2026-11-30 执行整改阶段 0+1+2（公开仓库/项目分项）；执行记录 `reviews/architecture_remediation_execution_20261130-1745.md`；依据 `reviews/architecture_audit_20261130-1503_three_projects.md`。
 - **架构（后续）**：stage3 `configs/{local,server}` 物理分离（commit `c6fe086`，scripts/configs 路径已同步）；privacy 脱敏（commit `0e64ffd`：删除 interview/notes 两类文档，全树去"面试/求职"措辞）。

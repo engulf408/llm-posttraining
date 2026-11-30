@@ -38,9 +38,9 @@ SKIP_DIRS = {".git", ".idea", "__pycache__", ".pytest_cache", "node_modules"}
 # 历史文件（允许旧路径失效；不修历史证据）
 HISTORICAL_PREFIXES = (
     "reviews/",          # 但 reviews/INDEX.md 例外（见 MUST）
-    "docs/design/archive/",
-    "docs/roadmap/",
-    "docs/project1/",
+    "docs/archive/design/",
+    "docs/archive/roadmap/",
+    "projects/sft-peft-lab/docs/",
     "projects/archive/",
 )
 

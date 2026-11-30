@@ -2,7 +2,7 @@
 
 > **状态（2026-11-30）：实验全部完成**——4090 24G 跑完 P0–P5（0.6B 全流程 + D1 1.7B SFT/DPO），A100 80G 跑完 1.7B GRPO；**无训练在跑、不租卡**。
 > 数据：公开数据主线（OT3 / DeepMath / MATH / GSM8K / GSM-Symbolic / LiveMathBench），题级互斥切分 + 两套 verifier；详见 `data/DATA_CARD.md`。
-> 设计：`docs/design/current/` 的 4 份冻结设计（见 `docs/design/FROZEN.md`）；项目设计审计记录在本目录 `reports/audits/`。
+> 设计：`docs/design/current/` 的 4 份冻结设计（见 `docs/design/FROZEN.md`）；项目设计审计记录在 `archive/audits/`。
 > **最终结果**：`reports/FINAL_RESULTS_20261130.md`（人读）+ `results/aggregated/FINAL_ALL_RESULTS.json`（机读）。
 
 ---
@@ -50,17 +50,18 @@ projects/project2-posttrain/
 │   ├── raw/README.md    # 服务器原始 preds/大 JSON 说明（不入库）
 │   ├── local/           # 本地调试指标（不入库）
 │   └── smoke/           # P0 本地冒烟结果（历史证据）
-├── reports/             # 实验报告 + INDEX.md + audits/（项目级审计）+ ops 文档
-│   ├── INDEX.md         # ← 报告/结果/审计的索引（先看这个）
+├── reports/             # 核心报告 + 图表 + 索引
+│   ├── INDEX.md         # 报告/图表/证据索引（先看这个）
 │   ├── FINAL_RESULTS_20261130.md
 │   ├── P0*.md / BUGS_AND_LESSONS.md / LOCAL_DEBUG.md / ALL_4090_EXPERIMENTS_DONE.json
-│   └── audits/          # 33 份项目级审计/评估 + 复算辅助脚本
+│   └── figures/         # ★ 5 张结果图
+├── archive/             # 历史审计/旧资料（只读）
 └── artifacts/           # MANIFEST.md + local/（小结果）+ server/（服务器原始大件，不入库）
 ```
 
 - **证据分层**：`results/aggregated/` = 入库的可审计数字；`results/raw/`（服务器原始件）与 `artifacts/server/`（adapter/大 JSON）**不入库**，清单见 `artifacts/MANIFEST.md`。
-- **报告索引**：`reports/INDEX.md`（P0/P1–P5/最终结果/审计/运维的映射）。
-- **项目级审计**：`reports/audits/`（设计评审 9 + Phase C 7 + Plan 5 + 旧 DPO 3 + P0 4 + 重启方案 3 + RLHF 2 = 33 份；正文经 2026-11-30 隐私脱敏，仅敏感词面替换、非内容修改）。
+- **报告索引**：`reports/INDEX.md`（P0/P1–P5/最终结果/图表/运维的映射）；结果图见 `reports/figures/`。
+- **项目级审计**：`archive/audits/`（37 份历史评审；正文未改，仅归档）。
 
 ## 4. 复现（本地 CPU 可跑的部分）
 

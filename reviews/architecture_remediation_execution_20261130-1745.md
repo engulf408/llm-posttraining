@@ -41,7 +41,7 @@
 | 1.9 | `projects/project2-posttrain/data/README.md` 新建 | 目录/入库规则、canonical `MATH-*/TUNE-*` ↔ 短名 `A–H` **硬链接别名**说明、A6/A6′、重建命令、fixtures |
 | 1.10 | `projects/project2-posttrain/results/raw/README.md` 新建 | 服务器原始 preds/大 JSON 为何不入库、原始件位置、如何复核报告数字 |
 | 1.11 | `projects/project2-posttrain/artifacts/MANIFEST.md` 新建 | server manifest：原始件清单/大小、入库等价证据（逐字节对应）、local 小结果、复现路径 |
-| 1.12 | `docs/design/FROZEN.md` **仅路径/放置措辞更新**（未改冻结内容/日期/规则） | 4 份权威设计的设计审计链接指向 `projects/project2-posttrain/reports/audits/`；补充"项目级审计写各项目 reports/audits" |
+| 1.12 | `docs/design/FROZEN.md` **仅路径/放置措辞更新**（未改冻结内容/日期/规则） | 4 份权威设计的设计审计链接指向 `projects/project2-posttrain/archive/audits/`；补充"项目级审计写各项目 reports/audits" |
 | 1.13 | 同步脚本/报告中的移动路径 | `reports/FINAL_RESULTS_20261130.md` 数据来源改 `results/aggregated/` + `artifacts/server/a100/`；`scripts/aggregate_results.py` 增加本地映射注释；`scripts/make_tuning_configs.py` 输出改 `results/aggregated/tuning_plan.json`；`scripts/smoke_*.py` 默认数据改 `data/fixtures/` |
 | 1.14 | 测试 fixtures 化（P1-3） | 新增 `data/fixtures/gsm8k_dev_sample.jsonl`（40 条，来自项目 1 dev 的只读样本）与 `math500_dev_sample.jsonl`（40 条）；`tests/test_verifiers.py` 改读 fixtures（不再依赖项目 1 gitignored 数据）；`tests/test_splits.py` 增加 processed 缺失时整体 skip |
 
@@ -52,7 +52,7 @@
 | 2.1 | `server_artifacts/` → `artifacts/server/`（物理移动，保留内容） | 完成（50.5MB，仍被 ignore；`a1/`、`a100/`、`d1/`(空)、`final/` 原样） |
 | 2.2 | 服务器关键 JSON 入库（决策：只保留 key JSON） | `results/aggregated/a100/`：`a100_grpo_17b_train_record.json`、`_gsm8k.json`（1.39MB）、`_math500.json`（0.61MB）；与 `artifacts/server/a100/` 原件对应（MANIFEST） |
 | 2.3 | `results/` 分层 | `aggregated/`：`FINAL_ALL_RESULTS.json`、`final_summary.json`、`P1_P5_summary.md`（从 reports/ 移入）、`tuning_plan.json`、`a100/`；`raw/README.md`（原始件说明，不入库）；`local/`（`local_metrics.jsonl` 移入，gitignored）；`smoke/` 保持（历史证据） |
-| 2.4 | 项目级审计迁移（`git mv`，**正文零改动**） | 50 文件：项目 1 → `projects/sft-peft-lab/reports/audits/`（13 = 3 报告 + 10 辅助）；项目 2 → `projects/project2-posttrain/reports/audits/`（37 = 33 报告 + 4 辅助）；根 `reviews/` 只剩跨项目 5 份 + INDEX |
+| 2.4 | 项目级审计迁移（`git mv`，**正文零改动**） | 50 文件：项目 1 → `projects/sft-peft-lab/archive/audits/`（13 = 3 报告 + 10 辅助）；项目 2 → `projects/project2-posttrain/archive/audits/`（37 = 33 报告 + 4 辅助）；根 `reviews/` 只剩跨项目 5 份 + INDEX |
 | 2.5 | 根 `reviews/` 结构 | 5 份：架构审计、整改方案、本执行记录、评审联合评估 2 份；`INDEX.md` 重写指向新位置 |
 | 2.6 | 删除多余占位 `.gitkeep`（目录已填充） | 项目 2 的 configs/data/reports/results/scripts/src 共 6 个 |
 | 2.7 | artifacts/local 小结果 | `artifacts/local/local_debug_a1_train_record.json`（本地 1-step 调试记录，来自被忽略的 outputs/） |

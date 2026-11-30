@@ -33,23 +33,23 @@
 
 ---
 
-## 3. 项目 1 审计（`projects/sft-peft-lab/reports/audits/`，3 报告 + 10 辅助）
+## 3. 项目 1 审计（`projects/sft-peft-lab/archive/audits/`，3 报告 + 10 辅助）
 
 | 报告 | 审计对象 | 结论 |
 |---|---|---|
-| [audit_20261126-1937_project1_state.md](../projects/sft-peft-lab/reports/audits/audit_20261126-1937_project1_state.md) | 项目 1 现状 + A4 AdaLoRA 修复正确性 | **有条件通过**：评测数字逐条对账一致；A4 新结果未出、ppl 口径/统计/文档 5 处不一致 |
-| [audit_20261126-2114_a4_rerun.md](../projects/sft-peft-lab/reports/audits/audit_20261126-2114_a4_rerun.md) | A4 修正后结果 + ppl 口径 + 文档同步（第二轮） | **有条件通过**：A4 数据四路验证成立；文档/统计口径仍有阻塞项 |
-| [audit_20261126-2118_a4_rerun_round2.md](../projects/sft-peft-lab/reports/audits/audit_20261126-2118_a4_rerun_round2.md) | `a756aae` 整改核对（第二轮·复审） | **通过（无阻塞项）**：P1–P10 全部核实修复 → 项目 1 闭环定稿 |
+| [audit_20261126-1937_project1_state.md](../projects/sft-peft-lab/archive/audits/audit_20261126-1937_project1_state.md) | 项目 1 现状 + A4 AdaLoRA 修复正确性 | **有条件通过**：评测数字逐条对账一致；A4 新结果未出、ppl 口径/统计/文档 5 处不一致 |
+| [audit_20261126-2114_a4_rerun.md](../projects/sft-peft-lab/archive/audits/audit_20261126-2114_a4_rerun.md) | A4 修正后结果 + ppl 口径 + 文档同步（第二轮） | **有条件通过**：A4 数据四路验证成立；文档/统计口径仍有阻塞项 |
+| [audit_20261126-2118_a4_rerun_round2.md](../projects/sft-peft-lab/archive/audits/audit_20261126-2118_a4_rerun_round2.md) | `a756aae` 整改核对（第二轮·复审） | **通过（无阻塞项）**：P1–P10 全部核实修复 → 项目 1 闭环定稿 |
 
 辅助（同目录，10 个）：`_recompute.py`、`_recompute_out.txt`、`_recompute2.py`、`_recompute2_out.txt`、`_recompute3.py`、`_recompute3_out.txt`、`_recompute4.py`、`_recompute4_out.txt`、`_grep_out.txt`、`_grep_round2.txt`（项目 1 eval/ppl 独立重算与旧串扫描）。
 
 ---
 
-## 4. 项目 2 审计（`projects/project2-posttrain/reports/audits/`，33 报告 + 4 辅助）
+## 4. 项目 2 审计（`projects/project2-posttrain/archive/audits/`，33 报告 + 4 辅助）
 
 ### 4.1 设计评审（29 份：旧 DPO 3 + 项目 2.0 设计 9 + Phase C 7 + Plan 5 + 重启方案 3 + RLHF 对比 2）
 
-| 组 | 报告（相对 `projects/project2-posttrain/reports/audits/`） | 结论摘要 |
+| 组 | 报告（相对 `projects/project2-posttrain/archive/audits/`） | 结论摘要 |
 |---|---|---|
 | 旧 DPO 设计 | `audit_20261126-2130_project2_dpo_design.md`、`-2134_..._round2.md`、`-2136_..._round3.md` | v0.1 不通过（11 阻塞）→ v0.2 不通过（3）→ **v0.3 通过**（已被 v0.5 取代） |
 | 项目 2.0 新数据主线 | `eval_20261127-2102/2105/2110/2107_*.md`、`eval_20261127-2122_project2_0_design_external_review.md`、`eval_20261127-2148/2152/2155/2157_*.md` | v0.1–v0.5.2 多轮不通过 → **v0.5.3 通过**（数学主线冻结） |
@@ -69,8 +69,8 @@
 
 ## 5. 位置迁移说明（2026-11-30，阶段 2）
 
-- 使用 `git mv` 迁移 **50 个文件**（内容零改动）：项目 1 → `projects/sft-peft-lab/reports/audits/`（13 个）；项目 2 → `projects/project2-posttrain/reports/audits/`（37 个）。
-- 旧路径（平铺）例如 `reviews/audit_20261126-2118_a4_rerun_round2.md` 现为 `projects/sft-peft-lab/reports/audits/audit_20261126-2118_a4_rerun_round2.md`；`reviews/eval_20261127-2157_...v53.md` 现为 `projects/project2-posttrain/reports/audits/...`。
+- 使用 `git mv` 迁移 **50 个文件**（内容零改动）：项目 1 → `projects/sft-peft-lab/archive/audits/`（13 个）；项目 2 → `projects/project2-posttrain/archive/audits/`（37 个）。
+- 旧路径（平铺）例如 `reviews/audit_20261126-2118_a4_rerun_round2.md` 现为 `projects/sft-peft-lab/archive/audits/audit_20261126-2118_a4_rerun_round2.md`；`reviews/eval_20261127-2157_...v53.md` 现为 `projects/project2-posttrain/archive/audits/...`。
 - 历史报告**正文**里引用的 `reviews/xxx.md` / `docs/xxx.md` 旧路径保留原样（历史证据，不改）；查旧→新用本索引 + `docs/architecture/项目架构审查_v1.md` §5。
 - 根 `reviews/` 不再新增项目级报告；新增审计按 `TEAM.md`「审计报告放置规则」处理。
 
@@ -79,6 +79,6 @@
 ## 6. 维护规则
 
 1. **新增跨项目报告**（架构/工作区/联合评估）写根 `reviews/`，在本索引 §2 追加一行；
-2. **新增项目级报告**写对应 `projects/<proj>/reports/audits/`，在项目 `projects/project2-posttrain/reports/INDEX.md`（或对应项目 reports/INDEX）与本索引 §3/§4 追加；
+2. **新增项目级报告**写对应 `projects/<proj>/archive/audits/`，在项目 `projects/project2-posttrain/reports/INDEX.md`（或对应项目 reports/INDEX）与本索引 §3/§4 追加；
 3. **不改历史报告正文**（迁移只做 `git mv`）；本索引链接随迁移更新；
 4. 结论检索：先看 §1，再看对应分组；"不通过"报告用于追溯修订历史，不代表当前状态。

@@ -34,9 +34,9 @@
 |---|---|
 | 代码与说明（结果表/复现命令） | `projects/sft-peft-lab/README.md` |
 | 结果报告 / 主表 / 汇总 | `projects/sft-peft-lab/reports/report_v2.md`、`projects/sft-peft-lab/results/main_table.md`、`projects/sft-peft-lab/results/summary.md` |
-| 实验手册（设计/执行/坑/讲稿） | `docs/project1/项目1_PEFT_SFT消融_实验手册.md` |
+| 实验手册（设计/执行/坑/讲稿） | `projects/sft-peft-lab/docs/项目1_PEFT_SFT消融_实验手册.md` |
 | 评测口径说明 | `projects/sft-peft-lab/docs/评测指标与评测任务构建.md` |
-| **项目 1 审计**（两轮闭环 + 复算脚本） | `projects/sft-peft-lab/reports/audits/`（3 份报告 + 10 个辅助文件） |
+| **项目 1 审计**（两轮闭环 + 复算脚本） | `projects/sft-peft-lab/archive/audits/`（3 份报告 + 10 个辅助文件） |
 
 > 项目 1 路径**保持不变**（冻结），不要移动/改写；数字对账以 `projects/sft-peft-lab/results/` 原始文件为准。
 
@@ -50,7 +50,7 @@
 | 机器可读汇总（全实验数字） | `projects/project2-posttrain/results/aggregated/FINAL_ALL_RESULTS.json` |
 | 4090 P1–P5 聚合表 | `projects/project2-posttrain/results/aggregated/P1_P5_summary.md` |
 | A100 1.7B GRPO 关键 JSON | `projects/project2-posttrain/results/aggregated/a100/`（train_record + GSM8K/MATH-500 eval） |
-| **项目 2 审计**（33 份：29 份设计/方案评审 + 4 份 P0） | `projects/project2-posttrain/reports/audits/` |
+| **项目 2 审计**（37 份：29 份设计/方案评审 + 4 份 P0） | `projects/project2-posttrain/archive/audits/` |
 | 服务器产物清单（原始大件不入库） | `projects/project2-posttrain/artifacts/MANIFEST.md` |
 | 数据卡 / 数据库说明 | `projects/project2-posttrain/data/DATA_CARD.md`、`projects/project2-posttrain/data/README.md` |
 | 配置与路径约定 | `projects/project2-posttrain/configs/README.md` |
@@ -64,8 +64,8 @@
 | 3 | `docs/design/current/项目2.0_PlanB3c_调参协议_v4.md` | 等 GPU 预算调参协议（软上限 116h） |
 | 4 | `docs/design/current/项目2.0_PhaseC_RLAIF与整体架构_v1.6.md` | Tier-2 Phase C（**未执行**）+ 五层架构/P0–P5 定义（P6 行经 2026-11-30 脱敏删除） |
 
-- 历史版本（18 份，只读）：`docs/design/archive/`
-- 早期方案（已 superseded）：`docs/roadmap/`（路线图 + 方案评估 v1–v3）
+- 历史版本（18 份，只读）：`docs/archive/design/`
+- 早期方案（已 superseded）：`docs/archive/roadmap/`（路线图 + 方案评估 v1–v3）
 
 ### 2.3 架构与治理
 
@@ -84,8 +84,8 @@
 |---|---|
 | **总索引（根跨项目 + 两个项目级审计）** | `reviews/INDEX.md` |
 | 根 `reviews/`（仅跨项目） | 架构审计、整改方案、整改执行记录（3 份文件 + `INDEX.md`） |
-| 项目 1 审计 | `projects/sft-peft-lab/reports/audits/` |
-| 项目 2 审计 | `projects/project2-posttrain/reports/audits/`（33 份，含 P0 4 份） |
+| 项目 1 审计 | `projects/sft-peft-lab/archive/audits/` |
+| 项目 2 审计 | `projects/project2-posttrain/archive/audits/`（37 份，含 P0 4 份） |
 
 > 历史报告中的 `docs/…`/`reviews/…` 旧路径属历史证据，不修；旧→新对照见架构审查 §5 与 `reviews/INDEX.md`。
 
@@ -124,4 +124,4 @@
 ## 5. 路径与链接说明
 
 - 入口/索引/冻结设计/项目 README 的链接**必须可解析**（由 `docs/architecture/check_links.py` 检查）。
-- 历史审计报告（各项目 `reports/audits/`）与 `docs/design/archive/`、`docs/roadmap/`、`projects/archive/` 中的旧路径属历史链接债（保留原样），查旧→新用 `reviews/INDEX.md`。
+- 历史审计报告（各项目 `reports/audits/`）与 `docs/archive/design/`、`docs/archive/roadmap/`、`projects/archive/` 中的旧路径属历史链接债（保留原样），查旧→新用 `reviews/INDEX.md`。
