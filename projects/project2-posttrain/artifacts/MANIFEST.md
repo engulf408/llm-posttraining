@@ -35,7 +35,8 @@
 | `results/aggregated/a100/a100_grpo_17b_gsm8k.json` | `artifacts/server/a100/a100_p4_grpo_17b_gsm8k.json` | A100 GRPO GSM8K 评测（入库副本，键 JSON） |
 | `results/aggregated/a100/a100_grpo_17b_math500.json` | `artifacts/server/a100/a100_p4_grpo_17b_math500.json` | A100 GRPO MATH-500 评测（入库副本，键 JSON） |
 
-> 入库选择依据（Lead 决策）：**原始 preds/大 JSON 不全量入库**（体积 + benchmark 输出许可/复现边界）；只保留 aggregated metrics + A100 关键 JSON + P1_P5_summary + manifest（本文件）。0.6B 的 65+ 条 eval/ppl 原始文件仅在 `artifacts/server/`（本地保留、不入库），其数字已全部进 `FINAL_ALL_RESULTS.json` / `P1_P5_summary.md`。
+> 入库选择依据（Lead 决策）：**原始 preds/大 JSON 不全量入库**（体积 + benchmark 输出许可/复现边界）；只保留 aggregated metrics + A100 关键 JSON + P1_P5_summary + manifest（本文件）。
+> **实际保留范围（2026-11-30 核实）**：`artifacts/server/` 只含 §1 列出的回传件（A1 C-dev 评测 + adapter、A100 关键 eval、final summary/marker）；0.6B 其余 65+ 条 P5 eval/ppl 原始文件**未回传**（Compshare 实例已关停）。其数字已进 `results/aggregated/P1_P5_summary.md` 与 `final_summary.json`；`FINAL_ALL_RESULTS.json` 是主表精选汇总（非全量）。
 
 ## 3. 本地小结果（`artifacts/local/`，✅ 提交）
 

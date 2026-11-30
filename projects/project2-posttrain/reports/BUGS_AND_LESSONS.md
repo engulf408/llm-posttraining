@@ -1,7 +1,7 @@
 # 项目 2.0 4090 实验：问题与 Bug 归因总结
 
 > 用途：复盘/评审复习。记录 P0→P1→P3→P4→P5 过程中实际踩过的坑、根因、修法与验证。
-> 状态：P1/P3/P4 训练完成；P5 评测进行中；`ALL_4090_EXPERIMENTS_DONE` 尚未写，机器未提前关机。
+> 状态（2026-11-30 更新）：4090 P0–P5 与 A100 1.7B GRPO 已全部结束、实例已关停；最终数字见 `FINAL_RESULTS_20261130.md`。本文为过程记录。
 > 环境：RTX 4090 24G（Compshare），Python 3.12，PyTorch 2.13/2.14，vLLM 0.34（独立 venv），transformers 5.24 / vLLM venv 5.22。
 
 ## 一、影响结果正确性的严重问题
@@ -212,7 +212,7 @@
 - DPO：331 步，loss 0.668→0.072，acc_last20 0.85。
 - GRPO：250 步，reward_mean 0.2263，zero-var 0.522（DeepMath 难度高，符合预期）。
 - PPO：131 有效步，训练后策略坍缩，评测全 0（负结果，见 B3）。
-- BC：300 步，last loss 0.360。
+- BC：166 步，last loss 0.360。
 
 ### P4
 
@@ -243,6 +243,8 @@
 
 ## 六、未完成/待查
 
+> 2026-11-30 更新：4090 P0–P5 与 A100 1.7B GRPO 已全部结束、实例已关停；最终数字见 `FINAL_RESULTS_20261130.md` 与 `results/aggregated/`。本节保留当时的待办口径供复盘。
+
 - **PPO 坍缩根因**：尚未最终归因；候选为 reward 全 0、entropy/GAE、lr/步数。未重跑救人。
-- **P5 仍在跑**：A6′/A2/A3/D1/1.7B DPO、pass@8、PPL、汇总。
-- **自动关机**：`ALL_4090_EXPERIMENTS_DONE` 未写，watchdog 等待；P5 全部成功后才会调用 Compshare `StopCompShareInstance`。
+- **P5**：已完成（A6′/A2/A3/D1/1.7B DPO、pass@8、PPL、汇总均已产出，见 `results/aggregated/P1_P5_summary.md`）。
+- **自动关机**：`ALL_4090_EXPERIMENTS_DONE` 已写（`artifacts/server/final/`）；4090/A100 实例均已停止（见 `results/aggregated/FINAL_ALL_RESULTS.json` 的 `status`）。

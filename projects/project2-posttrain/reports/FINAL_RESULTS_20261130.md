@@ -24,7 +24,7 @@
 - DPO：331 步 / 34.8min / loss 0.668→0.072 / acc_last20 **0.85**。
 - GRPO：250 步 / 157.8min / reward_mean **0.226** / zero-var **0.522**。
 - PPO：131 个有效更新步 / 55.4min；训练后策略坍缩，评测输出为空。
-- BC：300 步 / 14.8min / last loss 0.360。
+- BC：166 步 / 14.8min / last loss 0.360。
 
 ## 3. P5：公开评测（pass@1，0.6B/1.7B）
 

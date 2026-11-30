@@ -50,7 +50,7 @@
 | 机器可读汇总（全实验数字） | `projects/project2-posttrain/results/aggregated/FINAL_ALL_RESULTS.json` |
 | 4090 P1–P5 聚合表 | `projects/project2-posttrain/results/aggregated/P1_P5_summary.md` |
 | A100 1.7B GRPO 关键 JSON | `projects/project2-posttrain/results/aggregated/a100/`（train_record + GSM8K/MATH-500 eval） |
-| **项目 2 审计**（33 份：设计评审 + P0 4 份 + 结果评估） | `projects/project2-posttrain/reports/audits/` |
+| **项目 2 审计**（33 份：29 份设计/方案评审 + 4 份 P0） | `projects/project2-posttrain/reports/audits/` |
 | 服务器产物清单（原始大件不入库） | `projects/project2-posttrain/artifacts/MANIFEST.md` |
 | 数据卡 / 数据库说明 | `projects/project2-posttrain/data/DATA_CARD.md`、`projects/project2-posttrain/data/README.md` |
 | 配置与路径约定 | `projects/project2-posttrain/configs/README.md` |
@@ -62,7 +62,7 @@
 | 1 | `docs/design/current/项目2.0设计_新数据主线_SFT重跑_RLHF三方法_v0.5.3.md` | 数学主线基线（数据/license/revision、DATA_CARD、题级切分、统一口径、评测标准） |
 | 2 | `docs/design/current/项目2.0_PlanB3c_逻辑驱动_100h_v2.md` | 主实验方案（RQ1–RQ4、实验矩阵、100h 预算与砍序） |
 | 3 | `docs/design/current/项目2.0_PlanB3c_调参协议_v4.md` | 等 GPU 预算调参协议（软上限 116h） |
-| 4 | `docs/design/current/项目2.0_PhaseC_RLAIF与整体架构_v1.6.md` | Tier-2 Phase C（**未执行**）+ 五层架构/P0–P6 定义 |
+| 4 | `docs/design/current/项目2.0_PhaseC_RLAIF与整体架构_v1.6.md` | Tier-2 Phase C（**未执行**）+ 五层架构/P0–P5 定义（P6 行经 2026-11-30 脱敏删除） |
 
 - 历史版本（18 份，只读）：`docs/design/archive/`
 - 早期方案（已 superseded）：`docs/roadmap/`（路线图 + 方案评估 v1–v3）
@@ -83,7 +83,7 @@
 | 内容 | 路径 |
 |---|---|
 | **总索引（根跨项目 + 两个项目级审计）** | `reviews/INDEX.md` |
-| 根 `reviews/`（仅跨项目） | 架构审计、整改方案/执行记录、评审联合评估 2 份 |
+| 根 `reviews/`（仅跨项目） | 架构审计、整改方案、整改执行记录（3 份文件 + `INDEX.md`） |
 | 项目 1 审计 | `projects/sft-peft-lab/reports/audits/` |
 | 项目 2 审计 | `projects/project2-posttrain/reports/audits/`（33 份，含 P0 4 份） |
 
@@ -101,7 +101,7 @@
 │   ├── 00_index.md（本页）
 │   ├── architecture/       ← 架构审查 + 链接检查脚本
 │   ├── design/{FROZEN.md,current/,archive/}
-│   ├── roadmap/ review/ project1/ notes/
+│   ├── roadmap/ project1/
 ├── projects/
 │   ├── sft-peft-lab/       ← 项目 1（只读）
 │   ├── project2-posttrain/ ← 项目 2（README/configs/src/scripts/tests/data/outputs/results/reports/artifacts）

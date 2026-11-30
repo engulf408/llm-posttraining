@@ -22,10 +22,11 @@
 3. 脚本侧已支持部分环境变量覆盖：`PROJECT2_MODEL_06B/17B`、`PROJECT2_SMOKE_DATA`、`QWEN_MODEL_DIR`、`WATCHDOG_*`。
 4. 新增配置命名：服务器配置放 `server/<phase>/`；本机调试放 `local/`；不要在 `configs/` 根新增散配置。
 5. 不要提交含凭据/内网地址的配置；路径中不要写用户名或密钥路径。
+6. 历史证据 JSON 中的旧路径：`configs/{phase_a,p3,p4,tuning}/…`（见 `../results/aggregated/final_summary.json`、`../results/aggregated/a100/a100_grpo_17b_train_record.json`）对应现 `configs/server/{phase_a,p3,p4,tuning}/…`（stage3 物理分离，文件内容未变）。
 
 ## 相关文档
 
 - 数据切分与组名：`../data/README.md`
 - 结果/证据层：`../reports/INDEX.md`、`../artifacts/MANIFEST.md`
 - 本地调试流程：`../reports/LOCAL_DEBUG.md`
-- 设计口径：`../../docs/design/current/`
+- 设计口径：`docs/design/current/`（仓库根相对路径，全库约定）

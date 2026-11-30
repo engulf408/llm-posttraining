@@ -10,7 +10,7 @@
 
 解析顺序：先相对当前文件所在目录，再相对仓库根目录（本仓库文档习惯用仓库根相对路径）。
 分类：
-  - MUST 文件（入口/索引/冻结设计/架构/项目 README/notes）中的失效引用 => FAIL，退出码 1；
+  - MUST 文件（入口/索引/冻结设计/架构/项目 README）中的失效引用 => FAIL，退出码 1；
   - 历史文件（reviews 报告、archive、roadmap 等）中的失效引用 => INFO（历史链接债，不修）；
   - 目标当前位置不存在、但同名文件存在于仓库其他位置 => MOVED（迁移残留，MUST 中算 FAIL）。
 
@@ -63,7 +63,6 @@ def is_must(rel: str) -> bool:
     if rel in ("docs/00_index.md", "docs/design/FROZEN.md", "reviews/INDEX.md"):
         return True
     if rel.startswith("docs/design/current/") or rel.startswith("docs/architecture/"):
-        return True
         return True
     if re.match(r"^projects/[^/]+/README\.md$", rel):
         return True

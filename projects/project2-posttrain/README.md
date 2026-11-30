@@ -38,7 +38,7 @@
 projects/project2-posttrain/
 ├── README.md            # 本文件（总入口）
 ├── requirements.txt     # 依赖/环境说明（本地 CPU / 服务器 / vLLM 三组）
-├── configs/             # 实验配置（local/ 本机；phase_a,p3,p4 服务器 /workspace；tuning/ 调参网格）
+├── configs/             # 实验配置（local/ 本机；server/{phase_a,p3,p4,tuning}/ 服务器 /workspace 路径）
 │   └── README.md        # 配置与路径约定
 ├── src/                 # 核心库：模型加载/训练(DPO/GRPO/PPO/SFT)/损失/verifier/N1/评测
 ├── scripts/             # 数据准备、切分、采样、评测、服务器编排、聚合
@@ -60,7 +60,7 @@ projects/project2-posttrain/
 
 - **证据分层**：`results/aggregated/` = 入库的可审计数字；`results/raw/`（服务器原始件）与 `artifacts/server/`（adapter/大 JSON）**不入库**，清单见 `artifacts/MANIFEST.md`。
 - **报告索引**：`reports/INDEX.md`（P0/P1–P5/最终结果/审计/运维的映射）。
-- **项目级审计**：`reports/audits/`（设计评审 9 + Phase C 7 + Plan 5 + 旧 DPO 3 + P0 4 + 重启方案 3 + RLHF 2 = 33 份，正文未改）。
+- **项目级审计**：`reports/audits/`（设计评审 9 + Phase C 7 + Plan 5 + 旧 DPO 3 + P0 4 + 重启方案 3 + RLHF 2 = 33 份；正文经 2026-11-30 隐私脱敏，仅敏感词面替换、非内容修改）。
 
 ## 4. 复现（本地 CPU 可跑的部分）
 

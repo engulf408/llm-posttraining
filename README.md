@@ -16,9 +16,9 @@
 | 证据 | 关键 JSON + aggregated metrics 已入库（`projects/project2-posttrain/results/aggregated/`）；服务器原始 preds/大 JSON 不入库（见 `projects/project2-posttrain/artifacts/MANIFEST.md`） |
 
 
-## 关键结果（数字均可在仓库内溯源）
+## 关键结果（关键数字可在各项目 `projects/<proj>/results/` 溯源）
 
-**项目 1（0.6B / GSM8K PEFT SFT 消融）**：A1 LoRA r16 53.11%，全参 A5 55.91%；A4 AdaLoRA 修正后 48.82%（有效负结果，Δ−4.28）；详见 `projects/sft-peft-lab/reports/report_v2.md`。
+**项目 1（0.6B / GSM8K PEFT SFT 消融）**：A1 LoRA r16 两 seed 均值 53.11%（seed42 53.68%），全参 A6 52.54%（未观察到显著差异）；A4 AdaLoRA 修正后 48.82%（有效负结果，Δ−4.28）；详见 `projects/sft-peft-lab/reports/report_v2.md`。
 
 **项目 2（0.6B / 1.7B 数学后训练，pass@1）**：
 
@@ -52,20 +52,21 @@
 │   │   └── reports/audits/       ← 项目 1 的 3 份审计 + 复算脚本
 │   ├── project2-posttrain/       ← 项目 2（独立成项，已完成）
 │   │   ├── README.md             ← 项目 2 总入口（结果/目录/复现/边界）
-│   │   ├── configs/ src/ scripts/ tests/
+│   │   ├── requirements.txt / configs/ src/ scripts/ tests/
 │   │   ├── data/                 ← DATA_CARD + processed/raw（不入库）+ fixtures/
 │   │   ├── outputs/              ← 训练产物（不入库）
-│   │   ├── results/              ← aggregated/（入库证据）+ raw/（说明）+ local/（不入库）
+│   │   ├── results/              ← aggregated/（入库证据）+ smoke/（历史冒烟）+ raw/（说明）+ local/（不入库）
 │   │   ├── reports/              ← 实验报告 + INDEX.md + audits/（33 份项目级审计）
 │   │   └── artifacts/            ← MANIFEST.md + local/（小结果）+ server/（原始大件，不入库）
 │   └── archive/                  ← 历史归档（只读：旧 DPO 设计）
+└── reviews/                      ← 仅跨项目：INDEX.md + 架构审计/整改方案/整改执行记录
 ```
 
 ## 下一步（按顺序）
 
 1. **总结 v2**：用项目 2 的 8 个工作臂结果写 bullet（必须落在"工程选型 + 证据链 + 失败分析"，PPO/DPO 负结果如实写）。
-3. **可选**：Phase C（RLAIF，Tier-2）——预算与冻结设计见 `docs/design/current/`；当前不执行。
-4. 需要新实验时：先走 `docs/design/FROZEN.md` 变更流程（新版本 + 审计），不原地改冻结设计。
+2. **可选**：Phase C（RLAIF，Tier-2）——预算与冻结设计见 `docs/design/current/`；当前不执行。
+3. 需要新实验时：先走 `docs/design/FROZEN.md` 变更流程（新版本 + 审计），不原地改冻结设计。
 
 ## 关键约束（写进所有决策）
 
@@ -78,5 +79,6 @@
 
 - 新会话先读 `docs/00_index.md`，再读 `docs/design/FROZEN.md`；项目细节读各项目 `README.md`。
 - 修改任何**设计内容**前先读 `docs/design/FROZEN.md`（须新建版本 + 审计通过，禁止原地改 `docs/design/current/`）。
+- 查审计/整改记录先读 `reviews/INDEX.md`（根 `reviews/` 仅跨项目；项目级审计在各项目 `projects/<proj>/reports/audits/`）。
 - 目录/文档规范见 `docs/architecture/项目架构审查_v1.md` §4；改完跑 `python docs/architecture/check_links.py`。
-- 课程代码仍在旧目录：`C:\Users\33709\Desktop\ai系统课课件\14-9节 Qwen3架构拆解与从零手写大模型\大模型构建三阶段：Pretrain、SFT与RLHF\code_3`（仅本地参考，不在本仓库）。
+- 课程代码在另一处本机目录（不在本仓库，仅本地参考）。
