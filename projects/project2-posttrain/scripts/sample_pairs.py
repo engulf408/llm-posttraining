@@ -71,7 +71,7 @@ def main():
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16,
+    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=torch.bfloat16,
                                                  device_map={"": 0}, trust_remote_code=False)
     model = PeftModel.from_pretrained(model, args.adapter)
     model.eval()

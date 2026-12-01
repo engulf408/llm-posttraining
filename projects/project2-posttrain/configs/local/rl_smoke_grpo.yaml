@@ -1,0 +1,15 @@
+model: D:/models/Qwen3-0.6B-Base
+sft_adapter: outputs/local_debug_a1
+data: data/processed/B.jsonl
+save_dir: outputs/rl_smoke/grpo
+batch_prompts: 1
+group_size: 2
+max_steps: 1
+max_new_tokens: 32
+max_len: 256
+lr: 1.0e-6
+clip: 0.2
+kl_coef: 0.02
+temperature: 0.8
+top_p: 0.95
+seed: 42

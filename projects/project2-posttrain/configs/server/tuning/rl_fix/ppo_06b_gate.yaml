@@ -1,0 +1,19 @@
+# RL 修复 gate：PPO，G=4 + ref/KL + eval rollout
+model: /workspace/models/Qwen3-0.6B-Base-ms
+sft_adapter: /workspace/outputs/a2_lora_r64
+data: /workspace/project2-posttrain/data/processed/B_band.jsonl
+save_dir: /workspace/outputs/rl_fix/ppo_06b_gate
+batch_prompts: 1
+group_size: 4
+max_steps: 40
+max_new_tokens: 512
+max_len: 1024
+lr: 5.0e-6
+ppo_epochs: 2
+clip: 0.2
+value_coef: 0.5
+entropy_coef: 0.01
+kl_coef: 0.02
+temperature: 0.8
+top_p: 0.95
+seed: 42

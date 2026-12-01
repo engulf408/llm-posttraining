@@ -1,4 +1,4 @@
-"""标准 PPO：GAE、clipped surrogate、value loss、entropy（无变体）。"""
+"""标准 PPO：GAE、clipped surrogate、value loss、entropy、可选 ref/KL。"""
 
 from __future__ import annotations
 
@@ -27,6 +27,12 @@ def compute_gae(
     return adv, returns
 
 
+def k3_kl(logps: torch.Tensor, ref_logps: torch.Tensor) -> torch.Tensor:
+    """k3 KL：exp(ref-log) - (ref-log) - 1；逐 token。"""
+    ratio = ref_logps - logps
+    return torch.exp(ratio) - ratio - 1.0
+
+
 def ppo_loss(
     logps: torch.Tensor,
     old_logps: torch.Tensor,
@@ -39,7 +45,14 @@ def ppo_loss(
     value_coef: float = 0.5,
     entropy_coef: float = 0.01,
     entropy: torch.Tensor | None = None,
+    ref_logps: torch.Tensor | None = None,
+    kl_coef: float = 0.0,
 ) -> tuple[torch.Tensor, dict[str, float]]:
+    """PPO loss，可选 ref/KL。
+
+    ref_logps 与 logps 同形；KL 只对 response token 计算，
+    使用 k3 估计，和 GRPO 的 KL 口径一致。
+    """
     if mask is None:
         mask = torch.ones_like(logps)
     if advantages.dim() == 2 and advantages.size(1) == 1:
@@ -49,19 +62,29 @@ def ppo_loss(
     clipped = torch.clamp(ratio, 1.0 - clip, 1.0 + clip) * advantages
     policy_loss = -torch.min(unclipped, clipped)
     policy_loss = (policy_loss * mask).sum() / (mask.sum() + 1e-8)
+
     value_loss = 0.5 * ((values - returns) ** 2)
     value_loss = (value_loss * mask).sum() / (mask.sum() + 1e-8)
+
     ent = torch.tensor(0.0, device=logps.device)
     if entropy is not None:
         ent = (entropy * mask).sum() / (mask.sum() + 1e-8)
-    loss = policy_loss + value_coef * value_loss - entropy_coef * ent
+
+    kl = torch.tensor(0.0, device=logps.device)
+    if ref_logps is not None and kl_coef > 0:
+        kl = (k3_kl(logps, ref_logps) * mask).sum() / (mask.sum() + 1e-8)
+
+    loss = policy_loss + value_coef * value_loss - entropy_coef * ent + kl_coef * kl
     with torch.no_grad():
         clipfrac = (((ratio - 1.0).abs() > clip) * mask).sum() / (mask.sum() + 1e-8)
+        approx_kl = ((old_logps - logps) * mask).sum() / (mask.sum() + 1e-8)
     stats = {
         "policy_loss": float(policy_loss.detach()),
         "value_loss": float(value_loss.detach()),
         "entropy": float(ent.detach()),
         "clipfrac": float(clipfrac),
+        "approx_kl": float(approx_kl),
+        "kl": float(kl.detach()),
     }
     return loss, stats
 
