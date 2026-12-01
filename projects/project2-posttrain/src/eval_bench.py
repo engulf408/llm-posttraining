@@ -1,4 +1,16 @@
-"""P1 benchmark/dev 评测（HF generate 批量；vLLM 后续替换）。
+"""P1 benchmark/dev 评测（HF generate；vLLM 是后续/可选后端）。
+
+流程：
+1. 读 JSONL（prompt + gold answer）；
+2. 加载 base + 可选 PEFT adapter；
+3. 按 batch 做 greedy 生成（do_sample=False）；
+4. 用 `eval_verifier.verify` 判分（支持数值/分数/符号/文本）；
+5. 输出 pass@1、format_rate、逐条 preds。
+
+注意：
+- 这是 **pass@1** 的 greedy 评测；pass@8 需要另外采样；
+- `verify` 返回 `(bool, normalized_gold)`，不要只写 `bool(verify(...))`；
+- 评测 prompt 长度上限固定 1024，和训练配置一致。
 
 用法：
   python src/eval_bench.py --model /workspace/models/Qwen3-0.6B-Base-ms \
@@ -22,25 +34,30 @@ from eval_verifier import backend_info, verify  # noqa: E402
 
 
 def read_jsonl(path):
+    """读取 JSONL；空行跳过。"""
     with open(path, encoding="utf-8") as f:
         return [json.loads(x) for x in f if x.strip()]
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True)
-    ap.add_argument("--adapter", default=None)
-    ap.add_argument("--data", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--model", required=True, help="base 模型路径")
+    ap.add_argument("--adapter", default=None, help="PEFT adapter 目录；不填=评测 base")
+    ap.add_argument("--data", required=True, help="评测 JSONL（含 prompt/answer）")
+    ap.add_argument("--out", required=True, help="结果 JSON 路径")
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--max-new-tokens", type=int, default=512)
-    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--limit", type=int, default=0, help="只评测前 N 条，调试用")
     args = ap.parse_args()
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    # 1) 数据
     rows = read_jsonl(args.data)
     if args.limit:
         rows = rows[: args.limit]
+
+    # 2) tokenizer / 模型
+    # left padding 是 HF generate 批量生成的常见要求：新增 token 从右侧续写
     tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=False)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
@@ -48,10 +65,13 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.bfloat16,
                                                  device_map={"": 0}, trust_remote_code=False)
     if args.adapter:
+        # adapter 只改变部分权重；base 保持冻结
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, args.adapter)
     model.eval()
+
+    # 3) 逐 batch greedy 生成
     preds = []
     t0 = time.time()
     for i in range(0, len(rows), args.batch_size):
@@ -61,13 +81,17 @@ def main():
         with torch.inference_mode():
             out = model.generate(**enc, max_new_tokens=args.max_new_tokens, do_sample=False,
                                  pad_token_id=tok.pad_token_id)
+        # 只保留新生成 token，避免把 prompt 也解码进去
         new = out[:, enc["input_ids"].shape[1]:]
         texts = tok.batch_decode(new, skip_special_tokens=True)
         for r, text in zip(batch, texts):
+            # 注意：verify 返回 (bool, normalized_gold)，必须解包后再判 truthiness
             ok, norm_gold = verify(text, r.get("answer") or r.get("gold") or "")
             preds.append({"id": r.get("id"), "ok": bool(ok), "gold_norm": norm_gold,
                           "pred": text[:2000], "prompt": prompts[batch.index(r)][:200]})
         print(f"eval {len(preds)}/{len(rows)} elapsed={time.time()-t0:.1f}s", flush=True)
+
+    # 4) 汇总指标
     correct = sum(p["ok"] for p in preds)
     out = {"model": args.model, "adapter": args.adapter, "data": args.data,
            "n": len(preds), "pass@1": correct / max(1, len(preds)),
@@ -75,6 +99,7 @@ def main():
            "seconds": round(time.time() - t0, 1), "backend": backend_info(), "preds": preds}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 逐条 preds 单独落盘，便于审计/重算（报告主表只读聚合 JSON）
     (Path(args.out).with_suffix(".preds.jsonl")).write_text(
         "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in preds), encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k != "preds"}, ensure_ascii=False, indent=2))

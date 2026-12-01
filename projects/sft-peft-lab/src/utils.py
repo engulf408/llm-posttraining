@@ -18,12 +18,14 @@ _NUM = r"-?\d[\d,]*(?:\.\d+)?"
 
 
 def set_seed(seed: int = 42):
+    """固定 Python / PyTorch / CUDA 随机种子。"""
     random.seed(seed)
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
 
 
 def build_prompt(question: str) -> str:
+    """Qwen3 base 无 chat template：训练/评测统一用显式文本模板。"""
     return PROMPT_TEMPLATE.format(question=question.strip())
 
 
@@ -45,6 +47,7 @@ def extract_gold(answer: str):
 
 
 def is_correct(pred, gold) -> bool:
+    """数值答案允许 1e-4 误差；非数值退化为字符串比较。"""
     if pred is None or gold is None:
         return False
     try:

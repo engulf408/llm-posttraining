@@ -22,6 +22,7 @@ def read_jsonl(path):
 
 
 def enc_pair(tok, prompt, response, max_len):
+    """把 (prompt, response) 编码；prompt 的 label 置 -100，只对 response 算 logprob。"""
     p = tok(prompt, add_special_tokens=False)["input_ids"]
     r = tok(response.strip() + tok.eos_token, add_special_tokens=False)["input_ids"]
     ids = (p + r)[:max_len]
@@ -30,6 +31,7 @@ def enc_pair(tok, prompt, response, max_len):
 
 
 def logps_for(model, tok, ids, labels, max_len):
+    """返回 response token 的 sum logprob（DPO 的 log pi(y|x)）。"""
     ids = ids[:max_len]; labels = labels[:max_len]
     x = torch.tensor([ids], device="cuda")
     y = torch.tensor([labels], device="cuda")
@@ -65,6 +67,7 @@ def main():
                                                   trust_remote_code=False)
     ref = AutoModelForCausalLM.from_pretrained(cfg["model"], dtype=dtype, device_map={"": 0},
                                                trust_remote_code=False)
+    # policy 从 SFT adapter 继续训练；ref 是同一 SFT 起点的冻结副本
     policy = PeftModel.from_pretrained(policy, cfg["sft_adapter"], is_trainable=True)
     ref = PeftModel.from_pretrained(ref, cfg["sft_adapter"], is_trainable=False)
     policy.gradient_checkpointing_enable()
@@ -89,6 +92,7 @@ def main():
             for r in batch:
                 ids_w, lab_w = enc_pair(tok, r["prompt"], r["chosen"], max_len)
                 ids_l, lab_l = enc_pair(tok, r["prompt"], r["rejected"], max_len)
+                # chosen/rejected 的 policy logprob；ref 只前向，不建图
                 pc_w = logps_for(policy, tok, ids_w, lab_w, max_len)
                 pc_l = logps_for(policy, tok, ids_l, lab_l, max_len)
                 with torch.no_grad():

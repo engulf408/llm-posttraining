@@ -8,6 +8,8 @@ import torch.nn.functional as F
 
 def group_advantages(rewards: torch.Tensor, eps: float = 1e-4) -> torch.Tensor:
     """rewards: [B, G] -> advantages [B, G]，组内标准化；zero-var 组置 0。"""
+    # rewards: [B, G]；每个 prompt 的 G 个样本组成一个 group
+    # 组内标准化后 advantage 均值为 0、方差为 1；全对/全错的 group 没有梯度
     mean = rewards.mean(dim=1, keepdim=True)
     std = rewards.std(dim=1, unbiased=False, keepdim=True)
     adv = (rewards - mean) / (std + eps)
@@ -39,6 +41,9 @@ def grpo_loss(
         mask = torch.ones_like(logps)
     if advantages.dim() == 2 and advantages.size(1) == 1:
         advantages = advantages.expand_as(logps)
+    # PPO/GRPO 的 clip surrogate：
+    # - ratio = pi_new / pi_old（token 级 logprob 差取 exp）
+    # - 只允许 ratio 在 [1-clip, 1+clip] 内更新，避免策略一步走太远
     ratio = torch.exp(logps - old_logps)
     unclipped = ratio * advantages
     clipped = torch.clamp(ratio, 1.0 - clip, 1.0 + clip) * advantages
@@ -46,6 +51,7 @@ def grpo_loss(
     loss = (policy_loss * mask).sum() / (mask.sum() + 1e-8)
     kl = torch.tensor(0.0, device=logps.device)
     if ref_logps is not None and kl_coef > 0:
+        # k3 KL：对 ref/policy 的 logprob 差做无偏估计；只对 response token 计 KL
         kl = (k3_kl(logps, ref_logps) * mask).sum() / (mask.sum() + 1e-8)
         loss = loss + kl_coef * kl
     with torch.no_grad():

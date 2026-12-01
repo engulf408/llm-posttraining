@@ -83,6 +83,7 @@ def main():
         batch = [random.choice(rows) for _ in range(bs)]
         prompts = [r["prompt"] for r in batch]
         enc = tok(prompts, return_tensors="pt", padding=True, truncation=True, max_length=1024).to("cuda")
+        # 1) on-policy rollout：每个 prompt 采 G 条（G=8），温度 0.8 / top-p 0.95
         with torch.inference_mode():
             out = policy.generate(**enc, max_new_tokens=max_new, do_sample=True, temperature=0.8,
                                   top_p=0.95, num_return_sequences=G, pad_token_id=tok.pad_token_id)
@@ -92,8 +93,10 @@ def main():
             rs = texts[bi*G:(bi+1)*G]
             g = [1.0 if verify(s, r.get("answer") or "") else 0.0 for s in rs]
             group_rewards.append(g); sq.append((r, rs))
+        # 2) 规则 reward：verify 返回 True/False -> 1/0；每个 prompt 一个 group
         rew = torch.tensor(group_rewards, device="cuda")
-        adv = group_advantages(rew)  # [B,G]
+        adv = group_advantages(rew)  # [B,G]；zero-var group 的 adv=0
+        # 3) 逐样本重算 logprob：old/ref 只前向，new 需要梯度
         total_loss = 0.0
         opt.zero_grad(set_to_none=True)
         for bi, (r, rs) in enumerate(sq):
@@ -107,6 +110,7 @@ def main():
                 a = torch.full_like(old_lp, float(adv[bi, gi]))
                 loss, _ = grpo_loss(new_lp[None], old_lp[None], a[None], mask=m[None], ref_logps=ref_lp[None],
                                     clip=clip, kl_coef=kl_coef)
+                # 对 batch 内所有 prompt/样本的 loss 求平均，再反传
                 (loss / (bs * G)).backward()
                 total_loss += float(loss.detach())
         torch.nn.utils.clip_grad_norm_([p for p in policy.parameters() if p.requires_grad], 1.0)

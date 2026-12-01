@@ -63,12 +63,14 @@ def main():
     if not torch.cuda.is_available():
         raise SystemExit("没有检测到 CUDA。")
     data_path = Path(args.data) if Path(args.data).is_absolute() else ROOT / args.data
+    # 数据：GSM8K test；limit 只用于本地调试
     rows = read_jsonl(data_path)
     if args.limit:
         rows = rows[: args.limit]
     out_path = args.out or f"results/eval_{args.tag or 'base'}.json"
     out_path = Path(out_path) if Path(out_path).is_absolute() else ROOT / out_path
 
+    # left padding：批量 generate 时新增 token 从右侧续写
     tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token

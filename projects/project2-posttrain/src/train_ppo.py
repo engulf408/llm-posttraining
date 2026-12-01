@@ -1,4 +1,11 @@
-"""P3：标准 PPO（共享 policy/value、GAE、clip=0.2、value=0.5、entropy=0.01）。"""
+"""P3：PPO 训练（共享 policy/value、GAE、clip=0.2、value=0.5、entropy=0.01）。
+
+⚠️ 已知实现差异（2026-11-30 诊断）：
+- 冻结设计要求 G=4、KL=0.02；
+- 当前代码每 prompt 只采 1 条，且没有 ref model / KL 项；
+- 因此本脚本产出的“PPO 全 0”只能说明该实现未按设计跑通，
+  不能作为“PPO 方法失败”的结论。详见 reports/RL_DIAGNOSIS_20261130.md。
+"""
 from __future__ import annotations
 
 import argparse
@@ -33,6 +40,7 @@ class ValueHead(nn.Module):
 
 
 def rollout_forward(model, value_head, tok, prompt, response, max_len, requires_grad=False):
+    # prompt 的 label 不参与 policy loss；只保留 response token + EOS
     p = tok(prompt, add_special_tokens=False)["input_ids"]
     r = tok(response.strip() + tok.eos_token, add_special_tokens=False)["input_ids"]
     ids = (p + r)[:max_len]
@@ -45,6 +53,7 @@ def rollout_forward(model, value_head, tok, prompt, response, max_len, requires_
         logits = out.logits[0, :-1]
         target = torch.tensor(ids[1:], device="cuda")
         lp = torch.log_softmax(logits, -1).gather(1, target[:, None]).squeeze(1)
+        # value head 与 policy 共享 hidden states；mask 从 response 起点开始
         vals = value_head(out.hidden_states[-1][0, :-1])
         mask = torch.zeros_like(target, dtype=torch.float32)
         mask[max(0, len(p) - 1):] = 1.0
@@ -90,6 +99,7 @@ def main():
         batch = [random.choice(rows) for _ in range(bs)]
         prompts = [r["prompt"] for r in batch]
         enc = tok(prompts, return_tensors="pt", padding=True, truncation=True, max_length=1024).to("cuda")
+        # 1) rollout：当前实现每个 prompt 只生成 1 条（与设计 G=4 不一致）
         with torch.inference_mode():
             out = policy.generate(**enc, max_new_tokens=max_new, do_sample=True, temperature=0.8,
                                   top_p=0.95, pad_token_id=tok.pad_token_id)
@@ -102,12 +112,14 @@ def main():
                 continue
             lp, vals, ent, mask = old
             n = lp.numel()
+            # 2) 只有最后一个 token 给 reward，其余 token reward=0；GAE 再反传
             rewards = torch.zeros(n, device="cuda"); rewards[-1] = reward
             dones = torch.zeros(n, device="cuda"); dones[-1] = 1.0
             adv, ret = compute_gae(rewards[:, None], vals[:, None], dones[:, None])
             samples.append((r, resp, lp.detach(), vals.detach(), mask, adv[:, 0], ret[:, 0], reward))
         if not samples:
             continue
+        # 3) PPO 多 epoch 更新：重算 new logprob/value，与 old 做 ratio
         opt.zero_grad(set_to_none=True)
         total_loss = 0.0
         for epoch in range(ppo_epochs):
