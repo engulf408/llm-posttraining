@@ -26,6 +26,10 @@ for method in sft grpo dapo; do
     --model "$MODEL" --adapter "$adapter" \
     --calib "$DATA/K12_calib.jsonl" \
     --eval "$DATA/E_business.jsonl" \
-    --k 8 --target-risk 0.05 \
+    --k 8 --target-risk 0.05 --dump-rows \
     --out "$OUT/${method}_k12.json" 2>&1 | tee "$LOG/${method}.log"
 done
+
+# 业务 primary：DAPO vs SFT；secondary：GRPO vs SFT
+"$PY" scripts/compare_coverage.py --a "$OUT/sft_k12.json" --b "$OUT/dapo_k12.json" --out "$OUT/compare_dapo_vs_sft.json" || true
+"$PY" scripts/compare_coverage.py --a "$OUT/sft_k12.json" --b "$OUT/grpo_k12.json" --out "$OUT/compare_grpo_vs_sft.json" || true

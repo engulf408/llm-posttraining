@@ -172,6 +172,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--mde", type=float, default=0.02)
+    ap.add_argument("--dump-rows", action="store_true")
     ap.add_argument("--k", type=int, default=8)
     ap.add_argument("--target-risk", type=float, default=0.05)
     ap.add_argument("--max-new-tokens", type=int, default=512)
@@ -222,6 +223,9 @@ def main():
         "calib_curve": calib_curve,
         "eval_curve": eval_curve,
     }
+    if args.dump_rows:
+        out["calib"]["rows"] = calib
+        out["eval"]["rows"] = ev
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if not k.endswith("curve")}, ensure_ascii=False, indent=2))

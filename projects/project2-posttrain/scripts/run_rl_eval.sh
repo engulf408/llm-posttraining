@@ -22,6 +22,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$RUNS" ] || { echo "need --runs" >&2; exit 1; }
+E_EVAL_DONE=${E_EVAL_DONE:-/workspace/logs/rl_eval/E_EVAL_DONE}
+[ ! -f "$E_EVAL_DONE" ] || { echo "E already evaluated: $E_EVAL_DONE" >&2; exit 1; }
 mkdir -p "$LOG"; cd "$ROOT"
 
 METHODS=${METHODS:-"sft bc dpo ppo grpo grpo_kl0 grpo_ds_control dapo"}
@@ -61,4 +63,5 @@ for method in $METHODS; do
   done
 done
 "$PY" scripts/aggregate_v23.py --runs "$LOG" --out "$LOG/aggregate_v23.json"
+mkdir -p "$(dirname "$E_EVAL_DONE")"; date -u +%FT%TZ > "$E_EVAL_DONE"
 echo "E eval done: $LOG"

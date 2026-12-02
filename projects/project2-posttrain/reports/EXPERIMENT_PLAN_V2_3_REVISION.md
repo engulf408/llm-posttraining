@@ -186,3 +186,12 @@ reports/VERSIONS_MANIFEST.json
 预算：77–106h 上界超 cap100；执行时先按以下砍序：
 LOO 4→2 臂（-5~7h）→ LOO 评测 GSM8K only（-2~4h）→ abstention 300→200（-1~2h）。
 砍后必须记录 total≤100；主方法 2 seed 不砍。
+
+
+## 11. Equal generated-token 对齐（v2.3 补充）
+
+- PPO G=4，250 步 ≈ GRPO/DAPO G=8，125 步；
+- 为保持主口径 equal generated-token，PPO full 设为 **500 步**，GRPO/DAPO 保持 250 步；
+- 实际 token 由 `generated_tokens_total` / equal-token ledger 校验；
+- PPO 500 步的额外训练时间计入预算，超出 cap 时按砍序处理；
+- 这是“近似等 token”，不宣称精确等算力；报告 actual tokens。

@@ -25,6 +25,11 @@ fail() { echo "[full] ERROR: $*" >&2; exit 1; }
 [ -f "$CFG/grpo_06b_full.yaml" ] || fail "缺 GRPO full config"
 [ -f "$CFG/dpo_06b_full.yaml" ] || fail "缺 DPO full config"
 [ -f "$CFG/dapo_06b_full.yaml" ] || fail "缺 DAPO full config"
+if [ ! -f "$DATA/bc_06b.jsonl" ]; then
+  [ -f "$ROOT/scripts/build_bc_data.py" ] || fail "缺 BC 数据且无 build_bc_data.py"
+  [ -f "$DATA/dpo_pairs_06b.jsonl" ] || fail "缺 DPO pairs，无法构造 BC"
+  "$PY" "$ROOT/scripts/build_bc_data.py" --pairs "$DATA/dpo_pairs_06b.jsonl" --out "$DATA/bc_06b.jsonl"
+fi
 
 run_one() {
   local method=$1 seed=$2
