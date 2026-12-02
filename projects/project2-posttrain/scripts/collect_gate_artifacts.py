@@ -36,7 +36,7 @@ def main():
     idx_p.parent.mkdir(parents=True, exist_ok=True)
     idx = json.loads(idx_p.read_text(encoding="utf-8")) if idx_p.exists() else {"runs": []}
     idx["runs"].append({
-        "run_id": time.strftime("gate_%Y%m%d-%H%M%S"),
+        "run_id": time.strftime("gate_s42_%Y%m%d-%H%M%S"),
         "kind": "gate",
         "source": str(src),
         "copied": copied,

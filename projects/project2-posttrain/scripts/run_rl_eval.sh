@@ -72,5 +72,9 @@ for method in $METHODS; do
   done
 done
 "$PY" scripts/aggregate_v23.py --runs "$LOG" --out "$LOG/aggregate_v23.json"
+"$PY" scripts/aggregate_primary.py --a-dir "$LOG" --b-dir "$LOG" \
+  --a-prefix "sft_s42" --b-prefix "dapo_s42" --out "$LOG/primary_dapo_vs_sft.json" || true
+"$PY" scripts/aggregate_primary.py --a-dir "$LOG" --b-dir "$LOG" \
+  --a-prefix "sft_s42" --b-prefix "grpo_s42" --out "$LOG/primary_grpo_vs_sft.json" || true
 mkdir -p "$(dirname "$E_EVAL_DONE")"; date -u +%FT%TZ > "$E_EVAL_DONE"
 echo "E eval done: $LOG"
