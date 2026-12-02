@@ -1,5 +1,5 @@
 model: D:/models/Qwen3-0.6B-Base
-data: C:/Users/33709/Desktop/大模型后训练项目/projects/project2-posttrain/data/processed/A.jsonl
+data: data/processed/A.jsonl
 method: lora
 r: 16
 alpha: 32

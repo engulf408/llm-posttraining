@@ -261,7 +261,6 @@ def clean_answer(answer: str | None, max_len: int = 200) -> str:
 def extract_gsm8k_gold(answer: str) -> str | None:
     return clean_answer(extract_hash_answer(answer), max_len=80)
 
-
 def extract_ot3_answer(text: str) -> str:
     """OT3 math 只接受 boxed / #### 两类可验证答案；不做宽松猜测。"""
     answer = extract_boxed(text)

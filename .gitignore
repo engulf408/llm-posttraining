@@ -40,3 +40,4 @@ tmp/
 
 # ===== 一次性服务器启动脚本（不得入库） =====
 _start_*.py
+projects/project2-posttrain/results/local_metrics.jsonl

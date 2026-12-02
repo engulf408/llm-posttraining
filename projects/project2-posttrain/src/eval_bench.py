@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import signal
 import sys
 import time
 from pathlib import Path
@@ -31,6 +32,31 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from eval_verifier import backend_info, verify  # noqa: E402
+
+
+class _VerifyTimeout(Exception):
+    pass
+
+
+def _verify_with_timeout(pred, gold, timeout_s: int):
+    """Linux 下用 SIGALRM 防止 verifier 因病理输出无限循环；Windows 直接 verify。"""
+    if timeout_s <= 0 or not hasattr(signal, "SIGALRM"):
+        ok, norm = verify(pred, gold)
+        return ok, norm, False
+
+    def _handler(signum, frame):
+        raise _VerifyTimeout()
+
+    old = signal.signal(signal.SIGALRM, _handler)
+    signal.setitimer(signal.ITIMER_REAL, float(timeout_s))
+    try:
+        ok, norm = verify(pred, gold)
+        return ok, norm, False
+    except _VerifyTimeout:
+        return False, "", True
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0.0)
+        signal.signal(signal.SIGALRM, old)
 
 
 def read_jsonl(path):
@@ -48,6 +74,8 @@ def main():
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--max-new-tokens", type=int, default=512)
     ap.add_argument("--limit", type=int, default=0, help="只评测前 N 条，调试用")
+    ap.add_argument("--verify-timeout", type=int, default=10,
+                    help="单条 verifier 超时秒数；0=禁用（Linux 用 SIGALRM）")
     args = ap.parse_args()
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -73,6 +101,7 @@ def main():
 
     # 3) 逐 batch greedy 生成
     preds = []
+    verify_timeouts = 0
     t0 = time.time()
     for i in range(0, len(rows), args.batch_size):
         batch = rows[i : i + args.batch_size]
@@ -86,8 +115,12 @@ def main():
         texts = tok.batch_decode(new, skip_special_tokens=True)
         for r, text in zip(batch, texts):
             # 注意：verify 返回 (bool, normalized_gold)，必须解包后再判 truthiness
-            ok, norm_gold = verify(text, r.get("answer") or r.get("gold") or "")
+            ok, norm_gold, timed_out = _verify_with_timeout(
+                text, r.get("answer") or r.get("gold") or "", args.verify_timeout
+            )
+            verify_timeouts += int(timed_out)
             preds.append({"id": r.get("id"), "ok": bool(ok), "gold_norm": norm_gold,
+                          "verify_timeout": timed_out,
                           "pred": text[:2000], "prompt": prompts[batch.index(r)][:200]})
         print(f"eval {len(preds)}/{len(rows)} elapsed={time.time()-t0:.1f}s", flush=True)
 
@@ -95,6 +128,7 @@ def main():
     correct = sum(p["ok"] for p in preds)
     out = {"model": args.model, "adapter": args.adapter, "data": args.data,
            "n": len(preds), "pass@1": correct / max(1, len(preds)),
+           "verify_timeouts": verify_timeouts,
            "format_rate": sum(1 for p in preds if "####" in p["pred"] or "\\boxed" in p["pred"]) / max(1, len(preds)),
            "seconds": round(time.time() - t0, 1), "backend": backend_info(), "preds": preds}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

@@ -110,7 +110,6 @@ def make_collate(pad_id):
                 "attention_mask": torch.tensor(attn)}
     return collate
 
-
 def build_model(cfg):
     """按配置构建 tokenizer + 模型（LoRA/QLoRA/DoRA/全参或 init_adapter）。
 

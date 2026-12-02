@@ -11,16 +11,16 @@
 
 所有 revision 均通过 `https://hf-mirror.com` 的 HF API 复核：`revision_live == revision_pin`（2026-11-28）。
 
-| 角色 | repo_id | 用途 | license | revision pin（HF commit） | 状态 |
-|---|---|---|---|---|---|
-| SFT 主池 | `open-thoughts/OpenThoughts3-1.2M` | OT3 math 子集 → A/G/A6′ | Apache-2.0 | `61bcf9d4eb38b30295efc2021227a63cc5bb34c8` | ✅ 3 个 math shard |
-| RLHF 主池 | `zwhe99/DeepMath-103K` | B/C/D/H | MIT | `5cf055d1fe3d7a2eb19719ac020211469736ae44` | ✅ 2 个 shard |
-| RLHF 兜底 | `EleutherAI/hendrycks_math` | D 的 100 题 + B 不足时兜底 | MIT | `21a5633873b6a120296cce3e2df9d5550074f4a3` | ✅ 7 科 MATH train |
-| SFT 对照 | `openai/gsm8k`（main） | A6；GSM8K test → E | MIT | `740312add88f781978c0658806c59bc2815b9866` | ✅ train 7473 / test 1319 |
-| 主评测 | `HuggingFaceH4/MATH-500` | E | 数据集卡未标 license；上游 MATH 为 MIT（P0 待补官方 LICENSE 复核） | `6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be` | ✅ 500 |
-| 主评测 | `apple/GSM-Symbolic` | E（main 500 子集，seed 42） | CC-BY-NC-ND-4.0（仅评测） | `93b5b3758d9d9841ffe81d6cd2ae2b030685b078` | ✅ 5000→500 |
-| 主评测 | `opencompass/LiveMathBench` | E（En 200） | CC-BY-4.0（仅评测；ModelScope 官方镜像） | `ea05b95ab431f3ef3900ce86f864451cf5bcd699`（HF pin） | ✅ 200（202412 En 140 + 202505/all_en 100，去重后 seed42 取 200） |
-| PPL | `wikimedia/wikipedia`（20231101.zh） | F | CC-BY-SA-3.0（以数据集卡为准） | `b04c8d1ceb2f5cd4588862100d08de323dccfbaa` | ✅ 2000 段 |
+| 角色      | repo_id                            | 用途                     | license                                          | revision pin（HF commit）                            | 状态                                                        |
+| ------- | ---------------------------------- | ---------------------- | ------------------------------------------------ | -------------------------------------------------- | --------------------------------------------------------- |
+| SFT 主池  | `open-thoughts/OpenThoughts3-1.2M` | OT3 math 子集 → A/G/A6′  | Apache-2.0                                       | `61bcf9d4eb38b30295efc2021227a63cc5bb34c8`         | ✅ 3 个 math shard                                          |
+| RLHF 主池 | `zwhe99/DeepMath-103K`             | B/C/D/H                | MIT                                              | `5cf055d1fe3d7a2eb19719ac020211469736ae44`         | ✅ 2 个 shard                                               |
+| RLHF 兜底 | `EleutherAI/hendrycks_math`        | D 的 100 题 + B 不足时兜底    | MIT                                              | `21a5633873b6a120296cce3e2df9d5550074f4a3`         | ✅ 7 科 MATH train                                          |
+| SFT 对照  | `openai/gsm8k`（main）               | A6；GSM8K test → E      | MIT                                              | `740312add88f781978c0658806c59bc2815b9866`         | ✅ train 7473 / test 1319                                  |
+| 主评测     | `HuggingFaceH4/MATH-500`           | E                      | 数据集卡未标 license；上游 MATH 为 MIT（P0 待补官方 LICENSE 复核） | `6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be`         | ✅ 500                                                     |
+| 主评测     | `apple/GSM-Symbolic`               | E（main 500 子集，seed 42） | CC-BY-NC-ND-4.0（仅评测）                             | `93b5b3758d9d9841ffe81d6cd2ae2b030685b078`         | ✅ 5000→500                                                |
+| 主评测     | `opencompass/LiveMathBench`        | E（En 200）              | CC-BY-4.0（仅评测；ModelScope 官方镜像）                   | `ea05b95ab431f3ef3900ce86f864451cf5bcd699`（HF pin） | ✅ 200（202412 En 140 + 202505/all_en 100，去重后 seed42 取 200） |
+| PPL     | `wikimedia/wikipedia`（20231101.zh） | F                      | CC-BY-SA-3.0（以数据集卡为准）                            | `b04c8d1ceb2f5cd4588862100d08de323dccfbaa`         | ✅ 2000 段                                                  |
 
 补充说明：
 

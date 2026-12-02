@@ -59,8 +59,8 @@
 
 | # | 文档 | 角色 |
 |---|---|---|
-| 1 | `docs/design/current/项目2.0设计_新数据主线_SFT重跑_RLHF三方法_v0.5.3.md` | 数学主线基线（数据/license/revision、DATA_CARD、题级切分、统一口径、评测标准） |
-| 2 | `docs/design/current/项目2.0_PlanB3c_逻辑驱动_100h_v2.md` | 主实验方案（RQ1–RQ4、实验矩阵、100h 预算与砍序） |
+| 1 | `docs/design/current/项目2.0_v2.2_完整实验方案_20261202.md` | 数学主线基线（数据/license/revision、DATA_CARD、题级切分、统一口径、评测标准） |
+| 2 | `docs/design/current/项目2.0_PlanB3c_逻辑驱动_100h_v2.md` | SFT 主实验方案（RQ1–RQ4、实验矩阵、100h 预算与砍序） |
 | 3 | `docs/design/current/项目2.0_PlanB3c_调参协议_v4.md` | 等 GPU 预算调参协议（软上限 116h） |
 | 4 | `docs/design/current/项目2.0_PhaseC_RLAIF与整体架构_v1.6.md` | Tier-2 Phase C（**未执行**）+ 五层架构/P0–P5 定义（P6 行经 2026-11-30 脱敏删除） |
 
