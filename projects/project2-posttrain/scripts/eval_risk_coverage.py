@@ -140,6 +140,13 @@ def calibrate(records, target_risk):
     return best, curve
 
 
+def bootstrap_coverage_ci(records, tau, n_boot=500, seed=42):
+    vals = []
+    for r in records:
+        vals.append(1.0 if (not r["parse_fail"] and r["confidence"] >= tau) else 0.0)
+    return bootstrap_ci(vals, n_boot=n_boot, seed=seed)
+
+
 def ece(records, n_bins=10):
     bins = [[] for _ in range(n_bins)]
     for r in records:
@@ -209,7 +216,9 @@ def main():
         "chosen_threshold": best["tau"],
         "threshold_feasible": best.get("feasible", False),
         "calib": {**best, "ece": ece(calib), "wrong_accept_ci": bootstrap_ci([0.0 if r["correct"] else 1.0 for r in calib if not r["parse_fail"] and r["confidence"] >= best["tau"]])},
-        "eval": {**eval_metrics, "ece": ece(ev), "wrong_accept_ci": bootstrap_ci([0.0 if r["correct"] else 1.0 for r in ev if not r["parse_fail"] and r["confidence"] >= best["tau"]])},
+        "eval": {**eval_metrics, "ece": ece(ev),
+                  "coverage_ci": bootstrap_coverage_ci(ev, best["tau"]),
+                  "wrong_accept_ci": bootstrap_ci([0.0 if r["correct"] else 1.0 for r in ev if not r["parse_fail"] and r["confidence"] >= best["tau"]])},
         "calib_curve": calib_curve,
         "eval_curve": eval_curve,
     }
