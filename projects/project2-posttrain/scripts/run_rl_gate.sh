@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# RL 修复 gate：preflight -> N1 band -> A2 baseline -> DPO -> GRPO -> PPO。
+# RL 修复 gate：preflight -> N1 band -> A2 baseline -> DPO -> GRPO -> PPO -> DAPO。
 # 必须在 SFT 3-seed 队列结束（ALL_SEEDS3_DONE）后执行。
 set -euo pipefail
 
@@ -95,7 +95,7 @@ if zero >= 0.2:
 print(f"band ok: kept={len(rows)} zero_var={zero:.3f} min={min(rates)} max={max(rates)}")
 PY
 
-echo "=== [2/5] A2 SFT D-baseline ==="
+echo "=== [2/6] A2 SFT D-baseline ==="
 if [ ! -f "$OUT/a2_sft_D.json" ]; then
   "$PY" src/eval_bench.py \
     --model /workspace/models/Qwen3-0.6B-Base-ms \
@@ -111,7 +111,7 @@ r = json.load(open(sys.argv[1], encoding="utf-8"))
 print(f"A2 SFT D pass@1={r['pass@1']:.4f} n={r['n']} format={r.get('format_rate')}")
 PY
 
-echo "=== [3/5] DPO gate (100 steps, replay + dev early stop) ==="
+echo "=== [3/6] DPO gate (100 steps, replay + dev early stop) ==="
 "$PY" src/train_dpo.py \
   --config configs/server/tuning/rl_fix/dpo_06b_gate.yaml \
   2>&1 | tee "$LOG/dpo_gate.log"
@@ -127,7 +127,7 @@ echo "DPO eval checkpoint: $DPO_CKPT"
   --batch-size 8 --max-new-tokens 512 \
   2>&1 | tee "$LOG/dpo_best_D.log"
 
-echo "=== [4/5] GRPO gate (40 steps, eval rollout + band) ==="
+echo "=== [4/6] GRPO gate (40 steps, eval rollout + band) ==="
 "$PY" src/train_grpo.py \
   --config configs/server/tuning/rl_fix/grpo_06b_gate.yaml \
   2>&1 | tee "$LOG/grpo_gate.log"
@@ -139,7 +139,7 @@ echo "=== [4/5] GRPO gate (40 steps, eval rollout + band) ==="
   --batch-size 8 --max-new-tokens 512 \
   2>&1 | tee "$LOG/grpo_D.log"
 
-echo "=== [5/5] PPO gate (40 steps, G=4 + ref/KL) ==="
+echo "=== [5/6] PPO gate (40 steps, G=4 + ref/KL) ==="
 "$PY" src/train_ppo.py \
   --config configs/server/tuning/rl_fix/ppo_06b_gate.yaml \
   2>&1 | tee "$LOG/ppo_gate.log"

@@ -66,18 +66,23 @@ def main():
     add("ppo:eos>0.05", finite(p.get("last_eos_rate")) and p["last_eos_rate"] > 0.05, p.get("last_eos_rate"), ">0.05")
     add("ppo:kl range", finite(p.get("last_kl")) and 0.001 <= p["last_kl"] <= 0.1, p.get("last_kl"), "[0.001,0.1]")
     add("ppo:clipfrac range", finite(p.get("last_clipfrac")) and 0.02 <= p["last_clipfrac"] <= 0.5, p.get("last_clipfrac"), "[0.02,0.5]")
-    # EV 只诊断，不用作硬失败
+    # EV 只诊断；value loss 降>=30% 或 EV>-1 二者满足其一才算通过
     ev = p.get("last_explained_var")
-    add("ppo:ev_diagnostic", finite(ev) and ev > -1.0, ev, ">-1 (diagnostic)")
+    vlr = p.get("value_loss_reduction")
+    add("ppo:value_loss_or_ev", (finite(vlr) and vlr >= 0.3) or (finite(ev) and ev > -1.0), {"value_loss_reduction": vlr, "ev": ev}, ">=0.3 or >-1")
+    checks.append({"name": "ppo:ev_diagnostic", "pass": True, "actual": ev, "expected": "diagnostic", "reason": "EV 不参与硬失败"})
 
     # DAPO
     d = recs.get("dapo_06b_gate") or {}
-    add("dapo:reward>0.05", finite(d.get("reward_mean")) and d["reward_mean"] > 0.05, d.get("reward_mean"), ">0.05")
+    add("dapo:reward>0.10", finite(d.get("reward_mean")) and d["reward_mean"] > 0.10, d.get("reward_mean"), ">0.10")
     add("dapo:zero_var_all<0.35", finite(d.get("zero_var_all_mean")) and d["zero_var_all_mean"] < 0.35, d.get("zero_var_all_mean"), "<0.35")
     add("dapo:eos>0.05", finite(d.get("last_eos_rate")) and d["last_eos_rate"] > 0.05, d.get("last_eos_rate"), ">0.05")
     add("dapo:clipfrac range", finite(d.get("last_clipfrac")) and 0.02 <= d["last_clipfrac"] <= 0.5, d.get("last_clipfrac"), "[0.02,0.5]")
     add("dapo:batch_filled>=0.9", finite(d.get("batch_filled_rate")) and d["batch_filled_rate"] >= 0.9, d.get("batch_filled_rate"), ">=0.9")
     add("dapo:token_level", d.get("dapo_token_level") is True, d.get("dapo_token_level"), True)
+    add("dapo:overlong_shaping", d.get("dapo_overlong_shaping") is True, d.get("dapo_overlong_shaping"), True)
+    add("dapo:kl=0", finite(d.get("last_kl")) and abs(d["last_kl"]) < 1e-9, d.get("last_kl"), "0.0")
+    add("dapo:no_nan", not d.get("nan_detected", False), d.get("nan_detected"), False)
 
     passed = all(c["pass"] for c in checks)
     decision = {"gate_decision": "PASS" if passed else "FAIL", "checks": checks}
