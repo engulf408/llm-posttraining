@@ -43,8 +43,8 @@
     "B_band": "data/processed/B_band.jsonl"
   },
   "git": {
-    "commit": null,
-    "tag": "rl-v23",
-    "note": "fill commit after tag; collector at gate writes gate versions.json"
+    "commit": "",
+    "tag": "rl-v23.1",
+    "note": "commit filled by collector/gate versions; tag has final v2.3.1 tree"
   }
 }

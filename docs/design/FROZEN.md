@@ -29,19 +29,19 @@
 ## 2. 版本谱系与阅读优先级
 
 ```
-新数据主线（数学）：v0.1 → … → v0.5.3 → PlanB2 v1 → PlanB3c v2 → v2.2（RL 主方案，current）
+新数据主线（数学）：v0.1 → … → v0.5.3 → PlanB2 v1 → PlanB3c v2 → v2.3（RL 主方案，current candidate；最终确认后转正）
 Phase C（Tier-2，独立）：v1 → … → v1.6                                                          ← current
 ```
 
 阅读/执行优先级：
 
 1. **RL 阶段以 v2.3 为准**；v2.2 仅作历史基线；v2.3 未覆盖的 SFT 阶段仍按 B3c v2 + 调参协议 v4。
-2. 原 v0.5.3 已归档，仅作历史基线；其与 v2.2 冲突处（C1、DAPO、D dev 复用、预算）以 v2.2 为准。
+2. 原 v0.5.3 已归档，仅作历史基线；其与 v2.3 冲突处（C1、DAPO、D dev 复用、预算）以 v2.3 为准。
 3. **Phase C v1.6** 是 Tier-2 扩展（整段可砍），不与 Tier-1 混跑；臂编号差异以各自文档为准。
 
 ## 3. 冻结规则（禁止事项）
 
-1. **禁止修改** `docs/design/current/` 下 4 份文档的任何内容——包括数字、措辞、章节、文件名、以及文档内的路径引用；也禁止原地“顺手修正”。
+1. **禁止修改** `docs/design/current/` 下 current 文档（含 v2.3）的任何内容——包括数字、措辞、章节、文件名、以及文档内的路径引用；也禁止原地“顺手修正”。
 2. **禁止** 在 `current/` 中新增未审计文档；新版本一律以**新文件名**写入 `docs/archive/` 或（经审计通过的）替代 `current/` 成员，并同步更新本文件。
 3. **禁止** 修改 `projects/sft-peft-lab/`（项目 1，已完成只读）、根 `reviews/` 与各项目 `projects/<proj>/archive/audits/` 下任何已有报告（历史证据不可篡改；`reviews/INDEX.md` 仅更新索引）。
 4. **禁止** 在无审计通过的情况下把实验方案变更写进任何 current 文档（流程见 §4）；v2.2 的 C1 变更以用户 2026-12-02 书面授权 + 条件审计为登记依据。
@@ -55,7 +55,13 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 4. 涉及新版本晋升 `current/`：旧 current 移入 `docs/archive/`（git mv），新版本放入 `current/`，并在本文件记录迁移；
 5. 涉及目录/接口变更：同步 `docs/architecture/项目架构审查_v1.md` 与 `docs/00_index.md`。
 
-## 5. 2026-12-02 变更记录
+## 5. 变更记录
+
+### 2026-12-03
+
+- v2.3 晋升 current candidate（`docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`）；技术/统计 P0 已清；流程/版本/安全 P0 关闭中；**密码轮换确认 + final sign-off 前不跑 gate/full**。
+
+### 2026-12-02
 
 - **2026-12-02（smoke 后、gate 前；current v2.2 修改例外依据：用户 C1 授权 + gate-entry 审批修订，仅改 gate 预注册，未看 gate 结果）**：DAPO clipfrac 从 GRPO 的 [0.02,0.5] 改为 **诊断项**（0.02 是 GRPO 阈值，不适用 DAPO）；DPO 判据改为 margin/acc 非退化（acc_last20>0）；未查看任何 gate 结果，属预注册修订。
 - 用户授权 C1 放宽：DAPO full（dynamic sampling / clip-higher / token-level loss / overlong shaping）纳入白名单；仍不训练 RM、不做自研 loss。
@@ -76,4 +82,4 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 
 ---
 
-*本文件由 architect 创建于 2026-11-28；2026-12-02 按用户授权与 FROZEN §4 更新 v2.2 变更。*
+*本文件由 architect 创建于 2026-11-28；2026-12-02 按用户授权与 FROZEN §4 更新 v2.2 变更；2026-12-03 更新 v2.3 current candidate。*

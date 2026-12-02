@@ -11,6 +11,15 @@ from pathlib import Path
 FILES = ("versions.json", "gate_summary.json", "gate_decision.json", "band_stats.json")
 
 
+def _git_short() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except Exception:
+        return "nogit"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True, help="server RL_GATE_OUT")

@@ -158,3 +158,11 @@ DAPO/GRPO + abstention 是否优于 SFT + abstention（K12 coverage，wrong-acce
 ```
 
 不写“优于其他所有方法”；BC/DPO/PPO 没有 abstention 数据，不进 RQ3 对照。
+
+
+## 10.4 Estimand / direction / 2-seed（v2.3 冻结）
+
+- **estimand**：四个 E benchmark 的 **benchmark-macro** 平均；每个 benchmark 内做题级 paired bootstrap，再对 benchmark 等权平均。PREREG 原“题级平均”由本节明确为 benchmark-macro。
+- **direction**：`a = DAPO`，`b = GRPO`；输出 `Δ = mean(GRPO − DAPO)`；**Δ<0 表示 DAPO 更好**。文件名/报告必须写符号方向。
+- **2 seed**：报告 per-seed Δ、2-seed mean/min/max；不做“2 seed 显著”强断言；只有 CI 不含 0 且 |Δ|≥MDE 才写方向一致。
+- **业务**：DAPO vs SFT 的 coverage Δ 用 paired 10k bootstrap；E_business=500 固定，不再用完整 E-GSM8K 1319。
