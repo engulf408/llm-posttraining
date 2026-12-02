@@ -12,6 +12,7 @@ DATA=$ROOT/data/processed
 CFG=$ROOT/configs/server/tuning/rl_fix
 OUT=${RL_FULL_OUT:-/workspace/outputs/rl_full}
 LOG=${RL_FULL_LOG:-/workspace/logs/rl_full}
+MODEL=${MODEL:-/workspace/models/Qwen3-0.6B-Base-ms}
 SEEDS=${SEEDS:-"42 43"}
 METHODS=${METHODS:-"bc dpo ppo grpo grpo_kl0 grpo_ds_control dapo"}
 
@@ -61,7 +62,7 @@ done
 
 # E 评测：只评一次，在 full 训练完成后单独执行
 if [ -f "$ROOT/scripts/equal_token_ledger.py" ]; then
-  "$PY" "$ROOT/scripts/equal_token_ledger.py" --runs "$OUT" --out "$LOG/equal_token_ledger.json" || true
+  "$PY" "$ROOT/scripts/equal_token_ledger.py" --runs "$OUT" --out "$LOG/equal_token_ledger.json"     --tokenizer "$MODEL" --pairs "$DATA/dpo_pairs_06b.jsonl" --bc-data "$DATA/bc_06b.jsonl" || true
 fi
 if [ -f "$ROOT/scripts/run_rl_eval.sh" ]; then
   bash "$ROOT/scripts/run_rl_eval.sh" --runs "$OUT" --log "$LOG/eval"

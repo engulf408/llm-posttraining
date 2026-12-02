@@ -22,6 +22,12 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$RUNS" ] || { echo "need --runs" >&2; exit 1; }
+for b in E_math500 E_gsmsymbolic E_livemathbench; do
+  if [ ! -f "$DATA/${b}.jsonl" ]; then
+    "$PY" "$ROOT/scripts/make_e_subsets.py" --data "$DATA/E.jsonl" --out-dir "$DATA" --manifest "$ROOT/data/manifests/E_subsets_manifest.json"
+    break
+  fi
+done
 E_EVAL_DONE=${E_EVAL_DONE:-/workspace/logs/rl_eval/E_EVAL_DONE}
 [ ! -f "$E_EVAL_DONE" ] || { echo "E already evaluated: $E_EVAL_DONE" >&2; exit 1; }
 mkdir -p "$LOG"; cd "$ROOT"
@@ -48,6 +54,9 @@ for method in $METHODS; do
         --batch-size 8 --max-new-tokens 512 2>&1 | tee "$LOG/${method}_s${seed}_${b}.log"
     done
     # pass@8：只 GSM8K / MATH-500
+    if [ "$BACKEND" != "vllm" ]; then
+      echo "WARN: pass@8 skipped (EVAL_BACKEND=$BACKEND, set vllm)" >&2
+    fi
     if [ "$BACKEND" = "vllm" ] && [ -x "$VLLM_PY" ]; then
       for b in E_gsm8k E_math500; do
         "$VLLM_PY" scripts/eval_vllm.py --model "$MODEL" --adapter "$adapter" \

@@ -15,6 +15,7 @@ def main():
     ap.add_argument("--runs", required=True, help="server RL_GATE_OUT")
     ap.add_argument("--reports", default="reports/gate")
     ap.add_argument("--index", default="results/runs/runs_index.json")
+    ap.add_argument("--band-manifest", default=None)
     args = ap.parse_args()
     src, dst = Path(args.runs), Path(args.reports)
     dst.mkdir(parents=True, exist_ok=True)
@@ -24,6 +25,9 @@ def main():
         if p.exists():
             shutil.copy2(p, dst / name)
             copied.append(name)
+    if args.band_manifest and Path(args.band_manifest).exists():
+        shutil.copy2(args.band_manifest, dst / "B_band_manifest.json")
+        copied.append("B_band_manifest.json")
     decision = None
     dpath = dst / "gate_decision.json"
     if dpath.exists():

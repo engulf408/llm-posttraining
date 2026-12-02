@@ -126,6 +126,13 @@ DAPO + abstention
 
 ---
 
+## 9.5 冲突说明（v2.3）
+
+> 本节 §9.5 与 §10 优先于上文 §2/§6 的旧对比描述：
+> - 技术 primary 对比为 **DAPO vs GRPO**；
+> - 业务 primary 对比为 **DAPO vs SFT**，评测集为 E_business=500；
+> - “method vs SFT”仅作为 secondary/context，不再作为唯一 primary 判定。
+
 ## 10. v2.3 预注册补充（2026-12-03，零 GPU，未看实验结果）
 
 ### 10.1 Primary contrasts

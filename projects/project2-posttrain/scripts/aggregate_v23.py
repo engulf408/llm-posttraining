@@ -33,24 +33,32 @@ def main():
     files = sorted(root.rglob("*.json"))
     # 排除汇总文件自身
     files = [f for f in files if f.name not in ("aggregate_v23.json",)]
+    # pass@8 文件里的 pass@1 不重复计入 pass@1；单独统计 pass@8
+    pass1_files = [f for f in files if "_pass8" not in f.name]
+    pass8_files = [f for f in files if "_pass8" in f.name]
     p1 = defaultdict(list)
     p8 = defaultdict(lambda: defaultdict(list))
     cov = defaultdict(list)
 
-    for f in files:
+    for f in pass1_files:
         x = read(f)
         if not x:
             continue
         method = method_of(f)
         if isinstance(x.get("pass@1"), (int, float)):
             p1[method].append(x["pass@1"])
+        e = x.get("eval") if isinstance(x.get("eval"), dict) else None
+        if e and isinstance(e.get("coverage"), (int, float)):
+            cov[method].append(e["coverage"])
+    for f in pass8_files:
+        x = read(f)
+        if not x:
+            continue
+        method = method_of(f)
         if isinstance(x.get("pass@k"), dict):
             for k, v in x["pass@k"].items():
                 if isinstance(v, (int, float)):
                     p8[method][str(k)].append(v)
-        e = x.get("eval") if isinstance(x.get("eval"), dict) else None
-        if e and isinstance(e.get("coverage"), (int, float)):
-            cov[method].append(e["coverage"])
 
     out = {"files": len(files), "pass@1": {}, "pass@8": {}, "coverage": {}}
     for m, vals in sorted(p1.items()):
