@@ -1,0 +1,37 @@
+{
+  "status": "pending_gate",
+  "note": "Fill on server after gate; do not commit secrets. Paths are server paths.",
+  "base_model": {
+    "name": "Qwen3-0.6B-Base-ms",
+    "path": "/workspace/models/Qwen3-0.6B-Base-ms",
+    "repo": "Qwen/Qwen3-0.6B-Base",
+    "revision": null,
+    "sha256": null
+  },
+  "tokenizer": {
+    "path": "/workspace/models/Qwen3-0.6B-Base-ms",
+    "sha256_files": null
+  },
+  "sft_adapter": {
+    "name": "a2_lora_r64",
+    "path": "/workspace/outputs/a2_lora_r64",
+    "sha256": null,
+    "sft_config": "configs/server/phase_a/a2_lora_r64.yaml",
+    "sft_commit": "2b05593"
+  },
+  "dpo_pairs": {
+    "path": "/workspace/project2-posttrain/data/processed/dpo_pairs_06b.jsonl",
+    "sha256": null
+  },
+  "data": {
+    "D1": "data/processed/D1.jsonl",
+    "D2": "data/processed/D2.jsonl",
+    "K12_calib": "data/processed/K12_calib.jsonl",
+    "E_business": "data/processed/E_business.jsonl",
+    "B_band": "data/processed/B_band.jsonl"
+  },
+  "git": {
+    "commit": "89dbd88",
+    "tag": "rl-v22-gate"
+  }
+}
