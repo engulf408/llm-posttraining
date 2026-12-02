@@ -44,6 +44,9 @@ for method in $METHODS; do
     if [ "$method" = "sft" ] && [ "$seed" != "42" ]; then
       continue
     fi
+    if [ "$method" = "bc" ] && [ "$BC_REUSE" = "1" ] && [ "$seed" != "42" ]; then
+      continue
+    fi
     if echo " $CONTROLS " | grep -q " $method " && [ "$seed" != "42" ]; then
       continue
     fi

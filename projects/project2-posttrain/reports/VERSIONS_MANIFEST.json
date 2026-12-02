@@ -44,7 +44,7 @@
   },
   "git": {
     "commit": "",
-    "tag": "rl-v23.2",
-    "note": "tag points to v2.3.2 tree"
+    "tag": "rl-v23.3",
+    "note": "tag points to v2.3.3 tree"
   }
 }

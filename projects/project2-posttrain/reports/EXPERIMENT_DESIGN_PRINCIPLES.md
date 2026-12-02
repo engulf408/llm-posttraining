@@ -106,7 +106,7 @@ E 多次评测后挑最好
 
 - **1 单元 = 1 个方法行**，不是 1 个 run；seed 是统计重复，不计单元。
 - 行数：主表 SFT/BC/DPO/PPO/GRPO/DAPO = 6 行；控制 GRPO+KL0/GRPO+DS = 2；LOO 4；abstention 3；合计 **15 行**。
-- 实际 run 数：主方法训练 5×2 seed=10；控制 2×1 seed=2；LOO 4×1=4；abstention 3=3；合计 **19 runs**；SFT 只评测、不训练。
+- 实际 run 数：主方法训练 4×2 seed=8（SFT 只评、BC 复用）；控制 2×1 seed=2；LOO 4×1=4；abstention 3=3；合计 **17 runs**；SFT 只评测、不训练。
 
 ### 7.2 seed 规则
 

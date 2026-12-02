@@ -217,3 +217,8 @@ LOO 4→2 臂（-5~7h）→ LOO 评测 GSM8K only（-2~4h）→ abstention 300�
 执行时以实测 step time 重算；若仍 >100，先砍 LOO 第二臂，再砍 pass@8 到 GSM8K，主方法 2 seed 不砍。
 
 注：上表把 full 训练按 PPO 500 步计入；如果实测超 40h，按 PPO 250 步 + report actual tokens 的 secondary 协议处理，不静默改 primary。
+
+
+## 13. 设计经济性硬约束
+
+见 `reports/EXPERIMENT_DESIGN_PRINCIPLES.md`：每实验一个 RQ、预设结论、不重复、消融最小充分、数据集角色唯一；总计 ≤15 个训练/评测单元。
