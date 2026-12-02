@@ -44,7 +44,7 @@
   },
   "git": {
     "commit": "",
-    "tag": "rl-v23.3",
-    "note": "tag points to v2.3.3 tree"
+    "tag": "rl-v23.4",
+    "note": "password confirmation waived by user; not proof of rotation"
   }
 }

@@ -45,7 +45,7 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 2. **禁止** 在 `current/` 中新增未审计文档；新版本一律以**新文件名**写入 `docs/archive/` 或（经审计通过的）替代 `current/` 成员，并同步更新本文件。
 3. **禁止** 修改 `projects/sft-peft-lab/`（项目 1，已完成只读）、根 `reviews/` 与各项目 `projects/<proj>/archive/audits/` 下任何已有报告（历史证据不可篡改；`reviews/INDEX.md` 仅更新索引）。
 4. **禁止** 在无审计通过的情况下把实验方案变更写进任何 current 文档（流程见 §4）；v2.2 的 C1 变更以用户 2026-12-02 书面授权 + 条件审计为登记依据。
-5. **2026-12-03 状态**：v2.3 为 current candidate；**四方一致 + 二次确认 + 密码轮换确认前不得运行 gate/full**；本文件状态更新不代表实验放行。
+5. **2026-12-03 状态**：v2.3 为 current candidate；四方技术/流程一致 + 二次确认已通过。用户明确表示**不再要求密码轮换书面确认**，视为用户接受风险；**不代表密码已轮换**。gate 可继续，full 要等 gate PASS + final sign-off。
 
 ## 4. 变更流程
 
