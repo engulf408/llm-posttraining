@@ -50,6 +50,8 @@ def main():
         if logs:
             vals = [r.get("generated_tokens_total") for r in logs if r.get("generated_tokens_total") is not None]
             total = sum(vals) if vals else None
+        if total is None and rec and rec.get("generated_tokens_total") is not None:
+            total = rec.get("generated_tokens_total")
         ledger[name] = {
             "steps": rec.get("steps") if rec else None,
             "seconds": rec.get("seconds") if rec else None,

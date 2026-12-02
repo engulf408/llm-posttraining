@@ -31,7 +31,8 @@
     "B_band": "data/processed/B_band.jsonl"
   },
   "git": {
-    "commit": "89dbd88",
-    "tag": "rl-v22-gate"
+    "commit": null,
+    "tag": null,
+    "note": "fill after v2.3 commit/tag"
   }
 }

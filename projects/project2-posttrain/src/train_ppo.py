@@ -125,6 +125,7 @@ def main():
     torch.manual_seed(int(cfg.get("seed", 42)))
 
     t0 = time.time()
+    generated_tokens_total = 0
     recs = []
     for step in range(1, total + 1):
         batch = [random.choice(rows) for _ in range(bs)]
@@ -186,6 +187,7 @@ def main():
                 dones = torch.zeros(n, device="cuda")
                 dones[-1] = 1.0
                 adv, ret = compute_gae(rewards[:, None], vals[:, None], dones[:, None])
+                generated_tokens_total += len(ids) - len(prompt_ids[bi])
                 samples.append(
                     (
                         ids,
@@ -310,6 +312,7 @@ def main():
         "last_value_loss": recs[-1]["value_loss"] if recs else None,
         "value_loss_reduction": ((recs[0]["value_loss"] - recs[-1]["value_loss"]) / recs[0]["value_loss"]) if len(recs) > 1 and recs[0]["value_loss"] else None,
         "last_explained_var": recs[-1]["explained_var"] if recs else None,
+        "generated_tokens_total": generated_tokens_total,
         "seconds": round(time.time() - t0, 1),
         "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2),
         "log": str(log_path),

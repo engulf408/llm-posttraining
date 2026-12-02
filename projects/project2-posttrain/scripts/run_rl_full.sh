@@ -10,13 +10,14 @@ CFG=$ROOT/configs/server/tuning/rl_fix
 OUT=${RL_FULL_OUT:-/workspace/outputs/rl_full}
 LOG=${RL_FULL_LOG:-/workspace/logs/rl_full}
 SEEDS=${SEEDS:-"42 43"}
-METHODS=${METHODS:-"dpo ppo grpo dapo"}
+METHODS=${METHODS:-"bc dpo ppo grpo grpo_kl0 grpo_ds_control dapo"}
 
 mkdir -p "$OUT" "$LOG"
 cd "$ROOT"
 
 fail() { echo "[full] ERROR: $*" >&2; exit 1; }
 [ -f /workspace/ALL_SEEDS3_DONE ] || fail "SFT 队列未结束"
+[ -f "$CFG/bc_06b_full.yaml" ] || fail "缺 BC full config"
 [ -f "$CFG/ppo_06b_full.yaml" ] || fail "缺 PPO full config"
 [ -f "$CFG/grpo_06b_full.yaml" ] || fail "缺 GRPO full config"
 [ -f "$CFG/dpo_06b_full.yaml" ] || fail "缺 DPO full config"
@@ -24,13 +25,21 @@ fail() { echo "[full] ERROR: $*" >&2; exit 1; }
 
 run_one() {
   local method=$1 seed=$2
-  local cfg="$CFG/${method}_06b_full.yaml"
+  local cfg train_py
+  case "$method" in
+    bc)          cfg="$CFG/bc_06b_full.yaml"; train_py="src/train_sft.py" ;;
+    dpo)         cfg="$CFG/dpo_06b_full.yaml"; train_py="src/train_dpo.py" ;;
+    ppo)         cfg="$CFG/ppo_06b_full.yaml"; train_py="src/train_ppo.py" ;;
+    grpo)        cfg="$CFG/grpo_06b_full.yaml"; train_py="src/train_grpo.py" ;;
+    grpo_kl0)    cfg="$CFG/grpo_06b_kl0.yaml"; train_py="src/train_grpo.py" ;;
+    grpo_ds_control) cfg="$CFG/grpo_06b_ds_control.yaml"; train_py="src/train_grpo.py" ;;
+    dapo)        cfg="$CFG/dapo_06b_full.yaml"; train_py="src/train_grpo.py" ;;
+    *)           fail "未知方法 $method" ;;
+  esac
   local run_dir="$OUT/${method}_06b_full_s${seed}"
   local tmp="$OUT/.${method}_s${seed}.yaml"
   [ -f "$cfg" ] || fail "缺 $cfg"
   sed -e "s#^seed:.*#seed: $seed#" -e "s#^save_dir:.*#save_dir: $run_dir#" "$cfg" > "$tmp"
-  local train_py="src/train_${method}.py"
-  [ "$method" = "dapo" ] && train_py="src/train_grpo.py"
   "$PY" "$train_py" --config "$tmp" 2>&1 | tee "$LOG/${method}_s${seed}.log"
   rm -f "$tmp"
   echo "$method s$seed -> $run_dir"
@@ -42,5 +51,13 @@ for seed in $SEEDS; do
   done
 done
 
-# E 评测：只评一次，在 full 训练完成后单独执行（见 run_rl_eval.sh 草案）
-echo "full training done; run E evaluation separately"
+# E 评测：只评一次，在 full 训练完成后单独执行
+if [ -f "$ROOT/scripts/equal_token_ledger.py" ]; then
+  "$PY" "$ROOT/scripts/equal_token_ledger.py" --runs "$OUT" --out "$LOG/equal_token_ledger.json" || true
+fi
+if [ -f "$ROOT/scripts/run_rl_eval.sh" ]; then
+  bash "$ROOT/scripts/run_rl_eval.sh" --runs "$OUT" --log "$LOG/eval"
+else
+  echo "WARN: run_rl_eval.sh 不存在" >&2
+fi
+echo "full training done"

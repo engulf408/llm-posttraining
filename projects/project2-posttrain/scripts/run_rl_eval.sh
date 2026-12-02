@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# E 评测 / pass@8 / PPL（v2.3 草案；未执行）。
+# E 只在 full 结束后评一次；pass@8 仅 GSM8K/MATH。
+set -euo pipefail
+PY=${PY:-/usr/local/miniconda3/envs/py312/bin/python}
+VLLM_PY=${VLLM_PY:-/workspace/venv-vllm/bin/python}
+ROOT=${ROOT:-/workspace/project2-posttrain}
+DATA=$ROOT/data/processed
+MODEL=${MODEL:-/workspace/models/Qwen3-0.6B-Base-ms}
+RUNS=""
+LOG=${RL_EVAL_LOG:-/workspace/logs/rl_eval}
+BACKEND=${EVAL_BACKEND:-hf}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --runs) RUNS="$2"; shift 2 ;;
+    --log) LOG="$2"; shift 2 ;;
+    *) echo "unknown $1" >&2; exit 1 ;;
+  esac
+done
+[ -n "$RUNS" ] || { echo "need --runs" >&2; exit 1; }
+mkdir -p "$LOG"; cd "$ROOT"
+
+METHODS=${METHODS:-"bc dpo ppo grpo grpo_kl0 grpo_ds_control dapo"}
+SEEDS=${SEEDS:-"42 43"}
+BENCHES=${BENCHES:-"E_gsm8k E_math500 E_gsmsymbolic E_livemathbench"}
+
+for method in $METHODS; do
+  for seed in $SEEDS; do
+    adapter="$RUNS/${method}_06b_full_s${seed}"
+    [ -d "$adapter" ] || { echo "missing adapter $adapter" >&2; exit 1; }
+    for b in $BENCHES; do
+      out="$LOG/${method}_s${seed}_${b}.json"
+      "$PY" src/eval_bench.py --model "$MODEL" --adapter "$adapter" \
+        --data "$DATA/${b}.jsonl" --out "$out" \
+        --batch-size 8 --max-new-tokens 512 2>&1 | tee "$LOG/${method}_s${seed}_${b}.log"
+    done
+    # pass@8：只 GSM8K / MATH-500
+    if [ "$BACKEND" = "vllm" ] && [ -x "$VLLM_PY" ]; then
+      for b in E_gsm8k E_math500; do
+        "$VLLM_PY" scripts/eval_vllm.py --model "$MODEL" --adapter "$adapter" \
+          --data "$DATA/${b}.jsonl" --out "$LOG/${method}_s${seed}_${b}_pass8.json" \
+          --n-samples 8 --k 8 --chunk 64 --max-tokens 512 \
+          2>&1 | tee "$LOG/${method}_s${seed}_${b}_pass8.log"
+      done
+    fi
+    # PPL：F 组
+    "$PY" scripts/eval_ppl.py --model "$MODEL" --adapter "$adapter" \
+      --data "$DATA/F.jsonl" --out "$LOG/${method}_s${seed}_ppl.json" \
+      2>&1 | tee "$LOG/${method}_s${seed}_ppl.log"
+  done
+done
+"$PY" scripts/aggregate_v23.py --runs "$LOG" --out "$LOG/aggregate_v23.json"
+echo "E eval done: $LOG"

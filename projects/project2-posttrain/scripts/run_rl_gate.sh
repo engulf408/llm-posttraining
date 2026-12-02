@@ -180,6 +180,7 @@ echo "=== [6/6] DAPO full gate (40–50 steps, DS fill + token-level + overlong 
 echo "=== gate summary ==="
 "$PY" scripts/make_gate_summary.py --runs "$OUT" --out "$OUT/gate_summary.json"
 "$PY" scripts/check_gate.py --summary "$OUT/gate_summary.json" --out "$OUT/gate_decision.json" || fail "gate 判据未通过；见 $OUT/gate_decision.json"
+"$PY" scripts/collect_gate_artifacts.py --runs "$OUT" --reports "$ROOT/reports/gate" --index "$ROOT/results/runs/runs_index.json" || fail "gate artifact collect failed"
 echo "=== gate artifacts ==="
 ls -lh "$OUT"
 echo "baseline: $OUT/a2_sft_D.json"

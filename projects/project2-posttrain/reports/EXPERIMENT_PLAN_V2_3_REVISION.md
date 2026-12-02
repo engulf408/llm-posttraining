@@ -171,3 +171,18 @@ reports/VERSIONS_MANIFEST.json
 ```
 
 约束：本文件所有 runner 在“三方一致通过 + 二次评估通过”前不得执行；`run_rl_full.sh` 中 PPO/GRPO/DAPO 均使用 B_band。
+
+
+## 10. P0-F 返修（2026-12-03）
+
+- full runner 已补 BC、GRPO+KL0、GRPO+DS control；PPO/GRPO/DAPO 全 B_band；
+- 新增 E 评测 runner：`scripts/run_rl_eval.sh`（E 四 benchmark pass@1、GSM8K/MATH pass@8、F PPL）；
+- LOO runner 已补 GSM8K/MATH 评测；
+- equal-token ledger 已接 PPO `generated_tokens_total` 与 full runner；
+- 新增 `scripts/aggregate_v23.py` 汇总 pass@1/pass@8/coverage；
+- `run_rl_gate.sh` 末尾调用 `collect_gate_artifacts.py`；
+- `VERSIONS_MANIFEST.json` 的 git 字段置 null，待 v2.3 commit/tag 后填。
+
+预算：77–106h 上界超 cap100；执行时先按以下砍序：
+LOO 4→2 臂（-5~7h）→ LOO 评测 GSM8K only（-2~4h）→ abstention 300→200（-1~2h）。
+砍后必须记录 total≤100；主方法 2 seed 不砍。

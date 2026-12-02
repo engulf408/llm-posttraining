@@ -18,3 +18,13 @@ for arm in no_ds no_clip_high no_token_level no_overlong; do
   rm -f "$tmp"
   echo "LOO $arm -> $run_dir"
 done
+
+# LOO 评测：GSM8K / MATH-500；只诊断，不扩 LOO
+MODEL=${MODEL:-/workspace/models/Qwen3-0.6B-Base-ms}
+for arm in no_ds no_clip_high no_token_level no_overlong; do
+  adapter="$OUT/dapo_loo_${arm}_s${SEED}"
+  [ -d "$adapter" ] || { echo "missing $adapter" >&2; exit 1; }
+  for b in E_gsm8k E_math500; do
+    "$PY" src/eval_bench.py --model "$MODEL" --adapter "$adapter"       --data "$ROOT/data/processed/${b}.jsonl" --out "$LOG/loo_${arm}_${b}.json"       --batch-size 8 --max-new-tokens 512 2>&1 | tee "$LOG/loo_${arm}_${b}.log"
+  done
+done
