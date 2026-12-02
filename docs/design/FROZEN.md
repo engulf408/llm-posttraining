@@ -1,8 +1,8 @@
 # 设计冻结声明（FROZEN）
 
 > **冻结日期：2026-11-28**（架构重排 commit：`arch: freeze design + reorg directory structure`）
-> 执行状态：**实验已完成（2026-11-30）**——4090 + A100 全部结束，结果见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md`；当前不计划新实验、不租卡、不跑 GPU。
-> 本文件是**唯一权威声明**：`docs/design/current/` 为冻结设计区，内容不可改动。
+> **设计变更：2026-12-02**——用户明确授权更新 C1 以纳入 DAPO/dynamic sampling，并要求以 v2.2 完整实验方案推进 0.6B RL；v2.2 已晋升 current，但**团队 final sign-off 尚未完成**，sign-off 前不启动正式 gate/训练。
+> 本文件是**唯一权威声明**：`docs/design/current/` 为冻结设计区；变更须按 §4 流程。
 
 ---
 
@@ -10,10 +10,12 @@
 
 | # | 文档（`docs/design/current/`） | 角色 | 设计审计状态 |
 |---|---|---|---|
-| 1 | `项目2.0设计_新数据主线_SFT重跑_RLHF三方法_v0.5.3.md` | **数学主线基线**：数据主表、题级切分、统一口径、评测标准、预算方法论 | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261127-2157_project2_0_design_v53.md`） |
-| 2 | `项目2.0_PlanB3c_逻辑驱动_100h_v2.md` | **当前主实验方案（Plan B3c v2）**：RQ1–RQ4、A1/A2/A3/A4/A6/A6′、D/G/P/BC、D1、1.7B DPO/GRPO、100h 预算与砍序 | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261128-1543_planB3c_logic_100h_v2.md`） |
-| 3 | `项目2.0_PlanB3c_调参协议_v4.md` | **等 GPU 预算调参协议（v4）**：每方法 2.5 GPU-h ±10%、G/H 调参集、150×k=2 + CI、1.7B 迁移 pilot、软上限 116h | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261128-1556_planB3c_tuning_v4.md`） |
-| 4 | `项目2.0_PhaseC_RLAIF与整体架构_v1.6.md` | **Phase C（RLAIF pilot，Tier-2）+ 五层架构/阶段/接口定义** | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261127-2335_phaseC_architecture_v16.md`；复审记录见同目录索引 `projects/project2-posttrain/reports/INDEX.md` §3） |
+| 1 | `项目2.0_v2.2_完整实验方案_20261202.md` | **RL 阶段主方案**：业务 proxy、K12 校准、D1/D2、SFT/BC/DPO/PPO/GRPO/DAPO full、消融、评测、预注册、Tier-1 预算 | ⚠️ 条件通过（auditor/auditor2/architect 2026-12-02；final sign-off pending） |
+| 2 | `项目2.0_PlanB3c_逻辑驱动_100h_v2.md` | Plan B3c v2：RQ1–RQ4、A1/A2/A3/A4/A6/A6′、D/G/P/BC、D1、1.7B DPO/GRPO、100h 预算与砍序 | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261128-1543_planB3c_logic_100h_v2.md`） |
+| 3 | `项目2.0_PlanB3c_调参协议_v4.md` | 等 GPU 预算调参协议 v4：每方法 2.5 GPU-h ±10%、G/H 调参集、150×k=2 + CI、1.7B 迁移 pilot、软上限 116h | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261128-1556_planB3c_tuning_v4.md`） |
+| 4 | `项目2.0_PhaseC_RLAIF与整体架构_v1.6.md` | Phase C（RLAIF pilot，Tier-2）+ 五层架构/阶段/接口定义 | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261127-2335_phaseC_architecture_v16.md`） |
+
+> 原 `项目2.0设计_新数据主线_SFT重跑_RLHF三方法_v0.5.3.md` 已按 §4 移入 `docs/archive/design/`，仅作历史基线；其 C1 中“禁止 DAPO/dynamic sampling”由 v2.2 §3/§4 的 C1 修订取代。
 
 **同时冻结的关联资产**
 
@@ -22,46 +24,53 @@
 | 项目 1（已完成） | `projects/sft-peft-lab/` | 两轮审计通过；**路径保持不变、只读**；报告/README 引用多，禁止移动或改写 |
 | 项目 1 实验手册 | `projects/sft-peft-lab/docs/项目1_PEFT_SFT消融_实验手册.md` | 项目 1 的配套手册（归档引用） |
 
-## 2. 版本谱系与阅读优先级（架构建议，不改变设计）
+## 2. 版本谱系与阅读优先级
 
 ```
-新数据主线（数学）：v0.1 → … → v0.5 → v0.5.1 → v0.5.2 → v0.5.3 ──→ PlanB2 v1 ──→ PlanB3c v1 ──→ PlanB3c v2   ← 主线（current）
-                                                                                                └→ 调参协议 v3 → v4
-Phase C（Tier-2，独立）：v1 → v1.1 → … → v1.5 → v1.6                                                          ← current
+新数据主线（数学）：v0.1 → … → v0.5.3 → PlanB2 v1 → PlanB3c v2 → v2.2（RL 主方案，current）
+Phase C（Tier-2，独立）：v1 → … → v1.6                                                          ← current
 ```
 
 阅读/执行优先级：
-1. **主实验按 B3c v2 + 调参协议 v4 执行**；两者是 v0.5.3 之上的收窄/增补，冲突时以范围更具体、版本更新者为准。
-2. **数据/评测/口径的基线定义**以 v0.5.3 为准（B3c v2 未覆盖的章节继续有效）；v0.5.3 中被子孙文档明确取消的项（如 A5、A0 基线口径、1.7B `C1` 命名）以新文档为准。
-3. **Phase C v1.6** 是 Tier-2 扩展（整段可砍），基于 v0.5.3；其臂编号（C0/C1/C2/C3/BC/C1′）与 B3c v2 的 `D1` 命名有差异，**跨文档引用时以各自文档为准**，差异已在 `docs/architecture/项目架构审查_v1.md` §8 登记（D1–D3）。
+
+1. **RL 阶段以 v2.2 为准**；业务/数据/消融/预注册/gate 以 v2.2 为唯一权威；v2.2 未覆盖的 SFT 阶段仍按 B3c v2 + 调参协议 v4。
+2. 原 v0.5.3 已归档，仅作历史基线；其与 v2.2 冲突处（C1、DAPO、D dev 复用、预算）以 v2.2 为准。
+3. **Phase C v1.6** 是 Tier-2 扩展（整段可砍），不与 Tier-1 混跑；臂编号差异以各自文档为准。
 
 ## 3. 冻结规则（禁止事项）
 
-1. **禁止修改** `docs/design/current/` 下 4 份文档的任何内容——包括数字、措辞、章节、文件名、以及文档内的路径引用；也禁止原地"顺手修正"。
+1. **禁止修改** `docs/design/current/` 下 4 份文档的任何内容——包括数字、措辞、章节、文件名、以及文档内的路径引用；也禁止原地“顺手修正”。
 2. **禁止** 在 `current/` 中新增未审计文档；新版本一律以**新文件名**写入 `docs/archive/` 或（经审计通过的）替代 `current/` 成员，并同步更新本文件。
 3. **禁止** 修改 `projects/sft-peft-lab/`（项目 1，已完成只读）、根 `reviews/` 与各项目 `projects/<proj>/archive/audits/` 下任何已有报告（历史证据不可篡改；`reviews/INDEX.md` 仅更新索引）。
-4. **禁止** 在无审计通过的情况下把实验方案变更写进任何 current 文档（流程见 §4）。
-5. 冻结时（2026-11-28）项目暂停：不租卡、不跑 GPU；2026-11-30 实验已全部结束、当前不计划新实验——不得以"验证冻结内容"为由执行训练/评测。
+4. **禁止** 在无审计通过的情况下把实验方案变更写进任何 current 文档（流程见 §4）；v2.2 的 C1 变更以用户 2026-12-02 书面授权 + 条件审计为登记依据。
+5. **2026-12-02 状态**：v2.2 已进入 current，但 **final sign-off 前不得启动正式 0.6B gate / full / 1.7B 训练**；只能做无 GPU 的方案/工件修正、单测和本地 smoke。原“实验已全部结束、不计划新实验”仅适用于 2026-11-30 之前的旧批次，不再约束 v2.2 的方案修订。
 
-## 4. 变更流程（需要改设计时）
+## 4. 变更流程
 
 1. 在 `docs/design/` 下**新建**版本文件（保留全部历史版本，不覆盖）；
-2. 跑设计审计（`auditor2` / 外部评审），拿到"通过 + 无阻塞项"的报告（跨项目写根 `reviews/`，项目级写 `projects/<proj>/archive/audits/`）；
+2. 跑设计审计（auditor / auditor2 / architect），拿到“通过 + 无阻塞项”的报告；
 3. 更新本文件（权威表 + 日期 + 变更记录）与 `reviews/INDEX.md`；
-4. 若涉及新版本晋升 `current/`：旧 current 文档移入 `docs/archive/`（git mv），新版本放入 `current/`，并在本文件记录迁移；
-5. 若涉及目录/接口变更：同步 `docs/architecture/项目架构审查_v1.md` 与 `docs/00_index.md`。
+4. 涉及新版本晋升 `current/`：旧 current 移入 `docs/archive/`（git mv），新版本放入 `current/`，并在本文件记录迁移；
+5. 涉及目录/接口变更：同步 `docs/architecture/项目架构审查_v1.md` 与 `docs/00_index.md`。
 
-## 5. 旧版本归档说明
+## 5. 2026-12-02 变更记录
 
-- `docs/archive/design/` 现存 **18 份**历史版本：新数据主线 v0.1–v0.5.2（7）、Phase C v1–v1.5（6）、PlanB2 v1（1）、PlanB3c v1（1）、调参协议 v3（1）、RLHF 对比 DPO vs GRPO v0.1/v0.2（2）。
-- 归档文档**只读**：不作为执行依据、不再更新、不修正其内部旧路径引用（历史链接债由迁移映射表与 `reviews/INDEX.md` 兜底）。
-- 历史审计报告（根 `reviews/` + 各项目 `archive/audits/`，共 38 份）中引用的旧 `docs/…` 路径同样保留原样；旧→新路径见 `docs/architecture/项目架构审查_v1.md` §5 与 `reviews/INDEX.md`。
+- 用户授权 C1 放宽：DAPO full（dynamic sampling / clip-higher / token-level loss / overlong shaping）纳入白名单；仍不训练 RM、不做自研 loss。
+- 新增 v2.2 主方案：K12 business proxy、D1/D2/K12 数据角色、DAPO full、预注册、Tier-1 cap 100h。
+- 旧 v0.5.3 移入 `docs/archive/design/`。
+- 未完成：final sign-off、DAPO gate 实测、pass@8/equal-token/gate 工件闭环。
 
-## 6. 入口
+## 6. 旧版本归档说明
 
-- 新人 / 新会话：`docs/00_index.md`（5 分钟入口）→ 本文件 → 对应设计文档。
-- 项目 2：代码与结果已完成，见 `projects/project2-posttrain/README.md`（实验已结束，2026-11-30）；项目 1 见 `projects/sft-peft-lab/`（只读）。
+- `docs/archive/design/` 现存历史版本（含 v0.5.3）；归档文档**只读**，不作为执行依据。
+- 历史审计报告保留原路径；旧→新路径映射见 `docs/architecture/项目架构审查_v1.md` 与 `reviews/INDEX.md`。
+
+## 7. 入口
+
+- 新人 / 新会话：`docs/00_index.md` → 本文件 → 对应设计文档。
+- 项目 2：v2.2 方案 + `projects/project2-posttrain/reports/EXPERIMENT_PLAN_FINAL_20261202.md`；SFT 旧结果见 `reports/FINAL_RESULTS_20261130.md`。
+- 项目 1：`projects/sft-peft-lab/`（只读）。
 
 ---
 
-*本文件由 architect 创建于 2026-11-28；冻结对象为上述设计内容，不含本文件自身的后续维护更新。*
+*本文件由 architect 创建于 2026-11-28；2026-12-02 按用户授权与 FROZEN §4 更新 v2.2 变更。*

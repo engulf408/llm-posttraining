@@ -11,12 +11,14 @@ lr: 5.0e-6
 clip: 0.2
 clip_low: 0.2
 clip_high: 0.28
-kl_coef: 0.02
+kl_coef: 0.0
 temperature: 0.8
 top_p: 0.95
 dapo_dynamic_sampling: true
 dapo_overlong_shaping: true
-overlong_threshold: 512
-overlong_penalty: 0.2
+overlong_max_len: 384
+overlong_buffer_len: 128
+overlong_penalty_factor: 0.2
+dapo_max_attempts: 4
 dapo_token_level: true
 seed: 42

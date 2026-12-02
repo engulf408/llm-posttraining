@@ -1,0 +1,38 @@
+{
+  "git_commit": "d0b55f177c1683517e20935680bf39fdd1c8cd37",
+  "files": {
+    "D1": {
+      "path": "data/processed/D1.jsonl",
+      "rows": 150,
+      "sha256": "8b5c3f273a44eb2db5af6d5b35dac4d359e9d2fe1916b4c3a2692d074e4c212d",
+      "generator": "make_d1_d2.py",
+      "seed": 42
+    },
+    "D2": {
+      "path": "data/processed/D2.jsonl",
+      "rows": 150,
+      "sha256": "4e8c3ecec2f7e03156f54202d726b198f36c5baf72bee9a53f3ff68d6659bb81",
+      "generator": "make_d1_d2.py",
+      "seed": 42
+    }
+  },
+  "intersections": {
+    "A&D1": 0,
+    "A&D2": 0,
+    "B&D1": 0,
+    "B&D2": 0,
+    "C&D1": 0,
+    "C&D2": 0,
+    "D&D1": 150,
+    "D&D2": 150,
+    "D1&D2": 0,
+    "D1&K12": 0,
+    "D1&E": 0,
+    "D1&E_gsm8k": 0,
+    "D1&E_business": 0,
+    "D2&K12": 0,
+    "D2&E": 0,
+    "D2&E_gsm8k": 0,
+    "D2&E_business": 0
+  }
+}

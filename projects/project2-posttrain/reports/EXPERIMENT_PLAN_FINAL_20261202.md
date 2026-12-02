@@ -136,7 +136,7 @@ DAPO + abstention
 
 - DAPO LOO 4 臂 ×1 seed（诊断），主方法 2 seed；
 - DS 控制必须同过滤/同 token；
-- token-level 若实现后仍 no-op，LOO 如实报“无差异”；
+- token-level 若 LOO 无差异，如实报“未观察到贡献”，不强行解释；
 - 不写“四机制全部有效”。
 
 ## 8. 预算（Tier-1，cap 100 GPU h）
@@ -156,6 +156,7 @@ DAPO + abstention
 
 Tier-1 硬上限 **100h**：
 
+- 上界 103h 时，LOO 4→2 臂（节省 5–7h）即可回到 ≤98h；
 - 超 100：先砍 LOO 评测 → LOO 改 2 臂 → abstention 300 → 最后才砍主方法 seed；
 - 主方法 2 seed 不砍；
 - gate 后按实测 step time 更新；实际 tokens/steps/wall-clock 都记录；
@@ -197,8 +198,8 @@ reports/figures/INDEX.md
 
 ## 12. 当前状态
 
-- 数据：D1/D2/K12 已生成本地 manifest；server 上传待完成；
-- 代码：DAPO-style partial + risk-coverage；完整四机制待实现；
+- 数据：D1/D2/K12/E_business 已在本地与 server 生成；manifest 已入库；
+- 代码：DAPO full 四机制已实现（DS 填 batch、token-level total-token、overlong soft、KL=0 配置）+ risk-coverage；待真实 gate smoke；
 - 团队评审：auditor/architect 仍有 P0；auditor2 有条件通过；
-- gate：**未开跑**；C1/FROZEN 晋升和 DAPO 完整实现是前置；
+- gate：**未开跑**；v2.2 已晋升 current（FROZEN 2026-12-02），但 final sign-off 前不跑正式 gate；
 - SFT P5 仍在服务器运行，不抢 GPU。

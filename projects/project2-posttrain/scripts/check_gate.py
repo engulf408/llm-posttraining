@@ -1,0 +1,91 @@
+"""Gate 判据检查：数值化验收 DPO/GRPO/PPO/DAPO，失败 exit 1。
+
+输入 gate_summary.json（make_gate_summary.py 产物），输出 gate_decision。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+REQUIRED_RECORDS = ["dpo_06b_gate", "grpo_06b_gate", "ppo_06b_gate", "dapo_06b_gate"]
+REQUIRED_EVALS = ["a2_sft_D", "dpo_best_D", "grpo_D", "ppo_D", "dapo_D"]
+
+
+def get(d, *keys, default=None):
+    cur = d
+    for k in keys:
+        if not isinstance(cur, dict) or k not in cur:
+            return default
+        cur = cur[k]
+    return cur
+
+
+def finite(x):
+    return isinstance(x, (int, float)) and x == x and abs(x) != float("inf")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--summary", required=True)
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+    s = json.loads(Path(args.summary).read_text(encoding="utf-8"))
+    recs = s.get("records", {})
+    evals = s.get("evals", {})
+    checks = []
+
+    def add(name, ok, actual=None, expected=None, reason=""):
+        checks.append({"name": name, "pass": bool(ok), "actual": actual, "expected": expected, "reason": reason})
+
+    for k in REQUIRED_RECORDS:
+        add(f"record:{k}", k in recs and recs[k], k in recs, "present")
+    for k in REQUIRED_EVALS:
+        add(f"eval:{k}", k in evals and evals[k], k in evals, "present")
+
+    # DPO
+    dpo = recs.get("dpo_06b_gate") or {}
+    dpo_best = get(dpo, "best_dev_acc")
+    dpo_path = get(dpo, "best_path")
+    sft = get(evals, "a2_sft_D", "pass@1")
+    add("dpo:best_path", bool(dpo_path), dpo_path, "exists")
+    add("dpo:best_dev_acc>=sft-2pp", finite(dpo_best) and finite(sft) and dpo_best >= sft - 0.02, dpo_best, f">={sft - 0.02 if finite(sft) else None}")
+    add("dpo:no_nan", not dpo.get("nan_detected", False), dpo.get("nan_detected"), False)
+
+    # GRPO
+    g = recs.get("grpo_06b_gate") or {}
+    add("grpo:reward>0.1", finite(g.get("reward_mean")) and g["reward_mean"] > 0.1, g.get("reward_mean"), ">0.1")
+    add("grpo:zero_var_all<0.35", finite(g.get("zero_var_all_mean")) and g["zero_var_all_mean"] < 0.35, g.get("zero_var_all_mean"), "<0.35")
+    add("grpo:eos>0.05", finite(g.get("last_eos_rate")) and g["last_eos_rate"] > 0.05, g.get("last_eos_rate"), ">0.05")
+    add("grpo:kl range", finite(g.get("last_kl")) and 0.001 <= g["last_kl"] <= 0.1, g.get("last_kl"), "[0.001,0.1]")
+    add("grpo:clipfrac range", finite(g.get("last_clipfrac")) and 0.02 <= g["last_clipfrac"] <= 0.5, g.get("last_clipfrac"), "[0.02,0.5]")
+
+    # PPO
+    p = recs.get("ppo_06b_gate") or {}
+    add("ppo:reward>0.1", finite(p.get("last_reward")) and p["last_reward"] > 0.1, p.get("last_reward"), ">0.1")
+    add("ppo:eos>0.05", finite(p.get("last_eos_rate")) and p["last_eos_rate"] > 0.05, p.get("last_eos_rate"), ">0.05")
+    add("ppo:kl range", finite(p.get("last_kl")) and 0.001 <= p["last_kl"] <= 0.1, p.get("last_kl"), "[0.001,0.1]")
+    add("ppo:clipfrac range", finite(p.get("last_clipfrac")) and 0.02 <= p["last_clipfrac"] <= 0.5, p.get("last_clipfrac"), "[0.02,0.5]")
+    # EV 只诊断，不用作硬失败
+    ev = p.get("last_explained_var")
+    add("ppo:ev_diagnostic", finite(ev) and ev > -1.0, ev, ">-1 (diagnostic)")
+
+    # DAPO
+    d = recs.get("dapo_06b_gate") or {}
+    add("dapo:reward>0.05", finite(d.get("reward_mean")) and d["reward_mean"] > 0.05, d.get("reward_mean"), ">0.05")
+    add("dapo:zero_var_all<0.35", finite(d.get("zero_var_all_mean")) and d["zero_var_all_mean"] < 0.35, d.get("zero_var_all_mean"), "<0.35")
+    add("dapo:eos>0.05", finite(d.get("last_eos_rate")) and d["last_eos_rate"] > 0.05, d.get("last_eos_rate"), ">0.05")
+    add("dapo:clipfrac range", finite(d.get("last_clipfrac")) and 0.02 <= d["last_clipfrac"] <= 0.5, d.get("last_clipfrac"), "[0.02,0.5]")
+    add("dapo:batch_filled>=0.9", finite(d.get("batch_filled_rate")) and d["batch_filled_rate"] >= 0.9, d.get("batch_filled_rate"), ">=0.9")
+    add("dapo:token_level", d.get("dapo_token_level") is True, d.get("dapo_token_level"), True)
+
+    passed = all(c["pass"] for c in checks)
+    decision = {"gate_decision": "PASS" if passed else "FAIL", "checks": checks}
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(decision, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(decision, ensure_ascii=False, indent=2))
+    raise SystemExit(0 if passed else 1)
+
+
+if __name__ == "__main__":
+    main()

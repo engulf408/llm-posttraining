@@ -66,7 +66,7 @@ def main():
         "seed": args.seed,
         "E_question_intersection": len(keys & e_keys),
         "A6_training_overlap_note": "A6 SFT 已见 GSM8K train；K12 业务表排除 A6，只评 A2/BC/DPO/PPO/GRPO/DAPO",
-        "out": str(out.resolve()),
+        "out": str(out),
     }
     (out.parent / "K12_calib_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"

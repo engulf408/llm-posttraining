@@ -38,7 +38,7 @@ def main():
         "evals": evals,
         "missing": {
             "records": [k for k, v in records.items() if v is None],
-            "evals": [k for k in ("a2_sft_D", "dpo_best_D", "grpo_D", "ppo_D") if k not in evals],
+            "evals": [k for k in ("a2_sft_D", "dpo_best_D", "grpo_D", "ppo_D", "dapo_D") if k not in evals],
         },
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

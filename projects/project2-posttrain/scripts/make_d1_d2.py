@@ -64,8 +64,8 @@ def main():
         "D1": len(d1),
         "D2": len(d2),
         "D1_D2_question_intersection": len(d1_keys & d2_keys),
-        "D1_file": str((out / "D1.jsonl").resolve()),
-        "D2_file": str((out / "D2.jsonl").resolve()),
+        "D1_file": str(out / "D1.jsonl"),
+        "D2_file": str(out / "D2.jsonl"),
     }
     (out / "D1_D2_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"

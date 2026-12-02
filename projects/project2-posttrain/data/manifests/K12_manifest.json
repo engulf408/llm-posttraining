@@ -1,0 +1,23 @@
+{
+  "git_commit": "d0b55f177c1683517e20935680bf39fdd1c8cd37",
+  "files": {
+    "K12": {
+      "path": "data/processed/K12_calib.jsonl",
+      "rows": 200,
+      "sha256": "39a033163d1e61901b8a07117dcb6e9e9dcf7bf385af13fbb447dcaad37cd669",
+      "generator": "make_k12_calib.py",
+      "seed": 42
+    }
+  },
+  "intersections": {
+    "A&K12": 0,
+    "B&K12": 0,
+    "C&K12": 0,
+    "D&K12": 0,
+    "D1&K12": 0,
+    "D2&K12": 0,
+    "K12&E": 0,
+    "K12&E_gsm8k": 0,
+    "K12&E_business": 0
+  }
+}

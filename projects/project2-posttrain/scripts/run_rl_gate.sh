@@ -34,6 +34,7 @@ fi
 [ -f "$DATA/D.jsonl" ] || fail "缺少 $DATA/D.jsonl"
 [ -f "$DATA/D1.jsonl" ] || fail "缺少 $DATA/D1.jsonl（RL 选型/早停）"
 [ -f "$DATA/D2.jsonl" ] || fail "缺少 $DATA/D2.jsonl（abstention 校准）"
+[ -f configs/server/tuning/rl_fix/dapo_06b_gate.yaml ] || fail "缺少 DAPO gate config"
 [ -f "$PAIRS" ] || fail "缺少 DPO pairs: $PAIRS"
 [ -d "$ADAPTER" ] || fail "缺少 SFT adapter: $ADAPTER"
 [ -f "$ADAPTER/adapter_model.safetensors" ] || fail "adapter_model 不存在: $ADAPTER"
@@ -48,9 +49,13 @@ echo "BAND_LIMIT=$BAND_LIMIT MIN_BAND=$MIN_BAND BAND_REBUILD=$BAND_REBUILD"
 cat > "$OUT/versions.json" <<EOF
 {
   "date": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+  "git_commit": "$(git rev-parse HEAD 2>/dev/null || echo unknown)",
+  "git_dirty": "$(git status --porcelain 2>/dev/null | wc -l)",
   "model": "/workspace/models/Qwen3-0.6B-Base-ms",
   "sft_adapter": "$ADAPTER",
+  "adapter_sha256": "$(sha256sum "$ADAPTER/adapter_model.safetensors" 2>/dev/null | cut -d' ' -f1 || echo missing)",
   "pairs": "$PAIRS",
+  "pairs_sha256": "$(sha256sum "$PAIRS" 2>/dev/null | cut -d' ' -f1 || echo missing)",
   "data_root": "$DATA",
   "gate_configs": "configs/server/tuning/rl_fix"
 }
@@ -146,11 +151,25 @@ echo "=== [5/5] PPO gate (40 steps, G=4 + ref/KL) ==="
   --batch-size 8 --max-new-tokens 512 \
   2>&1 | tee "$LOG/ppo_D.log"
 
+echo "=== [6/6] DAPO full gate (40–50 steps, DS fill + token-level + overlong + KL=0) ==="
+"$PY" src/train_grpo.py \
+  --config configs/server/tuning/rl_fix/dapo_06b_gate.yaml \
+  2>&1 | tee "$LOG/dapo_gate.log"
+"$PY" src/eval_bench.py \
+  --model /workspace/models/Qwen3-0.6B-Base-ms \
+  --adapter "$OUT/dapo_06b_gate" \
+  --data "$DATA/D1.jsonl" \
+  --out "$OUT/dapo_D.json" \
+  --batch-size 8 --max-new-tokens 512 \
+  2>&1 | tee "$LOG/dapo_D.log"
+
 echo "=== gate summary ==="
-"$PY" scripts/make_gate_summary.py --runs "$OUT" --out "$OUT/gate_summary.json" || true
+"$PY" scripts/make_gate_summary.py --runs "$OUT" --out "$OUT/gate_summary.json"
+"$PY" scripts/check_gate.py --summary "$OUT/gate_summary.json" --out "$OUT/gate_decision.json" || fail "gate 判据未通过；见 $OUT/gate_decision.json"
 echo "=== gate artifacts ==="
 ls -lh "$OUT"
 echo "baseline: $OUT/a2_sft_D.json"
 echo "DPO:      $OUT/dpo_06b_gate/train_record.json (best=$OUT/dpo_06b_gate/best)"
 echo "GRPO:     $OUT/grpo_06b_gate/train_record.json"
 echo "PPO:      $OUT/ppo_06b_gate/train_record.json"
+echo "DAPO:     $OUT/dapo_06b_gate/train_record.json"

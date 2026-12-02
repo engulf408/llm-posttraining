@@ -7,8 +7,8 @@ confidence 只用：
 gold 只用于 accepted 后的正确性判定，绝不进入 confidence。
 
 流程：
-  D2 校准阈值 tau（目标 wrong-accept）
-  E  用固定 tau 报告 coverage / selective accuracy / wrong-accept / review
+  K12_calib 校准阈值 tau（目标 wrong-accept）
+  E-GSM8K/E_business 用固定 tau 报告 coverage / selective accuracy / wrong-accept / review
 """
 from __future__ import annotations
 
@@ -160,9 +160,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--adapter", default=None)
-    ap.add_argument("--calib", required=True, help="D2.jsonl")
+    ap.add_argument("--calib", required=True, help="K12_calib.jsonl（K12 business calibration）")
     ap.add_argument("--eval", required=True, help="E 或业务子集 JSONL")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--mde", type=float, default=0.02)
     ap.add_argument("--k", type=int, default=8)
     ap.add_argument("--target-risk", type=float, default=0.05)
     ap.add_argument("--max-new-tokens", type=int, default=512)
@@ -170,6 +172,8 @@ def main():
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--top-p", type=float, default=0.95)
     args = ap.parse_args()
+    import torch as _torch
+    _torch.manual_seed(args.seed)
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -186,7 +190,7 @@ def main():
         model = PeftModel.from_pretrained(model, args.adapter)
     model.eval()
 
-    print("=== calibration (D2) ===", flush=True)
+    print("=== calibration (K12_calib) ===", flush=True)
     calib = collect(model, tok, calib_rows, args.k, args.max_new_tokens, args.batch_size, args.temperature, args.top_p)
     best, calib_curve = calibrate(calib, args.target_risk)
 
@@ -201,6 +205,7 @@ def main():
         "eval": args.eval,
         "k": args.k,
         "target_risk": args.target_risk,
+        "mde": args.mde,
         "chosen_threshold": best["tau"],
         "threshold_feasible": best.get("feasible", False),
         "calib": {**best, "ece": ece(calib), "wrong_accept_ci": bootstrap_ci([0.0 if r["correct"] else 1.0 for r in calib if not r["parse_fail"] and r["confidence"] >= best["tau"]])},

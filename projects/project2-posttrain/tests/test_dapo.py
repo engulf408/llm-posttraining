@@ -27,10 +27,15 @@ def test_dynamic_sample_supports_unequal_group_size():
     assert dynamic_sample_keep([[1.0, 0.0, 1.0]], group_size=4) == []
 
 
-def test_overlong_adjusted_reward():
-    assert overlong_adjusted_reward(1.0, 512, True, threshold=512, penalty=0.2) == 1.0
-    assert overlong_adjusted_reward(1.0, 512, False, threshold=512, penalty=0.2) == 0.8
-    assert overlong_adjusted_reward(0.1, 512, False, threshold=512, penalty=0.2) == 0.0
+def test_overlong_adjusted_reward_soft_penalty():
+    # 不超长：原样
+    assert overlong_adjusted_reward(1.0, 512, True, max_len=512, buffer_len=64, penalty_factor=0.2) == 1.0
+    # 超长但未超过 buffer：线性扣分
+    assert abs(overlong_adjusted_reward(1.0, 528, True, max_len=512, buffer_len=64, penalty_factor=0.2) - 0.95) < 1e-9
+    # 带 EOS 的超长也罚
+    assert abs(overlong_adjusted_reward(1.0, 576, True, max_len=512, buffer_len=64, penalty_factor=0.2) - 0.8) < 1e-9
+    # 封顶
+    assert abs(overlong_adjusted_reward(1.0, 700, False, max_len=512, buffer_len=64, penalty_factor=0.2) - 0.8) < 1e-9
 
 
 def test_clip_higher_reports_asymmetric_bounds():

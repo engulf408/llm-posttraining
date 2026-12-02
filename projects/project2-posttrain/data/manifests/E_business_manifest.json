@@ -1,0 +1,23 @@
+{
+  "git_commit": "d0b55f177c1683517e20935680bf39fdd1c8cd37",
+  "files": {
+    "E_business": {
+      "path": "data/processed/E_business.jsonl",
+      "rows": 500,
+      "sha256": "b2ffd801b505e998abd2286560ced4b372e7a9024a12d002706c79d4072de935",
+      "generator": "make_e_business.py",
+      "seed": 42
+    }
+  },
+  "intersections": {
+    "A&E_business": 0,
+    "B&E_business": 0,
+    "C&E_business": 0,
+    "D&E_business": 0,
+    "D1&E_business": 0,
+    "D2&E_business": 0,
+    "K12&E_business": 0,
+    "E&E_business": 500,
+    "E_gsm8k&E_business": 500
+  }
+}

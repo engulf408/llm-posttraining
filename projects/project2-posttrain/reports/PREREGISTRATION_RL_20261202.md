@@ -82,8 +82,8 @@ GRPO + abstention
 DAPO + abstention
 ```
 
-- DAPO LOO 只做 DS / overlong 两臂（Tier-1）；clip-higher 留 full，token-level 是待验证实现项。
-- DAPO 当前 DS=filtering variant、overlong=truncation proxy；不宣称完整四机制。
+- DAPO LOO 做 DS / clip-higher / token-level / overlong 四臂（1 seed 诊断）；若实测超 100h，按砍序先降为 2 臂（DS/overlong），并如实说明。
+- DAPO full：DS 过滤后继续采样填满 batch、clip-higher、token-level total-token、overlong soft、KL=0；结果必须附 gate smoke 证据，未验证前不宣称“已验证完整”。
 - 所有在线方法报告 actual generated tokens；DPO/BC 计数据生成 token；DAPO 丢弃 group token 也计入。
 - PPO G=4；GRPO/DAPO G=8；报告差异。
 

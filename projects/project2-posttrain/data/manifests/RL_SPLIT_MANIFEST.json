@@ -1,0 +1,126 @@
+{
+  "git_commit": "d0b55f177c1683517e20935680bf39fdd1c8cd37",
+  "files": {
+    "A": {
+      "path": "data/processed/A.jsonl",
+      "rows": 10900,
+      "sha256": "a077d4352c1eb777e12db1fef73cd706ae9c9da436d803179ffca71b0b15daf5",
+      "generator": "load",
+      "seed": null
+    },
+    "B": {
+      "path": "data/processed/B.jsonl",
+      "rows": 5000,
+      "sha256": "6be436d065b8bd6faa1a3b4a43017baa0bc276d80ecf400063441bda76940e2e",
+      "generator": "build_splits",
+      "seed": null
+    },
+    "C": {
+      "path": "data/processed/C.jsonl",
+      "rows": 300,
+      "sha256": "4777e3b9e7a48b4d5e1c42978ad955792c869f6f172a4d92e32820620ae1800d",
+      "generator": "build_splits",
+      "seed": null
+    },
+    "D": {
+      "path": "data/processed/D.jsonl",
+      "rows": 300,
+      "sha256": "a3a41871b08b668a9384880cd8018d450dba4454cbaacd55e28e7fbbeb30b87f",
+      "generator": "build_splits",
+      "seed": null
+    },
+    "D1": {
+      "path": "data/processed/D1.jsonl",
+      "rows": 150,
+      "sha256": "8b5c3f273a44eb2db5af6d5b35dac4d359e9d2fe1916b4c3a2692d074e4c212d",
+      "generator": "make_d1_d2.py",
+      "seed": 42
+    },
+    "D2": {
+      "path": "data/processed/D2.jsonl",
+      "rows": 150,
+      "sha256": "4e8c3ecec2f7e03156f54202d726b198f36c5baf72bee9a53f3ff68d6659bb81",
+      "generator": "make_d1_d2.py",
+      "seed": 42
+    },
+    "K12": {
+      "path": "data/processed/K12_calib.jsonl",
+      "rows": 200,
+      "sha256": "39a033163d1e61901b8a07117dcb6e9e9dcf7bf385af13fbb447dcaad37cd669",
+      "generator": "make_k12_calib.py",
+      "seed": 42
+    },
+    "E": {
+      "path": "data/processed/E.jsonl",
+      "rows": 2519,
+      "sha256": "9dba236603f2eb52cddcc4b614d258d68268541745ba64f689c7f7f3fbcba921",
+      "generator": "build_splits",
+      "seed": null
+    },
+    "E_gsm8k": {
+      "path": "data/processed/E_gsm8k.jsonl",
+      "rows": 1319,
+      "sha256": "16dce7aafc7ad59b88d9114b9712026d1840a6bd91837d903fb4de69114ff6b2",
+      "generator": "filter E source=gsm8k_test",
+      "seed": null
+    },
+    "E_business": {
+      "path": "data/processed/E_business.jsonl",
+      "rows": 500,
+      "sha256": "b2ffd801b505e998abd2286560ced4b372e7a9024a12d002706c79d4072de935",
+      "generator": "make_e_business.py",
+      "seed": 42
+    }
+  },
+  "pair_intersections": {
+    "A&B": 0,
+    "A&C": 0,
+    "A&D": 0,
+    "A&D1": 0,
+    "A&D2": 0,
+    "A&K12": 0,
+    "A&E": 0,
+    "A&E_gsm8k": 0,
+    "A&E_business": 0,
+    "B&C": 0,
+    "B&D": 0,
+    "B&D1": 0,
+    "B&D2": 0,
+    "B&K12": 0,
+    "B&E": 0,
+    "B&E_gsm8k": 0,
+    "B&E_business": 0,
+    "C&D": 0,
+    "C&D1": 0,
+    "C&D2": 0,
+    "C&K12": 0,
+    "C&E": 0,
+    "C&E_gsm8k": 0,
+    "C&E_business": 0,
+    "D&D1": 150,
+    "D&D2": 150,
+    "D&K12": 0,
+    "D&E": 0,
+    "D&E_gsm8k": 0,
+    "D&E_business": 0,
+    "D1&D2": 0,
+    "D1&K12": 0,
+    "D1&E": 0,
+    "D1&E_gsm8k": 0,
+    "D1&E_business": 0,
+    "D2&K12": 0,
+    "D2&E": 0,
+    "D2&E_gsm8k": 0,
+    "D2&E_business": 0,
+    "K12&E": 0,
+    "K12&E_gsm8k": 0,
+    "K12&E_business": 0,
+    "E&E_gsm8k": 1319,
+    "E&E_business": 500,
+    "E_gsm8k&E_business": 500
+  },
+  "server_block": {
+    "path": "/workspace/project2-posttrain/data/processed",
+    "note": "server generated D1/D2/K12; hashes checked separately"
+  }
+}

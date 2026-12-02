@@ -44,6 +44,6 @@ B_band build/validate (kept>=300, zero-var<0.35)
 
 ## 未完成/不要误用
 
-- `dapo_06b_gate.yaml` 当前仍是 DAPO-style filtering/truncation 参数；
-- 完整 DAPO 四机制（DS fill batch、token-level total-token、overlong 软惩罚、KL=0）尚未实现前，不得把结果标成“完整 DAPO”；
+- `dapo_06b_gate.yaml` / `dapo_06b_full.yaml` 已配 DAPO full：DS fill batch、token-level total-token、overlong soft、KL=0；
+- 仍必须用非随机 adapter 跑 20–50 步 gate smoke，确认 DS 实际填满、token-level 生效、overlong 带 EOS 也生效；
 - `scripts/run_rl_gate.sh` 需先通过 `ALL_SEEDS3_DONE`、D1/D2、B_band、adapter 校验。
