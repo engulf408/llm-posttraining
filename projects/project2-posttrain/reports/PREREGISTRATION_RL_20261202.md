@@ -1,0 +1,122 @@
+# RL 阶段预注册（2026-12-02）
+
+> 状态：gate 前必须冻结；开跑后不得改 primary/判定规则。  
+> 适用范围：0.6B Tier-1；1.7B Tier-2 另注册。
+
+## 1. 数据角色
+
+| 数据 | 角色 | 是否可调参 |
+|---|---|---|
+| A | SFT train | 不进 RL |
+| B | RLHF prompts / B_band | 训练 |
+| C | SFT selection dev | 只选 SFT |
+| D1=150 | RL 选型/早停 | 不选阈值 |
+| D2=150 | RL 通用 dev / 对照 | 不做模型选择 |
+| K12_calib=200 | K12 业务阈值校准 | 不训练/不选模型 |
+| E=2519 | 最终测试 | 只评一次 |
+
+- D1/D2 来自 D=300，题级交集 0；D1/D2 与 A/B/C/E 交集 0。
+- K12_calib 来自 GSM8K train；A6 SFT 已见，因此 **K12 业务表排除 A6**；A2/BC/DPO/PPO/GRPO/DAPO 未训练 GSM8K，K12 对它们是 held-out。
+- K12 只用于 abstention τ，不进训练、不进 SFT 选型。
+- E 不参与任何训练/选型/阈值。
+
+## 2. Primary / secondary
+
+### 技术主指标
+
+**pass@1（greedy，E 四 benchmark 题级平均）**。
+
+### 业务主指标
+
+**K12_calib 选 τ，在 E-GSM8K 上固定 wrong-accept 目标下的 coverage**。
+
+- target wrong-accept：**≤5%**（预注册；不足则报 `threshold_feasible=false`）。
+- 业务主表只用 A2/BC/DPO/PPO/GRPO/DAPO，不含 A6。
+
+### 次级指标
+
+- pass@8（GSM8K/MATH-500，n=8，T=0.8，top_p=0.95）；
+- format rate；
+- PPL（F 组）；
+- coverage / selective accuracy / wrong-accept / review；
+- ECE；
+- zero-var、KL、clipfrac、EOS、truncation、长度；
+- generated tokens / steps / wall-clock。
+
+pass@8 子集与 pass@1 四 benchmark 不同，表格必须标注子集，不混报。
+
+## 3. 统计规则
+
+- 2 seed 起步；报告 mean、seed 范围。
+- 题级 paired bootstrap 10,000 次，95% CI。
+- **MDE = 1.5pp（pass@1）/ 2.0pp（coverage）**。
+- 若 |Δ| < MDE 或 95% CI 跨 0：写 **“未观察到显著差异”**，不写“有效/提升”。
+- primary 只有 pass@1；业务 primary 只有 K12 coverage；其他为 secondary/exploratory。
+- 多重比较：primary 不做校正；secondary 明确标 exploratory，不据此改主结论。
+- 技术/业务结论冲突时并列报告，不择一讲故事。
+
+## 4. Gate 判据
+
+| 方法 | 通过条件 |
+|---|---|
+| DPO | best_path；D1 dev pass@1 ≥ SFT baseline−2.0；margin/acc 非退化；无 NaN |
+| GRPO/DAPO | reward mean>0.10；pre-filter zero_var<0.35；EOS>0.05；KL∈[0.001,0.1]；clipfrac∈[0.02,0.5]；无 NaN |
+| PPO | reward mean>0.10；EOS>0.05；KL/clipfrac 同区间；value loss↓≥30% 或 EV>-1（诊断）；无 NaN |
+
+Gate 只判断“能否学习”，不判断“方法优于 SFT”。
+
+## 5. 0.6B 消融矩阵
+
+```text
+SFT A2
+BC
+DPO
+PPO
+GRPO
+DAPO-style（DS filter + clip-higher + overlong proxy + token-level）
+DAPO − DS
+DAPO − overlong
+GRPO + 同过滤/同 token 控制
+SFT + abstention
+GRPO + abstention
+DAPO + abstention
+```
+
+- DAPO LOO 只做 DS / overlong 两臂（Tier-1）；clip-higher 留 full，token-level 是待验证实现项。
+- DAPO 当前 DS=filtering variant、overlong=truncation proxy；不宣称完整四机制。
+- 所有在线方法报告 actual generated tokens；DPO/BC 计数据生成 token；DAPO 丢弃 group token 也计入。
+- PPO G=4；GRPO/DAPO G=8；报告差异。
+
+## 6. 判定规则
+
+- 技术主结论：某一方法 vs SFT 的 pass@1 差值 ≥MDE 且 95% CI 不含 0，才写“优于”；否则“未观察到显著差异”。
+- 业务主结论：K12 coverage 在 wrong-accept≤5% 下，差值 ≥2pp 且 CI 不含 0，才写“业务覆盖提升”。
+- DAPO 机制归因：LOO 臂 vs DAPO full 的 pass@1 差 ≥MDE 且 CI 不含 0，才写该机制有贡献；否则写“未观察到”。
+- token-level no-op / DS filter / overlong proxy 的边界必须随结果报告。
+- 若 gate 失败：不进入 full，记录失败原因；不得用 full 结果反推 gate。
+
+## 7. 停止/失败条件
+
+- reward 恒 0 或 EOS=0 连续 ≥10 步；
+- KL>0.2 或 NaN/Inf；
+- D1 dev pass@1 低于 SFT 基线−3；
+- K12 无可行 τ 且 target 不可达；
+- 预算超 100 GPU h 且砍序后仍超。
+
+## 8. 工件
+
+- D1/D2/K12 manifest 与 hash；
+- gate_summary.json；
+- equal-token ledger；
+- 每臂 train_log.jsonl；
+- E 预测逐条 preds；
+- 预注册文件版本与 commit hash。
+
+## 9. 变更规则
+
+开 gate 后：
+
+- primary/secondary/MDE/判定规则不得修改；
+- 数据切分/阈值协议不得修改；
+- 只能修实现 bug，且记录 changelog；
+- 任何新假设进入 Tier-2/后续实验，不混入本轮结论。

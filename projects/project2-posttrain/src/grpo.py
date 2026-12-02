@@ -1,15 +1,17 @@
-"""标准 GRPO（组内优势 + clipped ratio + k3 KL；无 dynamic sampling/变体）。"""
+"""GRPO/DAPO 共用 loss：组内优势、clipped ratio、k3 KL。
+
+默认是标准 GRPO（对称 clip=0.2）；DAPO 可传 clip_low=0.2、clip_high=0.28
+实现 clip-higher。现有实现本身是 token-level，因此 DAPO 的 token-level
+机制在 LOO 中可能表现为 no-op，需要如实报告。
+"""
 
 from __future__ import annotations
 
 import torch
-import torch.nn.functional as F
 
 
 def group_advantages(rewards: torch.Tensor, eps: float = 1e-4) -> torch.Tensor:
     """rewards: [B, G] -> advantages [B, G]，组内标准化；zero-var 组置 0。"""
-    # rewards: [B, G]；每个 prompt 的 G 个样本组成一个 group
-    # 组内标准化后 advantage 均值为 0、方差为 1；全对/全错的 group 没有梯度
     mean = rewards.mean(dim=1, keepdim=True)
     std = rewards.std(dim=1, unbiased=False, keepdim=True)
     adv = (rewards - mean) / (std + eps)
@@ -31,42 +33,47 @@ def grpo_loss(
     ref_logps: torch.Tensor | None = None,
     clip: float = 0.2,
     kl_coef: float = 0.02,
+    clip_low: float | None = None,
+    clip_high: float | None = None,
 ) -> tuple[torch.Tensor, dict[str, float]]:
-    """标准 GRPO loss（token 级）。
+    """GRPO/DAPO loss（token 级）。
 
-    logps/old_logps/ref_logps: [B, T]；advantages: [B, T] 或 [B, 1]（广播）；
-    mask: [B, T] 1=response token。
+    clip_low/clip_high 为 None 时退化为对称 ``clip``。
     """
     if mask is None:
         mask = torch.ones_like(logps)
     if advantages.dim() == 2 and advantages.size(1) == 1:
         advantages = advantages.expand_as(logps)
-    # PPO/GRPO 的 clip surrogate：
-    # - ratio = pi_new / pi_old（token 级 logprob 差取 exp）
-    # - 只允许 ratio 在 [1-clip, 1+clip] 内更新，避免策略一步走太远
+    low = float(clip if clip_low is None else clip_low)
+    high = float(clip if clip_high is None else clip_high)
     ratio = torch.exp(logps - old_logps)
     unclipped = ratio * advantages
-    clipped = torch.clamp(ratio, 1.0 - clip, 1.0 + clip) * advantages
+    clipped = torch.clamp(ratio, 1.0 - low, 1.0 + high) * advantages
     policy_loss = -torch.min(unclipped, clipped)
     loss = (policy_loss * mask).sum() / (mask.sum() + 1e-8)
     kl = torch.tensor(0.0, device=logps.device)
     if ref_logps is not None and kl_coef > 0:
-        # k3 KL：对 ref/policy 的 logprob 差做无偏估计；只对 response token 计 KL
         kl = (k3_kl(logps, ref_logps) * mask).sum() / (mask.sum() + 1e-8)
         loss = loss + kl_coef * kl
     with torch.no_grad():
         approx_kl = ((old_logps - logps) * mask).sum() / (mask.sum() + 1e-8)
-        clipfrac = (((ratio - 1.0).abs() > clip) * mask).sum() / (mask.sum() + 1e-8)
-    stats = {"kl": float(kl.detach()), "approx_kl": float(approx_kl), "clipfrac": float(clipfrac)}
+        outside = ((ratio < 1.0 - low) | (ratio > 1.0 + high)).float()
+        clipfrac = (outside * mask).sum() / (mask.sum() + 1e-8)
+    stats = {
+        "kl": float(kl.detach()),
+        "approx_kl": float(approx_kl),
+        "clipfrac": float(clipfrac),
+        "clip_low": low,
+        "clip_high": high,
+    }
     return loss, stats
 
 
 if __name__ == "__main__":
     B, T = 2, 5
     logps = torch.zeros(B, T)
-    old = torch.zeros(B, T)
     adv = torch.zeros(B, T)
-    loss, stats = grpo_loss(logps, old, adv, mask=torch.ones(B, T))
+    loss, stats = grpo_loss(logps, logps, adv, mask=torch.ones(B, T))
     assert abs(loss.item()) < 1e-8, loss.item()
     rewards = torch.tensor([[1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]])
     a = group_advantages(rewards)

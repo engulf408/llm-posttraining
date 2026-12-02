@@ -32,6 +32,8 @@ fi
 [ -f "$DATA/A.jsonl" ] || fail "缺少 $DATA/A.jsonl"
 [ -f "$DATA/B.jsonl" ] || fail "缺少 $DATA/B.jsonl"
 [ -f "$DATA/D.jsonl" ] || fail "缺少 $DATA/D.jsonl"
+[ -f "$DATA/D1.jsonl" ] || fail "缺少 $DATA/D1.jsonl（RL 选型/早停）"
+[ -f "$DATA/D2.jsonl" ] || fail "缺少 $DATA/D2.jsonl（abstention 校准）"
 [ -f "$PAIRS" ] || fail "缺少 DPO pairs: $PAIRS"
 [ -d "$ADAPTER" ] || fail "缺少 SFT adapter: $ADAPTER"
 [ -f "$ADAPTER/adapter_model.safetensors" ] || fail "adapter_model 不存在: $ADAPTER"
@@ -43,6 +45,16 @@ echo "PAIRS=$PAIRS"
 echo "ADAPTER=$ADAPTER"
 echo "BAND_LIMIT=$BAND_LIMIT MIN_BAND=$MIN_BAND BAND_REBUILD=$BAND_REBUILD"
 
+cat > "$OUT/versions.json" <<EOF
+{
+  "date": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+  "model": "/workspace/models/Qwen3-0.6B-Base-ms",
+  "sft_adapter": "$ADAPTER",
+  "pairs": "$PAIRS",
+  "data_root": "$DATA",
+  "gate_configs": "configs/server/tuning/rl_fix"
+}
+EOF
 echo "=== [1/5] build/validate GRPO band ==="
 if [ "$BAND_REBUILD" = "1" ]; then
   rm -f "$DATA/B_band.jsonl" "$OUT/band_stats.json"
@@ -80,10 +92,10 @@ PY
 
 echo "=== [2/5] A2 SFT D-baseline ==="
 if [ ! -f "$OUT/a2_sft_D.json" ]; then
-  "$PY" scripts/eval_bench.py \
+  "$PY" src/eval_bench.py \
     --model /workspace/models/Qwen3-0.6B-Base-ms \
     --adapter "$ADAPTER" \
-    --data "$DATA/D.jsonl" \
+    --data "$DATA/D1.jsonl" \
     --out "$OUT/a2_sft_D.json" \
     --batch-size 8 --max-new-tokens 512 \
     2>&1 | tee "$LOG/a2_sft_D.log"
@@ -102,10 +114,10 @@ echo "=== [3/5] DPO gate (100 steps, replay + dev early stop) ==="
 DPO_CKPT="$OUT/dpo_06b_gate/best"
 [ -d "$DPO_CKPT" ] || DPO_CKPT="$OUT/dpo_06b_gate"
 echo "DPO eval checkpoint: $DPO_CKPT"
-"$PY" scripts/eval_bench.py \
+"$PY" src/eval_bench.py \
   --model /workspace/models/Qwen3-0.6B-Base-ms \
   --adapter "$DPO_CKPT" \
-  --data "$DATA/D.jsonl" \
+  --data "$DATA/D1.jsonl" \
   --out "$OUT/dpo_best_D.json" \
   --batch-size 8 --max-new-tokens 512 \
   2>&1 | tee "$LOG/dpo_best_D.log"
@@ -114,10 +126,10 @@ echo "=== [4/5] GRPO gate (40 steps, eval rollout + band) ==="
 "$PY" src/train_grpo.py \
   --config configs/server/tuning/rl_fix/grpo_06b_gate.yaml \
   2>&1 | tee "$LOG/grpo_gate.log"
-"$PY" scripts/eval_bench.py \
+"$PY" src/eval_bench.py \
   --model /workspace/models/Qwen3-0.6B-Base-ms \
   --adapter "$OUT/grpo_06b_gate" \
-  --data "$DATA/D.jsonl" \
+  --data "$DATA/D1.jsonl" \
   --out "$OUT/grpo_D.json" \
   --batch-size 8 --max-new-tokens 512 \
   2>&1 | tee "$LOG/grpo_D.log"
@@ -126,14 +138,16 @@ echo "=== [5/5] PPO gate (40 steps, G=4 + ref/KL) ==="
 "$PY" src/train_ppo.py \
   --config configs/server/tuning/rl_fix/ppo_06b_gate.yaml \
   2>&1 | tee "$LOG/ppo_gate.log"
-"$PY" scripts/eval_bench.py \
+"$PY" src/eval_bench.py \
   --model /workspace/models/Qwen3-0.6B-Base-ms \
   --adapter "$OUT/ppo_06b_gate" \
-  --data "$DATA/D.jsonl" \
+  --data "$DATA/D1.jsonl" \
   --out "$OUT/ppo_D.json" \
   --batch-size 8 --max-new-tokens 512 \
   2>&1 | tee "$LOG/ppo_D.log"
 
+echo "=== gate summary ==="
+"$PY" scripts/make_gate_summary.py --runs "$OUT" --out "$OUT/gate_summary.json" || true
 echo "=== gate artifacts ==="
 ls -lh "$OUT"
 echo "baseline: $OUT/a2_sft_D.json"

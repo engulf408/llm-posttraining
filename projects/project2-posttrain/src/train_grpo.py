@@ -21,6 +21,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from dapo import dynamic_sample_keep, overlong_adjusted_reward  # noqa: E402
 from grpo import group_advantages, grpo_loss  # noqa: E402
 from reward_verifier import verify  # noqa: E402
 from rl_utils import sequence_logps_from_ids, trim_generated_ids  # noqa: E402
@@ -80,9 +81,16 @@ def main():
     G = int(cfg.get("group_size", 8))
     max_new = int(cfg.get("max_new_tokens", 512))
     clip = float(cfg.get("clip", 0.2))
+    clip_low = float(cfg.get("clip_low", clip))
+    clip_high = float(cfg.get("clip_high", clip))
     kl_coef = float(cfg.get("kl_coef", 0.02))
     temperature = float(cfg.get("temperature", 0.8))
     top_p = float(cfg.get("top_p", 0.95))
+    dapo_dynamic_sampling = bool(cfg.get("dapo_dynamic_sampling", False))
+    dapo_overlong_shaping = bool(cfg.get("dapo_overlong_shaping", False))
+    overlong_penalty = float(cfg.get("overlong_penalty", 0.2))
+    overlong_threshold = int(cfg.get("overlong_threshold", max_new))
+    dapo_token_level = bool(cfg.get("dapo_token_level", True))  # 现有 GRPO 已 token-level，记录供 LOO
     total = args.max_steps or int(cfg.get("max_steps", 250))
     random.seed(int(cfg.get("seed", 42)))
     torch.manual_seed(int(cfg.get("seed", 42)))
@@ -122,15 +130,66 @@ def main():
                 kept, hit_eos = trim_generated_ids(gen_ids, tok.eos_token_id)
                 # 只用于 reward 的文本解码；logprob 不重新 tokenize
                 text = tok.decode(kept, skip_special_tokens=True)
-                g.append(1.0 if verify(text, r.get("answer") or "") else 0.0)
+                reward = 1.0 if verify(text, r.get("answer") or "") else 0.0
+                if dapo_overlong_shaping:
+                    reward = overlong_adjusted_reward(
+                        reward, len(kept), hit_eos,
+                        threshold=overlong_threshold, penalty=overlong_penalty,
+                    )
+                g.append(reward)
                 eos_flags.append(hit_eos)
                 lengths.append(len(kept))
                 trunc_flags.append((not hit_eos) and len(gen_ids) >= max_new)
                 samples.append((bi, gi, prompt_ids[bi], kept))
             group_rewards.append(g)
 
-        rew = torch.tensor(group_rewards, device="cuda")
-        adv = group_advantages(rew)
+        generated_tokens_total = int(new_ids.ne(tok.pad_token_id).sum())
+        rew_all = torch.tensor(group_rewards, device="cuda")
+        zero_var_all = float((rew_all.std(dim=1) < 1e-4).float().mean())
+        group_lengths = [
+            sum(lengths[bi * G : (bi + 1) * G]) for bi in range(len(batch))
+        ]
+
+        # DAPO-style zero-var filtering：丢弃全对/全错的 group；保留的 group 才参与更新
+        if dapo_dynamic_sampling:
+            keep = dynamic_sample_keep(group_rewards, G)
+            dropped_groups = len(group_rewards) - len(keep)
+            if not keep:
+                rec = {
+                    "step": step,
+                    "loss": None,
+                    "reward": 0.0,
+                    "zero_var": 1.0,
+                    "zero_var": zero_var_all,
+                    "zero_var_kept": 1.0,
+                    "dropped_groups": dropped_groups,
+                    "kept_groups": 0,
+                    "dropped_groups_tokens": sum(group_lengths),
+                    "generated_tokens_total": generated_tokens_total,
+                    "eos_rate": sum(eos_flags) / max(1, len(eos_flags)),
+                    "trunc_rate": sum(trunc_flags) / max(1, len(trunc_flags)),
+                    "avg_len": sum(lengths) / max(1, len(lengths)),
+                    "elapsed": round(time.time() - t0, 1),
+                }
+                log_rows.append(rec)
+                with open(log_path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                if step % 5 == 0 or step == 1:
+                    print(f"step {step}/{total} all groups zero-var; skip update", flush=True)
+                continue
+            adv_index = {bi: i for i, bi in enumerate(keep)}
+            dropped_groups_tokens = sum(
+                group_lengths[bi] for bi in range(len(group_rewards)) if bi not in adv_index
+            )
+            rew = torch.tensor([group_rewards[bi] for bi in keep], device="cuda")
+            adv = group_advantages(rew)
+            samples = [s for s in samples if s[0] in adv_index]
+        else:
+            dropped_groups = 0
+            dropped_groups_tokens = 0
+            adv_index = {bi: bi for bi in range(len(group_rewards))}
+            rew = torch.tensor(group_rewards, device="cuda")
+            adv = group_advantages(rew)
 
         # 2) old/ref logprob 使用实际 sampled token，且在 eval 下计算
         old_items = []
@@ -149,11 +208,13 @@ def main():
         total_loss = 0.0
         kl_vals, approx_kl_vals, clipfrac_vals = [], [], []
         for pids, kept, old_lp, mask, ref_lp, bi, gi in old_items:
+            if bi not in adv_index:
+                continue
             new_lp, _ = sequence_logps_from_ids(policy, pids, kept, requires_grad=True)
             if new_lp is None:
                 continue
             m = mask[: new_lp.numel()].to("cuda")
-            a = torch.full_like(new_lp, float(adv[bi, gi]))
+            a = torch.full_like(new_lp, float(adv[adv_index[bi], gi]))
             loss, stats = grpo_loss(
                 new_lp[None],
                 old_lp[None],
@@ -161,6 +222,8 @@ def main():
                 mask=m[None],
                 ref_logps=ref_lp[None],
                 clip=clip,
+                clip_low=clip_low,
+                clip_high=clip_high,
                 kl_coef=kl_coef,
             )
             (loss / max(1, len(old_items))).backward()
@@ -181,7 +244,8 @@ def main():
             "step": step,
             "loss": losses[-1],
             "reward": rewards[-1],
-            "zero_var": zero_var[-1],
+            "zero_var": zero_var_all,
+            "zero_var_kept": zero_var[-1],
             "eos_rate": sum(eos_flags) / max(1, len(eos_flags)),
             "trunc_rate": sum(trunc_flags) / max(1, len(trunc_flags)),
             "avg_len": sum(lengths) / max(1, len(lengths)),
@@ -190,6 +254,14 @@ def main():
             "clipfrac": sum(clipfrac_vals) / max(1, len(clipfrac_vals)),
             "grad_norm": float(grad_norm),
             "valid_samples": len(old_items),
+            "dropped_groups": dropped_groups,
+            "kept_groups": len(adv),
+            "dropped_groups_tokens": dropped_groups_tokens,
+            "generated_tokens_total": generated_tokens_total,
+            "generated_tokens_kept": max(0, generated_tokens_total - dropped_groups_tokens),
+            "clip_low": clip_low,
+            "clip_high": clip_high,
+            "dapo_token_level": dapo_token_level,
             "elapsed": round(time.time() - t0, 1),
         }
         log_rows.append(rec)
@@ -214,10 +286,10 @@ def main():
         "last_loss": losses[-1] if losses else None,
         "reward_mean": sum(rewards) / len(rewards) if rewards else None,
         "zero_var_rate": sum(zero_var) / len(zero_var) if zero_var else None,
-        "last_eos_rate": log_rows[-1]["eos_rate"] if log_rows else None,
-        "last_trunc_rate": log_rows[-1]["trunc_rate"] if log_rows else None,
-        "last_kl": log_rows[-1]["kl"] if log_rows else None,
-        "last_clipfrac": log_rows[-1]["clipfrac"] if log_rows else None,
+        "last_eos_rate": log_rows[-1].get("eos_rate") if log_rows else None,
+        "last_trunc_rate": log_rows[-1].get("trunc_rate") if log_rows else None,
+        "last_kl": log_rows[-1].get("kl") if log_rows else None,
+        "last_clipfrac": log_rows[-1].get("clipfrac") if log_rows else None,
         "seconds": round(time.time() - t0, 1),
         "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2),
         "log": str(log_path),
