@@ -66,7 +66,7 @@ cat > "$OUT/versions.json" <<EOF
   "gate_configs": "configs/server/tuning/rl_fix"
 }
 EOF
-echo "=== [1/5] build/validate GRPO band ==="
+echo "=== [1/6] build/validate GRPO band ==="
 if [ "$BAND_REBUILD" = "1" ]; then
   rm -f "$DATA/B_band.jsonl" "$OUT/band_stats.json"
 fi

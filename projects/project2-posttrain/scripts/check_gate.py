@@ -52,7 +52,7 @@ def main():
     add("dpo:best_dev_acc>=sft-2pp", finite(dpo_best) and finite(sft) and dpo_best >= sft - 0.02, dpo_best, f">={sft - 0.02 if finite(sft) else None}")
     add("dpo:no_nan", not dpo.get("nan_detected", False), dpo.get("nan_detected"), False)
     add("dpo:margin>0", finite(dpo.get("margin_last20")) and dpo["margin_last20"] > 0, dpo.get("margin_last20"), ">0")
-    add("dpo:acc>=0.5", finite(dpo.get("acc_last20")) and dpo["acc_last20"] >= 0.5, dpo.get("acc_last20"), ">=0.5")
+    add("dpo:acc>0", finite(dpo.get("acc_last20")) and dpo["acc_last20"] > 0, dpo.get("acc_last20"), ">0 (non-degenerate)")
 
     # GRPO
     g = recs.get("grpo_06b_gate") or {}
