@@ -1,7 +1,7 @@
 # 设计冻结声明（FROZEN）
 
 > **冻结日期：2026-11-28**（架构重排 commit：`arch: freeze design + reorg directory structure`）
-> **设计变更：2026-12-02**——用户明确授权更新 C1 以纳入 DAPO/dynamic sampling，并要求以 v2.2 完整实验方案推进 0.6B RL；v2.2 已晋升 current，但**团队 final sign-off 尚未完成**，sign-off 前不启动正式 gate/训练。
+> **设计变更：2026-12-02**——用户明确授权更新 C1 以纳入 DAPO/dynamic sampling，并要求以 v2.2 完整实验方案推进 0.6B RL；v2.2 已晋升 current。流程改为：**gate-entry 审批 → 0.6B gate → gate PASS → final sign-off/full**；gate-entry 审批正在落定，final sign-off 尚未完成。
 > 本文件是**唯一权威声明**：`docs/design/current/` 为冻结设计区；变更须按 §4 流程。
 
 ---
@@ -43,7 +43,7 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 2. **禁止** 在 `current/` 中新增未审计文档；新版本一律以**新文件名**写入 `docs/archive/` 或（经审计通过的）替代 `current/` 成员，并同步更新本文件。
 3. **禁止** 修改 `projects/sft-peft-lab/`（项目 1，已完成只读）、根 `reviews/` 与各项目 `projects/<proj>/archive/audits/` 下任何已有报告（历史证据不可篡改；`reviews/INDEX.md` 仅更新索引）。
 4. **禁止** 在无审计通过的情况下把实验方案变更写进任何 current 文档（流程见 §4）；v2.2 的 C1 变更以用户 2026-12-02 书面授权 + 条件审计为登记依据。
-5. **2026-12-02 状态**：v2.2 已进入 current，但 **final sign-off 前不得启动正式 0.6B gate / full / 1.7B 训练**；只能做无 GPU 的方案/工件修正、单测和本地 smoke。原“实验已全部结束、不计划新实验”仅适用于 2026-11-30 之前的旧批次，不再约束 v2.2 的方案修订。
+5. **2026-12-02 状态**：v2.2 已进入 current；**gate-entry 条件批准后允许在 SFT P5 结束、GPU 空闲、B_band≥300 时运行 0.6B gate；gate PASS 后才允许 full / 1.7B，并做 final sign-off**。原“实验已全部结束、不计划新实验”仅适用于 2026-11-30 之前的旧批次。
 
 ## 4. 变更流程
 
@@ -55,6 +55,7 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 
 ## 5. 2026-12-02 变更记录
 
+- **2026-12-02（smoke 后、gate 前；current v2.2 修改例外依据：用户 C1 授权 + gate-entry 审批修订，仅改 gate 预注册，未看 gate 结果）**：DAPO clipfrac 从 GRPO 的 [0.02,0.5] 改为 **诊断项**（0.02 是 GRPO 阈值，不适用 DAPO）；DPO 判据改为 margin/acc 非退化（acc_last20>0）；未查看任何 gate 结果，属预注册修订。
 - 用户授权 C1 放宽：DAPO full（dynamic sampling / clip-higher / token-level loss / overlong shaping）纳入白名单；仍不训练 RM、不做自研 loss。
 - 新增 v2.2 主方案：K12 business proxy、D1/D2/K12 数据角色、DAPO full、预注册、Tier-1 cap 100h。
 - 旧 v0.5.3 移入 `docs/archive/design/`。

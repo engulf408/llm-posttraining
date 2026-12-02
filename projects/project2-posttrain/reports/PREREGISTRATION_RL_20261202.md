@@ -48,6 +48,7 @@ pass@8 子集与 pass@1 四 benchmark 不同，表格必须标注子集，不混
 ## 3. 统计规则
 
 - 2 seed 起步；报告 mean、seed 范围。
+- **2026-12-02 gate 前修订**：DAPO clipfrac 只诊断（0.02 是 GRPO 阈值）；DPO 用 margin_last20>0、acc_last20>0 非退化；未查看 gate 结果。
 - 题级 paired bootstrap 10,000 次，95% CI。
 - **MDE = 1.5pp（pass@1）/ 2.0pp（coverage）**。
 - 若 |Δ| < MDE 或 95% CI 跨 0：写 **“未观察到显著差异”**，不写“有效/提升”。
@@ -61,7 +62,7 @@ pass@8 子集与 pass@1 四 benchmark 不同，表格必须标注子集，不混
 |---|---|
 | DPO | best_path；D1 dev pass@1 ≥ SFT baseline−2.0；margin/acc 非退化；无 NaN |
 | GRPO | reward mean>0.10；pre-filter zero_var<0.35；EOS>0.05；KL∈[0.001,0.1]；clipfrac∈[0.02,0.5]；无 NaN |
-| DAPO | reward mean>0.10；pre-filter zero_var<0.35；EOS>0.05；**KL=0（DAPO 例外）**；clipfrac∈[0.02,0.5]；batch_filled≥0.9；overlong/token-level 已启用；无 NaN |
+| DAPO | reward mean>0.10；pre-filter zero_var<0.35；EOS>0.05；**KL=0（DAPO 例外）**；**clipfrac∈[0,0.5] 仅诊断（0.02 是 GRPO 阈值，不适用 DAPO）**；batch_filled≥0.9；overlong/token-level 已启用；无 NaN |
 | PPO | reward mean>0.10；EOS>0.05；KL/clipfrac 同区间；value loss↓≥30% 或 EV>-1（诊断）；无 NaN |
 
 Gate 只判断“能否学习”，不判断“方法优于 SFT”。

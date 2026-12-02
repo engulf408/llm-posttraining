@@ -81,7 +81,8 @@ def main():
     add("dapo:reward>0.10", finite(d.get("reward_mean")) and d["reward_mean"] > 0.10, d.get("reward_mean"), ">0.10")
     add("dapo:zero_var_all<0.35", finite(d.get("zero_var_all_mean")) and d["zero_var_all_mean"] < 0.35, d.get("zero_var_all_mean"), "<0.35")
     add("dapo:eos>0.05", finite(d.get("last_eos_rate")) and d["last_eos_rate"] > 0.05, d.get("last_eos_rate"), ">0.05")
-    add("dapo:clipfrac range", finite(d.get("last_clipfrac")) and 0.02 <= d["last_clipfrac"] <= 0.5, d.get("last_clipfrac"), "[0.02,0.5]")
+    # DAPO clipfrac 只诊断，不参与硬失败（与 PREREG/PPO EV 一致）
+    checks.append({"name": "dapo:clipfrac_diagnostic", "pass": True, "actual": d.get("last_clipfrac"), "expected": "diagnostic", "reason": "0.02 是 GRPO 阈值，不适用于 DAPO"})
     add("dapo:batch_filled>=0.9", finite(d.get("batch_filled_rate")) and d["batch_filled_rate"] >= 0.9, d.get("batch_filled_rate"), ">=0.9")
     add("dapo:token_level", d.get("dapo_token_level") is True, d.get("dapo_token_level"), True)
     add("dapo:overlong_shaping", d.get("dapo_overlong_shaping") is True, d.get("dapo_overlong_shaping"), True)

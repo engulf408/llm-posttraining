@@ -105,7 +105,8 @@ DAPO 四机制按论文实现：
 | 方法 | 通过条件 |
 |---|---|
 | DPO | 用 best_path；D1 dev pass@1 ≥ SFT baseline−2.0；margin/acc 非退化；无 NaN |
-| GRPO/DAPO | reward mean>0.10；pre-filter zero_var<0.35；EOS>0.05；KL∈[0.001,0.1]；clipfrac∈[0.02,0.5]；无 NaN |
+| GRPO | reward mean>0.10；pre-filter zero_var<0.35；EOS>0.05；KL∈[0.001,0.1]；clipfrac∈[0.02,0.5]；无 NaN |
+| DAPO | reward mean>0.10；pre-filter zero_var<0.35；EOS>0.05；KL=0；clipfrac∈[0,0.5] 仅诊断；batch_filled≥0.9；无 NaN |
 | PPO | reward mean>0.10；EOS>0.05；KL/clipfrac 同区间；value loss↓≥30% 或 EV>-1（诊断）；无 NaN |
 
 附加：

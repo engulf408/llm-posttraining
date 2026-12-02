@@ -101,6 +101,14 @@ if zero >= 0.2:
 print(f"band ok: kept={len(rows)} zero_var={zero:.3f} min={min(rates)} max={max(rates)}")
 PY
 
+"$PY" scripts/make_band_manifest.py \
+  --band "$DATA/B_band.jsonl" \
+  --out "$DATA/manifests/B_band_manifest.json" \
+  --stats "$OUT/band_stats.json" \
+  --model /workspace/models/Qwen3-0.6B-Base-ms \
+  --adapter "$ADAPTER" --limit "$BAND_LIMIT" --seed 42 \
+  || fail "B_band manifest 生成失败"
+
 echo "=== [2/6] A2 SFT D-baseline ==="
 if [ ! -f "$OUT/a2_sft_D.json" ]; then
   "$PY" src/eval_bench.py \

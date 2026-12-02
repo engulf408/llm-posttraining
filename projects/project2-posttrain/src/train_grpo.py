@@ -314,6 +314,7 @@ def main():
         "batch_filled_rate": sum(1 for r in log_rows if r.get("batch_filled")) / max(1, len(log_rows)),
         "overlong_penalized_total": sum(int(r.get("overlong_penalized", 0)) for r in log_rows),
         "overlong_eos_penalized_total": sum(int(r.get("overlong_eos_penalized", 0)) for r in log_rows),
+        "nan_detected": any(isinstance(r.get("loss"), float) and r["loss"] != r["loss"] for r in log_rows),
         "dapo_dynamic_sampling": dapo_dynamic_sampling,
         "dapo_overlong_shaping": dapo_overlong_shaping,
         "dapo_token_level": dapo_token_level,
