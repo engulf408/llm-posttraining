@@ -17,6 +17,9 @@ def main():
     ap.add_argument("--reports", default="reports/gate")
     ap.add_argument("--index", default="results/runs/runs_index.json")
     ap.add_argument("--band-manifest", default=None)
+    ap.add_argument("--kind", default="gate")
+    ap.add_argument("--stage", default="gate")
+    ap.add_argument("--seed", default="42")
     args = ap.parse_args()
     src, dst = Path(args.runs), Path(args.reports)
     dst.mkdir(parents=True, exist_ok=True)
@@ -37,11 +40,10 @@ def main():
     idx_p.parent.mkdir(parents=True, exist_ok=True)
     idx = json.loads(idx_p.read_text(encoding="utf-8")) if idx_p.exists() else {"runs": []}
     idx["runs"].append({
-        "run_id": "gate_s42_%s_%s" % (
-            subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip(),
-            time.strftime("%Y%m%d-%H%M%S"),
+        "run_id": "%s_%s_s%s_%s_%s" % (
+            args.kind, args.stage, args.seed, _git_short(), time.strftime("%Y%m%d-%H%M%S")
         ),
-        "kind": "gate",
+        "kind": args.kind,
         "source": str(src),
         "copied": copied,
         "gate_decision": decision,

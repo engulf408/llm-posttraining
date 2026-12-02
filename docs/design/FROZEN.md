@@ -1,7 +1,8 @@
 # 设计冻结声明（FROZEN）
 
 > **冻结日期：2026-11-28**（架构重排 commit：`arch: freeze design + reorg directory structure`）
-> **设计变更：2026-12-02**——用户明确授权更新 C1 以纳入 DAPO/dynamic sampling，并要求以 v2.2 完整实验方案推进 0.6B RL；v2.2 已晋升 current。流程改为：**gate-entry 审批 → 0.6B gate → gate PASS → final sign-off/full**；gate-entry 审批正在落定，final sign-off 尚未完成。
+> **设计变更：2026-12-02**——用户明确授权更新 C1 以纳入 DAPO/dynamic sampling，v2.2 曾晋升 current。
+> **设计变更：2026-12-03**——v2.3 完整性修订晋升 current candidate；技术/统计 P0 已清，流程/版本/安全 P0 待关闭；**最终 sign-off 前不跑 gate/full**。
 > 本文件是**唯一权威声明**：`docs/design/current/` 为冻结设计区；变更须按 §4 流程。
 
 ---
@@ -10,7 +11,8 @@
 
 | # | 文档（`docs/design/current/`） | 角色 | 设计审计状态 |
 |---|---|---|---|
-| 1 | `项目2.0_v2.2_完整实验方案_20261202.md` | **RL 阶段主方案**：业务 proxy、K12 校准、D1/D2、SFT/BC/DPO/PPO/GRPO/DAPO full、消融、评测、预注册、Tier-1 预算 | ⚠️ 条件通过（auditor/auditor2/architect 2026-12-02；final sign-off pending） |
+| 1 | `项目2.0_v2.3_RL实验方案_20261203.md` | **RL 阶段主方案 v2.3**：RQ1–4、全 B_band、GRPO+KL0、GRPO+DS control、full/LOO/abstention/eval、预注册、预算 | ⚠️ 条件通过（auditor/auditor2/architect/auditor3 2026-12-03；final sign-off pending） |
+| 1b | `项目2.0_v2.2_完整实验方案_20261202.md` | v2.2 历史基线；与 v2.3 冲突处以 v2.3 为准 | 归档引用 |
 | 2 | `项目2.0_PlanB3c_逻辑驱动_100h_v2.md` | Plan B3c v2：RQ1–RQ4、A1/A2/A3/A4/A6/A6′、D/G/P/BC、D1、1.7B DPO/GRPO、100h 预算与砍序 | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261128-1543_planB3c_logic_100h_v2.md`） |
 | 3 | `项目2.0_PlanB3c_调参协议_v4.md` | 等 GPU 预算调参协议 v4：每方法 2.5 GPU-h ±10%、G/H 调参集、150×k=2 + CI、1.7B 迁移 pilot、软上限 116h | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261128-1556_planB3c_tuning_v4.md`） |
 | 4 | `项目2.0_PhaseC_RLAIF与整体架构_v1.6.md` | Phase C（RLAIF pilot，Tier-2）+ 五层架构/阶段/接口定义 | ✅ 通过（`projects/project2-posttrain/archive/audits/eval_20261127-2335_phaseC_architecture_v16.md`） |
@@ -33,7 +35,7 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 
 阅读/执行优先级：
 
-1. **RL 阶段以 v2.2 为准**；业务/数据/消融/预注册/gate 以 v2.2 为唯一权威；v2.2 未覆盖的 SFT 阶段仍按 B3c v2 + 调参协议 v4。
+1. **RL 阶段以 v2.3 为准**；v2.2 仅作历史基线；v2.3 未覆盖的 SFT 阶段仍按 B3c v2 + 调参协议 v4。
 2. 原 v0.5.3 已归档，仅作历史基线；其与 v2.2 冲突处（C1、DAPO、D dev 复用、预算）以 v2.2 为准。
 3. **Phase C v1.6** 是 Tier-2 扩展（整段可砍），不与 Tier-1 混跑；臂编号差异以各自文档为准。
 
@@ -43,7 +45,7 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 2. **禁止** 在 `current/` 中新增未审计文档；新版本一律以**新文件名**写入 `docs/archive/` 或（经审计通过的）替代 `current/` 成员，并同步更新本文件。
 3. **禁止** 修改 `projects/sft-peft-lab/`（项目 1，已完成只读）、根 `reviews/` 与各项目 `projects/<proj>/archive/audits/` 下任何已有报告（历史证据不可篡改；`reviews/INDEX.md` 仅更新索引）。
 4. **禁止** 在无审计通过的情况下把实验方案变更写进任何 current 文档（流程见 §4）；v2.2 的 C1 变更以用户 2026-12-02 书面授权 + 条件审计为登记依据。
-5. **2026-12-02 状态**：v2.2 已进入 current；**gate-entry 条件批准后允许在 SFT P5 结束、GPU 空闲、B_band≥300 时运行 0.6B gate；gate PASS 后才允许 full / 1.7B，并做 final sign-off**。原“实验已全部结束、不计划新实验”仅适用于 2026-11-30 之前的旧批次。
+5. **2026-12-03 状态**：v2.3 为 current candidate；**四方一致 + 二次确认 + 密码轮换确认前不得运行 gate/full**；本文件状态更新不代表实验放行。
 
 ## 4. 变更流程
 

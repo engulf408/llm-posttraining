@@ -66,6 +66,7 @@ cat > "$OUT/versions.json" <<EOF
   "gate_configs": "configs/server/tuning/rl_fix"
 }
 EOF
+"$PY" scripts/fill_gate_versions.py --versions "$OUT/versions.json" --manifest "$ROOT/reports/VERSIONS_MANIFEST.json" || fail "fill_gate_versions failed"
 echo "=== [1/6] build/validate GRPO band ==="
 if [ "$BAND_REBUILD" = "1" ]; then
   rm -f "$DATA/B_band.jsonl" "$OUT/band_stats.json"
