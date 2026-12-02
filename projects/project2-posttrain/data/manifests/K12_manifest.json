@@ -19,5 +19,16 @@
     "K12&E": 0,
     "K12&E_gsm8k": 0,
     "K12&E_business": 0
+  },
+  "server_block": {
+    "path": "/workspace/project2-posttrain/data/processed",
+    "sha256": {
+      "D1": "900b4beccd624ce22db212ff4825e4055e90a74da24204d8fdc8fdf51ba8897e",
+      "D2": "fad8cf530cd031b0dfd91d2be6f8b5759dbf3177d165eb8d6116696bee0ae73f",
+      "K12": "e92fbecc82007523eca6643a5f9ed137616671520fa561d726596d2c1bf38765",
+      "E_gsm8k": "db97e0daf9f03f4c2feb29c2f9fc94e0555d3d0e6ef3593183c41cf3bab5d229",
+      "E_business": "edfcba8cfd1637e51aaf6cb0b986011740c0464dab1720624444b04127dbbf2b"
+    },
+    "uploaded_at": "2026-12-02T12:00:00+08:00"
   }
 }

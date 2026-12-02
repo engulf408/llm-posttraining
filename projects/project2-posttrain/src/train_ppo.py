@@ -300,6 +300,8 @@ def main():
         "steps": len(recs),
         "last_loss": recs[-1]["loss"] if recs else None,
         "last_reward": recs[-1]["reward"] if recs else None,
+        "reward_mean": (sum(r["reward"] for r in recs) / len(recs)) if recs else None,
+        "nan_detected": any(isinstance(r.get("loss"), float) and r["loss"] != r["loss"] for r in recs),
         "last_eos_rate": recs[-1]["eos_rate"] if recs else None,
         "last_trunc_rate": recs[-1]["trunc_rate"] if recs else None,
         "last_kl": recs[-1]["kl"] if recs else None,

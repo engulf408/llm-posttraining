@@ -51,6 +51,8 @@ def main():
     add("dpo:best_path", bool(dpo_path), dpo_path, "exists")
     add("dpo:best_dev_acc>=sft-2pp", finite(dpo_best) and finite(sft) and dpo_best >= sft - 0.02, dpo_best, f">={sft - 0.02 if finite(sft) else None}")
     add("dpo:no_nan", not dpo.get("nan_detected", False), dpo.get("nan_detected"), False)
+    add("dpo:margin>0", finite(dpo.get("margin_last20")) and dpo["margin_last20"] > 0, dpo.get("margin_last20"), ">0")
+    add("dpo:acc>=0.5", finite(dpo.get("acc_last20")) and dpo["acc_last20"] >= 0.5, dpo.get("acc_last20"), ">=0.5")
 
     # GRPO
     g = recs.get("grpo_06b_gate") or {}
@@ -59,10 +61,12 @@ def main():
     add("grpo:eos>0.05", finite(g.get("last_eos_rate")) and g["last_eos_rate"] > 0.05, g.get("last_eos_rate"), ">0.05")
     add("grpo:kl range", finite(g.get("last_kl")) and 0.001 <= g["last_kl"] <= 0.1, g.get("last_kl"), "[0.001,0.1]")
     add("grpo:clipfrac range", finite(g.get("last_clipfrac")) and 0.02 <= g["last_clipfrac"] <= 0.5, g.get("last_clipfrac"), "[0.02,0.5]")
+    add("grpo:no_nan", not g.get("nan_detected", False), g.get("nan_detected"), False)
 
     # PPO
     p = recs.get("ppo_06b_gate") or {}
-    add("ppo:reward>0.1", finite(p.get("last_reward")) and p["last_reward"] > 0.1, p.get("last_reward"), ">0.1")
+    add("ppo:reward_mean>0.1", finite(p.get("reward_mean")) and p["reward_mean"] > 0.1, p.get("reward_mean"), ">0.1")
+    add("ppo:no_nan", not p.get("nan_detected", False), p.get("nan_detected"), False)
     add("ppo:eos>0.05", finite(p.get("last_eos_rate")) and p["last_eos_rate"] > 0.05, p.get("last_eos_rate"), ">0.05")
     add("ppo:kl range", finite(p.get("last_kl")) and 0.001 <= p["last_kl"] <= 0.1, p.get("last_kl"), "[0.001,0.1]")
     add("ppo:clipfrac range", finite(p.get("last_clipfrac")) and 0.02 <= p["last_clipfrac"] <= 0.5, p.get("last_clipfrac"), "[0.02,0.5]")

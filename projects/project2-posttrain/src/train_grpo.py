@@ -109,6 +109,8 @@ def main():
         accepted_tokens = 0
         dropped_groups = 0
         dropped_groups_tokens = 0
+        overlong_penalized = 0
+        overlong_eos_penalized = 0
         attempts = 0
         while len(accepted_group_rewards) < bs and attempts < dapo_max_attempts:
             need = bs - len(accepted_group_rewards)
@@ -140,6 +142,10 @@ def main():
                     kept, hit_eos = trim_generated_ids(gen_ids, tok.eos_token_id)
                     text = tok.decode(kept, skip_special_tokens=True)
                     reward = 1.0 if verify(text, r.get("answer") or "") else 0.0
+                    if dapo_overlong_shaping and len(kept) > overlong_max_len:
+                        overlong_penalized += 1
+                        if hit_eos:
+                            overlong_eos_penalized += 1
                     if dapo_overlong_shaping:
                         reward = overlong_adjusted_reward(
                             reward,
@@ -178,6 +184,8 @@ def main():
                 "trunc_rate": 1.0,
                 "avg_len": 0.0,
                 "attempts": attempts,
+                "overlong_penalized": overlong_penalized,
+                "overlong_eos_penalized": overlong_eos_penalized,
                 "batch_filled": False,
                 "nan_detected": False,
                 "elapsed": round(time.time() - t0, 1),
@@ -271,6 +279,8 @@ def main():
             "grad_norm": float(grad_norm),
             "valid_samples": len(old_items),
             "attempts": attempts,
+            "overlong_penalized": overlong_penalized,
+            "overlong_eos_penalized": overlong_eos_penalized,
             "batch_filled": batch_filled,
             "nan_detected": not bool(torch.isfinite(torch.tensor(total_loss)).item()),
             "clip_low": clip_low,
@@ -302,6 +312,8 @@ def main():
         "zero_var_all_mean": sum(r.get("zero_var_all", 0) for r in log_rows) / max(1, len(log_rows)),
         "zero_var_kept_rate": sum(zero_var) / len(zero_var) if zero_var else None,
         "batch_filled_rate": sum(1 for r in log_rows if r.get("batch_filled")) / max(1, len(log_rows)),
+        "overlong_penalized_total": sum(int(r.get("overlong_penalized", 0)) for r in log_rows),
+        "overlong_eos_penalized_total": sum(int(r.get("overlong_eos_penalized", 0)) for r in log_rows),
         "dapo_dynamic_sampling": dapo_dynamic_sampling,
         "dapo_overlong_shaping": dapo_overlong_shaping,
         "dapo_token_level": dapo_token_level,

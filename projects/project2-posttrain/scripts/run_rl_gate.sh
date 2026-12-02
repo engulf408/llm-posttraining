@@ -52,10 +52,16 @@ cat > "$OUT/versions.json" <<EOF
   "git_commit": "$(git rev-parse HEAD 2>/dev/null || echo unknown)",
   "git_dirty": "$(git status --porcelain 2>/dev/null | wc -l)",
   "model": "/workspace/models/Qwen3-0.6B-Base-ms",
+  "tokenizer": "/workspace/models/Qwen3-0.6B-Base-ms",
   "sft_adapter": "$ADAPTER",
   "adapter_sha256": "$(sha256sum "$ADAPTER/adapter_model.safetensors" 2>/dev/null | cut -d' ' -f1 || echo missing)",
   "pairs": "$PAIRS",
   "pairs_sha256": "$(sha256sum "$PAIRS" 2>/dev/null | cut -d' ' -f1 || echo missing)",
+  "data_sha256": {
+    "D1": "$(sha256sum "$DATA/D1.jsonl" 2>/dev/null | cut -d' ' -f1 || echo missing)",
+    "D2": "$(sha256sum "$DATA/D2.jsonl" 2>/dev/null | cut -d' ' -f1 || echo missing)"
+  },
+  "config_sha256": "$(sha256sum configs/server/tuning/rl_fix/*.yaml 2>/dev/null | sha256sum | cut -d' ' -f1 || echo missing)",
   "data_root": "$DATA",
   "gate_configs": "configs/server/tuning/rl_fix"
 }

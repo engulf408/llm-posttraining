@@ -243,6 +243,7 @@ def main():
         "best_dev_acc": best_acc if best_acc >= 0 else None,
         "best_step": best_step,
         "best_path": str(best_dir) if best_step is not None else None,
+        "nan_detected": any(isinstance(x, float) and x != x for x in (losses + accs + margins)),
         "seconds": round(time.time() - t0, 1),
         "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2),
         "log": str(log_path),

@@ -1,0 +1,22 @@
+{
+  "git_commit": "628783d5d564c2b9b88c97feb99754366992cd8b",
+  "files": {
+    "B_band_local": {
+      "path": "data\\processed\\B_band_local.jsonl",
+      "rows": 32,
+      "sha256": "0dcaf23e1022ca2dcea6fbecc1c67579b04fde2edcbcfb6aa6f50dc6a529ba6d",
+      "generator": "build_grpo_band.py",
+      "seed": 42,
+      "band": [
+        0.2,
+        0.8
+      ],
+      "limit": 120,
+      "n1": 8
+    }
+  },
+  "server_block": {
+    "path": "/workspace/project2-posttrain/data/processed",
+    "note": "server B_band rebuilt by run_rl_gate.sh; manifest pending"
+  }
+}
