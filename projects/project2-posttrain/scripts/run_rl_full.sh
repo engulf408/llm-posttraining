@@ -15,6 +15,9 @@ LOG=${RL_FULL_LOG:-/workspace/logs/rl_full}
 MODEL=${MODEL:-/workspace/models/Qwen3-0.6B-Base-ms}
 SEEDS=${SEEDS:-"42 43"}
 METHODS=${METHODS:-"bc dpo ppo grpo grpo_kl0 grpo_ds_control dapo"}
+CONTROLS="grpo_kl0 grpo_ds_control"
+BC_REUSE=${BC_REUSE:-1}
+BC_ADAPTER=${BC_ADAPTER:-/workspace/outputs/p3_bc_06b}
 
 mkdir -p "$OUT" "$LOG"
 cd "$ROOT"
@@ -56,6 +59,14 @@ run_one() {
 
 for seed in $SEEDS; do
   for method in $METHODS; do
+    if [ "$method" = "bc" ] && [ "$BC_REUSE" = "1" ]; then
+      echo "BC reuse: $BC_ADAPTER（不重训）"
+      continue
+    fi
+    if echo " $CONTROLS " | grep -q " $method " && [ "$seed" != "42" ]; then
+      echo "control $method 只跑 seed42"
+      continue
+    fi
     run_one "$method" "$seed"
   done
 done

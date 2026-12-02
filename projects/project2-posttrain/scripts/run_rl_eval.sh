@@ -33,6 +33,9 @@ E_EVAL_DONE=${E_EVAL_DONE:-/workspace/logs/rl_eval/E_EVAL_DONE}
 mkdir -p "$LOG"; cd "$ROOT"
 
 METHODS=${METHODS:-"sft bc dpo ppo grpo grpo_kl0 grpo_ds_control dapo"}
+CONTROLS="grpo_kl0 grpo_ds_control"
+BC_REUSE=${BC_REUSE:-1}
+BC_ADAPTER=${BC_ADAPTER:-/workspace/outputs/p3_bc_06b}
 SEEDS=${SEEDS:-"42 43"}
 BENCHES=${BENCHES:-"E_gsm8k E_math500 E_gsmsymbolic E_livemathbench"}
 
@@ -41,8 +44,13 @@ for method in $METHODS; do
     if [ "$method" = "sft" ] && [ "$seed" != "42" ]; then
       continue
     fi
+    if echo " $CONTROLS " | grep -q " $method " && [ "$seed" != "42" ]; then
+      continue
+    fi
     if [ "$method" = "sft" ]; then
       adapter="${SFT_ADAPTER:-/workspace/outputs/a2_lora_r64}"
+    elif [ "$method" = "bc" ] && [ "$BC_REUSE" = "1" ]; then
+      adapter="$BC_ADAPTER"
     else
       adapter="$RUNS/${method}_06b_full_s${seed}"
       if [ "$method" = "dpo" ] && [ -d "$adapter/best" ]; then
