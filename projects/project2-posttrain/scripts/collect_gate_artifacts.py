@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import subprocess
 import time
 from pathlib import Path
 
@@ -36,7 +37,10 @@ def main():
     idx_p.parent.mkdir(parents=True, exist_ok=True)
     idx = json.loads(idx_p.read_text(encoding="utf-8")) if idx_p.exists() else {"runs": []}
     idx["runs"].append({
-        "run_id": time.strftime("gate_s42_%Y%m%d-%H%M%S"),
+        "run_id": "gate_s42_%s_%s" % (
+            subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip(),
+            time.strftime("%Y%m%d-%H%M%S"),
+        ),
         "kind": "gate",
         "source": str(src),
         "copied": copied,

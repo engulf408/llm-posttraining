@@ -5,17 +5,25 @@
     "name": "Qwen3-0.6B-Base-ms",
     "path": "/workspace/models/Qwen3-0.6B-Base-ms",
     "repo": "Qwen/Qwen3-0.6B-Base",
-    "revision": null,
-    "sha256": null
+    "revision": "local-D:/models/Qwen3-0.6B-Base",
+    "sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
   },
   "tokenizer": {
     "path": "/workspace/models/Qwen3-0.6B-Base-ms",
-    "sha256_files": null
+    "sha256_files": {
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    }
   },
   "sft_adapter": {
     "name": "a2_lora_r64",
     "path": "/workspace/outputs/a2_lora_r64",
-    "sha256": null,
+    "sha256": {
+      "adapter_config.json": "38d758e29fb09defd17beddc9d73520c1940100a0ecab03482fd769dc3aa19a1",
+      "adapter_model.safetensors": "380ffcb5917671afd4ce596e9626e0b810537f5a7f412f7d85271b73aecbbd94"
+    },
     "sft_config": "configs/server/phase_a/a2_lora_r64.yaml",
     "sft_commit": "2b05593"
   },
@@ -31,8 +39,8 @@
     "B_band": "data/processed/B_band.jsonl"
   },
   "git": {
-    "commit": null,
+    "commit": "8890f2f",
     "tag": null,
-    "note": "fill after v2.3 commit/tag"
+    "note": "v2.3 pre-gate; tag after consensus"
   }
 }

@@ -195,3 +195,25 @@ LOO 4→2 臂（-5~7h）→ LOO 评测 GSM8K only（-2~4h）→ abstention 300�
 - 实际 token 由 `generated_tokens_total` / equal-token ledger 校验；
 - PPO 500 步的额外训练时间计入预算，超出 cap 时按砍序处理；
 - 这是“近似等 token”，不宣称精确等算力；报告 actual tokens。
+
+
+## 12. 预算重算（v2.3，2026-12-03）
+
+未砍上界（含 PPO 500 步、8 个 E arm、SFT 双 seed 的旧假设）约 **115–126h**。执行前必须按下表砍到 **≤100h**：
+
+| 项 | 未砍 | 砍后 |
+|---|---:|---:|
+| gate | 4–6 | 4–6 |
+| full 训练（PPO 500） | 32–40 | 32–40 |
+| E 评测 | 18–24 | 12–16（控制臂只评 GSM8K/MATH） |
+| pass@8 | 6–9 | 4–6 |
+| DAPO LOO | 10–14 | 5–7（4→2 臂） |
+| LOO 评测 | 5–7 | 2–3（GSM8K only） |
+| KL0/DS control | 4–6 | 4–6 |
+| abstention | 3–4 | 2–3（300→200） |
+| 分析 | 4 | 4 |
+| **合计** | **86–114** | **69–91** |
+
+执行时以实测 step time 重算；若仍 >100，先砍 LOO 第二臂，再砍 pass@8 到 GSM8K，主方法 2 seed 不砍。
+
+注：上表把 full 训练按 PPO 500 步计入；如果实测超 40h，按 PPO 250 步 + report actual tokens 的 secondary 协议处理，不静默改 primary。

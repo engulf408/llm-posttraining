@@ -38,6 +38,9 @@ BENCHES=${BENCHES:-"E_gsm8k E_math500 E_gsmsymbolic E_livemathbench"}
 
 for method in $METHODS; do
   for seed in $SEEDS; do
+    if [ "$method" = "sft" ] && [ "$seed" != "42" ]; then
+      continue
+    fi
     if [ "$method" = "sft" ]; then
       adapter="${SFT_ADAPTER:-/workspace/outputs/a2_lora_r64}"
     else
@@ -72,9 +75,14 @@ for method in $METHODS; do
   done
 done
 "$PY" scripts/aggregate_v23.py --runs "$LOG" --out "$LOG/aggregate_v23.json"
+for seed in $SEEDS; do
+  "$PY" scripts/aggregate_primary.py --a-dir "$LOG" --b-dir "$LOG" \
+    --a-prefix "dapo_s${seed}" --b-prefix "grpo_s${seed}" --out "$LOG/primary_dapo_vs_grpo_s${seed}.json"
+done
 "$PY" scripts/aggregate_primary.py --a-dir "$LOG" --b-dir "$LOG" \
-  --a-prefix "sft_s42" --b-prefix "dapo_s42" --out "$LOG/primary_dapo_vs_sft.json" || true
+  --a-prefix "sft_s42" --b-prefix "dapo_s42" --out "$LOG/primary_dapo_vs_sft_s42.json"
 "$PY" scripts/aggregate_primary.py --a-dir "$LOG" --b-dir "$LOG" \
-  --a-prefix "sft_s42" --b-prefix "grpo_s42" --out "$LOG/primary_grpo_vs_sft.json" || true
+  --a-prefix "sft_s42" --b-prefix "grpo_s42" --out "$LOG/primary_grpo_vs_sft_s42.json"
+"$PY" scripts/aggregate_primary_seeds.py --inputs "$LOG/primary_dapo_vs_grpo_s42.json" "$LOG/primary_dapo_vs_grpo_s43.json" --out "$LOG/primary_dapo_vs_grpo_2seed.json"
 mkdir -p "$(dirname "$E_EVAL_DONE")"; date -u +%FT%TZ > "$E_EVAL_DONE"
 echo "E eval done: $LOG"
