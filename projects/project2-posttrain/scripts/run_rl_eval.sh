@@ -2,6 +2,9 @@
 # E 评测 / pass@8 / PPL（v2.3 草案；未执行）。
 # E 只在 full 结束后评一次；pass@8 仅 GSM8K/MATH。
 set -euo pipefail
+GATE_DECISION=${GATE_DECISION:-/workspace/outputs/rl_fix/gate_decision.json}
+[ -f "$GATE_DECISION" ] || { echo "missing gate decision: $GATE_DECISION" >&2; exit 1; }
+grep -q '"gate_decision": "PASS"' "$GATE_DECISION" || { echo "gate not PASS: $GATE_DECISION" >&2; exit 1; }
 PY=${PY:-/usr/local/miniconda3/envs/py312/bin/python}
 VLLM_PY=${VLLM_PY:-/workspace/venv-vllm/bin/python}
 ROOT=${ROOT:-/workspace/project2-posttrain}
@@ -21,13 +24,20 @@ done
 [ -n "$RUNS" ] || { echo "need --runs" >&2; exit 1; }
 mkdir -p "$LOG"; cd "$ROOT"
 
-METHODS=${METHODS:-"bc dpo ppo grpo grpo_kl0 grpo_ds_control dapo"}
+METHODS=${METHODS:-"sft bc dpo ppo grpo grpo_kl0 grpo_ds_control dapo"}
 SEEDS=${SEEDS:-"42 43"}
 BENCHES=${BENCHES:-"E_gsm8k E_math500 E_gsmsymbolic E_livemathbench"}
 
 for method in $METHODS; do
   for seed in $SEEDS; do
-    adapter="$RUNS/${method}_06b_full_s${seed}"
+    if [ "$method" = "sft" ]; then
+      adapter="${SFT_ADAPTER:-/workspace/outputs/a2_lora_r64}"
+    else
+      adapter="$RUNS/${method}_06b_full_s${seed}"
+      if [ "$method" = "dpo" ] && [ -d "$adapter/best" ]; then
+        adapter="$adapter/best"
+      fi
+    fi
     [ -d "$adapter" ] || { echo "missing adapter $adapter" >&2; exit 1; }
     for b in $BENCHES; do
       out="$LOG/${method}_s${seed}_${b}.json"

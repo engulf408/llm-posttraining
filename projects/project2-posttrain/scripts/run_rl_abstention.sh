@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # abstention 三臂：SFT / GRPO / DAPO；K12 校准 + E_business（v2.3 草案；未执行）。
 set -euo pipefail
+GATE_DECISION=${GATE_DECISION:-/workspace/outputs/rl_fix/gate_decision.json}
+[ -f "$GATE_DECISION" ] || { echo "missing gate decision: $GATE_DECISION" >&2; exit 1; }
+grep -q '"gate_decision": "PASS"' "$GATE_DECISION" || { echo "gate not PASS: $GATE_DECISION" >&2; exit 1; }
 PY=${PY:-/usr/local/miniconda3/envs/py312/bin/python}
 ROOT=${ROOT:-/workspace/project2-posttrain}
 DATA=$ROOT/data/processed

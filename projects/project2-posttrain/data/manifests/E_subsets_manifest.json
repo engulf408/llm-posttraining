@@ -1,0 +1,21 @@
+{
+  "source": "data\\processed\\E.jsonl",
+  "source_sha256": "9dba236603f2eb52cddcc4b614d258d68268541745ba64f689c7f7f3fbcba921",
+  "subsets": {
+    "E_math500.jsonl": {
+      "source_filter": "math500",
+      "rows": 500,
+      "sha256": "8b05009483d36ed5a2d029e7069ad2f2a1370d222d9dfe9201356a4434cc135a"
+    },
+    "E_gsmsymbolic.jsonl": {
+      "source_filter": "gsmsymbolic",
+      "rows": 500,
+      "sha256": "88d2c55b7e1590d6d606497098909cdd7ac7b1e67cda191fff8894f4f0a36cd3"
+    },
+    "E_livemathbench.jsonl": {
+      "source_filter": "livemathbench",
+      "rows": 200,
+      "sha256": "867b3ab64817fa6538e3981dd70b485145196a29e515ac3db679b54e896468b0"
+    }
+  }
+}

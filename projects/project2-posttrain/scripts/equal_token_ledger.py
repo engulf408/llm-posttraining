@@ -11,6 +11,7 @@ import argparse
 import json
 from pathlib import Path
 
+# 按实际 run 目录枚举；兼容 gate 旧布局
 METHODS = ("dpo_06b_gate", "grpo_06b_gate", "ppo_06b_gate", "dapo_06b_gate")
 
 
@@ -43,7 +44,9 @@ def main():
         tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, trust_remote_code=False)
 
     ledger = {}
-    for name in METHODS:
+    discovered = [d.name for d in runs.iterdir() if d.is_dir() and (d / "train_record.json").exists()] if runs.exists() else []
+    names = discovered or list(METHODS)
+    for name in names:
         rec = read_json(runs / name / "train_record.json")
         logs = read_jsonl(runs / name / "train_log.jsonl")
         total = None

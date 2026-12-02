@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # DAPO LOO 4 臂 ×1 seed（v2.3 草案；未执行）。
 set -euo pipefail
+GATE_DECISION=${GATE_DECISION:-/workspace/outputs/rl_fix/gate_decision.json}
+[ -f "$GATE_DECISION" ] || { echo "missing gate decision: $GATE_DECISION" >&2; exit 1; }
+grep -q '"gate_decision": "PASS"' "$GATE_DECISION" || { echo "gate not PASS: $GATE_DECISION" >&2; exit 1; }
 PY=${PY:-/usr/local/miniconda3/envs/py312/bin/python}
 ROOT=${ROOT:-/workspace/project2-posttrain}
 CFG=$ROOT/configs/server/tuning/rl_fix

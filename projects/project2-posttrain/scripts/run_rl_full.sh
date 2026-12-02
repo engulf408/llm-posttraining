@@ -2,6 +2,9 @@
 # RL full 2-seed runner（v2.3 草案；未执行）。
 # 规则：PPO/GRPO/DAPO 全部使用 B_band；DPO 使用 B pairs；E 只评一次。
 set -euo pipefail
+GATE_DECISION=${GATE_DECISION:-/workspace/outputs/rl_fix/gate_decision.json}
+[ -f "$GATE_DECISION" ] || { echo "missing gate decision: $GATE_DECISION" >&2; exit 1; }
+grep -q '"gate_decision": "PASS"' "$GATE_DECISION" || { echo "gate not PASS: $GATE_DECISION" >&2; exit 1; }
 
 PY=${PY:-/usr/local/miniconda3/envs/py312/bin/python}
 ROOT=${ROOT:-/workspace/project2-posttrain}

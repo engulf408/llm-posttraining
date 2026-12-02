@@ -122,3 +122,32 @@ DAPO + abstention
 - 数据切分/阈值协议不得修改；
 - 只能修实现 bug，且记录 changelog；
 - 任何新假设进入 Tier-2/后续实验，不混入本轮结论。
+
+
+---
+
+## 10. v2.3 预注册补充（2026-12-03，零 GPU，未看实验结果）
+
+### 10.1 Primary contrasts
+
+- **技术 primary**：DAPO vs GRPO 的 E pass@1；MDE=1.5pp，题级 paired bootstrap 95% CI。
+- **技术 secondary**：DAPO vs PPO、GRPO vs SFT、DPO vs SFT；均按同一 E/D1 口径，标 exploratory，不改 primary。
+- **业务 primary**：DAPO vs SFT 的 K12 coverage；评测集固定为 **E_business=500**（E-GSM8K 的固定子集）；MDE=2.0pp，paired bootstrap 10k。
+- **业务 secondary**：GRPO vs SFT；abstention 只评 SFT/GRPO/DAPO 三臂，不外推“其他方法”。
+- 所有 contrast 必须报告 point estimate、95% CI、MDE、n；CI 跨 0 或 |Δ|<MDE 写“未观察到显著差异”。
+
+### 10.2 业务评测集冻结
+
+- 业务主表统一使用 `E_business.jsonl`（500 题，seed=42，E-GSM8K 子集）；
+- 不再使用完整 E-GSM8K 1319 作为业务主表；
+- 业务表注：`E_business⊂E_gsm8k⊂E`，K12 τ 来自 K12_calib，A6 不进入业务表。
+
+### 10.3 RQ3 收窄
+
+RQ3 只回答：
+
+```text
+DAPO/GRPO + abstention 是否优于 SFT + abstention（K12 coverage，wrong-accept≤5%）
+```
+
+不写“优于其他所有方法”；BC/DPO/PPO 没有 abstention 数据，不进 RQ3 对照。
