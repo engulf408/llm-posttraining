@@ -1,5 +1,5 @@
 {
-  "status": "full_preflight_ready_pending_signoff",
+  "status": "gate_rerun_in_progress",
   "note": "Fill on server after gate; do not commit secrets. Paths are server paths.",
   "base_model": {
     "name": "Qwen3-0.6B-Base-ms",
@@ -48,9 +48,9 @@
     }
   },
   "git": {
-    "commit": "ec555b8283e6fc574c7bbba2901475e7e8ede209",
-    "tag": "rl-v23.6",
-    "note": "final preflight ready; no full started"
+    "commit": "9d1bec6",
+    "tag": "rl-v23.7",
+    "note": "gate rerun in progress; update after PASS"
   },
   "bc_adapter": {
     "path": "/workspace/outputs/p3_bc_06b",

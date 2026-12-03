@@ -3,8 +3,8 @@
 # 规则：PPO/GRPO/DAPO 全部使用 B_band；DPO 使用 B pairs；E 只评一次。
 set -euo pipefail
 GATE_DECISION=${GATE_DECISION:-/workspace/outputs/rl_fix/gate_decision.json}
+GATE_VERSIONS=${GATE_VERSIONS:-/workspace/outputs/rl_fix/versions.json}
 [ -f "$GATE_DECISION" ] || { echo "missing gate decision: $GATE_DECISION" >&2; exit 1; }
-grep -q '"gate_decision": "PASS"' "$GATE_DECISION" || { echo "gate not PASS: $GATE_DECISION" >&2; exit 1; }
 
 PY=${PY:-/usr/local/miniconda3/envs/py312/bin/python}
 ROOT=${ROOT:-/workspace/project2-posttrain}
@@ -23,6 +23,11 @@ mkdir -p "$OUT" "$LOG"
 cd "$ROOT"
 
 fail() { echo "[full] ERROR: $*" >&2; exit 1; }
+"$PY" "$ROOT/scripts/check_gate_contract.py" \
+  --decision "$GATE_DECISION" --versions "$GATE_VERSIONS" \
+  --tag "${GATE_TAG_EXPECTED:-rl-v23.7}" \
+  --commit "${GATE_COMMIT_EXPECTED:-9d1bec6}" \
+  --pairs-sha-prefix "086627fa" --bband-sha-prefix "04c85336" || fail "gate contract 不匹配：旧/错配 PASS 不允许 full"
 [ -f /workspace/ALL_SEEDS3_DONE ] || fail "SFT 队列未结束"
 C_EVAL=${C_EVAL:-/workspace/results/project2_seeds3/d1_qwen17b_lora_r16_seed44_C.json}
 [ -s "$C_EVAL" ] || fail "C dev 缺失：先补 $C_EVAL 再 full"

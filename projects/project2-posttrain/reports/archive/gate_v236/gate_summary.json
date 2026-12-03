@@ -1,0 +1,129 @@
+{
+  "records": {
+    "dpo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/dpo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/dpo_06b_gate.yaml",
+      "steps": 100,
+      "first_loss": 0.4375,
+      "last_loss": 0.4375,
+      "avg_last20": 0.67177734375,
+      "acc_last20": 0.6,
+      "margin_last20": 0.0992919921875,
+      "replay_last20": 0.8154097869992256,
+      "pairs": 2655,
+      "sft_replay_rows": 10900,
+      "dev_rows": 150,
+      "best_dev_acc": 0.22,
+      "best_step": 75,
+      "best_path": "/workspace/outputs/rl_fix/dpo_06b_gate/best",
+      "nan_detected": false,
+      "seconds": 5440.7,
+      "peak_gpu_gb": 4.79,
+      "log": "/workspace/outputs/rl_fix/dpo_06b_gate/train_log.jsonl"
+    },
+    "grpo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/grpo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/grpo_06b_gate.yaml",
+      "steps": 40,
+      "first_loss": -8.04215669631958e-05,
+      "last_loss": -0.0010043159127235413,
+      "reward_mean": 0.340625,
+      "zero_var_all_mean": 0.1,
+      "zero_var_kept_rate": 0.1,
+      "batch_filled_rate": 1.0,
+      "overlong_penalized_total": 0,
+      "overlong_eos_penalized_total": 0,
+      "nan_detected": false,
+      "dapo_dynamic_sampling": false,
+      "dapo_overlong_shaping": false,
+      "dapo_token_level": false,
+      "last_eos_rate": 0.875,
+      "last_trunc_rate": 0.125,
+      "last_kl": 0.000779191108449595,
+      "last_clipfrac": 0.0009282652172259986,
+      "seconds": 1265.0,
+      "peak_gpu_gb": 3.66,
+      "log": "/workspace/outputs/rl_fix/grpo_06b_gate/train_log.jsonl"
+    },
+    "ppo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/ppo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/ppo_06b_gate.yaml",
+      "steps": 40,
+      "last_loss": 0.5166128426790237,
+      "last_reward": 0.0,
+      "reward_mean": 0.34375,
+      "nan_detected": false,
+      "last_eos_rate": 0.75,
+      "last_trunc_rate": 0.25,
+      "last_kl": 0.009028214699355885,
+      "last_clipfrac": 0.0016526601684745401,
+      "first_value_loss": 2.336324840784073,
+      "last_value_loss": 1.1404246985912323,
+      "value_loss_reduction": 0.5118723737883536,
+      "last_explained_var": -13.849681496620178,
+      "seconds": 1256.6,
+      "peak_gpu_gb": 4.21,
+      "log": "/workspace/outputs/rl_fix/ppo_06b_gate/train_log.jsonl"
+    },
+    "dapo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/dapo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/dapo_06b_gate.yaml",
+      "steps": 40,
+      "first_loss": 0.024036194958717977,
+      "last_loss": 0.06791479755298986,
+      "reward_mean": 0.34343261625617744,
+      "zero_var_all_mean": 0.0,
+      "zero_var_kept_rate": 0.0,
+      "batch_filled_rate": 1.0,
+      "overlong_penalized_total": 303,
+      "overlong_eos_penalized_total": 162,
+      "nan_detected": false,
+      "dapo_dynamic_sampling": true,
+      "dapo_overlong_shaping": true,
+      "dapo_token_level": true,
+      "last_eos_rate": 0.375,
+      "last_trunc_rate": 0.625,
+      "last_kl": 0.0,
+      "last_clipfrac": 0.0005002881516702473,
+      "seconds": 1620.3,
+      "peak_gpu_gb": 3.71,
+      "log": "/workspace/outputs/rl_fix/dapo_06b_gate/train_log.jsonl"
+    }
+  },
+  "evals": {
+    "a2_sft_D": {
+      "n": 150,
+      "pass@1": 0.17333333333333334,
+      "format_rate": 0.6466666666666666,
+      "verify_timeouts": 0
+    },
+    "dpo_best_D": {
+      "n": 150,
+      "pass@1": 0.19333333333333333,
+      "format_rate": 0.68,
+      "verify_timeouts": 0
+    },
+    "grpo_D": {
+      "n": 150,
+      "pass@1": 0.21333333333333335,
+      "format_rate": 0.7133333333333334,
+      "verify_timeouts": 0
+    },
+    "ppo_D": {
+      "n": 150,
+      "pass@1": 0.2,
+      "format_rate": 0.6533333333333333,
+      "verify_timeouts": 0
+    },
+    "dapo_D": {
+      "n": 150,
+      "pass@1": 0.19333333333333333,
+      "format_rate": 0.6933333333333334,
+      "verify_timeouts": 0
+    }
+  },
+  "missing": {
+    "records": [],
+    "evals": []
+  }
+}
