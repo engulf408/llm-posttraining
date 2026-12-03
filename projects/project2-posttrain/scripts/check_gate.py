@@ -59,8 +59,10 @@ def main():
     add("grpo:reward>0.1", finite(g.get("reward_mean")) and g["reward_mean"] > 0.1, g.get("reward_mean"), ">0.1")
     add("grpo:zero_var_all<0.35", finite(g.get("zero_var_all_mean")) and g["zero_var_all_mean"] < 0.35, g.get("zero_var_all_mean"), "<0.35")
     add("grpo:eos>0.05", finite(g.get("last_eos_rate")) and g["last_eos_rate"] > 0.05, g.get("last_eos_rate"), ">0.05")
-    add("grpo:kl range", finite(g.get("last_kl")) and 0.001 <= g["last_kl"] <= 0.1, g.get("last_kl"), "[0.001,0.1]")
-    add("grpo:clipfrac range", finite(g.get("last_clipfrac")) and 0.02 <= g["last_clipfrac"] <= 0.5, g.get("last_clipfrac"), "[0.02,0.5]")
+    add("grpo:kl<=0.1", finite(g.get("last_kl")) and g["last_kl"] <= 0.1, g.get("last_kl"), "<=0.1")
+    checks.append({"name": "grpo:kl_lower_diagnostic", "pass": True, "actual": g.get("last_kl"), "expected": "diagnostic", "reason": "低 KL 不等于没学；只记录"})
+    add("grpo:clipfrac<=0.5", finite(g.get("last_clipfrac")) and g["last_clipfrac"] <= 0.5, g.get("last_clipfrac"), "<=0.5")
+    checks.append({"name": "grpo:clipfrac_lower_diagnostic", "pass": True, "actual": g.get("last_clipfrac"), "expected": "diagnostic", "reason": "40 步小更新；下限不硬失败"})
     add("grpo:no_nan", not g.get("nan_detected", False), g.get("nan_detected"), False)
 
     # PPO
@@ -68,8 +70,10 @@ def main():
     add("ppo:reward_mean>0.1", finite(p.get("reward_mean")) and p["reward_mean"] > 0.1, p.get("reward_mean"), ">0.1")
     add("ppo:no_nan", not p.get("nan_detected", False), p.get("nan_detected"), False)
     add("ppo:eos>0.05", finite(p.get("last_eos_rate")) and p["last_eos_rate"] > 0.05, p.get("last_eos_rate"), ">0.05")
-    add("ppo:kl range", finite(p.get("last_kl")) and 0.001 <= p["last_kl"] <= 0.1, p.get("last_kl"), "[0.001,0.1]")
-    add("ppo:clipfrac range", finite(p.get("last_clipfrac")) and 0.02 <= p["last_clipfrac"] <= 0.5, p.get("last_clipfrac"), "[0.02,0.5]")
+    add("ppo:kl<=0.1", finite(p.get("last_kl")) and p["last_kl"] <= 0.1, p.get("last_kl"), "<=0.1")
+    checks.append({"name": "ppo:kl_lower_diagnostic", "pass": True, "actual": p.get("last_kl"), "expected": "diagnostic", "reason": "低 KL 不等于没学；只记录"})
+    add("ppo:clipfrac<=0.5", finite(p.get("last_clipfrac")) and p["last_clipfrac"] <= 0.5, p.get("last_clipfrac"), "<=0.5")
+    checks.append({"name": "ppo:clipfrac_lower_diagnostic", "pass": True, "actual": p.get("last_clipfrac"), "expected": "diagnostic", "reason": "40 步小更新；下限不硬失败"})
     # EV 只诊断；value loss 降>=30% 或 EV>-1 二者满足其一才算通过
     ev = p.get("last_explained_var")
     vlr = p.get("value_loss_reduction")

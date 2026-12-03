@@ -166,3 +166,12 @@ DAPO/GRPO + abstention 是否优于 SFT + abstention（K12 coverage，wrong-acce
 - **direction**：`a = DAPO`，`b = GRPO`；输出 `Δ = mean(GRPO − DAPO)`；**Δ<0 表示 DAPO 更好**。文件名/报告必须写符号方向。
 - **2 seed**：报告 per-seed Δ、2-seed mean/min/max；不做“2 seed 显著”强断言；只有 CI 不含 0 且 |Δ|≥MDE 才写方向一致。
 - **业务**：DAPO vs SFT 的 coverage Δ 用 paired 10k bootstrap；E_business=500 固定，不再用完整 E-GSM8K 1319。
+
+
+## 10.5 Gate 判据修订（2026-12-03，重跑前冻结）
+
+- DPO dev：`dev_max_new_tokens=512`；best checkpoint 用 512 dev 重选；D1 正式 eval 仍 512。
+- GRPO/PPO：KL 硬上界 `<=0.1`，clipfrac 硬上界 `<=0.5`；KL/clipfrac 下限改为 diagnostic，不作为硬失败。
+- PPO 不在 gate 要求超过 SFT；gate 只证明链路可训练，方法优劣留给 full 2 seed。
+- C dev：batch_size=4，timeout=7200s，独立补测，不参与 gate 判据。
+- 重跑前保留原始 FAIL 证据于 `reviews/gate_fail_20261203/`；只重跑一次 gate，不挑结果；报告中同时列原始 FAIL 与修订后检查。

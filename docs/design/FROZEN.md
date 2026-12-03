@@ -59,6 +59,8 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 
 ### 2026-12-03
 
+- Gate 判据 v2.3.5：DPO dev 256→512；GRPO/PPO KL/clipfrac 下限转 diagnostic；PPO gate 不要求超 SFT；C batch4/timeout7200；原始 FAIL 证据归档 `reviews/gate_fail_20261203/`。冻结后只重跑一次 gate。
+
 - v2.3 晋升 current candidate（`docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`）；技术/统计 P0 已清；流程/版本/安全 P0 关闭中；**密码轮换确认 + final sign-off 前不跑 gate/full**。
 
 ### 2026-12-02

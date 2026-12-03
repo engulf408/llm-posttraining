@@ -19,5 +19,5 @@ dev_every: 25
 early_stop_patience: 3
 seed: 42
 save_dir: /workspace/outputs/rl_fix/dpo_06b_full
-dev_max_new_tokens: 256
+dev_max_new_tokens: 512
 dev_max_prompt_len: 1024

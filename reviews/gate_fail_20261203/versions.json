@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-02T18:22:46Z",
+  "git_commit": "unknown",
+  "git_dirty": "0",
+  "model": "/workspace/models/Qwen3-0.6B-Base-ms",
+  "tokenizer": "/workspace/models/Qwen3-0.6B-Base-ms",
+  "sft_adapter": "/workspace/outputs/a2_lora_r64",
+  "adapter_sha256": "380ffcb5917671afd4ce596e9626e0b810537f5a7f412f7d85271b73aecbbd94",
+  "pairs": "/workspace/project2-posttrain/data/processed/dpo_pairs_06b.jsonl",
+  "pairs_sha256": "542b31317d1d23e2f5b36bd2653daa8765f086c043bb77f54d256eea03ea4f42",
+  "data_sha256": {
+    "D1": "900b4beccd624ce22db212ff4825e4055e90a74da24204d8fdc8fdf51ba8897e",
+    "D2": "fad8cf530cd031b0dfd91d2be6f8b5759dbf3177d165eb8d6116696bee0ae73f"
+  },
+  "config_sha256": "07814557b88a1f8a540933f8c6e0acfe799c59d12e1b531f0d1f87570581c42a",
+  "data_root": "/workspace/project2-posttrain/data/processed",
+  "gate_configs": "configs/server/tuning/rl_fix"
+}
