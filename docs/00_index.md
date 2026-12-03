@@ -1,8 +1,8 @@
 # 工作区入口 · 5 分钟导读
 
-> 更新：2026-12-03（22:40 维护）。  
-> 当前：项目 1 完成；项目 2 SFT 多 seed 完成；**RL v2.3.8 gate 重跑中（PASS 待回传），full 未启动、未放行**。  
-> 版本映射：release tag **`rl-v23.8` = `42a69dc`**；gate source commit = **`7bfe04f`**。  
+> 更新：2026-12-04（01:55 维护，gate PASS 收口）。  
+> 当前：项目 1 完成；项目 2 SFT 多 seed 完成；**RL v2.3.8 gate PASS（46 checks / 0 failed），full 未启动、等用户明确授权**。  
+> 版本映射：gate source tag **`rl-v23.8` = `7bfe04f`**；gate artifacts commit **`22cead7`**；release/full tag **`rl-v23.9` = `52badc0`**。  
 > 文档维护：doc-maintainer；每次版本变更同步本文件与各索引，维护记录见 [`../reviews/final/doc_maintenance_20261203.md`](../reviews/final/doc_maintenance_20261203.md)。
 
 ## 1. 先读 3 个文件
@@ -19,7 +19,7 @@
 - 报告：`projects/sft-peft-lab/reports/report_v2.md`
 - 审计：`projects/sft-peft-lab/archive/audits/`
 
-## 3. 项目 2（SFT 完成；RL gate 重跑中）
+## 3. 项目 2（SFT 完成；v2.3.8 gate PASS；full 未启动）
 
 | 内容 | 路径 |
 |---|---|
@@ -27,15 +27,17 @@
 | 当前 RL 方案 | `docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`（v2.3.8 见 §19/§20） |
 | 预注册 | `projects/project2-posttrain/reports/PREREGISTRATION_RL_20261202.md`（v2.3.8 见 §10.9） |
 | Gate 判据修订 v2.3.8 | `projects/project2-posttrain/reports/GATE_CRITERIA_AMENDMENT_V238.md` |
-| Full Preflight | `projects/project2-posttrain/reports/FULL_PREFLIGHT_FINAL_20261203.md`（v2.3.6 快照+状态注记） |
+| 预算冻结（唯一口径） | `projects/project2-posttrain/reports/BUDGET_FREEZE.md` |
+| Full Preflight | `projects/project2-posttrain/reports/FULL_PREFLIGHT_FINAL_20261203.md`（v2.3.6 快照 + v2.3.8 状态段 §10） |
 | SFT 多 seed | `projects/project2-posttrain/reports/SFT_3SEED_RESULTS.md` |
-| Gate 工件 canonical（**v2.3.8 PASS 待回传**；当前为空） | `projects/project2-posttrain/reports/gate/` |
+| **Gate canonical 工件（9 件，PASS 46/0）** | `projects/project2-posttrain/reports/gate/` |
+| Gate 版本/运行清单 | `projects/project2-posttrain/reports/VERSIONS_MANIFEST.json`（`status=gate_pass`）、`projects/project2-posttrain/results/runs/runs_index.json` |
 | Gate 旧 PASS（v2.3.6，已作废归档，不得放行） | `projects/project2-posttrain/reports/archive/gate_v236/` |
 | Gate v2.3.7 FAIL 原始工件（S 级，禁止删） | `reviews/gate_v237_fail_20261203/` |
 | Gate 首次 FAIL 原始工件（S 级，禁止删） | `reviews/gate_fail_20261203/` |
 | C 证据 | `projects/project2-posttrain/reports/evidence/` |
 | 报告索引 | `projects/project2-posttrain/reports/INDEX.md` |
-| 最终审计（含 v2.3.8 EOS 修订批次） | `reviews/final/` |
+| 最终审计（含 v2.3.8 EOS 修订 + gate/full-launch 签核） | `reviews/final/` |
 | 历史审计 | `reviews/archive/`、`projects/project2-posttrain/archive/audits/` |
 
 ## 4. 当前权威设计
@@ -46,7 +48,7 @@ docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md
 
 v2.2 为历史基线；v2.1 草案（业务 + DAPO）已于 2026-12-03 维护中归档至 `docs/archive/design/`；旧 PlanB3c/PhaseC 只作参考，不与 v2.3 混用。
 
-预算口径：full package **61–79 GPU h**（含 gate **65–85 GPU h**，cap 100h）；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，不再引用（frozen 文档待新版本修订）。
+预算口径：唯一冻结口径见 `projects/project2-posttrain/reports/BUDGET_FREEZE.md`——full package **61–79 GPU h**（含 gate **65–85 GPU h**，cap 100h）；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，不再引用。
 
 ## 5. 归档
 

@@ -1,9 +1,9 @@
-# 项目 2.0 当前状态（2026-12-03）
+# 项目 2.0 当前状态（2026-12-04）
 
 ## 1. 一句话
 
 ```text
-SFT 多 seed 已完成；RL v2.3.8 gate 重跑中（PASS 工件待回传）；full 未启动、未放行；C 14/14 已完成。
+SFT 多 seed 已完成；RL v2.3.8 gate PASS（46/0，工件已入库、团队 gate/full-launch sign-off 已收口）；full 未启动，等用户明确授权；C 14/14 已完成。
 ```
 
 ## 2. 当前阶段
@@ -11,69 +11,56 @@ SFT 多 seed 已完成；RL v2.3.8 gate 重跑中（PASS 工件待回传）；fu
 | 项 | 状态 |
 |---|---|
 | 项目 1（SFT/PEFT） | 已完成、审计通过 |
-| 项目 2 SFT 多 seed | 训练完成；P5 24/24、A6 4/4 |
-| SFT 结果口径 | seed43/44 两个 seed；不是严格 3 seed |
-| RL 方案 | **v2.3.8**（release tag `rl-v23.8` = `42a69dc`；gate source commit = `7bfe04f`）；DPO/PPO/GRPO/DAPO 均在 B_band |
-| Gate | **v2.3.8 重跑中**（clean tag 上唯一一次完整四方法）；canonical `reports/gate/` 为空，**v2.3.8 gate PASS 工件待回传**；v2.3.7 gate **FAIL** 已归档 `reviews/gate_v237_fail_20261203/`（唯一失败 `ppo:eos>0.05`，last-step 4 rollout 噪声）；v2.3.6 旧 PASS 归档 `reports/archive/gate_v236/`；v2.3.8 判据 = GRPO/PPO/DAPO 统一 `eos_last20>0.05` + last_step/trunc 诊断，预期 **46 checks**（旧 40 为 v2.3.6/v2.3.7 口径；PASS 后以 gate_decision 实际为准） |
-| Full 放行 | **未放行**：v2.3.8 EOS 修订单已会签（auditor 22:45 / auditor3 22:40+22:42 / architect 22:49），gate 已启动、结果未出；待 **v2.3.8 gate PASS 回传核验 + final sign-off**；`scripts/check_gate_contract.py` 期望 tag `rl-v23.8` / commit `7bfe04f`，旧 PASS 会被拒绝 |
-| C dev | 14/14；D1 1.7B seed44 pass@1=13.33% |
-| Full | 未启动 |
+| 项目 2 SFT 多 seed | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
+| RL 方案 | **v2.3.8**（gate source tag `rl-v23.8` = `7bfe04f`；release/full tag `rl-v23.9` = `52badc0`；gate artifacts commit `22cead7`） |
+| **Gate** | **PASS：46 checks / 0 failed**；canonical `reports/gate/` **9 件已入库**（decision/summary/versions/B_band_manifest/四方法 record/`run_rl_gate_v238.log`）；`VERSIONS_MANIFEST.status=gate_pass`；`runs_index` 已追加 `gate_gate_s42_7bfe04f_20261204-0112`（PASS/46/0） |
+| Gate D1（n=150，pass@1） | SFT .1733 / DPO .1600 / GRPO .2000 / PPO .1800 / **DAPO .2200**（仅链路+初步信号，不是方法结论） |
+| **Gate/full-launch sign-off** | **已收口（均通过）**：auditor（0145→0148）、auditor2（final）、auditor3（0150）、architect（0140 不通过→0145 有条件→**0155 通过，技术/工件侧**）；**唯一剩余 = 用户明确 full 启动授权** |
+| **Full** | **未启动**；`outputs/rl_full` 不存在；等 **用户明确授权**；启动前用 clean tag `rl-v23.9`，记录 gate source tag `rl-v23.8`/commit `7bfe04f` |
+| 预算 | 冻结：full package **61–79 GPU h**（含 gate **65–85 GPU h**，cap 100h）；见 `reports/BUDGET_FREEZE.md` |
 | 面试官评分 | 72/100（full 结果后预计 78–82） |
 
 ## 3. 当前方案关键点
 
 ```text
-DAPO：DS / clip-higher / token-level / overlong / KL=0 已实现
+DAPO：DS / clip-higher / token-level / overlong / KL=0 已实现；gate PASS ≠ 四机制均有效
 DPO：B_band 过滤后 503 pairs，与 PPO/GRPO/DAPO 同分布
-PPO：G=4，500 步近似 equal-token；弱 baseline（v2.3.7 D1 0.1667 < SFT 0.1733、format 0.4933），gate 只可写“链路通过”
+PPO：G=4，500 步近似 equal-token；gate D1 .18 但 trunc/format 弱 → 只可写“链路通过/弱 baseline”
 GRPO：G=8，B_band，KL=0.02
-Gate v2.3.8：GRPO/PPO/DAPO EOS 统一 last20 加权聚合（K=20、阈值 0.05 不降）；last-step/trunc_rate_last20 仅诊断
+Gate v2.3.8：GRPO/PPO/DAPO EOS 统一 last20 加权（K=20、阈值 0.05 不降）；last-step/trunc 仅诊断
 本次 full：不跑 vLLM，不跑 pass@8
-预算（canonical）：full package 61–79 GPU h；含 gate 65–85 GPU h；cap 100h
-预算注：current v2.3 §12 旧表 86–114→69–91 为历史未砍上界（含 pass@8/旧 arm 假设），不再引用；frozen 文档待新版本修订
+预算（冻结）：full package 61–79 GPU h；含 gate 65–85 GPU h；cap 100h
 ```
 
 ## 4. 重要边界
 
 ```text
-DAPO 四机制：已实现，不代表四机制均有效
-PPO：即使 v2.3.8 gate PASS，也只证明链路/弱 baseline；不得写“PPO 有效/优于 SFT”
+gate 只是放行信号：DAPO .22 vs GRPO .20 是单 seed/40–50 步/n=150 初步信号，不能写“DAPO 显著/优于 GRPO”
+PPO/DPO 只写弱 baseline：DPO .16 < SFT .1733；PPO .18 > SFT 但 trunc/format 弱；不写“有效/优于 SFT”
+DAPO 四机制：已实现，不代表四机制均有效（LOO 由 full 回答）
 2 seed / 1 seed LOO：只能方向性，不能强显著
-K12：GSM8K 代理，不是线上用户数据
-RLVR：final answer reward，不是人类偏好对齐
+K12：GSM8K 代理，不是线上用户数据；RLVR：final answer reward，不是人类偏好对齐
 ```
 
 ## 5. 当前入口
 
 - 方案：`docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`（v2.3.8 见 §19/§20）
 - 预注册：`reports/PREREGISTRATION_RL_20261202.md`（v2.3.8 见 §10.9）
-- Preflight：`reports/FULL_PREFLIGHT_FINAL_20261203.md`（v2.3.6 快照，顶部有状态注记）
 - Gate 判据修订 v2.3.8：`reports/GATE_CRITERIA_AMENDMENT_V238.md`
-- SFT 结果：`reports/SFT_3SEED_RESULTS.md`
-- Gate canonical（v2.3.8 PASS 待回传）：`reports/gate/`（当前为空）
-- Gate 旧 PASS（v2.3.6，已作废、只读归档）：`reports/archive/gate_v236/`
-- Gate v2.3.7 FAIL 原始证据：`reviews/gate_v237_fail_20261203/`
-- Gate 首次 FAIL（v2.3.5 修订前）：`reviews/gate_fail_20261203/`
-- Gate contract guard：`scripts/check_gate_contract.py`（期望 tag `rl-v23.8` / commit `7bfe04f` / DPO band pairs sha `0866…` / B_band sha `04c8…`）
+- **Gate canonical 工件（9 件，已入库）**：`reports/gate/`
+- Gate 版本/运行清单：`reports/gate/versions.json`、`reports/VERSIONS_MANIFEST.json`、`results/runs/runs_index.json`
+- Gate 历史证据（不删）：v2.3.7 FAIL `reviews/gate_v237_fail_20261203/`；首次 FAIL `reviews/gate_fail_20261203/`；v2.3.6 PASS `reports/archive/gate_v236/`（作废）
+- 预算冻结：`reports/BUDGET_FREEZE.md`
+- Full Preflight（v2.3.6 快照 + v2.3.8 状态段）：`reports/FULL_PREFLIGHT_FINAL_20261203.md`
 - C 证据：`reports/evidence/`
-- v2.3.8 最终审计：`reviews/final/audit_20261203-2242_v238_eos_addendum_auditor3.md`、`reviews/final/audit_20261203-2245_v238_eos_signoff.md`、`reviews/final/architecture_v238_eos_chain_countersign_20261203-2249.md`
+- Gate/full-launch 最终签核：`reviews/final/audit_20261204-0148_v238_full_launch_signoff.md`、`reviews/final/final_signoff_20261204-0150_auditor3.md`、`reviews/final/full_signoff_v238_final_20261204.md`、`reviews/final/architecture_v238_final_resign_20261204-0145.md`
 - 面试评分：`reviews/final/hr_interview_score_20261203-2030.md`
 - 文档维护记录：`reviews/final/doc_maintenance_20261203.md`
 
-## 6. 口径注记（2026-12-03 文档维护）
+## 6. 口径注记（2026-12-04 文档维护）
 
-- **预算**：只引用 **61–79（不含 gate）/65–85（含 gate）GPU h**（current v2.3 §17–§19、PREREG §10.6–10.8、FULL_PREFLIGHT）。current v2.3 §12 旧表（86–114→69–91）是 pass@8 移除前的未砍上界，**标历史、不引用**；frozen 文档不改，待下一版本修订。
-- **Gate 工件分层**：canonical `reports/gate/` 只放 v2.3.8 回传工件；v2.3.6 PASS 归档 `reports/archive/gate_v236/`；v2.3.7 FAIL 归档 `reviews/gate_v237_fail_20261203/`（均不删、不覆盖）。
-- **checks 数量**：v2.3.8 预期 **46**（v2.3.7 的 40 + GRPO/PPO/DAPO 各 2 项 last_step/trunc 诊断）；PASS 后统一按 `gate_decision.json` 实际值更新，不手写固定值。
-- **runs_index**：仍是 v2.3.6 时 run（`gate_gate_s42_2f416f4_20261203-1652`，40 checks）；v2.3.8 gate PASS 后由 Lead 追加新 run。
-
-
-## 6. 2026-12-04 gate PASS
-
-```text
-gate：PASS，46 checks / 0 failed
-tag：rl-v23.8 = 7bfe04f（gate source）
-canonical：reports/gate/（decision/summary/versions/B_band/四 records/raw log）
-D1：SFT .1733 / DPO .16 / GRPO .20 / PPO .18 / DAPO .22
-full：未启动，等待 final sign-off + 用户授权
-```
+- **版本映射**：gate source tag `rl-v23.8` = `7bfe04f`（gate 在 7bfe04f 跑）；gate artifacts commit = `22cead7`（工件入库 commit）；release/full tag `rl-v23.9` = `52badc0`（full 启动 tag）。报告不得把三者混写。
+- **预算**：唯一口径 `BUDGET_FREEZE.md`（61–79 / 65–85 / cap100）；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，不引用。
+- **checks**：v2.3.8 gate = **46 checks / 0 failed**（v2.3.6 旧 PASS 为 40 checks，仅历史；`runs_index` 旧条目保留为历史，不作当前依据）。
+- **runs_index**：两条记录——`gate_gate_s42_2f416f4_20261203-1652`（v2.3.6 旧口径，历史）与 `gate_gate_s42_7bfe04f_20261204-0112`（v2.3.8 当前，PASS/46/0）。
+- **未解 P1（full 报告前处理）**：DPO dev `.2133` vs D1 eval `.16` 口径差；`VERSIONS_MANIFEST.release_commit=22cead7` 与 tag `rl-v23.9` 目标 `52badc0` 的字段语义；`sft_commit=null`；raw log 名为 `run_rl_gate_v238.log`。

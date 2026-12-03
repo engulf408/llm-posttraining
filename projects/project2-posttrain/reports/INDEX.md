@@ -1,11 +1,10 @@
 # 项目 2.0 报告与证据索引
 
-> 最后更新：2026-12-03（22:40 维护）。  
-> 当前：SFT 多 seed 已完成；RL **v2.3.8** gate 重跑中（**PASS 工件待回传**）；**full 未启动、未放行**。  
-> Gate 工件分层：canonical `gate/` **已清空**（只放 v2.3.8 回传工件）；v2.3.6 旧 PASS 归档 [`archive/gate_v236/`](archive/gate_v236/)（作废）；v2.3.7 gate FAIL 归档 [`../../../reviews/gate_v237_fail_20261203/`](../../../reviews/gate_v237_fail_20261203/)（只读证据）；`../scripts/check_gate_contract.py` 已接入 full guard（期望 tag `rl-v23.8` / commit `7bfe04f`，旧 PASS 必被拒绝）。  
-> 版本映射：release tag **`rl-v23.8` = `42a69dc`**；gate source commit = **`7bfe04f`**（gate versions/contract 记录后者）。  
-> checks 口径：v2.3.8 预期 **46**（旧 40 + GRPO/PPO/DAPO 各 2 项 last_step/trunc 诊断）；PASS 后以 `gate_decision.json` 实际为准。  
-> 预算口径：只引用 **61–79（不含 gate）/65–85（含 gate）GPU h**；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，勿引用。  
+> 最后更新：2026-12-04（01:55 维护，v2.3.8 gate PASS 收口）。  
+> 当前：SFT 多 seed 已完成；**RL v2.3.8 gate PASS（46 checks / 0 failed）已收口**；**full 未启动，等用户明确授权**。  
+> Gate canonical：`gate/` **9 件已入库**（decision/summary/versions/B_band_manifest/四方法 record/`run_rl_gate_v238.log`）；`VERSIONS_MANIFEST.status=gate_pass`；`runs_index` 已追加 `gate_gate_s42_7bfe04f_20261204-0112`（PASS/46/0）。  
+> 版本映射：gate source tag **`rl-v23.8` = `7bfe04f`**；gate artifacts commit **`22cead7`**；release/full tag **`rl-v23.9` = `52badc0`**（full 启动 tag）。  
+> 预算冻结：`BUDGET_FREEZE.md`（full 61–79 GPU h / 含 gate 65–85 / cap 100h）；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，勿引用。  
 > 旧批次（2026-11-30）结果仅作历史，不再作为当前 RL 结论。  
 > 文档维护：doc-maintainer；维护记录 [`../../../reviews/final/doc_maintenance_20261203.md`](../../../reviews/final/doc_maintenance_20261203.md)。
 
@@ -15,24 +14,26 @@
 |---|---|---|
 | 1 | 项目入口 | [`../README.md`](../README.md) |
 | 2 | 当前状态 / 预注册 | [`CURRENT_STATUS.md`](CURRENT_STATUS.md)、[`PREREGISTRATION_RL_20261202.md`](PREREGISTRATION_RL_20261202.md) |
-| 3 | Gate 判据修订 v2.3.8（EOS last20） | [`GATE_CRITERIA_AMENDMENT_V238.md`](GATE_CRITERIA_AMENDMENT_V238.md) |
-| 4 | Full Preflight 最终版（v2.3.6 快照，含状态注记） | [`FULL_PREFLIGHT_FINAL_20261203.md`](FULL_PREFLIGHT_FINAL_20261203.md) |
-| 5 | SFT 多 seed 结果 | [`SFT_3SEED_RESULTS.md`](SFT_3SEED_RESULTS.md) |
-| 6 | 当前 RL 方案 | [`../../../docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`](../../../docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md) |
-| 7 | 版本清单 | [`VERSIONS_MANIFEST.json`](VERSIONS_MANIFEST.json)（v2.3.8：`commit=7bfe04f`、`tag=rl-v23.8`、`status=gate_rerun_ready`） |
+| 3 | **Gate canonical 工件（9 件，PASS 46/0）** | [`gate/`](gate/)：`gate_decision.json` / `gate_summary.json` / `versions.json` / `B_band_manifest.json` / 四方法 `train_record.json` / `run_rl_gate_v238.log` |
+| 4 | Gate 判据修订 v2.3.8（EOS last20） | [`GATE_CRITERIA_AMENDMENT_V238.md`](GATE_CRITERIA_AMENDMENT_V238.md) |
+| 5 | 预算冻结（full 前唯一口径） | [`BUDGET_FREEZE.md`](BUDGET_FREEZE.md) |
+| 6 | Full Preflight（v2.3.6 快照 + v2.3.8 状态段 §10） | [`FULL_PREFLIGHT_FINAL_20261203.md`](FULL_PREFLIGHT_FINAL_20261203.md) |
+| 7 | SFT 多 seed 结果 | [`SFT_3SEED_RESULTS.md`](SFT_3SEED_RESULTS.md) |
+| 8 | 当前 RL 方案 | [`../../../docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`](../../../docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md) |
+| 9 | 版本/运行清单 | [`VERSIONS_MANIFEST.json`](VERSIONS_MANIFEST.json)（`status=gate_pass`）、[`../results/runs/runs_index.json`](../results/runs/runs_index.json)（2 条） |
 
 ## 2. 证据（禁止删除）
 
-| 内容 | 路径 |
+| 内容 | 路径/要点 |
 |---|---|
-| Gate canonical 工件（**v2.3.8 gate PASS 待回传**；当前为空） | [`gate/`](gate/)：回传后应含 decision / summary / versions / B_band_manifest / 四方法 record / log |
-| 旧 v2.3.6 gate PASS（已作废、只读归档） | [`archive/gate_v236/`](archive/gate_v236/)：旧 DPO pairs=2655 口径，**不得作为 full 放行依据**（含 force-add 的 `run_rl_gate.log`） |
-| v2.3.7 gate FAIL 原始工件（S 级，禁止删） | [`../../../reviews/gate_v237_fail_20261203/`](../../../reviews/gate_v237_fail_20261203/)：decision=FAIL（唯一失败 `ppo:eos>0.05`）、四方法 record、PPO train log、`run_rl_gate_v237.log` |
-| 首次 FAIL 原始工件（v2.3.5 修订前，S 级） | [`../../../reviews/gate_fail_20261203/`](../../../reviews/gate_fail_20261203/) |
-| C dev 证据 | [`evidence/`](evidence/)：C JSON / marker / `C_after_gate.log`（log 本地存在、因 `*.log` 未入库） |
+| **Gate canonical 工件（v2.3.8 PASS）** | [`gate/`](gate/)：9 件；decision=**PASS，46 checks/0 failed**；versions：`git_tag=rl-v23.8`、`git_commit=7bfe04f`、pairs=band 503/sha `086627fa…`、B_band sha `04c85336…` |
+| Gate 历史 PASS（v2.3.6，已作废） | [`archive/gate_v236/`](archive/gate_v236/)：旧 DPO pairs=2655/40 checks 口径，**不得作为 full 放行依据**（含 force-add `run_rl_gate.log`） |
+| Gate 历史 FAIL（v2.3.7） | [`../../../reviews/gate_v237_fail_20261203/`](../../../reviews/gate_v237_fail_20261203/)：decision=FAIL（唯一失败 `ppo:eos>0.05`）、四方法 record、PPO train log、`run_rl_gate_v237.log` |
+| Gate 首次 FAIL（v2.3.5 修订前） | [`../../../reviews/gate_fail_20261203/`](../../../reviews/gate_fail_20261203/)（日志已 force-add 入库） |
+| C dev 证据 | [`evidence/`](evidence/)：C JSON（n=300、pass@1=13.33%）/ marker / `C_after_gate.log`（log 本地存在） |
 | SFT 图（当前） | [`figures/sft_3seed/`](figures/sft_3seed/) |
-| Gate run index（待 v2.3.8 run 追加） | [`../results/runs/runs_index.json`](../results/runs/runs_index.json)（仍为 v2.3.6 run） |
-| Gate contract guard（full 放行校验） | [`../scripts/check_gate_contract.py`](../scripts/check_gate_contract.py) |
+| Gate run index | [`../results/runs/runs_index.json`](../results/runs/runs_index.json)：v2.3.8 `gate_gate_s42_7bfe04f_20261204-0112`（PASS/46/0）+ v2.3.6 旧条目（历史） |
+| Gate contract guard（full 放行校验） | [`../scripts/check_gate_contract.py`](../scripts/check_gate_contract.py)：tag `rl-v23.8` / commit `7bfe04f` / band pairs sha `086627fa` / B_band sha `04c85336` |
 
 ## 3. 当前核心文档
 
@@ -40,7 +41,8 @@
 |---|---|
 | RL 预注册（v2.3.8 见 §10.9） | [`PREREGISTRATION_RL_20261202.md`](PREREGISTRATION_RL_20261202.md) |
 | Gate 判据修订 v2.3.8 | [`GATE_CRITERIA_AMENDMENT_V238.md`](GATE_CRITERIA_AMENDMENT_V238.md) |
-| Full Preflight 最终（v2.3.6 技术侧 READY；**full 未放行**） | [`FULL_PREFLIGHT_FINAL_20261203.md`](FULL_PREFLIGHT_FINAL_20261203.md) |
+| 预算冻结（唯一口径） | [`BUDGET_FREEZE.md`](BUDGET_FREEZE.md) |
+| Full Preflight（v2.3.6 快照；v2.3.8 PASS 状态见 §10） | [`FULL_PREFLIGHT_FINAL_20261203.md`](FULL_PREFLIGHT_FINAL_20261203.md) |
 | SFT 多 seed | [`SFT_3SEED_RESULTS.md`](SFT_3SEED_RESULTS.md) |
 | 实验设计原则 | [`EXPERIMENT_DESIGN_PRINCIPLES.md`](EXPERIMENT_DESIGN_PRINCIPLES.md) |
 | 公式（Obsidian） | [`RL_FORMULAS_OBSIDIAN.md`](RL_FORMULAS_OBSIDIAN.md) |
@@ -70,31 +72,30 @@ reports/archive/
 reports/archive/FINAL_RESULTS_20261130.md
 ```
 
-## 5. v2.3.8 gate PASS 回传后的替换流程（维护约定）
+## 5. gate PASS 收口记录（2026-12-04，已完成）
 
-1. 新 PASS 工件回传至 canonical `reports/gate/`：`gate_decision.json` / `gate_summary.json` / `versions.json` / `B_band_manifest.json` / 四方法 `train_record.json` / `run_rl_gate.log`；
-2. **旧归档保持不动**：`reports/archive/gate_v236/` 与 `reviews/gate_v237_fail_20261203/` 均不删、不覆盖；canonical 不得混入旧 PASS/FAIL；
-3. `../scripts/check_gate_contract.py` 校验：decision=PASS、`versions.git_tag=rl-v23.8`、`versions.git_commit=7bfe04f`、DPO pairs=`dpo_pairs_06b_band.jsonl`（sha 前缀 086627fa）、B_band sha 前缀 04c85336；
-4. **checks 数量以 `gate_decision.json` 实际为准**（v2.3.8 预期 46；旧文档写 40 的为 v2.3.6/v2.3.7 口径），CURRENT_STATUS/FULL_PREFLIGHT 统一更新；
-5. 同步更新 `VERSIONS_MANIFEST.json`（status→PASS/ready）、`../results/runs/runs_index.json`（追加 v2.3.8 run）、`CURRENT_STATUS.md`、`README.md`、`docs/00_index.md`、本索引、`reviews/INDEX.md`；
-6. 跑 `python docs/architecture/check_links.py` 并在 `reviews/final/doc_maintenance_20261203.md` 追加维护记录；
-7. 未回传/未校验前：**full 不得启动、不得写“gate PASS 已确认”**。
+1. canonical `reports/gate/` 回传 **9 件**（含 raw log `run_rl_gate_v238.log`），旧 PASS/FAIL 归档保持不动；
+2. `VERSIONS_MANIFEST.json`：`status=gate_pass`；`git.commit=7bfe04f`/`tag=rl-v23.8`；`gate_artifacts_commit=22cead7`；`release_tag=rl-v23.9`；gate 段 PASS/46/0/run_id；
+3. `results/runs/runs_index.json` 追加 `gate_gate_s42_7bfe04f_20261204-0112`（PASS/46/0/tag/commit）；旧 40-check 条目保留为历史；
+4. `check_gate_contract.py` 校验通过（tag/commit/pairs/B_band）；旧 v2.3.7/v2.3.6 PASS 会被拒绝；
+5. 预算冻结：`BUDGET_FREEZE.md`（61–79 / 65–85 / cap100）；
+6. 团队 gate/full-launch sign-off：auditor 0148 / auditor2 final / auditor3 0150 / architect 0155（**均通过**；architect 0155 为 HEAD=`rl-v23.9` 最终 re-sign）；唯一剩余=用户明确 full 启动授权；
+7. **full 仍未启动**：等用户明确授权；启动时用 clean tag `rl-v23.9`（=52badc0），报告记录 gate source tag `rl-v23.8`/commit `7bfe04f` 与 full 启动 tag/HEAD。
 
 ## 6. 维护规则
 
 1. 当前只保留一份 **current v2.3** 方案；
-2. gate/evidence 原始证据不删（含 `reviews/gate_fail_20261203/`、`reviews/gate_v237_fail_20261203/`、`reports/archive/gate_v236/`）；
+2. gate/evidence 原始证据不删（含 `reviews/gate_fail_20261203/`、`reviews/gate_v237_fail_20261203/`、`reports/archive/gate_v236/`、canonical `gate/`）；
 3. 旧版本只归档，不删除；
 4. 新增报告写本目录，历史 review 放 `reviews/archive/`；
-5. 每次版本变更由 doc-maintainer 更新本索引、`CURRENT_STATUS.md` 与根入口/索引，并跑 `python docs/architecture/check_links.py`。
+5. 每次版本变更由 doc-maintainer 更新本索引、`CURRENT_STATUS.md` 与根入口/索引，并跑 `python docs/architecture/check_links.py`；full 启动/完成后追加维护记录。
 
 ## 7. 关联审计入口（reviews/final，摘要见 `reviews/INDEX.md`）
 
-- **v2.3.8 EOS 修订/gate 重跑（2026-12-03 22:30–22:50）**：
-  - 诊断：`../../../reviews/final/ppo_eos_diagnosis_20261203.md`
-  - auditor3 最终复核：`../../../reviews/final/audit_20261203-2242_v238_eos_addendum_auditor3.md`
-  - auditor 最终会签：`../../../reviews/final/audit_20261203-2245_v238_eos_signoff.md`
-  - architect 版本链会签：`../../../reviews/final/architecture_v238_eos_chain_countersign_20261203-2249.md`
-- v2.3.7 基线接管与即时 P0（auditor3，工作区更新版）：`../../../reviews/final/final_crosscheck_20261203-2052_v237_baseline_auditor3.md`
-- v2.3.7 工件/版本链基线（architect）：`../../../reviews/final/architecture_baseline_v237_20261203-2049.md`
+- **gate/full-launch 最终签核（2026-12-04 01:38–01:50）**：
+  - auditor：`../../../reviews/final/audit_20261204-0145_v238_gate_signoff.md`（P0）→ `../../../reviews/final/audit_20261204-0148_v238_full_launch_signoff.md`（**通过**）
+  - auditor2：`../../../reviews/final/full_signoff_v238_20261204.md`（不通过）→ `../../../reviews/final/full_signoff_v238_final_20261204.md`（**通过**）
+  - auditor3：`../../../reviews/final/final_signoff_20261204-0150_auditor3.md`（**通过**）
+  - architect：`../../../reviews/final/architecture_v238_final_signoff_20261204-0140.md`（不通过）→ `../../../reviews/final/architecture_v238_final_resign_20261204-0145.md`（有条件通过）→ `../../../reviews/final/architecture_v239_final_resign_20261204-0155.md`（**通过，技术/工件侧**）
+- v2.3.8 EOS 修订：`../../../reviews/final/audit_20261203-2242_v238_eos_addendum_auditor3.md` 等（见 `reviews/INDEX.md §1.1`）
 - 历史最终审计（v2.3.6 时点）：`../../../reviews/final/` 其余文件。

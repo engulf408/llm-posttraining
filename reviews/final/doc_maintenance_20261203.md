@@ -198,3 +198,50 @@
 - 本轮变更：`README.md`、`docs/00_index.md`、`PROJECT_STRUCTURE.md`、项目 2 `README.md`、`projects/project2-posttrain/reports/{CURRENT_STATUS,INDEX,FULL_PREFLIGHT_FINAL_20261203}.md`、`reviews/{INDEX,final/README}.md`、本文件。
 - **未做**：未跑 GPU/gate/full；未改训练代码/配置/结果 JSON；未删文件；未改审计正文；未改 `docs/design/current/` 与 `FROZEN.md` 正文；未改 `VERSIONS_MANIFEST.json`/`runs_index.json` 数值（gate 产物未到）。
 - 状态口径：以 `CURRENT_STATUS.md` + `reviews/final` v2.3.8 EOS 批次（auditor3 `2242` 收尾：**通过，附 P1**）+ `VERSIONS_MANIFEST.json`（`status=gate_rerun_ready`）为准——**v2.3.8 gate 重跑中（PASS 待回传）、full 未启动、未放行**。
+
+---
+
+# 维护记录（第四轮，2026-12-04 01:45 起）
+
+触发：Lead task-74——**v2.3.8 gate PASS 已收口**，要求更新 CURRENT_STATUS / FULL_PREFLIGHT_FINAL 旧正文，并记录 canonical 9 件、VERSIONS=gate_pass、tag 映射、runs_index 新条目、full 未启动等用户授权；保留 raw log / FAIL archive。
+
+## 9.1 本轮同步（已完成）
+
+1. **CURRENT_STATUS 全量重写**（去重原重复编号段）：v2.3.8 gate **PASS 46/0**；canonical `reports/gate/` **9 件**；VERSIONS=gate_pass；runs_index 2 条（新 `gate_gate_s42_7bfe04f_20261204-0112`，旧 40-check 为历史）；tag 映射见 §9.2；D1（n=150）五臂数值；gate/full-launch sign-off 收口；**full 未启动、等用户明确授权**；预算冻结 `BUDGET_FREEZE.md`。
+2. **FULL_PREFLIGHT_FINAL 旧正文收口**：顶部改“v2.3.8 gate PASS 已收口”状态；§1 标为 v2.3.6 历史快照；§9 旧结论（`VERSIONS：PARTIAL`/`clean tag：PENDING`）标注为已过时历史；新增 **§10 当前状态（2026-12-04）** 记录 46/0、9 件、VERSIONS=gate_pass、runs_index、D1、sign-off、full 未启动。
+3. **reports/INDEX**：改为 gate PASS 收口版（canonical 9 件/历史 PASS/FAIL/预算冻结/run index/contract guard/§5 收口记录/§7 签核入口）。
+4. **reviews/INDEX**：新增 **§1.1 gate/full-launch 最终签核（7 份）**（auditor2 首轮不通过→final 通过、architect 首轮不通过→re-sign 有条件通过、auditor 0145 暂缓→0148 通过、auditor3 0150 通过）；§2 摘要更新；§5 gate FAIL 日志已入库说明（首次 FAIL log 由 `d871014` force-add）。
+5. **docs/00_index / README / PROJECT_STRUCTURE / 项目 2 README**：同步 gate PASS 状态、版本映射、`BUDGET_FREEZE.md`、canonical 9 件、full 未启动等用户授权。
+6. **reviews/final/README**：补 v2.3.8 gate/full-launch 签核批次（7 份）与当前 PASS 路径；`archive/gate_v236/README` 同步为“v2.3.8 PASS 已入库”。
+7. 预算口径统一指向 `BUDGET_FREEZE.md`（61–79 / 65–85 / cap100）；§12 旧表继续标历史。
+
+## 9.2 版本/证据映射（本轮写入文档）
+
+| 项 | 值 |
+|---|---|
+| gate source tag | `rl-v23.8` = `7bfe04f`（gate 在 7bfe04f 跑；contract 期望 tag/commit） |
+| gate artifacts commit | `22cead7`（gate 工件/raw log/status 入库 commit） |
+| release/full tag | `rl-v23.9` = `52badc0`（full 启动 tag；HEAD） |
+| gate 结果 | **PASS，46 checks / 0 failed** |
+| canonical | `reports/gate/` 9 件（decision/summary/versions/B_band_manifest/四方法 record/`run_rl_gate_v238.log`） |
+| VERSIONS | `status=gate_pass`；gate 段 PASS/46/0/run_id |
+| runs_index | 新增 `gate_gate_s42_7bfe04f_20261204-0112`（PASS/46/0/tag/commit）；旧 40-check 条目保留为历史 |
+| sign-off | auditor 0148 通过 / auditor2 final 通过 / auditor3 0150 通过 / architect 0155 通过（技术/工件侧 re-sign，HEAD=`rl-v23.9`）；唯一剩余=用户 full 启动授权 |
+| full | **未启动**；等用户明确授权 |
+
+## 9.3 保留与未决（P1，full 报告前）
+
+- **保留**：raw logs（canonical `run_rl_gate_v238.log`、v2.3.7 `run_rl_gate_v237.log`、首次 FAIL `run_rl_gate.log` 均已入库）、FAIL/PASS 历史归档（`reviews/gate_v237_fail_20261203/`、`reviews/gate_fail_20261203/`、`reports/archive/gate_v236/`）均不删不覆盖。
+- **P1（不虚构、待 Lead/full 报告处理）**：
+  1. DPO `best_dev_acc=.2133`（step 50）与 D1 eval `.16` 口径差，full 报告需解释；
+  2. `VERSIONS_MANIFEST.release_commit=22cead7` 与 tag `rl-v23.9` 目标 `52badc0` 字段语义需在 full 报告写清（本角色未改 JSON）；
+  3. `sft_commit=null`；
+  4. raw log 文件名为 `run_rl_gate_v238.log`（非通用名），引用需写全；
+  5. full 启动时记录 launch tag/HEAD 与 gate source tag/commit 两者。
+
+## 9.4 验证与边界
+
+- `python docs/architecture/check_links.py`：**PASS**（MUST 失败 0；见 9.4 复跑）。
+- 本轮变更：`README.md`、`docs/00_index.md`、`PROJECT_STRUCTURE.md`、项目 2 `README.md`、`projects/project2-posttrain/reports/{CURRENT_STATUS,INDEX,FULL_PREFLIGHT_FINAL_20261203}.md`、`reports/archive/gate_v236/README.md`、`reviews/{INDEX,final/README}.md`、本文件。
+- **未做**：未跑 GPU/gate/full；未改训练代码/配置/结果 JSON；未删文件；未改审计正文；未改 `docs/design/current/` 与 `FROZEN.md`；未改 `VERSIONS_MANIFEST.json`/`runs_index.json`/gate 工件数值。
+- 状态口径：以 `CURRENT_STATUS.md` + `VERSIONS_MANIFEST.json`（`status=gate_pass`）+ `reviews/final` gate/full-launch 签核为准——**v2.3.8 gate PASS（46/0）、full 未启动、等用户明确授权**。

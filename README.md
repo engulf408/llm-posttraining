@@ -2,18 +2,18 @@
 
 > 公开仓库：https://github.com/engulf408/llm-posttraining
 
-> 2026-12-03 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.8 gate 重跑中（PASS 待回传），full 未启动、未放行**（v2.3.7 gate FAIL 已归档，v2.3.8 为 EOS last20 修订）。
+> 2026-12-04 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.8 gate PASS（46 checks / 0 failed，工件已入库、gate/full-launch sign-off 已收口）；full 未启动，等用户明确授权**。
 > 仓库按**公开作品集**维护（当前文件已脱敏；历史 commit 不改写）。用途：大模型后训练（SFT / RLHF / RL）项目与实验记录。
 
-## 当前状态（2026-12-03）
+## 当前状态（2026-12-04）
 
 | 项 | 状态 |
 |---|---|
-| **总体** | 项目 2 SFT 完成；RL v2.3.8 gate 重跑中（PASS 待回传）；**full 未启动、未放行** |
+| **总体** | 项目 2 SFT 完成；**RL v2.3.8 gate PASS（46/0）**；**full 未启动，等用户明确授权** |
 | 项目 1 | **已完成、只读**：PEFT-SFT 消融，两轮审计通过 |
 | 项目 2 SFT | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
-| 项目 2 RL | v2.3.8：DPO/PPO/GRPO/DAPO 同 B_band；gate 重跑中（**PASS 待回传**）；C 14/14 |
-| 项目 2 Full | **未启动**；面试官评分 72/100（full 后预计 78–82） |
+| 项目 2 RL | v2.3.8：DPO/PPO/GRPO/DAPO 同 B_band；**gate PASS 46/0**；C 14/14 |
+| 项目 2 Full | **未启动**（等用户授权）；面试官评分 72/100（full 后预计 78–82） |
 | 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md` |
 
 
@@ -67,14 +67,13 @@
 
 ## 下一步（按顺序）
 
-1. 完成 v2.3.8 gate（预期 46 checks），确认 PASS；回填 canonical 工件/VERSIONS/runs_index；
-2. 收口 VERSIONS/tag/runs_index；
-3. final sign-off + 用户授权后启动 full；
-4. full 完成后写最终报告；历史 2026-11-30 结果只作旧批次。
+1. 用户明确授权后启动 full（clean tag `rl-v23.9`=`52badc0`；记录 gate source tag `rl-v23.8`/commit `7bfe04f`）；
+2. full 按预注册跑 2 seed + E-once，超 100h 按 `BUDGET_FREEZE.md` 砍序；
+3. full 完成后写最终报告并按主表/CI 做项目最终 sign-off；历史 2026-11-30 结果只作旧批次。
 
 ## 关键约束（写进所有决策）
 
-- **算力**：本机 RTX 5070 12G；租用 4090 24G / A100 80G 均已结束；项目 2 预算 cap 100h（本次 full package 61–79 GPU h、含 gate 65–85 GPU h），总成本 ≤¥400。
+- **算力**：本机 RTX 5070 12G；租用 4090 24G / A100 80G 均已结束；项目 2 预算 cap 100h（本次 full package 61–79 GPU h、含 gate 65–85 GPU h，唯一口径见 `projects/project2-posttrain/reports/BUDGET_FREEZE.md`），总成本 ≤¥400。
 - **时间**：目标 2027 年寒假（约 1 月中）交付；12 月上旬总结 v1，现已可出 v2。
 - **方向/边界**：PEFT 为实验轴；RLHF 只用标准 **DPO/PPO/GRPO** + **DAPO 论文方法适配**（不训练 RM、不微调 judge）；不宣称创新/排名/可外推。
 - **公开仓库纪律**：凭据、`.env`、私钥、`.idea/`、`.run/`、服务器原始大件一律不入库；当前文件已脱敏，**历史 commit 不改写**（旧 commit 中可能残留已移除的本地脚本，属已知限制）。

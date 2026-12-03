@@ -4,6 +4,16 @@
 
 当前：
 
+- **v2.3.8 gate PASS / full-launch 最终签核（2026-12-04 01:38–01:55，8 份）**：
+  - `full_signoff_v238_20261204.md`（auditor2 首轮：不通过）
+  - `architecture_v238_final_signoff_20261204-0140.md`（architect 首轮：不通过）
+  - `audit_20261204-0145_v238_gate_signoff.md`（auditor：gate PASS/contract PASS；provenance P0 暂缓）
+  - `architecture_v238_final_resign_20261204-0145.md`（architect re-sign：有条件通过；tag 对齐已落实）
+  - `audit_20261204-0148_v238_full_launch_signoff.md`（auditor 最终：**通过**）
+  - `final_signoff_20261204-0150_auditor3.md`（auditor3 独立终签：**通过**）
+  - `full_signoff_v238_final_20261204.md`（auditor2 最终：**通过**）
+  - `architecture_v239_final_resign_20261204-0155.md`（architect 最终 re-sign：**通过，技术/工件侧**）
+  - 结论：gate/full-launch sign-off 已收口；**full 未启动，等用户明确授权**
 - **v2.3.8 EOS 修订 / gate 重跑（2026-12-03 22:30–22:50，10 份）**：
   - `ppo_eos_diagnosis_20261203.md`（PPO EOS=0 last-step 噪声诊断）
   - `ppo_eos_diagnosis_countersign_20261203.md`（auditor2 会签）
@@ -14,7 +24,7 @@
   - `audit_20261203-2245_v238_eos_signoff.md`（auditor 最终会签：通过）
   - `architecture_v238_eos_chain_countersign_20261203-2249.md`（architect 版本链会签）
   - `audit_20261203-2240_v238_eos_final_auditor3.md`（auditor3 最终二次确认）
-  - `audit_20261203-2242_v238_eos_addendum_auditor3.md`（auditor3 收尾更新：通过，附 P1；tag rl-v23.8=42a69dc / gate source commit=7bfe04f）
+  - `audit_20261203-2242_v238_eos_addendum_auditor3.md`（auditor3 收尾更新：通过，附 P1；后追加 gate PASS 收口）
 - DAPO 四机制实现审计（v2.3.6）
 - DPO/PPO/GRPO 设计审计
 - Full Preflight 工件审计（v2.3.6 技术侧；历史时点）
@@ -31,5 +41,5 @@
 
 - 新最终审计/会签/基线报告放这里；
 - 过程轮次放 `../archive/`；
-- gate FAIL 原始证据放 `../gate_fail_20261203/`（首次）与 `../gate_v237_fail_20261203/`（v2.3.7）；旧 v2.3.6 gate PASS 归档在 `../../projects/project2-posttrain/reports/archive/gate_v236/`；
+- gate FAIL 原始证据放 `../gate_fail_20261203/`（首次）与 `../gate_v237_fail_20261203/`（v2.3.7）；旧 v2.3.6 gate PASS 归档在 `../../projects/project2-posttrain/reports/archive/gate_v236/`；当前 v2.3.8 PASS 在 `../../projects/project2-posttrain/reports/gate/`；
 - 不复制/改写历史正文。
