@@ -138,13 +138,13 @@ full runner log snapshot
 ```
 
 
-## P0 修正（2026-12-04 06:45）
+## P0 修正（2026-12-04 06:45，07:00 统一口径）
 
 ```text
-deviation 起始步：reward=0 连续≥10 首步 168
-EOS=0 连续≥10 首步 170
-KL>0.2 连续≥10 首步 187
-PPO 实际跑到 500，按最终 500 步计，最早 KL 触发 step64 后约436步；reward/EOS 触发点后约330–332步（截至439快照约271–279步）
+reward=0 连续≥10：窗口 159→168（start 159 / trigger 168）
+EOS=0 连续≥10：窗口 161→170（start 161 / trigger 170）
+KL>0.2：单步条件，首次 step64=0.2294；step90 峰值 3.1387
+按最终 500 步：KL 触发后约436步；reward/EOS 触发后约330–332步
 ```
 
 equal-token ledger P0：
