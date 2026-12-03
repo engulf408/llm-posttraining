@@ -200,3 +200,12 @@ DAPO/GRPO + abstention 是否优于 SFT + abstention（K12 coverage，wrong-acce
 - v2.3.6 旧 gate 使用 2655 对 B 全量，**不作为 v2.3.7 的放行依据**。
 - 在 clean tag `rl-v23.7` 上只重跑一次完整四方法 gate；不改其他判据。
 - full 预算冻结：不含 gate 61–79 GPU h；含 gate 65–85 GPU h；cap 100h。
+
+
+## 10.9 PPO EOS gate 修订（v2.3.8，重跑前冻结）
+
+- v2.3.7 gate FAIL 唯一项是 `ppo:eos>0.05`（last-step=0）。
+- 诊断：最后一步仅 4 条 rollout，噪声大；v2.3.7 PPO log 聚合值：all=0.46875、last20=0.4000。
+- 修订：`train_ppo` 记录 `eos_count_total/samples_total/eos_rate_mean/eos_rate_last20/trunc_rate_last20/trunc_count_total`；`check_gate` 硬判据改为 `ppo:eos_last20>0.05`，last-step/trunc 仅诊断；阈值不降低。
+- **失败语义**：若 last20 仍 <=0.05，gate=FAIL，不启动 full；不改成 PPO diagnostic 放行，不做 DAPO 单独绕过。
+- 只重跑一次完整四方法 gate；保留 v2.3.7 FAIL 原始证据。

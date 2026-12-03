@@ -296,6 +296,15 @@ def main():
     policy.save_pretrained(save_dir)
     tok.save_pretrained(save_dir)
     torch.save(vh.state_dict(), save_dir / "value_head.pt")
+    def _weighted_last_k(recs, key, k):
+        tail = recs[-k:]
+        total = sum(int(r.get("samples", 0)) for r in tail)
+        num = sum(float(r.get(key, 0.0)) * int(r.get("samples", 0)) for r in tail)
+        return (num / total) if total else None
+
+    eos_count_total = sum(round(float(r.get("eos_rate", 0.0)) * int(r.get("samples", 0))) for r in recs)
+    trunc_count_total = sum(round(float(r.get("trunc_rate", 0.0)) * int(r.get("samples", 0))) for r in recs)
+    samples_total = sum(int(r.get("samples", 0)) for r in recs)
     out = {
         "run": str(save_dir),
         "config": args.config,
@@ -306,6 +315,13 @@ def main():
         "nan_detected": any(isinstance(r.get("loss"), float) and r["loss"] != r["loss"] for r in recs),
         "last_eos_rate": recs[-1]["eos_rate"] if recs else None,
         "last_trunc_rate": recs[-1]["trunc_rate"] if recs else None,
+        "eos_count_total": eos_count_total,
+        "trunc_count_total": trunc_count_total,
+        "samples_total": samples_total,
+        "eos_rate_mean": (eos_count_total / samples_total) if samples_total else None,
+        "trunc_rate_mean": (trunc_count_total / samples_total) if samples_total else None,
+        "eos_rate_last20": _weighted_last_k(recs, "eos_rate", 20),
+        "trunc_rate_last20": _weighted_last_k(recs, "trunc_rate", 20),
         "last_kl": recs[-1]["kl"] if recs else None,
         "last_clipfrac": recs[-1]["clipfrac"] if recs else None,
         "first_value_loss": recs[0]["value_loss"] if recs else None,

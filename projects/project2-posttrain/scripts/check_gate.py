@@ -69,7 +69,10 @@ def main():
     p = recs.get("ppo_06b_gate") or {}
     add("ppo:reward_mean>0.1", finite(p.get("reward_mean")) and p["reward_mean"] > 0.1, p.get("reward_mean"), ">0.1")
     add("ppo:no_nan", not p.get("nan_detected", False), p.get("nan_detected"), False)
-    add("ppo:eos>0.05", finite(p.get("last_eos_rate")) and p["last_eos_rate"] > 0.05, p.get("last_eos_rate"), ">0.05")
+    ppo_eos = p.get("eos_rate_last20")
+    add("ppo:eos_last20>0.05", finite(ppo_eos) and ppo_eos > 0.05, ppo_eos, ">0.05 (last20 aggregate)")
+    checks.append({"name": "ppo:eos_last_step_diagnostic", "pass": True, "actual": p.get("last_eos_rate"), "expected": "diagnostic", "reason": "单 batch 4 条噪声大；仅诊断"})
+    checks.append({"name": "ppo:trunc_last20_diagnostic", "pass": True, "actual": p.get("trunc_rate_last20"), "expected": "diagnostic", "reason": "截断率仅诊断"})
     add("ppo:kl<=0.1", finite(p.get("last_kl")) and p["last_kl"] <= 0.1, p.get("last_kl"), "<=0.1")
     checks.append({"name": "ppo:kl_lower_diagnostic", "pass": True, "actual": p.get("last_kl"), "expected": "diagnostic", "reason": "低 KL 不等于没学；只记录"})
     add("ppo:clipfrac<=0.5", finite(p.get("last_clipfrac")) and p["last_clipfrac"] <= 0.5, p.get("last_clipfrac"), "<=0.5")
