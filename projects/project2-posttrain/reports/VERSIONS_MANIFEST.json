@@ -48,9 +48,9 @@
     }
   },
   "git": {
-    "commit": "",
+    "commit": "ec555b8283e6fc574c7bbba2901475e7e8ede209",
     "tag": "rl-v23.6",
-    "note": "commit/tag after final preflight commit"
+    "note": "final preflight ready; no full started"
   },
   "bc_adapter": {
     "path": "/workspace/outputs/p3_bc_06b",
