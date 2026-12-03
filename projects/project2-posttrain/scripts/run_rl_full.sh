@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # RL full 2-seed runner（v2.3 草案；未执行）。
 # 规则：PPO/GRPO/DAPO 全部使用 B_band；DPO 使用 B_band pairs；E 只评一次。
 set -euo pipefail
@@ -25,8 +25,8 @@ cd "$ROOT"
 fail() { echo "[full] ERROR: $*" >&2; exit 1; }
 "$PY" "$ROOT/scripts/check_gate_contract.py" \
   --decision "$GATE_DECISION" --versions "$GATE_VERSIONS" \
-  --tag "${GATE_TAG_EXPECTED:-rl-v23.7}" \
-  --commit "${GATE_COMMIT_EXPECTED:-9d1bec6}" \
+  --tag "${GATE_TAG_EXPECTED:-rl-v23.8}" \
+  --commit "${GATE_COMMIT_EXPECTED:-7bfe04ff98cb41e9ece507ff5e58e61488f612a8}" \
   --pairs-sha-prefix "086627fa" --bband-sha-prefix "04c85336" || fail "gate contract 不匹配：旧/错配 PASS 不允许 full"
 [ -f /workspace/ALL_SEEDS3_DONE ] || fail "SFT 队列未结束"
 C_EVAL=${C_EVAL:-/workspace/results/project2_seeds3/d1_qwen17b_lora_r16_seed44_C.json}

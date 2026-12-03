@@ -1,5 +1,5 @@
 {
-  "status": "gate_rerun_in_progress",
+  "status": "gate_rerun_ready",
   "note": "Fill on server after gate; do not commit secrets. Paths are server paths.",
   "base_model": {
     "name": "Qwen3-0.6B-Base-ms",
@@ -48,9 +48,9 @@
     }
   },
   "git": {
-    "commit": "9d1bec6",
-    "tag": "rl-v23.7",
-    "note": "gate rerun in progress; update after PASS"
+    "commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
+    "tag": "rl-v23.8",
+    "note": "source amendment commit; release tag rl-v23.8"
   },
   "bc_adapter": {
     "path": "/workspace/outputs/p3_bc_06b",
