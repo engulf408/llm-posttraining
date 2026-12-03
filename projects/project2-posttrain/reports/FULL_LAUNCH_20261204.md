@@ -65,9 +65,9 @@ E：未评
 ## 协议偏离记录（2026-12-04 06:30）
 
 ```text
-PPO seed42 从 step≈168/170/187 起触发 PREREG §7（reward=0 连续≥10 首步168；EOS=0 连续≥10 首步170；KL>0.2 连续≥10 首步187）
+PPO seed42 的 PREREG §7 触发点：reward=0 连续≥10 窗口 159→168（起始159/触发168）；EOS=0 连续≥10 窗口 161→170（起始161/触发170）；KL>0.2 为单步条件，首次 step64=0.2294，step90 峰值3.1387
 PREREG §7 停止规则：reward 恒0 或 EOS=0 连续≥10步、KL>0.2 应停止
-实际：full 编排未在 PPO 中途单独终止，继续到 500 步；按最终 500 步计，超出约 313–332 步（截至 439 快照为 252–271 步）。raw log 439 行，见 reviews/full_monitoring/20261204_0625/ppo_s42_train_log.jsonl
+实际：full 编排未在 PPO 中途单独终止，继续到 500 步；按最终 500 步计，最早 KL 触发 step64 后约436步；reward/EOS 触发点后约330–332步（截至439快照约271–279步）。raw log 439 行，见 reviews/full_monitoring/20261204_0625/ppo_s42_train_log.jsonl
 ```
 
 处理：
@@ -144,7 +144,7 @@ full runner log snapshot
 deviation 起始步：reward=0 连续≥10 首步 168
 EOS=0 连续≥10 首步 170
 KL>0.2 连续≥10 首步 187
-PPO 实际跑到 500，按最终 500 步计，超出约 313–332 步（截至 439 快照为 252–271 步）
+PPO 实际跑到 500，按最终 500 步计，最早 KL 触发 step64 后约436步；reward/EOS 触发点后约330–332步（截至439快照约271–279步）
 ```
 
 equal-token ledger P0：
