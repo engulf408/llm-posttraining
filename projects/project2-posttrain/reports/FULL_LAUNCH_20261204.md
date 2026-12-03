@@ -60,3 +60,36 @@ full：运行中
 E：未评
 最终结论：待 full 完成
 ```
+
+
+## 协议偏离记录（2026-12-04 06:30）
+
+```text
+PPO seed42 在 step≈350–435 后出现 reward≈0 / EOS=0 / trunc=1 / KL 0.64–1.15
+PREREG §7 停止规则：reward 恒0 或 EOS=0 连续≥10步、KL>0.2 应停止
+实际：full 编排未在 PPO 中途单独终止，继续到 500 步
+```
+
+处理：
+
+```text
+PPO full 结果全部标记 implementation unstable / degenerate
+不进 primary/secondary 方法结论
+不算 PPO CI/排名
+不写 PPO 方法失败/有效
+E 若评 PPO 仅 appendix，标 invalid
+```
+
+原因：
+
+```text
+run_rl_full.sh 为整进程顺序编排，无法只终止/跳过单个 PPO arm；
+停止整进程会丢失已完成 DPO 并影响 primary。
+```
+
+后续：
+
+```text
+PPO seed43 若按编排继续，只作 diagnostic，不替换/挑选 seed
+full 完成后单独做 PPO 长跑诊断
+```
