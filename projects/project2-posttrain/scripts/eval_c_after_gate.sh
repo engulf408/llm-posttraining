@@ -17,13 +17,22 @@ echo "[$(date -u +%FT%TZ)] gate process ended; wait 30s for GPU release"
 sleep 30
 cd "$ROOT" || exit 1
 echo "[$(date -u +%FT%TZ)] run C eval: $OUT"
-timeout 7200 "$PY" src/eval_bench.py \
-  --model /workspace/models/Qwen3-1.7B-Base-ms \
-  --adapter /workspace/outputs/project2_seeds3/d1_qwen17b_lora_r16_seed44 \
-  --data data/processed/C.jsonl \
-  --out "$OUT" \
-  --batch-size 4 --max-new-tokens 512 --verify-timeout 10
+run_c() {
+  local bs=$1
+  timeout 7200 "$PY" src/eval_bench.py \
+    --model /workspace/models/Qwen3-1.7B-Base-ms \
+    --adapter /workspace/outputs/project2_seeds3/d1_qwen17b_lora_r16_seed44 \
+    --data data/processed/C.jsonl \
+    --out "$OUT" \
+    --batch-size "$bs" --max-new-tokens 512 --verify-timeout 10
+}
+run_c 4
 rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "[$(date -u +%FT%TZ)] batch4 failed rc=$rc; retry batch2"
+  run_c 2
+  rc=$?
+fi
 echo "[$(date -u +%FT%TZ)] exit=$rc out=$OUT"
 if [ "$rc" -eq 0 ] && [ -s "$OUT" ]; then
   echo "$(date -u +%FT%TZ) OK" > "$MARK"

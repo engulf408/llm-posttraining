@@ -1,0 +1,21 @@
+{
+  "run": "/workspace/outputs/rl_fix/dpo_06b_gate",
+  "config": "configs/server/tuning/rl_fix/dpo_06b_gate.yaml",
+  "steps": 100,
+  "first_loss": 0.4375,
+  "last_loss": 0.494140625,
+  "avg_last20": 0.6462890625,
+  "acc_last20": 0.55,
+  "margin_last20": 0.14482421875,
+  "replay_last20": 0.815425792336464,
+  "pairs": 2655,
+  "sft_replay_rows": 10900,
+  "dev_rows": 150,
+  "best_dev_acc": 0.08666666666666667,
+  "best_step": 100,
+  "best_path": "/workspace/outputs/rl_fix/dpo_06b_gate/best",
+  "nan_detected": false,
+  "seconds": 3333.9,
+  "peak_gpu_gb": 4.79,
+  "log": "/workspace/outputs/rl_fix/dpo_06b_gate/train_log.jsonl"
+}

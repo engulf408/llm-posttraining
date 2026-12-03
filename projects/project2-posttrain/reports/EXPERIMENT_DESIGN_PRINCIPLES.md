@@ -129,3 +129,15 @@ E 多次评测后挑最好
 - RQ3：仅 DAPO/GRPO **vs SFT**；不写“其他方法”。
 - A（OT3）理由改为“公开数学长 CoT，SFT 主训练；K12 只由 GSM8K 代理”。
 - E 只评一次；E_business=500 固定；A6 不进 K12。
+
+
+## 8. 执行顺序（2026-12-03 用户确认）
+
+```text
+gate PASS
+-> 补 C dev：d1_qwen17b_lora_r16_seed44_C
+-> C 文件存在且非空
+-> 才允许 full
+```
+
+`run_rl_full.sh` 已加 C 文件 guard；C 缺失时直接 fail，不会启动 full。

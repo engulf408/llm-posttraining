@@ -24,6 +24,8 @@ cd "$ROOT"
 
 fail() { echo "[full] ERROR: $*" >&2; exit 1; }
 [ -f /workspace/ALL_SEEDS3_DONE ] || fail "SFT 队列未结束"
+C_EVAL=${C_EVAL:-/workspace/results/project2_seeds3/d1_qwen17b_lora_r16_seed44_C.json}
+[ -s "$C_EVAL" ] || fail "C dev 缺失：先补 $C_EVAL 再 full"
 [ -f "$CFG/bc_06b_full.yaml" ] || fail "缺 BC full config"
 [ -f "$CFG/ppo_06b_full.yaml" ] || fail "缺 PPO full config"
 [ -f "$CFG/grpo_06b_full.yaml" ] || fail "缺 GRPO full config"
