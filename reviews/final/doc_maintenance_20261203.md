@@ -254,11 +254,11 @@
 
 ## 10.1 本轮同步（已完成）
 
-1. **full run 块已记录**：`reports/VERSIONS_MANIFEST.json` 新增 `full` 块（`status=running`、launch_time、launch tag/commit、gate source tag/commit、gate artifacts commit、gate PASS/46、server_pid、full_out、server_log、results=pending、record 指向 `FULL_LAUNCH_20261204.md`）；顶层 `status` 由 `gate_pass` → **`full_running`**（gate 段保持 gate_pass）；JSON 校验通过。
-2. **CURRENT_STATUS**：一句话 / Full 行 / §3 关键点 / §5 入口 / §6 口径均更新为 full 运行中（launch/PID/out/log）；sign-off 行改为“用户已授权、full 已启动”；补记 `runs_index` 仍 2 条 gate、full 条目待 run_id/结果。
-3. **reports/INDEX**：header 更新；§1 入口新增 `FULL_LAUNCH_20261204.md`；新增 **§6 full 运行记录**（状态/启动时间/tag 映射/PID/out/log/前置校验/方法 seed/后续动作）；维护规则与关联审计重编号为 §7/§8。
+1. **full run 块已记录**：`reports/VERSIONS_MANIFEST.json` 由 Lead 回填（`0dbe0d0` 等）——顶层 `status=full_running`（gate 段保持 gate_pass）；`git` 块补 launch tag `rl-v23.9=52badc0`、launch/release commit、gate source/artifacts；新增 `full` 块（`status=running`、`launch_tag/launch_commit`、`pid=1060586`、`log`、`out`、`note`）；JSON 校验通过。
+2. **CURRENT_STATUS**：一句话 / Full 行 / §3 关键点 / §5 入口 / §6 口径均更新为 full 运行中（launch/PID/out/log）；sign-off 行改为“用户已授权、full 已启动”；`runs_index` 记录更新为 **3 条**（2 gate + `full_launch_v239_52badc0_20261204-0147` running，`6cd16f7` 回填）。
+3. **reports/INDEX**：header 更新；§1 入口新增 `FULL_LAUNCH_20261204.md`；新增 **§6 full 运行记录**（状态/启动时间/tag 映射/PID/out/log/前置校验/方法 seed/后续动作）；维护规则与关联审计重编号为 §7/§8；§8 增 full 启动/运行监控 4 份入口。
 4. **README / docs/00_index / 项目 2 README / PROJECT_STRUCTURE / FULL_PREFLIGHT §10**：同步 full 运行中、launch tag `rl-v23.9=52badc0`、gate source `rl-v23.8=7bfe04f`、gate artifacts `22cead7`、PID 1060586、out `/workspace/outputs/rl_full`、log `/workspace/logs/rl_full/run_rl_full_v239.log`。
-5. **reviews/INDEX §2**：更新 VERSIONS=full_running（含 full 块）、Full=运行中、sign-off=用户已授权。
+5. **reviews/INDEX / reviews/final/README**：§1.1 扩为“gate PASS / full-launch 签核与 full 启动监控（01:38–01:58）”，收录 4 份监控基线（auditor2 启动审计、auditor 即时审计、auditor3 监控、architect 监控）；§2 更新 VERSIONS=full_running、runs_index 3 条、Full=运行中。
 6. **gate PASS 工件保留**：canonical `reports/gate/` 9 件未动；历史 PASS/FAIL 归档（`reports/archive/gate_v236/`、`reviews/gate_v237_fail_20261203/`、`reviews/gate_fail_20261203/`）未动、未覆盖。
 
 ## 10.2 full 启动事实（本轮记录值）
@@ -269,7 +269,8 @@ launch_tag：rl-v23.9 = 52badc0（52badc027b249d47480f94bdbcdd4c8478ab5f6d）
 gate_source_tag：rl-v23.8 = 7bfe04f（7bfe04ff98cb41e9ece507ff5e58e61488f612a8）
 gate_artifacts_commit：22cead7（22cead727ab1c6a3dd9110ad2aa8903c9ecdfc1a）
 gate：PASS，46 checks / 0 failed
-server_pid：1060586
+pid：1060586（VERSIONS `full.pid` / `runs_index.pid`）
+runs_index run_id：full_launch_v239_52badc0_20261204-0147（kind=full_launch，status=running）
 full_out：/workspace/outputs/rl_full
 server_log：/workspace/logs/rl_full/run_rl_full_v239.log
 gate_out：/workspace/outputs/rl_fix
@@ -279,7 +280,7 @@ gate_out：/workspace/outputs/rl_fix
 
 ## 10.3 待 full 完成后（下一轮）
 
-1. 回传 full out/log；更新 `VERSIONS_MANIFEST.full`（status/results/run_id，实测值）；`runs_index` 追加 full 条目（仅在有 run_id 后，不虚构）；
+1. 回传 full out/log；更新 `VERSIONS_MANIFEST.full`（status/results，实测值）与 `runs_index` 的 `full_launch_v239_52badc0_20261204-0147` 条目（补结果字段；不虚构）；
 2. `CURRENT_STATUS`/`README`/各索引更新为 full 完成状态；写最终报告；
 3. 按 PREREG 主表/CI 做项目最终结果 sign-off（需新审计报告）；
 4. 维护记录追加第六轮；P1 保持：DPO dev/eval 口径差、`VERSIONS.release_commit` 字段语义、`sft_commit=null`、raw log 命名。
@@ -287,6 +288,6 @@ gate_out：/workspace/outputs/rl_fix
 ## 10.4 验证与边界
 
 - `python docs/architecture/check_links.py`：**PASS**（MUST 失败 0；本轮后复跑）。
-- 本轮变更：`README.md`、`docs/00_index.md`、`PROJECT_STRUCTURE.md`、项目 2 `README.md`、`projects/project2-posttrain/reports/{CURRENT_STATUS,INDEX,FULL_PREFLIGHT_FINAL_20261203,VERSIONS_MANIFEST.json}`、`reviews/{INDEX}.md`、本文件。
+- 本轮变更：`README.md`、`docs/00_index.md`、`PROJECT_STRUCTURE.md`、项目 2 `README.md`、`projects/project2-posttrain/reports/{CURRENT_STATUS,INDEX,FULL_PREFLIGHT_FINAL_20261203}.md`、`reviews/{INDEX,final/README}.md`、本文件；**VERSIONS/runs_index 的 full 块与 full_launch 条目由 Lead 回填提交**（6cd16f7/0dbe0d0），本角色只做文档索引，不改实测数值。
 - **未做**：未跑 GPU、未连服务器、未改训练代码/配置/数据/结果；未删文件；未改审计正文；gate PASS 工件与 FAIL/PASS 历史归档原样保留。
 - 状态口径：以 `CURRENT_STATUS.md` + `VERSIONS_MANIFEST.json`（`status=full_running`，含 full 块）+ `FULL_LAUNCH_20261204.md` 为准——**v2.3.8 gate PASS（46/0）、full 运行中（PID 1060586）、结果未出**。

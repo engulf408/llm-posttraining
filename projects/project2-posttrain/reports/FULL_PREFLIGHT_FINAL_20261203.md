@@ -1,11 +1,11 @@
 # Full Preflight Final（2026-12-03，v2.3.6；2026-12-04 v2.3.8 gate PASS 收口）
 
-> **当前状态（2026-12-04 文档维护）**：**v2.3.8 gate PASS（46 checks / 0 failed）已收口**；canonical `reports/gate/` **9 件已入库**（decision/summary/versions/B_band_manifest/四方法 record/`run_rl_gate_v238.log`）；`VERSIONS_MANIFEST.status=gate_pass`；`runs_index` 已追加 v2.3.8 run；团队 gate/full-launch final sign-off 已收口；**full 未启动，等用户明确授权**。
+> **当前状态（2026-12-04 文档维护）**：**v2.3.8 gate PASS（46 checks / 0 failed）已收口**；canonical `reports/gate/` **9 件已入库**（decision/summary/versions/B_band_manifest/四方法 record/`run_rl_gate_v238.log`）；`VERSIONS_MANIFEST.status=full_running`（gate 段=gate_pass，含 `full` 块）；`runs_index` 已追加 v2.3.8 gate run 与 full_launch 条目；gate/full-launch sign-off 均已通过；**full 运行中（2026-12-04 01:47 启动，PID 1060586，结果未出）**。
 > 版本映射：gate source tag **`rl-v23.8` = `7bfe04f`**；gate artifacts commit **`22cead7`**；release/full tag **`rl-v23.9` = `52badc0`**。
 > 本文 §1–§9 保留 **v2.3.6 时点**内容（`checks=40`、`decision=PASS`、`VERSIONS：PARTIAL` 等均为历史，不再代表当前状态）；v2.3.8 当前状态见 **§10**。v2.3.7 gate FAIL 与首次 FAIL 原始证据保留：`reviews/gate_v237_fail_20261203/`、`reviews/gate_fail_20261203/`（日志均已入库、未覆盖）。
 > 预算：§8 的 **61–79（不含 gate）/65–85（含 gate）GPU h** 为 canonical；`reports/BUDGET_FREEZE.md` 为唯一冻结口径；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，不引用。
 
-> 结论：**v2.3.8 gate PASS（46/0）→ full 技术侧放行；full 未启动，等用户明确授权。**
+> 结论：**v2.3.8 gate PASS（46/0）→ full 已启动运行中（01:47，PID 1060586）；结果未出，最终结论待 full 完成。**
 
 ## 1. Gate PASS 证据（v2.3.6 时点快照，历史；当前 v2.3.8 见 §10）
 
@@ -188,7 +188,7 @@ gate：PASS，46 checks / 0 failed（v2.3.6 旧 PASS=40 checks，仅历史）
 canonical：reports/gate/ 9 件（decision/summary/versions/B_band_manifest/4 records/run_rl_gate_v238.log）
 版本映射：gate source rl-v23.8=7bfe04f；gate artifacts 22cead7；release/full tag rl-v23.9=52badc0
 VERSIONS：status=full_running（gate 段=gate_pass；full 块 status=running）；gate run_id=gate_gate_s42_7bfe04f_20261204-0112
-runs_index：已追加 gate_gate_s42_7bfe04f_20261204-0112（PASS/46/0/tag/commit）；旧 2f416f4 条目为历史；full 条目待 run_id/结果
+runs_index：已追加 gate_gate_s42_7bfe04f_20261204-0112（PASS/46/0/tag/commit）与 full_launch_v239_52badc0_20261204-0147（kind=full_launch，status=running）；旧 2f416f4 条目为历史；full 结果字段待完成后补
 D1（n=150）：SFT .1733 / DPO .16 / GRPO .20 / PPO .18 / DAPO .22（仅链路+初步信号，不构成方法结论）
 sign-off：auditor 0148 通过 / auditor2 final 通过 / auditor3 0150 通过 / architect 0155 通过（技术/工件侧）；用户已授权
 full：运行中（2026-12-04 01:47 启动；PID 1060586；out=/workspace/outputs/rl_full；log=/workspace/logs/rl_full/run_rl_full_v239.log）；结果未出

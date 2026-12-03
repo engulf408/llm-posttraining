@@ -22,7 +22,7 @@
 | 7 | Full Preflight（v2.3.6 快照 + v2.3.8 状态段 §10） | [`FULL_PREFLIGHT_FINAL_20261203.md`](FULL_PREFLIGHT_FINAL_20261203.md) |
 | 8 | SFT 多 seed 结果 | [`SFT_3SEED_RESULTS.md`](SFT_3SEED_RESULTS.md) |
 | 9 | 当前 RL 方案 | [`../../../docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`](../../../docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md) |
-| 10 | 版本/运行清单 | [`VERSIONS_MANIFEST.json`](VERSIONS_MANIFEST.json)（`status=full_running`，含 `full` 块）、[`../results/runs/runs_index.json`](../results/runs/runs_index.json)（2 条 gate） |
+| 10 | 版本/运行清单 | [`VERSIONS_MANIFEST.json`](VERSIONS_MANIFEST.json)（`status=full_running`，含 `full` 块）、[`../results/runs/runs_index.json`](../results/runs/runs_index.json)（3 条：2 gate + full_launch running） |
 
 ## 2. 证据（禁止删除）
 
@@ -77,8 +77,8 @@ reports/archive/FINAL_RESULTS_20261130.md
 ## 5. gate PASS 收口记录（2026-12-04，已完成）
 
 1. canonical `reports/gate/` 回传 **9 件**（含 raw log `run_rl_gate_v238.log`），旧 PASS/FAIL 归档保持不动；
-2. `VERSIONS_MANIFEST.json`：`status=gate_pass`；`git.commit=7bfe04f`/`tag=rl-v23.8`；`gate_artifacts_commit=22cead7`；`release_tag=rl-v23.9`；gate 段 PASS/46/0/run_id；
-3. `results/runs/runs_index.json` 追加 `gate_gate_s42_7bfe04f_20261204-0112`（PASS/46/0/tag/commit）；旧 40-check 条目保留为历史；
+2. `VERSIONS_MANIFEST.json`：`status=full_running`（gate 段=gate_pass）；`git.commit=7bfe04f`/`tag=rl-v23.8`；`gate_artifacts_commit=22cead7`；`release_tag=rl-v23.9`；gate 段 PASS/46/0/run_id；full 块（pid/log/out/note）；
+3. `results/runs/runs_index.json` 追加 `gate_gate_s42_7bfe04f_20261204-0112`（PASS/46/0/tag/commit）与 `full_launch_v239_52badc0_20261204-0147`（running）；旧 40-check 条目保留为历史；
 4. `check_gate_contract.py` 校验通过（tag/commit/pairs/B_band）；旧 v2.3.7/v2.3.6 PASS 会被拒绝；
 5. 预算冻结：`BUDGET_FREEZE.md`（61–79 / 65–85 / cap100）；
 6. 团队 gate/full-launch sign-off：auditor 0148 / auditor2 final / auditor3 0150 / architect 0155（**均通过**；architect 0155 为 HEAD=`rl-v23.9` 最终 re-sign）；唯一剩余=用户明确 full 启动授权；
@@ -100,7 +100,7 @@ reports/archive/FINAL_RESULTS_20261130.md
 | 前置校验 | `GATE_CONTRACT_PASS`、`ALL_SEEDS3_DONE`、C 14/14、BC adapter 复用、full 目录启动前为空 |
 | 方法/seed | 主方法 2 seed（42/43）；控制 1 seed；BC 复用；E 只评一次；DAPO LOO 4×1 |
 | 记录文件 | [`FULL_LAUNCH_20261204.md`](FULL_LAUNCH_20261204.md)、`VERSIONS_MANIFEST.json` 的 `full` 块 |
-| 后续 | full 完成后回传 out/log、更新 `full` 块（status/results/run_id）、追加 `runs_index` full 条目（若有 run_id）、写最终报告与最终 sign-off |
+| 后续 | full 完成后回传 out/log、更新 `full` 块（status/results）与 `runs_index` full_launch 条目（run_id 已有，补结果字段）、写最终报告与最终 sign-off |
 
 ## 7. 维护规则
 
@@ -117,5 +117,10 @@ reports/archive/FINAL_RESULTS_20261130.md
   - auditor2：`../../../reviews/final/full_signoff_v238_20261204.md`（不通过）→ `../../../reviews/final/full_signoff_v238_final_20261204.md`（**通过**）
   - auditor3：`../../../reviews/final/final_signoff_20261204-0150_auditor3.md`（**通过**）
   - architect：`../../../reviews/final/architecture_v238_final_signoff_20261204-0140.md`（不通过）→ `../../../reviews/final/architecture_v238_final_resign_20261204-0145.md`（有条件通过）→ `../../../reviews/final/architecture_v239_final_resign_20261204-0155.md`（**通过，技术/工件侧**）
+- **full 启动/运行监控（2026-12-04 01:47–01:58，reviews/final）**：
+  - auditor2：`../../../reviews/final/full_launch_audit_20261204.md`
+  - auditor：`../../../reviews/final/audit_20261204-0150_v239_full_launch.md`
+  - auditor3：`../../../reviews/final/full_monitoring_auditor3_20261204.md`
+  - architect：`../../../reviews/final/architecture_full_monitor_20261204-0158.md`
 - v2.3.8 EOS 修订：`../../../reviews/final/audit_20261203-2242_v238_eos_addendum_auditor3.md` 等（见 `reviews/INDEX.md §1.1`）
 - 历史最终审计（v2.3.6 时点）：`../../../reviews/final/` 其余文件。

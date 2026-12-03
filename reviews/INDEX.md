@@ -1,13 +1,13 @@
 # 审计与评估报告索引
 
-> 最后更新：2026-12-04（01:55 维护，v2.3.8 gate PASS 收口）。  
+> 最后更新：2026-12-04（01:58 维护，v2.3.8 gate PASS 收口；full 运行中）。  
 > 结构：`final/` 只放最终有效审计/会签与持续角色基线；`archive/` 放过程轮次/历史审计；`gate_fail_20261203/` 与 `gate_v237_fail_20261203/` 放 gate FAIL 原始工件（S 级证据，禁止删）。  
 > 历史报告正文不修改；路径迁移后以本索引为准。  
 > 文档维护记录：[`final/doc_maintenance_20261203.md`](final/doc_maintenance_20261203.md)（非审计，按版本更新）。
 
 ## 1. 当前最终审计（`reviews/final/`）
 
-### 1.1 v2.3.8 gate PASS / full-launch 最终签核（2026-12-04 01:38–01:50）
+### 1.1 v2.3.8 gate PASS / full-launch 签核与 full 启动监控（2026-12-04 01:38–01:58）
 
 | 文件 | 角色/结论 |
 |---|---|
@@ -19,8 +19,12 @@
 | [`final_signoff_20261204-0150_auditor3.md`](final/final_signoff_20261204-0150_auditor3.md) | auditor3 独立终签：**通过（gate / full-launch）**；46/0、contract、provenance、工件、raw log、tag 均核 |
 | [`full_signoff_v238_final_20261204.md`](final/full_signoff_v238_final_20261204.md) | auditor2 最终：**通过（设计/统计层）**；gate 只是初步信号 |
 | [`architecture_v239_final_resign_20261204-0155.md`](final/architecture_v239_final_resign_20261204-0155.md) | architect 最终 re-sign（HEAD=`rl-v23.9`=52badc0）：**通过（技术/工件侧）**；唯一剩余=用户 full 启动授权 |
+| [`full_launch_audit_20261204.md`](final/full_launch_audit_20261204.md) | auditor2 full 启动审计（01:47）：启动记录可接受，无 P0 |
+| [`audit_20261204-0150_v239_full_launch.md`](final/audit_20261204-0150_v239_full_launch.md) | auditor full 启动即时审计（01:50）：前置门禁 PASS；记录 full launch provenance 不一致 P0 |
+| [`full_monitoring_auditor3_20261204.md`](final/full_monitoring_auditor3_20261204.md) | auditor3 full 运行监控基线（01:52）：启动 provenance/前置独立复核通过；无必须中止 full 的 P0 |
+| [`architecture_full_monitor_20261204-0158.md`](final/architecture_full_monitor_20261204-0158.md) | architect full 运行监控基线（01:58）：启动 provenance 无异常；运行中，待服务器侧同步 versions/log/marker |
 
-> 结论：**gate/full-launch sign-off 已收口；full 未启动，等用户明确授权**。这不是项目最终结果 sign-off（full 完成后另做）。
+> 结论：**gate/full-launch sign-off 已收口；full 已启动运行中（2026-12-04 01:47，PID 1060586），结果未出**；启动监控基线 4 份已收录（auditor/auditor2/auditor3/architect）。这不是项目最终结果 sign-off（full 完成后另做）。
 
 ### 1.2 v2.3.8 EOS 修订 / gate 重跑（2026-12-03 22:30–22:50）
 
@@ -56,7 +60,7 @@
 
 ```text
 Gate：v2.3.8 PASS（46 checks / 0 failed）；canonical reports/gate/ 9 件已入库
-VERSIONS：status=full_running（gate 段=gate_pass；新增 full 块 status=running）；runs_index 已追加 gate_gate_s42_7bfe04f_20261204-0112（PASS/46/0）
+VERSIONS：status=full_running（gate 段=gate_pass；含 full 块 status=running）；runs_index 3 条（v2.3.8 gate PASS/46 + full_launch_v239_52badc0_20261204-0147 running + 旧 40-check 历史）
 版本映射：gate source tag rl-v23.8=7bfe04f；gate artifacts commit 22cead7；release/full tag rl-v23.9=52badc0
 Sign-off：auditor 0148 通过 / auditor2 final 通过 / auditor3 0150 通过 / architect 0155 通过（技术/工件侧）；用户已授权
 D1（n=150）：SFT .1733 / DPO .16 / GRPO .20 / PPO .18 / DAPO .22 —— 仅链路+初步信号，不构成方法结论

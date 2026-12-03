@@ -13,7 +13,12 @@
   - `final_signoff_20261204-0150_auditor3.md`（auditor3 独立终签：**通过**）
   - `full_signoff_v238_final_20261204.md`（auditor2 最终：**通过**）
   - `architecture_v239_final_resign_20261204-0155.md`（architect 最终 re-sign：**通过，技术/工件侧**）
-  - 结论：gate/full-launch sign-off 已收口；**full 未启动，等用户明确授权**
+  - 结论：gate/full-launch sign-off 已收口；**full 运行中（2026-12-04 01:47 启动，PID 1060586），结果未出**
+- **full 启动监控基线（2026-12-04 01:47–01:58，4 份）**：
+  - `full_launch_audit_20261204.md`（auditor2 启动审计：记录可接受，无 P0）
+  - `audit_20261204-0150_v239_full_launch.md`（auditor 启动即时审计：前置 PASS；provenance P0 记录，后由 6cd16f7/0dbe0d0 整改）
+  - `full_monitoring_auditor3_20261204.md`（auditor3 运行监控基线：无必须中止 full 的 P0）
+  - `architecture_full_monitor_20261204-0158.md`（architect 运行监控基线：启动 provenance 无异常）
 - **v2.3.8 EOS 修订 / gate 重跑（2026-12-03 22:30–22:50，10 份）**：
   - `ppo_eos_diagnosis_20261203.md`（PPO EOS=0 last-step 噪声诊断）
   - `ppo_eos_diagnosis_countersign_20261203.md`（auditor2 会签）

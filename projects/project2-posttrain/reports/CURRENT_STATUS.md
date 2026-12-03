@@ -13,7 +13,7 @@ SFT 多 seed 已完成；RL v2.3.8 gate PASS（46/0，工件已入库、gate/ful
 | 项目 1（SFT/PEFT） | 已完成、审计通过 |
 | 项目 2 SFT 多 seed | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
 | RL 方案 | **v2.3.8**（gate source tag `rl-v23.8` = `7bfe04f`；release/full tag `rl-v23.9` = `52badc0`；gate artifacts commit `22cead7`） |
-| **Gate** | **PASS：46 checks / 0 failed**；canonical `reports/gate/` **9 件已入库**（decision/summary/versions/B_band_manifest/四方法 record/`run_rl_gate_v238.log`）；`VERSIONS_MANIFEST.status=gate_pass`；`runs_index` 已追加 `gate_gate_s42_7bfe04f_20261204-0112`（PASS/46/0） |
+| **Gate** | **PASS：46 checks / 0 failed**；canonical `reports/gate/` **9 件已入库**（decision/summary/versions/B_band_manifest/四方法 record/`run_rl_gate_v238.log`）；`VERSIONS_MANIFEST.status=full_running`（gate 段=gate_pass）；`runs_index` 已追加 `gate_gate_s42_7bfe04f_20261204-0112`（PASS/46/0） |
 | Gate D1（n=150，pass@1） | SFT .1733 / DPO .1600 / GRPO .2000 / PPO .1800 / **DAPO .2200**（仅链路+初步信号，不是方法结论） |
 | **Gate/full-launch sign-off** | **已收口（均通过）**：auditor（0145→0148）、auditor2（final）、auditor3（0150）、architect（0140 不通过→0145 有条件→**0155 通过，技术/工件侧**）；用户已授权，**full 已启动** |
 | **Full** | **运行中**：2026-12-04 01:47 CST 启动；launch tag `rl-v23.9` = `52badc0`；gate source `rl-v23.8` = `7bfe04f`；gate artifacts `22cead7`；**PID 1060586**；out `/workspace/outputs/rl_full`；log `/workspace/logs/rl_full/run_rl_full_v239.log`；**结果未出**（见 `reports/FULL_LAUNCH_20261204.md`） |
@@ -56,6 +56,7 @@ K12：GSM8K 代理，不是线上用户数据；RLVR：final answer reward，不
 - Full Preflight（v2.3.6 快照 + v2.3.8 状态段）：`reports/FULL_PREFLIGHT_FINAL_20261203.md`
 - C 证据：`reports/evidence/`
 - Gate/full-launch 最终签核：`reviews/final/audit_20261204-0148_v238_full_launch_signoff.md`、`reviews/final/final_signoff_20261204-0150_auditor3.md`、`reviews/final/full_signoff_v238_final_20261204.md`、`reviews/final/architecture_v239_final_resign_20261204-0155.md`
+- full 启动监控（2026-12-04 01:47–01:58）：`reviews/final/audit_20261204-0150_v239_full_launch.md`、`reviews/final/full_launch_audit_20261204.md`、`reviews/final/full_monitoring_auditor3_20261204.md`、`reviews/final/architecture_full_monitor_20261204-0158.md`
 - 面试评分：`reviews/final/hr_interview_score_20261203-2030.md`
 - 文档维护记录：`reviews/final/doc_maintenance_20261203.md`
 
@@ -64,6 +65,5 @@ K12：GSM8K 代理，不是线上用户数据；RLVR：final answer reward，不
 - **版本映射**：gate source tag `rl-v23.8` = `7bfe04f`（gate 在 7bfe04f 跑）；gate artifacts commit = `22cead7`（工件入库 commit）；release/full tag `rl-v23.9` = `52badc0`（full 启动 tag）。报告不得把三者混写。
 - **预算**：唯一口径 `BUDGET_FREEZE.md`（61–79 / 65–85 / cap100）；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，不引用。
 - **checks**：v2.3.8 gate = **46 checks / 0 failed**（v2.3.6 旧 PASS 为 40 checks，仅历史；`runs_index` 旧条目保留为历史，不作当前依据）。
-- **runs_index**：两条记录——`gate_gate_s42_2f416f4_20261203-1652`（v2.3.6 旧口径，历史）与 `gate_gate_s42_7bfe04f_20261204-0112`（v2.3.8 当前，PASS/46/0）。
-- 未解 P1（full 报告前处理）：DPO dev `.2133` vs D1 eval `.16` 口径差；`VERSIONS_MANIFEST.release_commit=22cead7` 与 tag `rl-v23.9` 目标 `52badc0` 的字段语义；`sft_commit=null`；raw log 名为 `run_rl_gate_v238.log`。
-- **full run 块（已记录）**：`VERSIONS_MANIFEST.json` 新增 `full` 块（status=running、launch tag/commit、gate source/artifacts、PID、out/log、results=pending）；`runs_index` 仍只有 2 条 gate 记录，full run 条目待结果/run_id 确认后追加（不虚构 run_id）。
+- **runs_index**：3 条——`gate_gate_s42_2f416f4_20261203-1652`（v2.3.6 旧口径，历史）、`gate_gate_s42_7bfe04f_20261204-0112`（v2.3.8 gate，PASS/46/0）、`full_launch_v239_52badc0_20261204-0147`（full launch，status=running）。
+- **full run 块（已记录）**：`VERSIONS_MANIFEST.json` 的 `full` 块（status=running、launch tag/commit、pid、log、out、note）与 `runs_index` full_launch 条目均由 Lead 回填；结果/最终 run 指标待 full 完成后更新（不虚构）。

@@ -38,7 +38,7 @@
 | Gate 首次 FAIL 原始工件（S 级，禁止删） | `reviews/gate_fail_20261203/` |
 | C 证据 | `projects/project2-posttrain/reports/evidence/` |
 | 报告索引 | `projects/project2-posttrain/reports/INDEX.md` |
-| 最终审计（含 v2.3.8 EOS 修订 + gate/full-launch 签核） | `reviews/final/` |
+| 最终审计（含 v2.3.8 gate/full-launch 签核与 full 启动监控） | `reviews/final/` |
 | 历史审计 | `reviews/archive/`、`projects/project2-posttrain/archive/audits/` |
 
 ## 4. 当前权威设计
