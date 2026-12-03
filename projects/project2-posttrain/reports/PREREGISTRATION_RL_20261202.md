@@ -192,3 +192,11 @@ DAPO/GRPO + abstention 是否优于 SFT + abstention（K12 coverage，wrong-acce
 - DPO 的 SFT replay/best 作为配方的一部分，报告单列；不与 PPO/GRPO final 混为同配方。
 - gate 使用旧 B 全量 DPO pairs 的结果仅作历史 gate 证据，不进入 full 主比较。
 - full 预算：不含 gate 约 61–79 GPU h；含 gate 约 65–85 GPU h。
+
+
+## 10.8 Gate DPO pairs 同步（2026-12-03）
+
+- gate DPO 必须与 full 一样使用 `dpo_pairs_06b_band.jsonl`（503 对，sha 0866...）。
+- v2.3.6 旧 gate 使用 2655 对 B 全量，**不作为 v2.3.7 的放行依据**。
+- 在 clean tag `rl-v23.7` 上只重跑一次完整四方法 gate；不改其他判据。
+- full 预算冻结：不含 gate 61–79 GPU h；含 gate 65–85 GPU h；cap 100h。

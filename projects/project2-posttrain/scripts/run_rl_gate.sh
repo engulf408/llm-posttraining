@@ -6,7 +6,7 @@ set -euo pipefail
 PY=${PY:-/usr/local/miniconda3/envs/py312/bin/python}
 ROOT=${ROOT:-/workspace/project2-posttrain}
 DATA=$ROOT/data/processed
-PAIRS=${DPO_PAIRS:-$DATA/dpo_pairs_06b.jsonl}
+PAIRS=${DPO_PAIRS:-$DATA/dpo_pairs_06b_band.jsonl}
 ADAPTER=${SFT_ADAPTER:-/workspace/outputs/a2_lora_r64}
 OUT=${RL_GATE_OUT:-/workspace/outputs/rl_fix}
 LOG=${RL_GATE_LOG:-/workspace/logs/rl_fix}
@@ -49,7 +49,8 @@ echo "BAND_LIMIT=$BAND_LIMIT MIN_BAND=$MIN_BAND BAND_REBUILD=$BAND_REBUILD"
 cat > "$OUT/versions.json" <<EOF
 {
   "date": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-  "git_commit": "$(git rev-parse HEAD 2>/dev/null || echo unknown)",
+  "git_commit": "${GATE_COMMIT:-unknown}",
+  "git_tag": "${GATE_TAG:-unknown}",
   "git_dirty": "$(git status --porcelain 2>/dev/null | wc -l)",
   "model": "/workspace/models/Qwen3-0.6B-Base-ms",
   "tokenizer": "/workspace/models/Qwen3-0.6B-Base-ms",
@@ -59,7 +60,8 @@ cat > "$OUT/versions.json" <<EOF
   "pairs_sha256": "$(sha256sum "$PAIRS" 2>/dev/null | cut -d' ' -f1 || echo missing)",
   "data_sha256": {
     "D1": "$(sha256sum "$DATA/D1.jsonl" 2>/dev/null | cut -d' ' -f1 || echo missing)",
-    "D2": "$(sha256sum "$DATA/D2.jsonl" 2>/dev/null | cut -d' ' -f1 || echo missing)"
+    "D2": "$(sha256sum "$DATA/D2.jsonl" 2>/dev/null | cut -d' ' -f1 || echo missing)",
+    "B_band": "$(sha256sum "$DATA/B_band.jsonl" 2>/dev/null | cut -d' ' -f1 || echo missing)"
   },
   "config_sha256": "$(sha256sum configs/server/tuning/rl_fix/*.yaml 2>/dev/null | sha256sum | cut -d' ' -f1 || echo missing)",
   "data_root": "$DATA",

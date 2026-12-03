@@ -1,7 +1,7 @@
 # RL 修复 gate：DPO，低 lr + β=0.3 + SFT replay + dev 早停
 model: /workspace/models/Qwen3-0.6B-Base-ms
 sft_adapter: /workspace/outputs/a2_lora_r64
-pairs: /workspace/project2-posttrain/data/processed/dpo_pairs_06b.jsonl
+pairs: /workspace/project2-posttrain/data/processed/dpo_pairs_06b_band.jsonl
 sft_replay_data: /workspace/project2-posttrain/data/processed/A.jsonl
 dev_data: /workspace/project2-posttrain/data/processed/D1.jsonl
 beta: 0.3
