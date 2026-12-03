@@ -1,7 +1,10 @@
 # 实验图表（reports/figures/）
 
-由 `scripts/make_figures.py` 根据最终有效结果生成；数字以
-`reports/FINAL_RESULTS_20261130.md` / `results/aggregated/FINAL_ALL_RESULTS.json` 为准。
+> 状态（2026-12-03）：本目录 `fig1`–`fig5` 为**旧批次（2026-11-30）**图，仅作历史；
+> 当前 SFT 多 seed 图见 `sft_3seed/`；当前 RL 状态以 `../CURRENT_STATUS.md` 与 `../INDEX.md` 为准。
+
+由 `scripts/make_figures.py` 根据旧批次结果生成；数字以
+`../archive/FINAL_RESULTS_20261130.md` / `../../results/aggregated/FINAL_ALL_RESULTS.json` 为准。
 
 | 图 | 文件 | 内容 |
 |---|---|---|

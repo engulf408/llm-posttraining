@@ -1,4 +1,4 @@
-# 团队协作规则（Lead + Auditor + Architect）
+# 团队协作规则（Lead + Auditor + Architect + Doc Maintainer）
 
 > 本文件定义本会话（及后续恢复会话）的多智能体工作方式。用户要求：**始终维持 Lead + 审核智能体**——主智能体负责项目主线，审核智能体负责独立核对；架构师负责结构/索引/链接治理。
 > 工作区：**本仓库根目录**（公开仓库 `engulf408/llm-posttraining`，git 仓库，**按公开作品集维护**；本地目录名可能不同，以实际挂载路径为准）。所有角色共享文件系统。
@@ -12,11 +12,12 @@
 | 审核智能体 / Auditor | `auditor` | 独立核对 Lead 的工作：代码正确性、结果一致性、结论有效性、文档准确性；写审计报告；向 Lead 报告 |
 | 外部评审员 / Auditor2 | `auditor2` | 从合理性/完整性/创新性/可行性四维独立评审设计；写评估报告；向 Lead 报告 |
 | 项目架构师 / Architect | `architect` | **只做**架构/目录/索引/链接治理、设计审查、整改执行；**不改实验方案内容、不改代码逻辑、不跑 GPU** |
+| 过程文档维护员 / Doc Maintainer | `doc-maintainer` | 随版本维护 README、CURRENT_STATUS、reports/reviews INDEX；S 级证据保留；旧文档归档；冗余清理候选；跑 check_links；**不改代码/数据、不跑 GPU、不启动 full** |
 
 ## 持久化与恢复
 
 - 角色在 DSH 会话内持久存在（teammate durable）；会话结束后需重新 `spawn_teammate` 恢复。
-- 恢复会话时，Lead 第一件事：`list_agents` 检查 auditor/auditor2/architect 是否在；不在则按本文件重建。
+- 恢复会话时，Lead 第一件事：`list_agents` 检查 auditor/auditor2/architect/auditor3/doc-maintainer 是否在；不在则按本文件重建。
 
 ## 审核触发时机（每完成一个"可验收交付物"就审一次）
 
@@ -108,3 +109,12 @@ Lead 的义务：
 - **项目 2.0 执行**：SFT 多 seed 完成；RL v2.3.7 gate 重跑中；**full 未启动**；当前状态见 `projects/project2-posttrain/reports/CURRENT_STATUS.md`；旧批次结果在 `projects/project2-posttrain/reports/archive/`。
 - **架构**：2026-11-30 执行整改阶段 0+1+2（公开仓库/项目分项）；执行记录 `reviews/archive/architecture_remediation_execution_20261130-1745.md`；依据 `reviews/archive/architecture_audit_20261130-1503_three_projects.md`。
 - **架构（后续）**：stage3 `configs/{local,server}` 物理分离（commit `c6fe086`，scripts/configs 路径已同步）；privacy 脱敏（commit `0e64ffd`：删除历史文档/个人笔记两类文档，全树去目的性措辞）。
+
+
+## 文档维护规则（doc-maintainer）
+
+1. 每个版本变更后，更新：`README.md`、`docs/00_index.md`、`projects/project2-posttrain/reports/CURRENT_STATUS.md`、`projects/project2-posttrain/reports/INDEX.md`、`reviews/INDEX.md`。
+2. S 级证据绝不删除：PREREG、FROZEN、current 方案、gate/evidence、DATA_CARD/manifests、最终审计。
+3. 旧版本只归档，不删除；中间过程评审放 `reviews/archive/`，最终审计放 `reviews/final/`。
+4. 每次整理后跑 `python docs/architecture/check_links.py`，必须 PASS。
+5. 文档状态必须与真实实验状态一致；full 未启动就不得写“实验完成”。

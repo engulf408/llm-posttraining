@@ -1,8 +1,10 @@
-﻿# 项目 2.0 报告与证据索引
+# 项目 2.0 报告与证据索引
 
 > 最后更新：2026-12-03。  
-> 当前：SFT 多 seed 已完成；RL v2.3.7 gate 重跑中；**full 未启动**。  
-> 旧批次（2026-11-30）结果仅作历史，不再作为当前 RL 结论。
+> 当前：SFT 多 seed 已完成；RL v2.3.7 gate 重跑中；**full 未启动、未放行**。  
+> Gate 工件状态：`reports/gate/` 仍是 **v2.3.6 旧 PASS**（DPO pairs=旧 B 全量 2655，非 band 503）→ **已作废**，v2.3.7 重跑后替换；首次 FAIL 原始件见 `reviews/gate_fail_20261203/`。  
+> 旧批次（2026-11-30）结果仅作历史，不再作为当前 RL 结论。  
+> 文档维护：doc-maintainer；维护记录 [`../../../reviews/final/doc_maintenance_20261203.md`](../../../reviews/final/doc_maintenance_20261203.md)。
 
 ## 1. 当前入口
 
@@ -20,9 +22,10 @@
 
 | 内容 | 路径 |
 |---|---|
-| Gate PASS/FAIL 工件 | [`gate/`](gate/)：decision / summary / versions / B_band / 四方法 record / log |
-| C dev 证据 | [`evidence/`](evidence/)：C JSON / marker / log |
-| SFT 图 | [`figures/sft_3seed/`](figures/sft_3seed/) |
+| Gate 工件（v2.3.6 旧 PASS，已作废；待 v2.3.7 重跑替换） | [`gate/`](gate/)：decision / summary / versions / B_band / 四方法 record（`run_rl_gate.log` 本地存在，因 `*.log` 规则未入库） |
+| Gate 首次 FAIL 原始工件（S 级，禁止删） | [`../../../reviews/gate_fail_20261203/`](../../../reviews/gate_fail_20261203/) |
+| C dev 证据 | [`evidence/`](evidence/)：C JSON / marker / `C_after_gate.log`（log 本地存在、因 `*.log` 未入库） |
+| SFT 图（当前） | [`figures/sft_3seed/`](figures/sft_3seed/) |
 | Gate run index | [`../results/runs/runs_index.json`](../results/runs/runs_index.json) |
 
 ## 3. 当前核心文档
@@ -30,23 +33,30 @@
 | 内容 | 路径 |
 |---|---|
 | RL 预注册 | [`PREREGISTRATION_RL_20261202.md`](PREREGISTRATION_RL_20261202.md) |
-| Full Preflight 最终 | [`FULL_PREFLIGHT_FINAL_20261203.md`](FULL_PREFLIGHT_FINAL_20261203.md) |
+| Full Preflight 最终（v2.3.6 技术侧 READY；**full 未放行**） | [`FULL_PREFLIGHT_FINAL_20261203.md`](FULL_PREFLIGHT_FINAL_20261203.md) |
 | SFT 多 seed | [`SFT_3SEED_RESULTS.md`](SFT_3SEED_RESULTS.md) |
 | 实验设计原则 | [`EXPERIMENT_DESIGN_PRINCIPLES.md`](EXPERIMENT_DESIGN_PRINCIPLES.md) |
 | 公式（Obsidian） | [`RL_FORMULAS_OBSIDIAN.md`](RL_FORMULAS_OBSIDIAN.md) |
 | 方法对比（Obsidian） | [`RL_METHOD_COMPARISON_OBSIDIAN.md`](RL_METHOD_COMPARISON_OBSIDIAN.md) |
 | 踩坑与教训 | [`BUGS_AND_LESSONS.md`](BUGS_AND_LESSONS.md) |
-| 文档清理计划 | [`DOC_CLEANUP_PLAN_20261203.md`](DOC_CLEANUP_PLAN_20261203.md) |
+| DAPO full smoke（技术证据，2026-12-02） | [`DAPO_FULL_SMOKE.md`](DAPO_FULL_SMOKE.md) |
+| RL 数据切分人读摘要（详细 JSON 见 `data/manifests/`） | [`RL_DATA_SPLIT_MANIFEST.md`](RL_DATA_SPLIT_MANIFEST.md) |
+| 文档清理基线（已执行，历史参考） | [`DOC_CLEANUP_PLAN_20261203.md`](DOC_CLEANUP_PLAN_20261203.md) |
 
 ## 4. 历史归档（只读）
 
-旧 plan / preflight / P0 / 旧批次结果：
+旧 plan / preflight / P0 / 旧批次结果（13 文件）：
 
 ```text
 reports/archive/
+  EXPERIMENT_PLAN_V2.md / EXPERIMENT_PLAN_FINAL_20261202.md / EXPERIMENT_PLAN_V2_3_REVISION.md
+  FULL_PREFLIGHT_20261203.md / GATE_CRITERIA_AMENDMENT_20261203.md
+  P0.md / P0_data.md / P0_verifier.md / LOCAL_DEBUG.md
+  RL_FIX_PLAN.md / RL_DIAGNOSIS_20261130.md
+  FINAL_RESULTS_20261130.md / ALL_4090_EXPERIMENTS_DONE.json
 ```
 
-旧的 2026-11-30 结果：
+旧的 2026-11-30 结果与旧批次图（`figures/fig1`–`fig5` 为旧批次图，当前 SFT 图在 `figures/sft_3seed/`）：
 
 ```text
 reports/archive/FINAL_RESULTS_20261130.md
@@ -55,6 +65,7 @@ reports/archive/FINAL_RESULTS_20261130.md
 ## 5. 维护规则
 
 1. 当前只保留一份 **current v2.3** 方案；
-2. gate/evidence 原始证据不删；
+2. gate/evidence 原始证据不删（含 `reviews/gate_fail_20261203/`）；
 3. 旧版本只归档，不删除；
-4. 新增报告写本目录，历史 review 放 `reviews/archive/`。
+4. 新增报告写本目录，历史 review 放 `reviews/archive/`；
+5. 每次版本变更由 doc-maintainer 更新本索引、`CURRENT_STATUS.md` 与根入口/索引，并跑 `python docs/architecture/check_links.py`。

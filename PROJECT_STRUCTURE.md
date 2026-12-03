@@ -25,8 +25,8 @@
 │  │  │  └─ figures/             # ★ 4 张结果图
 │  │  ├─ docs/                   # 实验手册
 │  │  └─ archive/                # 旧 README + 历史审计（只读）
-│  ├─ project2-posttrain/        # 项目 2：SFT + DPO/GRPO/PPO/BC
-│  │  ├─ README.md               # 入口 + 最终结果
+│  ├─ project2-posttrain/        # 项目 2：SFT + DPO/PPO/GRPO/DAPO + abstention
+│  │  ├─ README.md               # 入口（当前状态以 reports/CURRENT_STATUS.md 为准）
 │  │  ├─ configs/{local,server}
 │  │  ├─ src/ scripts/ tests/
 │  │  ├─ data/ outputs/ results/
@@ -36,13 +36,13 @@
 │  │  │  ├─ PREREGISTRATION_RL_20261202.md
 │  │  │  ├─ FULL_PREFLIGHT_FINAL_20261203.md
 │  │  │  ├─ SFT_3SEED_RESULTS.md
-│  │  │  ├─ gate/ evidence/       # 当前证据
+│  │  │  ├─ gate/ evidence/       # 证据（gate/ 为 v2.3.6 旧 PASS，待 v2.3.7 重跑替换）
 │  │  │  ├─ figures/sft_3seed/    # SFT 图
 │  │  │  └─ archive/              # 旧 plan/preflight/旧结果
 │  │  ├─ results/aggregated/     # 入库证据
 │  │  └─ archive/                # 历史审计（只读）
 │  └─ archive/                   # 旧项目归档（只读）
-└─ reviews/                      # 跨项目架构/整改记录
+└─ reviews/                      # 跨项目审计：final/ 最终审计、archive/ 过程轮次、gate_fail_20261203/ FAIL 原始件
 ```
 
 ## 每个项目的“先看什么”
@@ -54,7 +54,9 @@
 
 ## 归档规则
 
-- `docs/archive/`：旧设计版本、早期 roadmap；
-- `projects/<proj>/archive/`：旧 README、历史审计；
+- `docs/archive/`：旧设计版本、早期 roadmap（含 2026-12-03 归档的 v2.1 草案）；
+- `projects/<proj>/archive/`：旧 README、历史审计（项目 2 为 `archive/audits/`）；
 - `projects/archive/`：旧项目；
+- `reviews/final/`：最终有效审计；`reviews/archive/`：过程轮次/历史审计；
+- `reviews/gate_fail_20261203/`：gate 首次 FAIL 原始工件，S 级证据，不归档不删；
 - 归档只读，不作为当前结论入口。

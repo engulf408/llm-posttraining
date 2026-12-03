@@ -1,0 +1,138 @@
+# 过程文档维护报告：清理后结构审计（2026-12-03，task-74 首次）
+
+- 维护人：**doc-maintainer**（只维护过程文档/索引；**未跑 GPU、未启动 gate/full、未改训练代码/数据/配置**）
+- 时间：2026-12-03（Asia/Shanghai）
+- 范围：`docs/`、`reviews/`、`projects/project2-posttrain/reports/`、根入口（`README.md` / `TEAM.md` / `PROJECT_STRUCTURE.md`）
+- 基线：HEAD = `039c964`（`docs: cleanup process docs, update indexes/readmes`）+ Lead 未提交的 `TEAM.md`（doc-maintainer 角色登记）
+- 当前真实状态（以 `CURRENT_STATUS.md` 与最终审计为准）：**SFT 多 seed 完成；RL v2.3.7 gate 重跑中；full 未启动、未放行；C 14/14**
+
+---
+
+## 0. 结论（TL;DR）
+
+1. **清理后结构基本健康**：S 级证据齐全，旧版已归档，`reviews/final` 与 `reviews/archive` 分层生效。
+2. **本轮共修正 11 类索引/入口不一致**（含 1 处 MUST 链接 FAIL），`check_links.py` 由 **FAIL（1 MUST）→ PASS**。
+3. **归档 1 份游离旧版**：`docs/design/项目2.0_v2.1_业务与DAPO_20261202.md` → `docs/archive/design/`（git mv，未删、未改正文）。
+4. **未删除任何文件**；未改动任何历史审计正文；未改 `docs/design/current/` 与 `docs/design/FROZEN.md` 内容。
+5. 剩余不一致集中在 **gate 工件版本口径 / VERSIONS provenance / gate 日志未入库 / FROZEN §7 入口**，均需 gate 重跑或设计流程动作，**留给 Lead/architect 下一轮**（见 §4）。
+
+---
+
+## 1. 当前保留清单（S 级：绝不删除）
+
+| 类别 | 位置 | 说明/状态 |
+|---|---|---|
+| 设计权威声明 | `docs/design/FROZEN.md` | 唯一权威；§7 入口待更新（见 §4-L1） |
+| 当前 RL 方案 | `docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md` | 当前权威 |
+| 冻结区历史基线 | `docs/design/current/`：v2.2 完整方案、PlanB3c v2、调参协议 v4、PhaseC v1.6 | 按 FROZEN §1 保留，不可原地改 |
+| 预注册 | `projects/project2-posttrain/reports/PREREGISTRATION_RL_20261202.md` | 保留 |
+| Full Preflight（v2.3.6 快照） | `projects/project2-posttrain/reports/FULL_PREFLIGHT_FINAL_20261203.md` | 已加状态注记；正式更新待 gate 重跑 |
+| gate 工件（当前 = v2.3.6 旧 PASS，已作废） | `projects/project2-posttrain/reports/gate/` | **不得作 v2.3.7 full 放行依据**；重跑后替换 |
+| gate 首次 FAIL 原始件 | `reviews/gate_fail_20261203/` | S 级证据，禁止删（注：`run_rl_gate.log` 本地存在、因 `*.log` 未入库，见 §4-L4） |
+| C 证据 | `projects/project2-posttrain/reports/evidence/` | C JSON（n=300、pass@1=13.33%）+ marker；`C_after_gate.log` 未入库（同 L4） |
+| 数据卡 / manifests | `data/DATA_CARD.md`、`data/manifests/`（7 文件） | 禁止删 |
+| 结果与图 | `reports/SFT_3SEED_RESULTS.md`、`reports/figures/sft_3seed/`、`results/aggregated/` | 当前 SFT 证据 |
+| 版本/运行清单 | `reports/VERSIONS_MANIFEST.json`、`results/runs/runs_index.json` | provenance 未对齐（见 §4-L2/L3），gate 后更新 |
+| 最终审计（5 份） | `reviews/final/`：DAPO 机制、DPO/PPO/GRPO 设计、v2.3.6 preflight、auditor3 交叉确认、HR 评分 | 正文不改 |
+| 项目级历史审计 | `projects/project2-posttrain/archive/audits/`（33 `.md` + 4 辅助）、`projects/sft-peft-lab/archive/audits/`（3） | 只读 |
+| 项目 1 全部 | `projects/sft-peft-lab/` | 已完成、只读（FROZEN 冻结） |
+
+## 2. A 级：保留（历史/归档，不删除）
+
+| 位置 | 规模 | 状态 |
+|---|---|---|
+| `docs/archive/design/` | 20 份（含本轮归档的 v2.1 草案） | 只读 |
+| `docs/archive/roadmap/` | 4 份 | 只读 |
+| `projects/project2-posttrain/reports/archive/` | 13 文件（旧 plan/preflight/P0/`FINAL_RESULTS_20261130`/`ALL_4090…json`） | 只读 |
+| `reviews/archive/` | 49 份过程评审 + `README.md`（v2.3 secondary r1–6、gate-entry 多轮、旧架构/整改/计划审计） | 历史证据 |
+| `projects/archive/dpo-pref-align/README.md` | 1 份 | 只读 |
+| 旧批次图 `reports/figures/fig1–fig5` | 5 张 | 已在 `figures/README.md` 标注“旧批次 2026-11-30” |
+
+## 3. 本轮已修正的索引/入口不一致（11 类）
+
+| # | 文件 | 问题 | 修正 |
+|---|---|---|---|
+| 1 | `TEAM.md:116`（Lead 未提交新增节） | `reports/INDEX.md` 相对根路径失效 → **唯一 MUST FAIL** | 改为 `projects/project2-posttrain/reports/INDEX.md` |
+| 2 | `README.md` 目录树 | 项目 2 写“已完成”；`reports/{FINAL_RESULTS...}` 已归档；`reviews/` 只写“仅跨项目” | 改为“进行中：SFT 完成、RL gate 重跑”；reports 目录改为当前结构；reviews 补 final/archive/gate_fail |
+| 3 | `PROJECT_STRUCTURE.md` | 项目 2 组成缺 DAPO；reports 内容/`reviews` 分层过时 | 补 DAPO/abstention、当前 reports 结构、reviews 三层说明与归档规则 |
+| 4 | `projects/project2-posttrain/README.md` | 状态未写“未放行”；§1 RQ 仍是旧口径；§3 目录树含已归档文件 | 状态补 gate 作废/未放行；RQ1–4 对齐 current v2.3；目录树更新 |
+| 5 | `docs/00_index.md` | 缺 gate FAIL 证据、gate 工件状态、维护规则；v2.1 无归档说明 | 补 `reviews/gate_fail_20261203/`、gate 工件作废状态、v2.1 归档、维护规则 |
+| 6 | `projects/project2-posttrain/reports/INDEX.md` | 缺 `DAPO_FULL_SMOKE.md`/`RL_DATA_SPLIT_MANIFEST.md`；gate 无作废标注；archive 未列清单 | 补 2 份当前文档；gate 标“v2.3.6 旧 PASS 已作废待替换”；列 archive 13 文件 |
+| 7 | `reviews/INDEX.md` | 缺 gate FAIL 证据节；“Full Preflight 技术侧接近 READY”易误读为可放行；缺放行结论/维护记录 | 新增 §5 gate FAIL 证据；结论明确“**未放行**（auditor3）”；补维护记录与计数 |
+| 8 | `reports/figures/README.md` | 指向已归档的 `reports/FINAL_RESULTS_20261130.md`；未区分旧批次/当前图 | 改为 `../archive/...` 正确相对路径；标注旧批次与 `sft_3seed/` 当前图 |
+| 9 | `docs/design/项目2.0_v2.1_业务与DAPO_20261202.md` | 已被 v2.2/v2.3 取代却游离在 `docs/design/` 根（不在 current/ 也不在 archive/） | **git mv** 到 `docs/archive/design/`；`docs/archive/README.md` 增归档记录 |
+| 10 | `FULL_PREFLIGHT_FINAL_20261203.md` | 自述 READY 且 §9 写 VERSIONS PARTIAL/clean tag PENDING，与后续 tag/审计结论冲突 | 顶部加**状态注记**（v2.3.6 快照、full 未放行、正式更新待 gate 重跑），不改正文数值 |
+| 11 | `reviews/final/README.md` | 未列 auditor3 最终结论与维护记录；未说明 gate FAIL 原件的去向 | 更新清单与规则 |
+
+> 另：计数口径修正——项目 2 `archive/audits/` 实为 **33 份 `.md` 审计 + 4 份辅助脚本/输出**（原 README/INDEX 写“37 份历史评审”），已在 `projects/project2-posttrain/README.md` 与 `reviews/INDEX.md` 更正。
+
+## 4. 仍存在的重复/过期项与未决问题（下一轮处理，本轮不动证据）
+
+### L1（中）`docs/design/FROZEN.md` §7 入口过期
+- 现状：§7 写“项目 2：v2.2 方案 + `reports/archive/EXPERIMENT_PLAN_FINAL_20261202.md`”，但当前权威已是 v2.3。
+- 处理：由 architect/Lead 按 FROZEN §4 变更流程更新（属设计权威文件，doc-maintainer 不改）。
+
+### L2（高）`VERSIONS_MANIFEST.json` provenance 与 tag 不一致
+- 现状：`git.commit=ec555b8`、`tag=rl-v23.6`；实际 tag `rl-v23.6` 指向 `cb91386`，发布 tag `rl-v23.7` = `9d1bec6`，HEAD = `039c964`（`rl-v23.7` 之后的 docs-only cleanup commit）。
+- 影响：full 若从 clean tag 启动，需明确 `GATE_COMMIT`/启动 commit 是 `9d1bec6`（rl-v23.7）还是含 cleanup 的新 tag。
+- 处理：gate 重跑 PASS 后由 Lead 回填（S 级 JSON，不虚构数值）。
+
+### L3（高）`reports/gate/` 与 `results/runs/runs_index.json` 仍是旧口径
+- 现状：`gate/versions.json` 的 `git_commit="unknown"`、`provenance.tag="rl-v23.4"`、`pairs=dpo_pairs_06b.jsonl`（2655 非 band 503）；`runs_index` 的 run_id 仍是 `2f416f4`（v2.3.5）。
+- 处理：v2.3.7 gate 重跑后整体替换；**旧 v2.3.6 PASS 建议移入 `reports/archive/gate_v236/` 保留**（不删）。
+
+### L4（中）gate/evidence 的 `run_rl_gate.log` 未入库
+- 现状：`*.log` 全局忽略；`reports/gate/run_rl_gate.log`（33KB）、`reviews/gate_fail_20261203/run_rl_gate.log`（46KB）、`reports/evidence/C_after_gate.log` 均**本地存在但不在 git 中**，而多份审计写“已归档”。
+- 处理：Lead 定夺是否 `git add -f`（体积小、provenance 价值高）或改为文档声明“本地证据、可按需回传”。本轮仅在索引中如实标注。
+
+### L5（低）`docs/architecture/项目架构审查_v1.md` 是 2026-11-28 历史快照
+- 现状：§3 目标树仍是 current/ 4 份旧设计、reviews 34 份平铺、project2“暂停无结果”，与现状不符。
+- 处理：建议 architect 在文首加“历史快照，当前结构见 `docs/00_index.md`/`PROJECT_STRUCTURE.md`”横幅；不改正文（历史审查记录）。
+
+### L6（低）已执行的清理计划与阶段性证据仍留在 reports/ 根
+- `reports/DOC_CLEANUP_PLAN_20261203.md`（清理已执行，内容与现索引部分重复）→ 建议 full sign-off 后归档 `reports/archive/`；
+- `reports/DAPO_FULL_SMOKE.md`（v2.2 阶段机制 smoke 证据，非当前 gate 依据）→ 可保留作技术证据或归档；
+- 以上均 **A 级，不删**。
+
+### L7（低）`reviews/final/` 中并存两种结论表述
+- v2.3.6 preflight 审计写“技术侧通过”，auditor3 最终交叉确认写“**不放行 full**”。二者时点/对象不同，不矛盾；索引已明确以 auditor3 结论为放行口径，正文不合并。
+
+### L8（记录，无需动作）
+- 项目 1 `reports/report_template.md` 为模板文件；项目 1 冻结只读，不动。
+- `projects/project2-posttrain/artifacts/server/final/P1_P5_summary.md` 与 `results/aggregated/P1_P5_summary.md` 内容重复，但前者在 gitignored 原始区，不入库，不处理。
+- `docs/design/current/` 中 v2.2 与 v2.3 并存属 FROZEN §1b 明确安排（历史基线），非重复。
+
+## 5. 建议下一轮维护动作（按触发条件）
+
+**P0 · v2.3.7 gate PASS 后立即（同一维护批次）**
+1. 替换 `reports/gate/` 工件并把旧 v2.3.6 PASS 移入 `reports/archive/gate_v236/`（不删）；
+2. 更新 `VERSIONS_MANIFEST.json`、`results/runs/runs_index.json`（commit/tag/pairs/sha）；
+3. 更新 `CURRENT_STATUS.md`、`README.md`、`docs/00_index.md`、项目 2 `reports/INDEX.md`、`reviews/INDEX.md`；
+4. 更新 `FULL_PREFLIGHT_FINAL` 为最终版或新建 final preflight；
+5. 跑 `check_links.py`，写 `doc_maintenance_<gate后日期>.md`。
+
+**P1 · final sign-off / full 启动前**
+1. FROZEN §7 入口更新（architect）；
+2. `docs/architecture` 加历史快照横幅（architect）；
+3. gate/evidence 日志入库决策（Lead）；
+4. 归档 `DOC_CLEANUP_PLAN_20261203.md`（Lead 确认后）。
+
+**P2 · full 完成 / 最终报告阶段**
+1. 归档 `DAPO_FULL_SMOKE.md`、旧批次图（`reports/archive/figures_20261130/`，可选）；
+2. `reviews/final/` 增加最终报告审计（保持 5–6 份有效审计 + 维护记录）；
+3. HR 评分在 full 结果后更新（`hr_interview_score_*.md`，新文件不覆盖）；
+4. 可选：把 `BUGS_AND_LESSONS` 精选成 `docs/LESSONS.md`（DOC_CLEANUP_PLAN P1 遗留）。
+
+**R · 常规（每次版本变更）**
+- 更新 5 个入口/索引 → 跑 `check_links.py` → 追加维护记录；S 级证据只增不删；旧版只归档。
+
+## 6. 验证与未越界声明
+
+- 链接检查：**修正前** `RESULT: FAIL`（MUST 失败 1 = `TEAM.md:116`）；**修正后** `RESULT: PASS`，`扫描 Markdown 194 / 引用 1713 / MUST 失败 0`（本报告创建后已复跑确认）。
+- 本轮变更：`README.md`、`TEAM.md`（仅 1 行路径）、`PROJECT_STRUCTURE.md`、`docs/00_index.md`、`docs/archive/README.md`、`projects/project2-posttrain/README.md`、`projects/project2-posttrain/reports/{INDEX,CURRENT_STATUS,FULL_PREFLIGHT_FINAL_20261203,figures/README}.md`、`reviews/INDEX.md`、`reviews/final/README.md`、`reviews/final/doc_maintenance_20261203.md`（本文件）；**1 个 git mv**（v2.1 → archive）。
+- **未做**：未跑 GPU/gate/full；未改训练代码、数据、配置、结果 JSON；未删任何文件；未改历史审计正文；未改 `docs/design/current/` 与 `FROZEN.md`；未改 gate 工件数值。
+- 状态口径：一律以 `CURRENT_STATUS.md` + `reviews/final/final_crosscheck_20261203-1845_v236_v237_auditor3.md` 为准——**v2.3.7 gate 重跑中、full 未启动、未放行**。
+
+---
+
+*本报告由 doc-maintainer 于 2026-12-03 按 task-74 输出；后续版本变更请在文末追加“维护记录”而非改写本报告。*

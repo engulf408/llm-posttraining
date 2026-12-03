@@ -1,7 +1,8 @@
 # 项目 2.0：Qwen3 0.6B/1.7B 数学推理后训练（project2-posttrain）
 
-> **状态（2026-12-03）**：项目 2 SFT 多 seed 完成；RL v2.3.7 gate 重跑中；**full 未启动**。
+> **状态（2026-12-03）**：项目 2 SFT 多 seed 完成；RL v2.3.7 gate 重跑中；**full 未启动、未放行**。
 > 当前入口：`reports/CURRENT_STATUS.md`；当前方案：`docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`。
+> Gate 工件：`reports/gate/` 现存 **v2.3.6 旧 PASS**（DPO pairs=旧 B 全量 2655）→ 已作废，v2.3.7 重跑后替换；首次 FAIL 原始件在 `../../reviews/gate_fail_20261203/`。
 > 数据：OT3 / DeepMath / MATH / GSM8K / GSM-Symbolic / LiveMathBench；题级互斥切分 + verifier；详见 `data/DATA_CARD.md`。
 > **旧批次结果（2026-11-30）**：`reports/archive/FINAL_RESULTS_20261130.md`（仅历史，不是当前 RL 结论）。
 > 当前 SFT 结果：`reports/SFT_3SEED_RESULTS.md`；RL 预注册：`reports/PREREGISTRATION_RL_20261202.md`。
@@ -10,11 +11,14 @@
 
 ## 1. 项目定位与边界
 
-- **RQ1**：0.6B 上 PEFT 选型（LoRA r16/r64/DoRA/QLoRA + 数据对照 A6/A6′）；
-- **RQ2**：0.6B 上 DPO / GRPO / PPO + BC 归因（规则 reward、可验证数学任务）；
-- **RQ3**：1.7B 上 DPO（self-sampled offline）vs GRPO（on-policy）的规模观察；
+- **SFT 阶段（前置；B3c v2 + 调参协议 v4）**：0.6B PEFT 选型（LoRA r16/r64、DoRA、QLoRA + A6/A6′ 数据对照）+ 1.7B LoRA SFT；
+- **RL 阶段（current v2.3，RQ1–4）**：
+  - RQ1：0.6B 数学任务上 DAPO 相对 GRPO/PPO 的 pass@1 提升 ≥MDE；
+  - RQ2：DAPO 四机制中存在可归因贡献（LOO；可能 no-op/负结果）；
+  - RQ3：K12 业务代理下 DAPO/GRPO 的 coverage 优于 SFT（仅三臂，不外推）；
+  - RQ4：0.6B 结论不能直接外推到 1.7B（1.7B 仅 Tier-2，不进主结论）；
 - **定位**：**工程选型 + 证据链 + 失败分析**；不宣称新方法/排名/可外推；PPO 与 DPO 的负结果如实写。
-- 学生边界：仅标准 PEFT + 标准 RLHF（DPO/PPO/GRPO），不做变体、不训练 RM、不微调 judge；Phase C（RLAIF）为 Tier-2，**未执行**。
+- 学生边界：仅标准 PEFT + 标准 RLHF（DPO/PPO/GRPO）+ DAPO 论文方法适配；不训练 RM、不微调 judge；Phase C（RLAIF）为 Tier-2，**未执行**。
 
 ## 2. 旧批次关键结果（2026-11-30，仅历史）
 
@@ -51,18 +55,21 @@ projects/project2-posttrain/
 │   ├── raw/README.md    # 服务器原始 preds/大 JSON 说明（不入库）
 │   ├── local/           # 本地调试指标（不入库）
 │   └── smoke/           # P0 本地冒烟结果（历史证据）
-├── reports/             # 核心报告 + 图表 + 索引
-│   ├── INDEX.md         # 报告/图表/证据索引（先看这个）
-│   ├── FINAL_RESULTS_20261130.md
-│   ├── P0*.md / BUGS_AND_LESSONS.md / LOCAL_DEBUG.md / ALL_4090_EXPERIMENTS_DONE.json
-│   └── figures/         # ★ 5 张结果图
+├── reports/             # 核心报告 + 证据 + 图表 + 索引
+│   ├── INDEX.md         # 报告/证据索引（先看这个）
+│   ├── CURRENT_STATUS.md / PREREGISTRATION_RL_20261202.md / FULL_PREFLIGHT_FINAL_20261203.md
+│   ├── SFT_3SEED_RESULTS.md / DAPO_FULL_SMOKE.md / RL_DATA_SPLIT_MANIFEST.md / BUGS_AND_LESSONS.md
+│   ├── gate/            # gate 工件（v2.3.6 旧 PASS，已作废，待 v2.3.7 重跑替换）
+│   ├── evidence/        # C 14/14 证据
+│   ├── figures/         # 旧批次 5 图；sft_3seed/ 为当前 SFT 图
+│   └── archive/         # 旧 plan/preflight/P0/旧批次结果
 ├── archive/             # 历史审计/旧资料（只读）
 └── artifacts/           # MANIFEST.md + local/（小结果）+ server/（服务器原始大件，不入库）
 ```
 
 - **证据分层**：`results/aggregated/` = 入库的可审计数字；`results/raw/`（服务器原始件）与 `artifacts/server/`（adapter/大 JSON）**不入库**，清单见 `artifacts/MANIFEST.md`。
-- **报告索引**：`reports/INDEX.md`（P0/P1–P5/最终结果/图表/运维的映射）；结果图见 `reports/figures/`。
-- **项目级审计**：`archive/audits/`（37 份历史评审；正文未改，仅归档）。
+- **报告索引**：`reports/INDEX.md`（当前报告/可复现证据/历史归档/维护规则的映射）；当前状态见 `reports/CURRENT_STATUS.md`；结果图见 `reports/figures/`。
+- **项目级审计**：`archive/audits/`（33 份 `.md` 审计 + 4 份辅助脚本/输出；正文未改，仅归档）。
 
 ## 4. 复现（本地 CPU 可跑的部分）
 

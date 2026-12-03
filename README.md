@@ -56,13 +56,13 @@
 │   │   ├── README.md             ← 简洁入口 + 主结果
 │   │   ├── reports/{report_v2.md,figures/}
 │   │   └── archive/              ← 旧 README + 历史审计
-│   ├── project2-posttrain/       ← 项目 2（独立；已完成）
+│   ├── project2-posttrain/       ← 项目 2（独立；进行中：SFT 完成、RL gate 重跑）
 │   │   ├── README.md
 │   │   ├── results/aggregated/   ← 入库证据
-│   │   ├── reports/{INDEX.md,FINAL_RESULTS_20261130.md,figures/}
+│   │   ├── reports/              ← INDEX/CURRENT_STATUS/预注册/preflight/gate/evidence/figures/archive
 │   │   └── archive/              ← 历史审计（只读）
 │   └── archive/                  ← 旧项目归档
-└── reviews/                      ← 仅跨项目：架构/整改记录
+└── reviews/                      ← 跨项目审计：final/ 最终审计、archive/ 过程轮次、gate_fail_20261203/ 原始 FAIL 证据
 ```
 
 ## 下一步（按顺序）
@@ -74,9 +74,9 @@
 
 ## 关键约束（写进所有决策）
 
-- **算力**：本机 RTX 5070 12G；租用 4090 24G / A100 80G 均已结束；项目 2 预算口径 100h（软上限 116h）、总成本 ≤¥400。
+- **算力**：本机 RTX 5070 12G；租用 4090 24G / A100 80G 均已结束；项目 2 预算 cap 100h（本次 full package 61–79 GPU h、含 gate 65–85 GPU h），总成本 ≤¥400。
 - **时间**：目标 2027 年寒假（约 1 月中）交付；12 月上旬总结 v1，现已可出 v2。
-- **方向/边界**：PEFT 为实验轴；RLHF 只用标准 **DPO/PPO/GRPO**（不实现变体、不训练 RM/不微调 judge）；不宣称创新/排名/可外推。
+- **方向/边界**：PEFT 为实验轴；RLHF 只用标准 **DPO/PPO/GRPO** + **DAPO 论文方法适配**（不训练 RM、不微调 judge）；不宣称创新/排名/可外推。
 - **公开仓库纪律**：凭据、`.env`、私钥、`.idea/`、`.run/`、服务器原始大件一律不入库；当前文件已脱敏，**历史 commit 不改写**（旧 commit 中可能残留已移除的本地脚本，属已知限制）。
 
 ## 使用方式
@@ -85,4 +85,5 @@
 - 修改任何**设计内容**前先读 `docs/design/FROZEN.md`（须新建版本 + 审计通过，禁止原地改 `docs/design/current/`）。
 - 查审计/整改记录先读 `reviews/INDEX.md`（根 `reviews/` 仅跨项目；项目级审计在 `projects/<proj>/archive/audits/`）。
 - 目录/文档规范见 `docs/architecture/项目架构审查_v1.md` §4；改完跑 `python docs/architecture/check_links.py`。
+- 过程文档维护记录（每次版本变更更新）：`reviews/final/doc_maintenance_20261203.md`。
 - 课程代码在另一处本机目录（不在本仓库，仅本地参考）。

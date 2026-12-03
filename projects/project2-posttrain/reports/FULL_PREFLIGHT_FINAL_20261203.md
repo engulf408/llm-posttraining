@@ -1,5 +1,10 @@
 # Full Preflight Final（2026-12-03，v2.3.6）
 
+> **状态注记（2026-12-03 文档维护）**：本文件是 **v2.3.6 时点**的 full-preflight 快照（技术侧 READY）。
+> 此后 v2.3.7 发现 gate DPO pairs 与 full 配置不一致；auditor3 最终交叉确认（`reviews/final/final_crosscheck_20261203-1845_v236_v237_auditor3.md`）判定 **v2.3.6 / v2.3.7 均不放行 full**。
+> 当前：**v2.3.7 gate 重跑中，full 未启动**；§9 的 `VERSIONS：PARTIAL（commit pending）/ clean tag：PENDING` 已被后续 commit/tag 改变，正式更新待 gate 重跑后由 Lead 完成。
+> 备注：`reports/gate/run_rl_gate.log` 受 `*.log` 忽略规则**未入库**（本地存在）。
+
 > 结论：**READY（技术侧），只差 final sign-off / 用户启动授权。**  
 > full 未启动；GPU 空闲。
 

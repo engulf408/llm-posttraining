@@ -3,7 +3,7 @@
 ## 1. 一句话
 
 ```text
-SFT 多 seed 已完成；RL v2.3.7 gate 重跑中；full 未启动；C 14/14 已完成。
+SFT 多 seed 已完成；RL v2.3.7 gate 重跑中；full 未启动、未放行；C 14/14 已完成。
 ```
 
 ## 2. 当前阶段
@@ -14,7 +14,8 @@ SFT 多 seed 已完成；RL v2.3.7 gate 重跑中；full 未启动；C 14/14 已
 | 项目 2 SFT 多 seed | 训练完成；P5 24/24、A6 4/4 |
 | SFT 结果口径 | seed43/44 两个 seed；不是严格 3 seed |
 | RL 方案 | v2.3.7；DPO/PPO/GRPO/DAPO 均在 B_band |
-| Gate | v2.3.7 重跑中；旧 v2.3.6 PASS 已作废（DPO pairs 不一致） |
+| Gate | v2.3.7 重跑中；`reports/gate/` 现存 **v2.3.6 旧 PASS**（DPO pairs=旧 B 全量 2655，非 band 503）→ **已作废**，不得作 v2.3.7 full 放行依据 |
+| Full 放行 | **未放行**：auditor3 最终交叉确认（2026-12-03 18:45）明确 v2.3.6/v2.3.7 均不放行，待 v2.3.7 gate 重跑 PASS 后替换工件 |
 | C dev | 14/14；D1 1.7B seed44 pass@1=13.33% |
 | Full | 未启动 |
 | 面试官评分 | 72/100（full 结果后预计 78–82） |
@@ -45,6 +46,9 @@ RLVR：final answer reward，不是人类偏好对齐
 - 预注册：`reports/PREREGISTRATION_RL_20261202.md`
 - Preflight：`reports/FULL_PREFLIGHT_FINAL_20261203.md`
 - SFT 结果：`reports/SFT_3SEED_RESULTS.md`
-- Gate 证据：`reports/gate/`
+- Gate 工件（v2.3.6 旧 PASS，待重跑替换）：`reports/gate/`
+- Gate 首次 FAIL 原始证据：`reviews/gate_fail_20261203/`
 - C 证据：`reports/evidence/`
-- 最终审计：`reviews/final/`
+- 最终交叉确认（full 放行结论）：`reviews/final/final_crosscheck_20261203-1845_v236_v237_auditor3.md`
+- 面试评分：`reviews/final/hr_interview_score_20261203-2030.md`
+- 文档维护记录：`reviews/final/doc_maintenance_20261203.md`
