@@ -1,18 +1,16 @@
 #!/usr/bin/env bash
-# E 评测 / pass@8 / PPL（v2.3 草案；未执行）。
-# E 只在 full 结束后评一次；pass@8 仅 GSM8K/MATH。
+# E 评测 / PPL（v2.3.6：full 规划不含 vLLM，不含 pass@8）。
+# E 只在 full 结束后评一次。
 set -euo pipefail
 GATE_DECISION=${GATE_DECISION:-/workspace/outputs/rl_fix/gate_decision.json}
 [ -f "$GATE_DECISION" ] || { echo "missing gate decision: $GATE_DECISION" >&2; exit 1; }
 grep -q '"gate_decision": "PASS"' "$GATE_DECISION" || { echo "gate not PASS: $GATE_DECISION" >&2; exit 1; }
 PY=${PY:-/usr/local/miniconda3/envs/py312/bin/python}
-VLLM_PY=${VLLM_PY:-/workspace/venv-vllm/bin/python}
 ROOT=${ROOT:-/workspace/project2-posttrain}
 DATA=$ROOT/data/processed
 MODEL=${MODEL:-/workspace/models/Qwen3-0.6B-Base-ms}
 RUNS=""
 LOG=${RL_EVAL_LOG:-/workspace/logs/rl_eval}
-BACKEND=${EVAL_BACKEND:-hf}
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -67,18 +65,7 @@ for method in $METHODS; do
         --data "$DATA/${b}.jsonl" --out "$out" \
         --batch-size 8 --max-new-tokens 512 2>&1 | tee "$LOG/${method}_s${seed}_${b}.log"
     done
-    # pass@8：只 GSM8K / MATH-500
-    if [ "$BACKEND" != "vllm" ]; then
-      echo "WARN: pass@8 skipped (EVAL_BACKEND=$BACKEND, set vllm)" >&2
-    fi
-    if [ "$BACKEND" = "vllm" ] && [ -x "$VLLM_PY" ]; then
-      for b in E_gsm8k E_math500; do
-        "$VLLM_PY" scripts/eval_vllm.py --model "$MODEL" --adapter "$adapter" \
-          --data "$DATA/${b}.jsonl" --out "$LOG/${method}_s${seed}_${b}_pass8.json" \
-          --n-samples 8 --k 8 --chunk 64 --max-tokens 512 \
-          2>&1 | tee "$LOG/${method}_s${seed}_${b}_pass8.log"
-      done
-    fi
+    # v2.3.6：full 规划不含 vLLM，也不跑 pass@8
     # PPL：F 组
     "$PY" scripts/eval_ppl.py --model "$MODEL" --adapter "$adapter" \
       --data "$DATA/F.jsonl" --out "$LOG/${method}_s${seed}_ppl.json" \

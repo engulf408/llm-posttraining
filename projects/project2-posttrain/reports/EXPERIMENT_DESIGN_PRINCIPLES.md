@@ -125,7 +125,7 @@ E 多次评测后挑最好
 ### 7.4 其他冻结
 
 - PPO 500 步 = 近似 equal-token，不是精确等算力；报告必须写实际 tokens。
-- pass@8 覆盖：主方法 + BC；LOO 仅可选；不得暗示全覆盖。
+- 本次 full 不跑 pass@8（用户 2026-12-03 决定，去掉 vLLM）；不得写成 pass@8 已完成。
 - RQ3：仅 DAPO/GRPO **vs SFT**；不写“其他方法”。
 - A（OT3）理由改为“公开数学长 CoT，SFT 主训练；K12 只由 GSM8K 代理”。
 - E 只评一次；E_business=500 固定；A6 不进 K12。

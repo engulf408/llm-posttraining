@@ -222,3 +222,10 @@ LOO 4→2 臂（-5~7h）→ LOO 评测 GSM8K only（-2~4h）→ abstention 300�
 ## 13. 设计经济性硬约束
 
 见 `reports/EXPERIMENT_DESIGN_PRINCIPLES.md`：每实验一个 RQ、预设结论、不重复、消融最小充分、数据集角色唯一；总计 ≤15 个训练/评测单元。
+
+
+## 14. 2026-12-03 full 去掉 vLLM
+
+- 本次 full 不使用 vLLM，不跑 pass@8；全部 HF。
+- pass@8 移出 full 主计划，后续单独补。
+- 预算去掉 pass@8 4–6h，full 约 61–79h。

@@ -31,11 +31,5 @@ for arm in no_ds no_clip_high no_token_level no_overlong; do
     "$PY" src/eval_bench.py --model "$MODEL" --adapter "$adapter" \
       --data "$ROOT/data/processed/${b}.jsonl" --out "$LOG/loo_${arm}_${b}.json" \
       --batch-size 8 --max-new-tokens 512 2>&1 | tee "$LOG/loo_${arm}_${b}.log"
-    if [ "${LOO_PASS8:-0}" = "1" ] && [ -x "${VLLM_PY:-/workspace/venv-vllm/bin/python}" ]; then
-      "${VLLM_PY:-/workspace/venv-vllm/bin/python}" scripts/eval_vllm.py \
-        --model "$MODEL" --adapter "$adapter" --data "$ROOT/data/processed/${b}.jsonl" \
-        --out "$LOG/loo_${arm}_${b}_pass8.json" --n-samples 8 --k 8 --chunk 64 --max-tokens 512 \
-        2>&1 | tee "$LOG/loo_${arm}_${b}_pass8.log"
-    fi
   done
 done

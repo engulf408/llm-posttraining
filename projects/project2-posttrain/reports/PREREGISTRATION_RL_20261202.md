@@ -35,7 +35,7 @@
 
 ### 次级指标
 
-- pass@8（GSM8K/MATH-500，n=8，T=0.8，top_p=0.95）；
+- pass@8（GSM8K/MATH-500）：本次 full 不执行，后续单独补；
 - format rate；
 - PPL（F 组）；
 - coverage / selective accuracy / wrong-accept / review；
@@ -43,7 +43,7 @@
 - zero-var、KL、clipfrac、EOS、truncation、长度；
 - generated tokens / steps / wall-clock。
 
-pass@8 子集与 pass@1 四 benchmark 不同，表格必须标注子集，不混报。
+本次 full 不跑 pass@8；pass@1 四 benchmark 与后续 pass@8 不混报。
 
 ## 3. 统计规则
 
@@ -175,3 +175,11 @@ DAPO/GRPO + abstention 是否优于 SFT + abstention（K12 coverage，wrong-acce
 - PPO 不在 gate 要求超过 SFT；gate 只证明链路可训练，方法优劣留给 full 2 seed。
 - C dev：batch_size=4，timeout=7200s，独立补测，不参与 gate 判据。
 - 重跑前保留原始 FAIL 证据于 `reviews/gate_fail_20261203/`；只重跑一次 gate，不挑结果；报告中同时列原始 FAIL 与修订后检查。
+
+
+## 10.6 Full 范围修订（2026-12-03 用户决定）
+
+- 本次 full **不包含 vLLM**，统一 HF 评测。
+- **pass@8 不在本次 full 范围**；原 pass@8 secondary 终点转为“未执行/后续单独补”，不得写成已完成。
+- primary 仍为 pass@1（DAPO vs GRPO）与 K12 coverage（DAPO vs SFT）。
+- 预算去掉 pass@8 4–6h，full 约 61–79 GPU h。
