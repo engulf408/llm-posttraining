@@ -118,3 +118,24 @@ Lead 的义务：
 3. 旧版本只归档，不删除；中间过程评审放 `reviews/archive/`，最终审计放 `reviews/final/`。
 4. 每次整理后跑 `python docs/architecture/check_links.py`，必须 PASS。
 5. 文档状态必须与真实实验状态一致；full 未启动就不得写“实验完成”。
+
+
+## 持续角色任务（2026-12-03）
+
+审核团队与文档维护员均改为**持续角色任务**，不再一次性完成：
+
+| 成员 | task | 持续职责 | 完成条件 |
+|---|---|---|---|
+| auditor | `task-75` | 每版本独立技术审计 | 项目最终 sign-off 才 complete |
+| auditor2 | `task-76` | 每版本设计/统计/公平性评审 | 项目最终 sign-off 才 complete |
+| architect | `task-77` | 每版本工件/路径/版本链审计 | 项目最终 sign-off 才 complete |
+| auditor3 | `task-78` | 每重大版本/gate/full 二次确认 | 项目最终 sign-off 才 complete |
+| doc-maintainer | `task-74` | 随版本维护文档/索引/归档 | 持续角色，不 complete |
+
+规则：
+
+1. 每次版本变更/Lab 结果更新，Lead 给对应角色发维护/审计请求；
+2. 角色只读、不跑 GPU、不改实验逻辑；
+3. 每个 milestone 写 `reviews/final/` 报告；
+4. 只有项目最终 sign-off 后，审核角色任务才 complete；
+5. doc-maintainer 继续维护索引/状态/归档。
