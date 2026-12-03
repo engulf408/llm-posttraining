@@ -10,14 +10,28 @@
 
 ## 0. 结论
 
-> **基线接管完成。当前存在 2 个必须立即处理的 P0（stale PASS 放行风险 / gate 重跑证据与 provenance 未闭环）+ 1 个外部 P0（final sign-off/用户授权）。full 仍不得启动。**
-> v2.3.7 的修复方向正确（gate DPO pairs 已对齐 B_band，VERSIONS 已 pin 到 rl-v23.7/9d1bec6，status=gate_rerun_in_progress），但**重跑结果尚未产生**；在下方清单核验通过前，不确认 gate PASS、不 final sign-off。
+> **基线接管完成。full 仍不得启动。**
+> **P0-1（stale PASS 放行风险）已在评审期间关闭**：`dfd8810` 新增 `check_gate_contract.py` 并接入 `run_rl_full.sh`；`89b1fbe` 把 v2.3.6 旧 PASS 归档到 `reports/archive/gate_v236/` 并清空 canonical `reports/gate/`。**CPU 独立验证**：旧 v2.3.6 contract 必 FAIL（git_tag=None/commit=unknown/pairs=542b…/B_band 缺）、合成 v2.3.7 contract PASS、decision=FAIL 必 FAIL。
+> **剩余 P0：** ① v2.3.7 gate 重跑新证据/provenance（进行中，尚未产生）；② final sign-off / 用户 full 启动授权（外部）。
+> 在 v2.3.7 gate PASS 工件核验通过前，不确认 gate PASS、不 final sign-off。
+
+## 0.1 评审期间更新（20:50）
+
+评审开始后 HEAD 由 `bbfcac9` 前进到 `dfd8810`、`89b1fbe`：
+
+- `dfd8810 fix(rl): gate contract guard rejects stale PASS`：新增 `scripts/check_gate_contract.py`（45 行），`run_rl_full.sh` 在 gate_decision 文本检查后增加 contract 校验：`git_tag`/`git_commit` 精确匹配、pairs 含 `dpo_pairs_06b_band.jsonl`、`pairs_sha256` 前缀 `086627fa`、`B_band sha` 前缀 `04c85336`；不匹配 fail。**独立 CPU 验证通过上述三例。**
+- `89b1fbe docs(rl): archive stale v2.3.6 gate PASS`：把旧 8 件 v2.3.6 PASS 工件从 `reports/gate/` 移入 `reports/archive/gate_v236/`（含 README 标注“已作废”）；canonical `reports/gate/` 现为空，待 v2.3.7 重跑替换。
+- `dfd8810` 同步把 `VERSIONS_MANIFEST.status` 改为 `gate_rerun_in_progress`、`git.commit=9d1bec6`、`tag=rl-v23.7`（task-72 的 tag/commit 不一致已修）。
+- `afef893 fix(rl): default gate tag/commit for contract`：`run_rl_gate.sh` 头部新增 `GATE_TAG=${GATE_TAG:-rl-v23.7}`、`GATE_COMMIT=${GATE_COMMIT:-9d1bec6}`，关闭 auditor `audit_20261203-2105` 报告的“新 gate versions 会写 unknown、被 full contract 拒绝”P0（该报告快照早于 afef893）。注意硬编码默认可能掩盖实际运行 commit；gate 重跑后仍要以 server checkout 实际 commit 与 `GATE_COMMIT/GATE_TAG` 核对（P1）。
+- 结论：**P0-1（stale PASS 放行）关闭；P0-1b（gate contract 默认 tag/commit）关闭**；P0-2 仍待重跑证据；P0-3 仍为外部流程。
 
 ---
 
 ## 1. 即时 P0（独立确认）
 
-### P0-1（新增，独立确认）：full guard 只认 “PASS” 文本，旧 v2.3.6 PASS 可能放行 full
+### P0-1（已关闭，独立核验）：full guard 只认 “PASS” 文本 → 已加 contract guard，旧 v2.3.6 PASS 已归档
+
+> 更新：`dfd8810` 新增 `check_gate_contract.py` 并在 `run_rl_full.sh` 接入；`89b1fbe` 已把旧 v2.3.6 PASS 移入 `reports/archive/gate_v236/`、canonical `reports/gate/` 清空。**该 P0 关闭**。以下保留原始风险描述供追溯，后续只需在 gate 重跑后复核 contract 字段与新 run 一致。
 
 - `run_rl_full.sh:5-7`：
   ```text
@@ -75,6 +89,9 @@
 5. **DAPO/DPO/PPO/GRPO 的结论边界**（task-69/70 已出报告，持续引用）：DAPO 四机制“已实现”≠“均有效”（DS shaped-reward/ batch=1/ max_attempts 边界；token-level 可能 no-op；clip-higher gate 低触发）；DPO replay/best vs PPO/GRPO final；PPO 500 近似 equal-token、D1 弱时只作 baseline；B_band 结论限 band 内；pass@8 本次不做。
 6. **DAPO gate 判据/证据**：gate 重跑后需保留 `dapo:token_level/overlong_shaping/batch_filled/KL=0` 检查，并确认 DAPO record 的 overlong/EOS 计数与新 run 一致；不得仅凭 config flag。
 7. **E-once / E marker**：full 后 E 只能评一次；当前 E marker 未触发；gate PASS 后 full 前确认 marker 路径/空目录。
+8. **（20:50 新增）gate 原始 log 仍未入库**：`reports/archive/gate_v236/run_rl_gate.log` 与 `reviews/gate_fail_20261203/run_rl_gate.log` 仍被 `*.log` ignore，`git ls-files` 无记录（本地文件存在）；`reviews/INDEX.md` 已注明“待 Lead 决定”。建议 force-add 或明确 ignore 决策；v2.3.7 重跑 log 同理。
+9. **（20:50 新增）CURRENT_STATUS/INDEX 与归档后的路径不一致**：两文档仍写“`reports/gate/` 现存 v2.3.6 旧 PASS、待替换”，但 89b1fbe 已将其移入 `reports/archive/gate_v236/`、canonical `reports/gate/` 为空；需 doc-maintainer 同步（否则 guide 指向不存在的旧 PASS）。
+10. **（20:50 新增）contract guard 覆盖面**：`run_rl_full.sh` 已用 `check_gate_contract.py`；`run_rl_eval/loo/abstention.sh` 仍只有 PASS 文本检查（无 tag/pairs/commit 校验）→ 建议复用同一 contract，至少避免 standalone 运行吃旧 PASS；`check_gate_contract.py` 无单测（P2）。
 
 ---
 

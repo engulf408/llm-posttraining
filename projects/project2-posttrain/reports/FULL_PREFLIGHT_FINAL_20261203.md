@@ -1,9 +1,10 @@
 # Full Preflight Final（2026-12-03，v2.3.6）
 
-> **状态注记（2026-12-03 文档维护）**：本文件是 **v2.3.6 时点**的 full-preflight 快照（技术侧 READY）。
-> 此后 v2.3.7 发现 gate DPO pairs 与 full 配置不一致；auditor3 最终交叉确认（`reviews/final/final_crosscheck_20261203-1845_v236_v237_auditor3.md`）判定 **v2.3.6 / v2.3.7 均不放行 full**。
-> 当前：**v2.3.7 gate 重跑中，full 未启动**；§9 的 `VERSIONS：PARTIAL（commit pending）/ clean tag：PENDING` 已被后续 commit/tag 改变，正式更新待 gate 重跑后由 Lead 完成。
-> 备注：`reports/gate/run_rl_gate.log` 受 `*.log` 忽略规则**未入库**（本地存在）。
+> **状态注记（2026-12-03 文档维护，20:52 更新）**：本文件是 **v2.3.6 时点**的 full-preflight 快照（技术侧 READY）。
+> 此后 v2.3.7 发现 gate DPO pairs 与 full 配置不一致；auditor3 基线接管（`reviews/final/final_crosscheck_20261203-2052_v237_baseline_auditor3.md`，工作区更新版）维持 **不确认 gate PASS、不放行 full**。
+> 当前：**v2.3.7 gate 重跑中（PASS 工件待回传），full 未启动、未放行**。文中 §1 所述 `reports/gate/` 工件已归档至 `reports/archive/gate_v236/`（已作废、只读），canonical `reports/gate/` 现已清空；§9 的 `VERSIONS：PARTIAL（commit pending）/ clean tag：PENDING` 已被后续 commit/tag 改变，正式更新待 gate 重跑后由 Lead 完成。
+> 预算：本文件 §8 的 **61–79（不含 gate）/65–85（含 gate）GPU h** 为 canonical；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，不引用。
+> 备注：v2.3.6 的 `reports/gate/run_rl_gate.log` 受 `*.log` 忽略规则**未入库**（本地存在；v2.3.7 重跑 log 同理待定）。
 
 > 结论：**READY（技术侧），只差 final sign-off / 用户启动授权。**  
 > full 未启动；GPU 空闲。

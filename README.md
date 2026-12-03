@@ -2,17 +2,17 @@
 
 > 公开仓库：https://github.com/engulf408/llm-posttraining
 
-> 2026-12-03 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.7 gate 重跑中，full 未启动**。
+> 2026-12-03 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.7 gate 重跑中（PASS 待回传），full 未启动、未放行**。
 > 仓库按**公开作品集**维护（当前文件已脱敏；历史 commit 不改写）。用途：大模型后训练（SFT / RLHF / RL）项目与实验记录。
 
 ## 当前状态（2026-12-03）
 
 | 项 | 状态 |
 |---|---|
-| **总体** | 项目 2 SFT 完成；RL gate 重跑中；**full 未启动** |
+| **总体** | 项目 2 SFT 完成；RL v2.3.7 gate 重跑中（PASS 待回传）；**full 未启动、未放行** |
 | 项目 1 | **已完成、只读**：PEFT-SFT 消融，两轮审计通过 |
 | 项目 2 SFT | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
-| 项目 2 RL | v2.3.7：DPO/PPO/GRPO/DAPO 同 B_band；gate 重跑中；C 14/14 |
+| 项目 2 RL | v2.3.7：DPO/PPO/GRPO/DAPO 同 B_band；gate 重跑中（**PASS 待回传**）；C 14/14 |
 | 项目 2 Full | **未启动**；面试官评分 72/100（full 后预计 78–82） |
 | 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md` |
 

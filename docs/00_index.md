@@ -1,7 +1,7 @@
 # 工作区入口 · 5 分钟导读
 
 > 更新：2026-12-03。  
-> 当前：项目 1 完成；项目 2 SFT 多 seed 完成；**RL v2.3.7 gate 重跑中，full 未启动**。  
+> 当前：项目 1 完成；项目 2 SFT 多 seed 完成；**RL v2.3.7 gate 重跑中（PASS 待回传），full 未启动、未放行**。  
 > 文档维护：doc-maintainer；每次版本变更同步本文件与各索引，维护记录见 [`../reviews/final/doc_maintenance_20261203.md`](../reviews/final/doc_maintenance_20261203.md)。
 
 ## 1. 先读 3 个文件
@@ -27,7 +27,8 @@
 | 预注册 | `projects/project2-posttrain/reports/PREREGISTRATION_RL_20261202.md` |
 | Full Preflight | `projects/project2-posttrain/reports/FULL_PREFLIGHT_FINAL_20261203.md` |
 | SFT 多 seed | `projects/project2-posttrain/reports/SFT_3SEED_RESULTS.md` |
-| Gate 工件（v2.3.6 旧 PASS，待 v2.3.7 重跑替换） | `projects/project2-posttrain/reports/gate/` |
+| Gate 工件 canonical（**v2.3.7 PASS 待回传**；当前为空） | `projects/project2-posttrain/reports/gate/` |
+| Gate 旧 PASS（v2.3.6，已作废归档，不得放行） | `projects/project2-posttrain/reports/archive/gate_v236/` |
 | Gate 首次 FAIL 原始工件（S 级，禁止删） | `reviews/gate_fail_20261203/` |
 | C 证据 | `projects/project2-posttrain/reports/evidence/` |
 | 报告索引 | `projects/project2-posttrain/reports/INDEX.md` |
@@ -42,10 +43,12 @@ docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md
 
 v2.2 为历史基线；v2.1 草案（业务 + DAPO）已于 2026-12-03 维护中归档至 `docs/archive/design/`；旧 PlanB3c/PhaseC 只作参考，不与 v2.3 混用。
 
+预算口径：full package **61–79 GPU h**（含 gate **65–85 GPU h**，cap 100h）；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，不再引用（frozen 文档待新版本修订）。
+
 ## 5. 归档
 
 - `docs/archive/`：旧设计版本/路线图（含 2026-12-03 归档的 v2.1 草案）；
-- `projects/project2-posttrain/reports/archive/`：旧 plan/preflight/P0/旧批次结果；
+- `projects/project2-posttrain/reports/archive/`：旧 plan/preflight/P0/旧批次结果、旧 v2.3.6 gate PASS（`gate_v236/`，已作废）；
 - `reviews/archive/`：过程评审；
 - `reviews/gate_fail_20261203/`：gate 首次 FAIL 原始工件（证据，不归档不删）。
 

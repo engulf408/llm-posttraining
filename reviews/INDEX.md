@@ -11,19 +11,25 @@
 |---|---|
 | [`audit_20261203-1840_dapo_mechanisms.md`](final/audit_20261203-1840_dapo_mechanisms.md) | DAPO 四机制实现审计 |
 | [`joint_review_20261203-1835_dpo_ppo_grpo_design.md`](final/joint_review_20261203-1835_dpo_ppo_grpo_design.md) | DPO/PPO/GRPO 设计审计 |
-| [`architecture_audit_20261203-1855_v236_final_preflight.md`](final/architecture_audit_20261203-1855_v236_final_preflight.md) | Full Preflight 工件审计（v2.3.6 技术侧通过） |
-| [`final_crosscheck_20261203-1845_v236_v237_auditor3.md`](final/final_crosscheck_20261203-1845_v236_v237_auditor3.md) | auditor3 最终交叉确认：**v2.3.6/v2.3.7 均不放行 full** |
+| [`architecture_audit_20261203-1855_v236_final_preflight.md`](final/architecture_audit_20261203-1855_v236_final_preflight.md) | Full Preflight 工件审计（v2.3.6 技术侧通过；历史时点） |
+| [`final_crosscheck_20261203-1845_v236_v237_auditor3.md`](final/final_crosscheck_20261203-1845_v236_v237_auditor3.md) | auditor3 交叉确认：v2.3.6/v2.3.7 均不放行 full（历史时点） |
 | [`hr_interview_score_20261203-2030.md`](final/hr_interview_score_20261203-2030.md) | 面试官百分制评分（72/100） |
+| [`architecture_baseline_v237_20261203-2049.md`](final/architecture_baseline_v237_20261203-2049.md) | architect v2.3.7 基线：canonical gate 清空/旧 PASS 归档、工件链 P0 清单 |
+| [`audit_20261203-2050_v237_baseline.md`](final/audit_20261203-2050_v237_baseline.md) | auditor v2.3.7 基线：gate/full 放行 P0（stale PASS、provenance） |
+| [`audit_20261203-2105_v237_contract_p0.md`](final/audit_20261203-2105_v237_contract_p0.md) | gate→full contract P0（GATE_TAG/COMMIT 默认；afef893 已修） |
+| [`final_crosscheck_20261203-2052_v237_baseline_auditor3.md`](final/final_crosscheck_20261203-2052_v237_baseline_auditor3.md) | auditor3 基线接管/即时 P0：stale PASS P0 已关闭、剩余 P0=gate 回传+sign-off（**工作区 20:50 更新版为准；304773c 提交旧版仅历史快照，待 Lead 提交**） |
 | [`doc_maintenance_20261203.md`](final/doc_maintenance_20261203.md) | 过程文档维护记录（doc-maintainer） |
 
 ## 2. 当前结论摘要
 
 ```text
+SFT/RL 状态：SFT 多 seed 完成；v2.3.7 gate 重跑中（PASS 工件待回传）；full 未启动、未放行
 DAPO 四机制：实现通过（不得写“四机制均有效”）
-DPO/PPO/GRPO：单方法设计基本合理；DPO B_band P0 已修
-Full Preflight：技术侧 READY（v2.3.6）
-Full 放行：未放行——v2.3.6/v2.3.7 gate PASS 证据链与 full 配置不一致，待 v2.3.7 gate 重跑
-Gate：v2.3.7 重跑中
+DPO/PPO/GRPO/DAPO 设计：基本合理；DPO B_band P0 已修（v2.3.7 gate 同步 band pairs）
+旧 v2.3.6 gate PASS：已归档 reports/archive/gate_v236/（作废）；canonical reports/gate/ 已清空
+放行门禁：scripts/check_gate_contract.py（tag/commit/pairs/B_band sha）——旧 PASS 必 FAIL，stale PASS P0 关闭
+剩余 P0：v2.3.7 gate 重跑 PASS 工件回传核验；final sign-off / 用户 full 授权（外部）
+预算：61–79（不含 gate）/ 65–85（含 gate）GPU h；current v2.3 §12 旧表 86–114→69–91 标历史、不引用
 Full：未启动
 面试评分：72/100
 ```
@@ -53,7 +59,7 @@ gate entry 多轮确认
 reviews/gate_fail_20261203/
 ```
 
-含 `gate_decision.json`（decision=FAIL）、`gate_summary.json`、`versions.json`、四方法 `train_record.json`；`run_rl_gate.log`（46KB）**本地存在但因 `*.log` 忽略规则未入库**（待 Lead 决定是否 force-add，见维护报告）。根因与修订见 `projects/project2-posttrain/reports/archive/GATE_CRITERIA_AMENDMENT_20261203.md`。当前 gate 工件（`reports/gate/`）为 v2.3.6 旧 PASS，已作废待重跑替换。
+含 `gate_decision.json`（decision=FAIL）、`gate_summary.json`、`versions.json`、四方法 `train_record.json`；`run_rl_gate.log`（46KB）**本地存在但因 `*.log` 忽略规则未入库**（待 Lead 决定是否 force-add，见维护报告）。根因与修订见 `projects/project2-posttrain/reports/archive/GATE_CRITERIA_AMENDMENT_20261203.md`。**当前 gate 状态**：canonical `projects/project2-posttrain/reports/gate/` 已清空；v2.3.6 旧 PASS 归档 `projects/project2-posttrain/reports/archive/gate_v236/`（作废、只读）；**v2.3.7 gate PASS 工件待回传**。
 
 ## 6. 维护规则
 

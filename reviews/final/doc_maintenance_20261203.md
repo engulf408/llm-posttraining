@@ -136,3 +136,35 @@
 ---
 
 *本报告由 doc-maintainer 于 2026-12-03 按 task-74 输出；后续版本变更请在文末追加“维护记录”而非改写本报告。*
+
+---
+
+# 维护记录（第二轮，2026-12-03 20:52 起）
+
+触发：Lead task-74 持续维护请求（v2.3.7 gate 重跑中；full 未启动）。基线：HEAD `afef893`（`rl-v23.7` = `9d1bec6`）+ auditor3 工作区未提交更新版。
+
+## 7.1 本轮同步（已完成）
+
+1. **Gate canonical 对齐**：`reports/gate/` 已清空（`89b1fbe`），旧 v2.3.6 PASS 归档 `reports/archive/gate_v236/`（标注“已作废”）；`CURRENT_STATUS` / `reports/INDEX` / 根 `README` / `docs/00_index` / `PROJECT_STRUCTURE` / 项目 2 `README` 全部改为“canonical 空 + **v2.3.7 gate PASS 待回传** + 旧 PASS 在 archive”。
+2. **gate PASS 回传替换流程**写入 `reports/INDEX.md §5`：回传 canonical → `check_gate_contract.py` 校验 → 更新 VERSIONS/runs_index/入口索引 → `check_links` → 维护记录；**旧 v2.3.6 归档保持不动、不覆盖**；full 未校验前不得启动。
+3. **v2.3.7 基线报告收录**：`reviews/final/` 新增 4 份（architect 基线、auditor 基线、auditor gate→full contract P0、auditor3 基线接管），已在 `reviews/INDEX.md §1` 与 `reviews/final/README.md` 列明；auditor3 以**工作区 20:50 更新版**为准（`304773c` 提交旧版仅历史快照，待 Lead 提交）。
+4. **预算口径标注**：`CURRENT_STATUS`（§3/§6）、`reports/INDEX` 头部、`docs/00_index` §4、`FULL_PREFLIGHT_FINAL` 注记统一为 **61–79（不含 gate）/ 65–85（含 gate）GPU h**；current v2.3 §12 旧表 **86–114→69–91 标“历史未砍上界、不引用”**（frozen 不可原地改，待新版本 v2.3.8 修订）。
+5. **归档 README 修复**：`reports/archive/gate_v236/README.md` 原为单行 `n` 占位的坏格式，已改为可读 markdown（说明“作废/不得放行/保留原因”）；`FULL_PREFLIGHT_FINAL` 顶部状态注记同步更新。
+6. `docs/00_index` §5 归档清单补充 `reports/archive/gate_v236/`（旧 v2.3.6 gate PASS）。
+
+## 7.2 上轮遗留状态更新（对 §4 的补充）
+
+- **L2（VERSIONS/tag 不一致）→ 已关闭**：`dfd8810` 已把 `VERSIONS_MANIFEST` 改为 `status=gate_rerun_in_progress`、`commit=9d1bec6`、`tag=rl-v23.7`；`afef893` 为 gate 脚本补默认 `GATE_TAG/GATE_COMMIT`。
+- **L3（gate 旧口径）→ 部分关闭**：canonical 清空 + 旧 PASS 归档完成（`89b1fbe`）；新增 `scripts/check_gate_contract.py` 拒绝旧 PASS（auditor3 独立 CPU 验证：旧 v2.3.6 contract 必 FAIL、合成 v2.3.7 PASS、decision=FAIL 必 FAIL）→ **stale PASS P0 关闭**；**`runs_index` 仍为 v2.3.6 旧 run**（`gate_gate_s42_2f416f4_20261203-1652`），待 v2.3.7 gate 回传后追加。
+- **L4（gate/evidence log 未入库）→ 仍开放**：v2.3.6/v2.3.7 的 `run_rl_gate.log` 与 `C_after_gate.log` 均受 `*.log` 忽略，需 Lead 决定 force-add 或文档声明“本地证据”。
+- **L5（架构审查历史快照）→ 仍开放**（architect 加横幅）。
+- **L6（清理计划/DAPO smoke 归档）→ 仍开放**（待 final sign-off 后）。
+- **L1（FROZEN §7 入口）→ 仍开放**：仍写 v2.2 方案 + 旧 EXPERIMENT_PLAN，需 architect/Lead 走变更流程更新。
+- **新增 P1**：auditor3 指出 `run_rl_eval/loo/abstention.sh` 仍只有 PASS 文本检查、无 contract 校验（仅 `run_rl_full.sh` 接入）——建议后续复用同一 contract。
+
+## 7.3 验证与边界
+
+- `python docs/architecture/check_links.py`：**PASS**（MUST 失败 0；本记录写入后复跑确认）。
+- 本轮变更：`README.md`（状态行）、`docs/00_index.md`、`PROJECT_STRUCTURE.md`、`projects/project2-posttrain/README.md`、`reports/{CURRENT_STATUS,INDEX,FULL_PREFLIGHT_FINAL_20261203}.md`、`reports/archive/gate_v236/README.md`、`reviews/{INDEX,final/README}.md`、本文件。
+- **未做**：未跑 GPU/gate/full；未改训练代码/配置/结果 JSON；未删任何文件；未改 `docs/design/current/` 与 `FROZEN.md`；未改审计正文（auditor3 工作区更新版由 Lead 提交，本角色只做索引）。
+- 状态口径：以 `CURRENT_STATUS.md` + `reviews/final/final_crosscheck_20261203-2052_v237_baseline_auditor3.md`（工作区更新版）为准——**v2.3.7 gate 重跑中（PASS 待回传）、full 未启动、未放行**。
