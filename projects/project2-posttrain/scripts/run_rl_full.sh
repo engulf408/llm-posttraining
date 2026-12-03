@@ -80,7 +80,7 @@ done
 
 # E 评测：只评一次，在 full 训练完成后单独执行
 if [ -f "$ROOT/scripts/equal_token_ledger.py" ]; then
-  "$PY" "$ROOT/scripts/equal_token_ledger.py" --runs "$OUT" --out "$LOG/equal_token_ledger.json"     --tokenizer "$MODEL" --pairs "$DATA/dpo_pairs_06b.jsonl" --bc-data "$DATA/bc_06b.jsonl" || true
+  "$PY" "$ROOT/scripts/equal_token_ledger.py" --runs "$OUT" --out "$LOG/equal_token_ledger.json"     --tokenizer "$MODEL" --pairs "$DATA/dpo_pairs_06b_band.jsonl" --bc-data "$DATA/bc_06b.jsonl" || true
 fi
 if [ -f "$ROOT/scripts/run_rl_eval.sh" ]; then
   bash "$ROOT/scripts/run_rl_eval.sh" --runs "$OUT" --log "$LOG/eval"

@@ -87,7 +87,7 @@
     "out": "/workspace/outputs/rl_full",
     "note": "full started 2026-12-04 01:47 CST; no result yet",
     "alert": "PPO seed42 degenerate at step ~435/500: reward~0, eos0, trunc1, KL .7-1.1; PPO secondary, full continues; do not conclude PPO method failure/success",
-    "protocol_deviation": "PPO seed42 continued past PREREG §7 stop rule; PPO excluded from method conclusions; full primary DAPO vs GRPO unaffected",
+    "protocol_deviation": "PPO seed42 first triggered stop rule at reward step168 / EOS step170 / KL step187; continued to 500; PPO s43 extra deviation if run; excluded from conclusions",
     "ppo_s43_decision": "diagnostic only; not replacement; excluded from method conclusions; do not cherry-pick seed",
     "ppo_alert_evidence": "reviews/full_monitoring/20261204_0625/"
   },

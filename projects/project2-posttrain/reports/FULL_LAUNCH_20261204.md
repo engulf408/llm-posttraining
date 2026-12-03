@@ -65,9 +65,9 @@ E：未评
 ## 协议偏离记录（2026-12-04 06:30）
 
 ```text
-PPO seed42 在 step≈350–435 后出现 reward≈0 / EOS=0 / trunc=1 / KL 0.64–1.15
+PPO seed42 从 step≈168/170/187 起触发 PREREG §7（reward=0 连续≥10 首步168；EOS=0 连续≥10 首步170；KL>0.2 连续≥10 首步187）
 PREREG §7 停止规则：reward 恒0 或 EOS=0 连续≥10步、KL>0.2 应停止
-实际：full 编排未在 PPO 中途单独终止，继续到 500 步
+实际：full 编排未在 PPO 中途单独终止，继续到 500 步；超出约 250–270 步。raw log 439 行，见 reviews/full_monitoring/20261204_0625/ppo_s42_train_log.jsonl
 ```
 
 处理：
@@ -135,4 +135,29 @@ PPO seed42 step→reward/eos/trunc/KL/length 原始记录
 DPO seed42 train_record
 full runner log snapshot
 供 auditor/auditor3 独立复算
+```
+
+
+## P0 修正（2026-12-04 06:45）
+
+```text
+deviation 起始步：reward=0 连续≥10 首步 168
+EOS=0 连续≥10 首步 170
+KL>0.2 连续≥10 首步 187
+PPO 实际跑到 500，超出约 250–270 步
+```
+
+equal-token ledger P0：
+
+```text
+run_rl_full.sh 旧快照仍用 dpo_pairs_06b.jsonl（2655）
+DPO full 实际用 dpo_pairs_06b_band.jsonl（503）
+-> full 结束后必须用 band pairs 重算 ledger，并注明 DPO 用 503
+```
+
+PPO seed43：
+
+```text
+编排无法只跳过；若随 full 跑满 500，记录额外 protocol deviation
+PPO s43 仍只作 diagnostic，不进统计
 ```
