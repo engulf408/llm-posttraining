@@ -66,3 +66,14 @@ RLVR：final answer reward，不是人类偏好对齐
 - **Gate 工件分层**：canonical `reports/gate/` 只放 v2.3.8 回传工件；v2.3.6 PASS 归档 `reports/archive/gate_v236/`；v2.3.7 FAIL 归档 `reviews/gate_v237_fail_20261203/`（均不删、不覆盖）。
 - **checks 数量**：v2.3.8 预期 **46**（v2.3.7 的 40 + GRPO/PPO/DAPO 各 2 项 last_step/trunc 诊断）；PASS 后统一按 `gate_decision.json` 实际值更新，不手写固定值。
 - **runs_index**：仍是 v2.3.6 时 run（`gate_gate_s42_2f416f4_20261203-1652`，40 checks）；v2.3.8 gate PASS 后由 Lead 追加新 run。
+
+
+## 6. 2026-12-04 gate PASS
+
+```text
+gate：PASS，46 checks / 0 failed
+tag：rl-v23.8 = 7bfe04f（gate source）
+canonical：reports/gate/（decision/summary/versions/B_band/四 records/raw log）
+D1：SFT .1733 / DPO .16 / GRPO .20 / PPO .18 / DAPO .22
+full：未启动，等待 final sign-off + 用户授权
+```

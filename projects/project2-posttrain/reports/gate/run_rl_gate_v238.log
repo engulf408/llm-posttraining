@@ -1,0 +1,891 @@
+scripts/run_rl_gate.sh: line 1: ﻿#!/usr/bin/env: No such file or directory
+=== preflight ===
+PY=/usr/local/miniconda3/envs/py312/bin/python
+ROOT=/workspace/project2-posttrain
+PAIRS=/workspace/project2-posttrain/data/processed/dpo_pairs_06b_band.jsonl
+ADAPTER=/workspace/outputs/a2_lora_r64
+BAND_LIMIT=1500 MIN_BAND=300 BAND_REBUILD=0
+filled /workspace/outputs/rl_fix/versions.json
+=== [1/6] build/validate GRPO band ===
+band ok: kept=481 zero_var=0.000 min=0.25 max=0.75
+{
+  "git_commit": "unknown",
+  "files": {
+    "B_band": {
+      "path": "/workspace/project2-posttrain/data/processed/B_band.jsonl",
+      "rows": 481,
+      "sha256": "04c853365af1f4af7eb6dc6a48041a489377f57463f846ce3fa31ef9f2c89d30",
+      "generator": "run_rl_gate.sh -> build_grpo_band.py",
+      "limit": 1500,
+      "n1": 8,
+      "band": [
+        0.2,
+        0.8
+      ],
+      "seed": 42,
+      "model": "/workspace/models/Qwen3-0.6B-Base-ms",
+      "adapter": "/workspace/outputs/a2_lora_r64"
+    }
+  }
+}
+=== [2/6] A2 SFT D-baseline ===
+A2 SFT D pass@1=0.1733 n=150 format=0.6466666666666666
+=== [3/6] DPO gate (100 steps, replay + dev early stop) ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<02:54,  1.78it/s]Loading weights:   7%|▋         | 23/310 [00:00<00:06, 45.80it/s]Loading weights:  14%|█▍        | 44/310 [00:00<00:03, 82.29it/s]Loading weights:  21%|██▏       | 66/310 [00:00<00:02, 114.53it/s]Loading weights:  28%|██▊       | 87/310 [00:00<00:01, 137.76it/s]Loading weights:  35%|███▍      | 108/310 [00:01<00:01, 154.07it/s]Loading weights:  43%|████▎     | 132/310 [00:01<00:01, 174.89it/s]Loading weights:  49%|████▉     | 153/310 [00:01<00:00, 178.58it/s]Loading weights:  56%|█████▌    | 173/310 [00:01<00:00, 181.56it/s]Loading weights:  62%|██████▏   | 193/310 [00:01<00:00, 183.72it/s]Loading weights:  69%|██████▉   | 214/310 [00:01<00:00, 187.78it/s]Loading weights:  76%|███████▌  | 236/310 [00:01<00:00, 193.74it/s]Loading weights:  84%|████████▍ | 261/310 [00:01<00:00, 208.45it/s]Loading weights:  91%|█████████▏| 283/310 [00:01<00:00, 207.96it/s]Loading weights:  98%|█████████▊| 305/310 [00:02<00:00, 208.54it/s]Loading weights: 100%|██████████| 310/310 [00:02<00:00, 151.32it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  36%|███▋      | 113/310 [00:00<00:00, 1125.15it/s]Loading weights:  83%|████████▎ | 258/310 [00:00<00:00, 1303.66it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1332.91it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "loss": 0.85546875, "acc": 0.0, "margin": -0.30078125, "replay_loss": 0.5486488938331604, "grad_norm": 24.79060173034668, "elapsed": 11.1}
+{"step": 10, "loss": 0.4375, "acc": 1.0, "margin": 0.6015625, "replay_loss": 1.8556734323501587, "grad_norm": 20.43821907043457, "elapsed": 92.8}
+{"step": 20, "loss": 0.4375, "acc": 1.0, "margin": 0.6015625, "replay_loss": 1.3052881956100464, "grad_norm": 20.16044044494629, "elapsed": 183.1}
+{"step": 25, "dev": {"pass@1": 0.16, "n": 150, "avg_len": 411.61333333333334, "eos_rate": 0.7133333333333334}}
+{"step": 30, "loss": 0.69140625, "acc": 0.0, "margin": 0.0, "replay_loss": 0.3870147168636322, "grad_norm": 21.594566345214844, "elapsed": 1396.6}
+{"step": 40, "loss": 0.76953125, "acc": 0.0, "margin": -0.150390625, "replay_loss": 0.4373437166213989, "grad_norm": 22.80448341369629, "elapsed": 1487.3}
+{"step": 50, "loss": 0.33984375, "acc": 1.0, "margin": 0.90234375, "replay_loss": 1.8029640913009644, "grad_norm": 19.620182037353516, "elapsed": 1577.9}
+{"step": 50, "dev": {"pass@1": 0.21333333333333335, "n": 150, "avg_len": 411.5933333333333, "eos_rate": 0.6933333333333334}}
+{"step": 60, "loss": 0.62109375, "acc": 1.0, "margin": 0.150390625, "replay_loss": 0.2763461172580719, "grad_norm": 19.054807662963867, "elapsed": 2793.5}
+{
+  "run": "/workspace/outputs/rl_fix/dpo_06b_gate",
+  "config": "configs/server/tuning/rl_fix/dpo_06b_gate.yaml",
+  "steps": 62,
+  "first_loss": 0.69140625,
+  "last_loss": 0.8515625,
+  "avg_last20": 0.6893798828125,
+  "acc_last20": 0.5,
+  "margin_last20": 0.1583984375,
+  "replay_last20": 0.8482559159398079,
+  "pairs": 503,
+  "sft_replay_rows": 10900,
+  "dev_rows": 150,
+  "best_dev_acc": 0.21333333333333335,
+  "best_step": 50,
+  "best_path": "/workspace/outputs/rl_fix/dpo_06b_gate/best",
+  "nan_detected": false,
+  "seconds": 2820.1,
+  "peak_gpu_gb": 4.79,
+  "log": "/workspace/outputs/rl_fix/dpo_06b_gate/train_log.jsonl"
+}
+DPO eval checkpoint: /workspace/outputs/rl_fix/dpo_06b_gate/best
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<02:47,  1.85it/s]Loading weights:   8%|▊         | 25/310 [00:00<00:05, 51.34it/s]Loading weights:  14%|█▍        | 44/310 [00:00<00:03, 82.87it/s]Loading weights:  21%|██▏       | 66/310 [00:00<00:02, 115.61it/s]Loading weights:  21%|██▏       | 66/310 [00:19<00:02, 115.61it/s]Loading weights:  24%|██▍       | 75/310 [00:31<02:50,  1.37it/s] Loading weights:  31%|███       | 96/310 [00:31<01:31,  2.34it/s]Loading weights:  38%|███▊      | 119/310 [00:31<00:49,  3.84it/s]Loading weights:  45%|████▍     | 139/310 [00:31<00:30,  5.66it/s]Loading weights:  51%|█████▏    | 159/310 [00:31<00:18,  8.18it/s]Loading weights:  58%|█████▊    | 180/310 [00:31<00:10, 11.88it/s]Loading weights:  65%|██████▍   | 200/310 [00:31<00:06, 16.67it/s]Loading weights:  72%|███████▏  | 223/310 [00:31<00:03, 24.12it/s]Loading weights:  79%|███████▉  | 245/310 [00:32<00:01, 33.41it/s]Loading weights:  86%|████████▌ | 266/310 [00:32<00:00, 44.54it/s]Loading weights:  93%|█████████▎| 287/310 [00:32<00:00, 58.20it/s]Loading weights: 100%|██████████| 310/310 [00:32<00:00,  9.57it/s]
+eval 8/150 elapsed=32.8s
+eval 16/150 elapsed=61.9s
+eval 24/150 elapsed=91.1s
+eval 32/150 elapsed=119.8s
+eval 40/150 elapsed=148.3s
+eval 48/150 elapsed=177.2s
+eval 56/150 elapsed=206.3s
+eval 64/150 elapsed=234.7s
+eval 72/150 elapsed=263.4s
+eval 80/150 elapsed=292.7s
+eval 88/150 elapsed=321.5s
+eval 96/150 elapsed=350.2s
+eval 104/150 elapsed=379.2s
+eval 112/150 elapsed=407.8s
+eval 120/150 elapsed=437.2s
+eval 128/150 elapsed=466.0s
+eval 136/150 elapsed=494.7s
+eval 144/150 elapsed=523.5s
+eval 150/150 elapsed=552.2s
+{
+  "model": "/workspace/models/Qwen3-0.6B-Base-ms",
+  "adapter": "/workspace/outputs/rl_fix/dpo_06b_gate/best",
+  "data": "/workspace/project2-posttrain/data/processed/D1.jsonl",
+  "n": 150,
+  "pass@1": 0.16,
+  "verify_timeouts": 0,
+  "format_rate": 0.64,
+  "seconds": 552.2,
+  "backend": {
+    "backend": "math_verify",
+    "math_verify_available": true,
+    "math_verify_version": "0.9.0",
+    "math_verify_parse_timeout": null,
+    "math_verify_dependencies": {
+      "latex2sympy2_extended": "1.11.0",
+      "antlr4-python3-runtime": "4.13.2"
+    },
+    "sympy_version": "1.14.0",
+    "fallback_reason": null,
+    "python": "3.12.11",
+    "platform": "Linux-6.12.101-compshare-x86_64-with-glibc2.35",
+    "timeout_note": "math_verify timeout disabled (parsing_timeout=None / timeout_seconds=None) because Windows multiprocessing spawn fails in this environment; parsing still uses math_verify in-process."
+  }
+}
+=== [4/6] GRPO gate (40 steps, eval rollout + band) ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 146/310 [00:00<00:00, 1444.32it/s]Loading weights:  94%|█████████▍| 291/310 [00:00<00:00, 1269.28it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1298.93it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 78/310 [00:00<00:00, 777.38it/s]Loading weights:  65%|██████▌   | 203/310 [00:00<00:00, 1043.54it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1072.59it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/40 loss=-0.0001 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0002 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 5/40 loss=0.0005 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0003 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 10/40 loss=-0.0008 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0003 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 15/40 loss=0.0000 reward=0.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0003 eos=0.38 trunc=0.62 dropped=0 attempts=1
+step 20/40 loss=0.0011 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0003 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 25/40 loss=0.0000 reward=0.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0004 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 30/40 loss=-0.0004 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0009 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 35/40 loss=-0.0002 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0004 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 40/40 loss=0.0005 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0007 eos=0.75 trunc=0.25 dropped=0 attempts=1
+{
+  "run": "/workspace/outputs/rl_fix/grpo_06b_gate",
+  "config": "configs/server/tuning/rl_fix/grpo_06b_gate.yaml",
+  "steps": 40,
+  "first_loss": -8.04215669631958e-05,
+  "last_loss": 0.0004611983895301819,
+  "reward_mean": 0.31875,
+  "zero_var_all_mean": 0.125,
+  "zero_var_kept_rate": 0.125,
+  "batch_filled_rate": 1.0,
+  "overlong_penalized_total": 0,
+  "overlong_eos_penalized_total": 0,
+  "nan_detected": false,
+  "dapo_dynamic_sampling": false,
+  "dapo_overlong_shaping": false,
+  "dapo_token_level": false,
+  "last_eos_rate": 0.75,
+  "last_trunc_rate": 0.25,
+  "eos_count_total": 228,
+  "trunc_count_total": 92,
+  "samples_total": 320,
+  "eos_rate_mean": 0.7125,
+  "eos_rate_last20": 0.7125,
+  "trunc_rate_last20": 0.2875,
+  "last_kl": 0.0006900834923726507,
+  "last_clipfrac": 0.0011380617215763777,
+  "seconds": 1260.0,
+  "peak_gpu_gb": 3.66,
+  "log": "/workspace/outputs/rl_fix/grpo_06b_gate/train_log.jsonl"
+}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 136/310 [00:00<00:00, 1355.33it/s]Loading weights:  88%|████████▊ | 272/310 [00:00<00:00, 1264.77it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1282.20it/s]
+eval 8/150 elapsed=29.0s
+eval 16/150 elapsed=55.6s
+eval 24/150 elapsed=83.8s
+eval 32/150 elapsed=112.1s
+eval 40/150 elapsed=140.8s
+eval 48/150 elapsed=169.2s
+eval 56/150 elapsed=197.3s
+eval 64/150 elapsed=225.5s
+eval 72/150 elapsed=253.4s
+eval 80/150 elapsed=281.4s
+eval 88/150 elapsed=308.5s
+eval 96/150 elapsed=336.8s
+eval 104/150 elapsed=363.2s
+eval 112/150 elapsed=391.1s
+eval 120/150 elapsed=419.5s
+eval 128/150 elapsed=447.7s
+eval 136/150 elapsed=475.8s
+eval 144/150 elapsed=504.4s
+eval 150/150 elapsed=532.7s
+{
+  "model": "/workspace/models/Qwen3-0.6B-Base-ms",
+  "adapter": "/workspace/outputs/rl_fix/grpo_06b_gate",
+  "data": "/workspace/project2-posttrain/data/processed/D1.jsonl",
+  "n": 150,
+  "pass@1": 0.2,
+  "verify_timeouts": 0,
+  "format_rate": 0.72,
+  "seconds": 532.7,
+  "backend": {
+    "backend": "math_verify",
+    "math_verify_available": true,
+    "math_verify_version": "0.9.0",
+    "math_verify_parse_timeout": null,
+    "math_verify_dependencies": {
+      "latex2sympy2_extended": "1.11.0",
+      "antlr4-python3-runtime": "4.13.2"
+    },
+    "sympy_version": "1.14.0",
+    "fallback_reason": null,
+    "python": "3.12.11",
+    "platform": "Linux-6.12.101-compshare-x86_64-with-glibc2.35",
+    "timeout_note": "math_verify timeout disabled (parsing_timeout=None / timeout_seconds=None) because Windows multiprocessing spawn fails in this environment; parsing still uses math_verify in-process."
+  }
+}
+=== [5/6] PPO gate (40 steps, G=4 + ref/KL) ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 131/310 [00:00<00:00, 1308.94it/s]Loading weights:  85%|████████▍ | 262/310 [00:00<00:00, 1292.66it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1297.59it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 98/310 [00:00<00:00, 960.81it/s]Loading weights:  77%|███████▋  | 240/310 [00:00<00:00, 1221.23it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1185.21it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/40 loss=0.6132 reward=0.500 eos=0.75 trunc=0.25 kl=0.0002 clipfrac=0.002 value=1.239 ev=-14.687
+step 5/40 loss=0.5232 reward=0.500 eos=0.75 trunc=0.25 kl=0.0004 clipfrac=0.001 value=0.889 ev=-7.432
+step 10/40 loss=0.4232 reward=0.250 eos=0.50 trunc=0.50 kl=0.0004 clipfrac=0.004 value=0.770 ev=-12.439
+step 15/40 loss=0.4035 reward=0.000 eos=0.50 trunc=0.50 kl=0.0006 clipfrac=0.001 value=0.749 ev=-8.260
+step 20/40 loss=0.3368 reward=0.750 eos=0.75 trunc=0.25 kl=0.0013 clipfrac=0.002 value=0.600 ev=-10.342
+step 25/40 loss=0.3496 reward=0.250 eos=0.75 trunc=0.25 kl=0.0016 clipfrac=0.001 value=0.629 ev=-12.203
+step 30/40 loss=0.3134 reward=0.500 eos=0.75 trunc=0.25 kl=0.0037 clipfrac=0.001 value=0.637 ev=-18.287
+step 35/40 loss=0.2497 reward=0.750 eos=0.75 trunc=0.25 kl=0.0033 clipfrac=0.001 value=0.699 ev=-7.661
+step 40/40 loss=0.3711 reward=0.250 eos=0.50 trunc=0.50 kl=0.0059 clipfrac=0.002 value=0.683 ev=-13.445
+{
+  "run": "/workspace/outputs/rl_fix/ppo_06b_gate",
+  "config": "configs/server/tuning/rl_fix/ppo_06b_gate.yaml",
+  "steps": 40,
+  "last_loss": 0.3710684310644865,
+  "last_reward": 0.25,
+  "reward_mean": 0.3,
+  "nan_detected": false,
+  "last_eos_rate": 0.5,
+  "last_trunc_rate": 0.5,
+  "eos_count_total": 93,
+  "trunc_count_total": 67,
+  "samples_total": 160,
+  "eos_rate_mean": 0.58125,
+  "trunc_rate_mean": 0.41875,
+  "eos_rate_last20": 0.5375,
+  "trunc_rate_last20": 0.4625,
+  "last_kl": 0.005884212383534759,
+  "last_clipfrac": 0.001736437901854515,
+  "first_value_loss": 1.238583356142044,
+  "last_value_loss": 0.683191180229187,
+  "value_loss_reduction": 0.448409203271389,
+  "last_explained_var": -13.445252299308777,
+  "generated_tokens_total": 70956,
+  "seconds": 1276.7,
+  "peak_gpu_gb": 4.21,
+  "log": "/workspace/outputs/rl_fix/ppo_06b_gate/train_log.jsonl"
+}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 119/310 [00:00<00:00, 1185.43it/s]Loading weights:  86%|████████▌ | 267/310 [00:00<00:00, 1356.49it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1364.28it/s]
+eval 8/150 elapsed=29.0s
+eval 16/150 elapsed=57.5s
+eval 24/150 elapsed=85.6s
+eval 32/150 elapsed=114.2s
+eval 40/150 elapsed=142.4s
+eval 48/150 elapsed=170.6s
+eval 56/150 elapsed=199.2s
+eval 64/150 elapsed=227.3s
+eval 72/150 elapsed=255.8s
+eval 80/150 elapsed=284.4s
+eval 88/150 elapsed=312.9s
+eval 96/150 elapsed=341.2s
+eval 104/150 elapsed=369.2s
+eval 112/150 elapsed=397.3s
+eval 120/150 elapsed=425.7s
+eval 128/150 elapsed=454.3s
+eval 136/150 elapsed=482.3s
+eval 144/150 elapsed=510.9s
+eval 150/150 elapsed=538.7s
+{
+  "model": "/workspace/models/Qwen3-0.6B-Base-ms",
+  "adapter": "/workspace/outputs/rl_fix/ppo_06b_gate",
+  "data": "/workspace/project2-posttrain/data/processed/D1.jsonl",
+  "n": 150,
+  "pass@1": 0.18,
+  "verify_timeouts": 0,
+  "format_rate": 0.5533333333333333,
+  "seconds": 538.7,
+  "backend": {
+    "backend": "math_verify",
+    "math_verify_available": true,
+    "math_verify_version": "0.9.0",
+    "math_verify_parse_timeout": null,
+    "math_verify_dependencies": {
+      "latex2sympy2_extended": "1.11.0",
+      "antlr4-python3-runtime": "4.13.2"
+    },
+    "sympy_version": "1.14.0",
+    "fallback_reason": null,
+    "python": "3.12.11",
+    "platform": "Linux-6.12.101-compshare-x86_64-with-glibc2.35",
+    "timeout_note": "math_verify timeout disabled (parsing_timeout=None / timeout_seconds=None) because Windows multiprocessing spawn fails in this environment; parsing still uses math_verify in-process."
+  }
+}
+=== [6/6] DAPO full gate (40–50 steps, DS fill + token-level + overlong + KL=0) ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  40%|████      | 124/310 [00:00<00:00, 1229.70it/s]Loading weights:  80%|███████▉  | 247/310 [00:00<00:00, 1197.38it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1201.36it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  30%|███       | 93/310 [00:00<00:00, 924.28it/s]Loading weights:  72%|███████▏  | 223/310 [00:00<00:00, 1129.73it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1124.91it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/40 loss=0.0240 reward=0.585 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 5/40 loss=0.0701 reward=0.350 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 10/40 loss=0.0898 reward=0.278 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 15/40 loss=0.0256 reward=0.551 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 20/40 loss=0.0991 reward=0.225 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 25/40 loss=0.0415 reward=0.225 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.25 trunc=0.75 dropped=1 attempts=2
+step 30/40 loss=-0.2017 reward=0.367 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 35/40 loss=0.1096 reward=0.212 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 40/40 loss=0.0263 reward=0.354 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.38 trunc=0.62 dropped=0 attempts=1
+{
+  "run": "/workspace/outputs/rl_fix/dapo_06b_gate",
+  "config": "configs/server/tuning/rl_fix/dapo_06b_gate.yaml",
+  "steps": 40,
+  "first_loss": 0.024036194958717977,
+  "last_loss": 0.026260410825031805,
+  "reward_mean": 0.31353027569130065,
+  "zero_var_all_mean": 0.0,
+  "zero_var_kept_rate": 0.0,
+  "batch_filled_rate": 1.0,
+  "overlong_penalized_total": 237,
+  "overlong_eos_penalized_total": 122,
+  "nan_detected": false,
+  "dapo_dynamic_sampling": true,
+  "dapo_overlong_shaping": true,
+  "dapo_token_level": true,
+  "last_eos_rate": 0.375,
+  "last_trunc_rate": 0.625,
+  "eos_count_total": 222,
+  "trunc_count_total": 98,
+  "samples_total": 320,
+  "eos_rate_mean": 0.69375,
+  "eos_rate_last20": 0.7125,
+  "trunc_rate_last20": 0.2875,
+  "last_kl": 0.0,
+  "last_clipfrac": 0.0005225370696280152,
+  "seconds": 1389.5,
+  "peak_gpu_gb": 3.66,
+  "log": "/workspace/outputs/rl_fix/dapo_06b_gate/train_log.jsonl"
+}
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 88/310 [00:00<00:00, 878.47it/s]Loading weights:  72%|███████▏  | 223/310 [00:00<00:00, 1148.22it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1157.27it/s]
+eval 8/150 elapsed=28.9s
+eval 16/150 elapsed=57.0s
+eval 24/150 elapsed=85.0s
+eval 32/150 elapsed=112.9s
+eval 40/150 elapsed=141.3s
+eval 48/150 elapsed=169.2s
+eval 56/150 elapsed=197.8s
+eval 64/150 elapsed=225.9s
+eval 72/150 elapsed=253.9s
+eval 80/150 elapsed=281.9s
+eval 88/150 elapsed=307.5s
+eval 96/150 elapsed=335.8s
+eval 104/150 elapsed=364.0s
+eval 112/150 elapsed=386.7s
+eval 120/150 elapsed=415.4s
+eval 128/150 elapsed=443.4s
+eval 136/150 elapsed=471.3s
+eval 144/150 elapsed=499.8s
+eval 150/150 elapsed=528.1s
+{
+  "model": "/workspace/models/Qwen3-0.6B-Base-ms",
+  "adapter": "/workspace/outputs/rl_fix/dapo_06b_gate",
+  "data": "/workspace/project2-posttrain/data/processed/D1.jsonl",
+  "n": 150,
+  "pass@1": 0.22,
+  "verify_timeouts": 0,
+  "format_rate": 0.7333333333333333,
+  "seconds": 528.1,
+  "backend": {
+    "backend": "math_verify",
+    "math_verify_available": true,
+    "math_verify_version": "0.9.0",
+    "math_verify_parse_timeout": null,
+    "math_verify_dependencies": {
+      "latex2sympy2_extended": "1.11.0",
+      "antlr4-python3-runtime": "4.13.2"
+    },
+    "sympy_version": "1.14.0",
+    "fallback_reason": null,
+    "python": "3.12.11",
+    "platform": "Linux-6.12.101-compshare-x86_64-with-glibc2.35",
+    "timeout_note": "math_verify timeout disabled (parsing_timeout=None / timeout_seconds=None) because Windows multiprocessing spawn fails in this environment; parsing still uses math_verify in-process."
+  }
+}
+=== gate summary ===
+{
+  "records": {
+    "dpo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/dpo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/dpo_06b_gate.yaml",
+      "steps": 62,
+      "first_loss": 0.69140625,
+      "last_loss": 0.8515625,
+      "avg_last20": 0.6893798828125,
+      "acc_last20": 0.5,
+      "margin_last20": 0.1583984375,
+      "replay_last20": 0.8482559159398079,
+      "pairs": 503,
+      "sft_replay_rows": 10900,
+      "dev_rows": 150,
+      "best_dev_acc": 0.21333333333333335,
+      "best_step": 50,
+      "best_path": "/workspace/outputs/rl_fix/dpo_06b_gate/best",
+      "nan_detected": false,
+      "seconds": 2820.1,
+      "peak_gpu_gb": 4.79,
+      "log": "/workspace/outputs/rl_fix/dpo_06b_gate/train_log.jsonl"
+    },
+    "grpo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/grpo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/grpo_06b_gate.yaml",
+      "steps": 40,
+      "first_loss": -8.04215669631958e-05,
+      "last_loss": 0.0004611983895301819,
+      "reward_mean": 0.31875,
+      "zero_var_all_mean": 0.125,
+      "zero_var_kept_rate": 0.125,
+      "batch_filled_rate": 1.0,
+      "overlong_penalized_total": 0,
+      "overlong_eos_penalized_total": 0,
+      "nan_detected": false,
+      "dapo_dynamic_sampling": false,
+      "dapo_overlong_shaping": false,
+      "dapo_token_level": false,
+      "last_eos_rate": 0.75,
+      "last_trunc_rate": 0.25,
+      "eos_count_total": 228,
+      "trunc_count_total": 92,
+      "samples_total": 320,
+      "eos_rate_mean": 0.7125,
+      "eos_rate_last20": 0.7125,
+      "trunc_rate_last20": 0.2875,
+      "last_kl": 0.0006900834923726507,
+      "last_clipfrac": 0.0011380617215763777,
+      "seconds": 1260.0,
+      "peak_gpu_gb": 3.66,
+      "log": "/workspace/outputs/rl_fix/grpo_06b_gate/train_log.jsonl"
+    },
+    "ppo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/ppo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/ppo_06b_gate.yaml",
+      "steps": 40,
+      "last_loss": 0.3710684310644865,
+      "last_reward": 0.25,
+      "reward_mean": 0.3,
+      "nan_detected": false,
+      "last_eos_rate": 0.5,
+      "last_trunc_rate": 0.5,
+      "eos_count_total": 93,
+      "trunc_count_total": 67,
+      "samples_total": 160,
+      "eos_rate_mean": 0.58125,
+      "trunc_rate_mean": 0.41875,
+      "eos_rate_last20": 0.5375,
+      "trunc_rate_last20": 0.4625,
+      "last_kl": 0.005884212383534759,
+      "last_clipfrac": 0.001736437901854515,
+      "first_value_loss": 1.238583356142044,
+      "last_value_loss": 0.683191180229187,
+      "value_loss_reduction": 0.448409203271389,
+      "last_explained_var": -13.445252299308777,
+      "generated_tokens_total": 70956,
+      "seconds": 1276.7,
+      "peak_gpu_gb": 4.21,
+      "log": "/workspace/outputs/rl_fix/ppo_06b_gate/train_log.jsonl"
+    },
+    "dapo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/dapo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/dapo_06b_gate.yaml",
+      "steps": 40,
+      "first_loss": 0.024036194958717977,
+      "last_loss": 0.026260410825031805,
+      "reward_mean": 0.31353027569130065,
+      "zero_var_all_mean": 0.0,
+      "zero_var_kept_rate": 0.0,
+      "batch_filled_rate": 1.0,
+      "overlong_penalized_total": 237,
+      "overlong_eos_penalized_total": 122,
+      "nan_detected": false,
+      "dapo_dynamic_sampling": true,
+      "dapo_overlong_shaping": true,
+      "dapo_token_level": true,
+      "last_eos_rate": 0.375,
+      "last_trunc_rate": 0.625,
+      "eos_count_total": 222,
+      "trunc_count_total": 98,
+      "samples_total": 320,
+      "eos_rate_mean": 0.69375,
+      "eos_rate_last20": 0.7125,
+      "trunc_rate_last20": 0.2875,
+      "last_kl": 0.0,
+      "last_clipfrac": 0.0005225370696280152,
+      "seconds": 1389.5,
+      "peak_gpu_gb": 3.66,
+      "log": "/workspace/outputs/rl_fix/dapo_06b_gate/train_log.jsonl"
+    }
+  },
+  "evals": {
+    "a2_sft_D": {
+      "n": 150,
+      "pass@1": 0.17333333333333334,
+      "format_rate": 0.6466666666666666,
+      "verify_timeouts": 0
+    },
+    "dpo_best_D": {
+      "n": 150,
+      "pass@1": 0.16,
+      "format_rate": 0.64,
+      "verify_timeouts": 0
+    },
+    "grpo_D": {
+      "n": 150,
+      "pass@1": 0.2,
+      "format_rate": 0.72,
+      "verify_timeouts": 0
+    },
+    "ppo_D": {
+      "n": 150,
+      "pass@1": 0.18,
+      "format_rate": 0.5533333333333333,
+      "verify_timeouts": 0
+    },
+    "dapo_D": {
+      "n": 150,
+      "pass@1": 0.22,
+      "format_rate": 0.7333333333333333,
+      "verify_timeouts": 0
+    }
+  },
+  "missing": {
+    "records": [],
+    "evals": []
+  }
+}
+{
+  "gate_decision": "PASS",
+  "checks": [
+    {
+      "name": "record:dpo_06b_gate",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "record:grpo_06b_gate",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "record:ppo_06b_gate",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "record:dapo_06b_gate",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:a2_sft_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:dpo_best_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:grpo_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:ppo_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:dapo_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "dpo:best_path",
+      "pass": true,
+      "actual": "/workspace/outputs/rl_fix/dpo_06b_gate/best",
+      "expected": "exists",
+      "reason": ""
+    },
+    {
+      "name": "dpo:best_dev_acc>=sft-2pp",
+      "pass": true,
+      "actual": 0.21333333333333335,
+      "expected": ">=0.15333333333333335",
+      "reason": ""
+    },
+    {
+      "name": "dpo:no_nan",
+      "pass": true,
+      "actual": false,
+      "expected": false,
+      "reason": ""
+    },
+    {
+      "name": "dpo:margin>0",
+      "pass": true,
+      "actual": 0.1583984375,
+      "expected": ">0",
+      "reason": ""
+    },
+    {
+      "name": "dpo:acc>0",
+      "pass": true,
+      "actual": 0.5,
+      "expected": ">0 (non-degenerate)",
+      "reason": ""
+    },
+    {
+      "name": "grpo:reward>0.1",
+      "pass": true,
+      "actual": 0.31875,
+      "expected": ">0.1",
+      "reason": ""
+    },
+    {
+      "name": "grpo:zero_var_all<0.35",
+      "pass": true,
+      "actual": 0.125,
+      "expected": "<0.35",
+      "reason": ""
+    },
+    {
+      "name": "grpo:eos_last20>0.05",
+      "pass": true,
+      "actual": 0.7125,
+      "expected": ">0.05 (last20 aggregate)",
+      "reason": ""
+    },
+    {
+      "name": "grpo:eos_last_step_diagnostic",
+      "pass": true,
+      "actual": 0.75,
+      "expected": "diagnostic",
+      "reason": "last-step 噪声大；仅诊断"
+    },
+    {
+      "name": "grpo:trunc_last20_diagnostic",
+      "pass": true,
+      "actual": 0.2875,
+      "expected": "diagnostic",
+      "reason": "截断率仅诊断"
+    },
+    {
+      "name": "grpo:kl<=0.1",
+      "pass": true,
+      "actual": 0.0006900834923726507,
+      "expected": "<=0.1",
+      "reason": ""
+    },
+    {
+      "name": "grpo:kl_lower_diagnostic",
+      "pass": true,
+      "actual": 0.0006900834923726507,
+      "expected": "diagnostic",
+      "reason": "低 KL 不等于没学；只记录"
+    },
+    {
+      "name": "grpo:clipfrac<=0.5",
+      "pass": true,
+      "actual": 0.0011380617215763777,
+      "expected": "<=0.5",
+      "reason": ""
+    },
+    {
+      "name": "grpo:clipfrac_lower_diagnostic",
+      "pass": true,
+      "actual": 0.0011380617215763777,
+      "expected": "diagnostic",
+      "reason": "40 步小更新；下限不硬失败"
+    },
+    {
+      "name": "grpo:no_nan",
+      "pass": true,
+      "actual": false,
+      "expected": false,
+      "reason": ""
+    },
+    {
+      "name": "ppo:reward_mean>0.1",
+      "pass": true,
+      "actual": 0.3,
+      "expected": ">0.1",
+      "reason": ""
+    },
+    {
+      "name": "ppo:no_nan",
+      "pass": true,
+      "actual": false,
+      "expected": false,
+      "reason": ""
+    },
+    {
+      "name": "ppo:eos_last20>0.05",
+      "pass": true,
+      "actual": 0.5375,
+      "expected": ">0.05 (last20 aggregate)",
+      "reason": ""
+    },
+    {
+      "name": "ppo:eos_last_step_diagnostic",
+      "pass": true,
+      "actual": 0.5,
+      "expected": "diagnostic",
+      "reason": "单 batch 4 条噪声大；仅诊断"
+    },
+    {
+      "name": "ppo:trunc_last20_diagnostic",
+      "pass": true,
+      "actual": 0.4625,
+      "expected": "diagnostic",
+      "reason": "截断率仅诊断"
+    },
+    {
+      "name": "ppo:kl<=0.1",
+      "pass": true,
+      "actual": 0.005884212383534759,
+      "expected": "<=0.1",
+      "reason": ""
+    },
+    {
+      "name": "ppo:kl_lower_diagnostic",
+      "pass": true,
+      "actual": 0.005884212383534759,
+      "expected": "diagnostic",
+      "reason": "低 KL 不等于没学；只记录"
+    },
+    {
+      "name": "ppo:clipfrac<=0.5",
+      "pass": true,
+      "actual": 0.001736437901854515,
+      "expected": "<=0.5",
+      "reason": ""
+    },
+    {
+      "name": "ppo:clipfrac_lower_diagnostic",
+      "pass": true,
+      "actual": 0.001736437901854515,
+      "expected": "diagnostic",
+      "reason": "40 步小更新；下限不硬失败"
+    },
+    {
+      "name": "ppo:value_loss_or_ev",
+      "pass": true,
+      "actual": {
+        "value_loss_reduction": 0.448409203271389,
+        "ev": -13.445252299308777
+      },
+      "expected": ">=0.3 or >-1",
+      "reason": ""
+    },
+    {
+      "name": "ppo:ev_diagnostic",
+      "pass": true,
+      "actual": -13.445252299308777,
+      "expected": "diagnostic",
+      "reason": "EV 不参与硬失败"
+    },
+    {
+      "name": "dapo:reward>0.10",
+      "pass": true,
+      "actual": 0.31353027569130065,
+      "expected": ">0.10",
+      "reason": ""
+    },
+    {
+      "name": "dapo:zero_var_all<0.35",
+      "pass": true,
+      "actual": 0.0,
+      "expected": "<0.35",
+      "reason": ""
+    },
+    {
+      "name": "dapo:eos_last20>0.05",
+      "pass": true,
+      "actual": 0.7125,
+      "expected": ">0.05 (last20 aggregate)",
+      "reason": ""
+    },
+    {
+      "name": "dapo:eos_last_step_diagnostic",
+      "pass": true,
+      "actual": 0.375,
+      "expected": "diagnostic",
+      "reason": "last-step 噪声大；仅诊断"
+    },
+    {
+      "name": "dapo:trunc_last20_diagnostic",
+      "pass": true,
+      "actual": 0.2875,
+      "expected": "diagnostic",
+      "reason": "截断率仅诊断"
+    },
+    {
+      "name": "dapo:clipfrac_diagnostic",
+      "pass": true,
+      "actual": 0.0005225370696280152,
+      "expected": "diagnostic",
+      "reason": "0.02 是 GRPO 阈值，不适用于 DAPO"
+    },
+    {
+      "name": "dapo:batch_filled>=0.9",
+      "pass": true,
+      "actual": 1.0,
+      "expected": ">=0.9",
+      "reason": ""
+    },
+    {
+      "name": "dapo:token_level",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "name": "dapo:overlong_shaping",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "name": "dapo:kl=0",
+      "pass": true,
+      "actual": 0.0,
+      "expected": "0.0",
+      "reason": ""
+    },
+    {
+      "name": "dapo:no_nan",
+      "pass": true,
+      "actual": false,
+      "expected": false,
+      "reason": ""
+    }
+  ]
+}
+{"copied": ["versions.json", "gate_summary.json", "gate_decision.json", "B_band_manifest.json"], "gate_decision": "PASS", "index": "/workspace/project2-posttrain/results/runs/runs_index.json"}
+=== gate artifacts ===
+total 2.5M
+-rw-r--r-- 1 root root 249K Dec  2 21:40 a2_sft_D.json
+-rw-r--r-- 1 root root 241K Dec  2 21:40 a2_sft_D.preds.jsonl
+drwxr-xr-x 2 root root 4.0K Dec  3 17:03 dapo_06b_gate
+-rw-r--r-- 1 root root 237K Dec  3 17:12 dapo_D.json
+-rw-r--r-- 1 root root 229K Dec  3 17:12 dapo_D.preds.jsonl
+drwxr-xr-x 5 root root 4.0K Dec  3 15:28 dpo_06b_gate
+-rw-r--r-- 1 root root 245K Dec  3 15:39 dpo_best_D.json
+-rw-r--r-- 1 root root 237K Dec  3 15:39 dpo_best_D.preds.jsonl
+-rw-r--r-- 1 root root 7.1K Dec  3 17:12 gate_decision.json
+-rw-r--r-- 1 root root 4.5K Dec  3 17:12 gate_summary.json
+drwxr-xr-x 2 root root 4.0K Dec  3 16:01 grpo_06b_gate
+-rw-r--r-- 1 root root 242K Dec  3 16:10 grpo_D.json
+-rw-r--r-- 1 root root 235K Dec  3 16:10 grpo_D.preds.jsonl
+drwxr-xr-x 2 root root 4.0K Dec  3 16:31 ppo_06b_gate
+-rw-r--r-- 1 root root 257K Dec  3 16:40 ppo_D.json
+-rw-r--r-- 1 root root 249K Dec  3 16:40 ppo_D.preds.jsonl
+-rw-r--r-- 1 root root 2.8K Dec  3 14:39 versions.json
+baseline: /workspace/outputs/rl_fix/a2_sft_D.json
+DPO:      /workspace/outputs/rl_fix/dpo_06b_gate/train_record.json (best=/workspace/outputs/rl_fix/dpo_06b_gate/best)
+GRPO:     /workspace/outputs/rl_fix/grpo_06b_gate/train_record.json
+PPO:      /workspace/outputs/rl_fix/ppo_06b_gate/train_record.json
+DAPO:     /workspace/outputs/rl_fix/dapo_06b_gate/train_record.json

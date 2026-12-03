@@ -181,3 +181,13 @@ clean tag：PENDING
 final sign-off：PENDING
 full：NOT STARTED
 ```
+
+
+## 状态（2026-12-04）
+
+```text
+v2.3.8 gate PASS：46 checks / 0 failed
+canonical reports/gate 已回传
+VERSIONS status=gate_pass；runs_index 已追加
+full 未启动，等待 final sign-off + 用户明确授权
+```
