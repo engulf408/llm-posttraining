@@ -118,3 +118,21 @@ run_rl_full.sh 为顺序编排，无法在运行中只跳过单个 arm；
 PPO s42/s43 均标记 implementation unstable/degenerate
 E 的 PPO 结果只作 appendix
 ```
+
+
+## PPO 告警 raw evidence（2026-12-04 06:25）
+
+```text
+reviews/full_monitoring/20261204_0625/ppo_s42_train_log.jsonl
+reviews/full_monitoring/20261204_0625/dpo_s42_train_record.json
+reviews/full_monitoring/20261204_0625/run_rl_full_v239.log
+```
+
+用途：
+
+```text
+PPO seed42 step→reward/eos/trunc/KL/length 原始记录
+DPO seed42 train_record
+full runner log snapshot
+供 auditor/auditor3 独立复算
+```
