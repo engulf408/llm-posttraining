@@ -93,3 +93,28 @@ run_rl_full.sh 为整进程顺序编排，无法只终止/跳过单个 PPO arm�
 PPO seed43 若按编排继续，只作 diagnostic，不替换/挑选 seed
 full 完成后单独做 PPO 长跑诊断
 ```
+
+
+## PPO seed43 事前决定（2026-12-04 06:35）
+
+```text
+决定：PPO seed43 若被编排执行，只作 diagnostic
+不替换 PPO seed42
+不参与 PPO CI/排名/方法结论
+不用于挑选 seed
+若预算紧，优先保证 primary GRPO/DAPO/LOO
+```
+
+原因：
+
+```text
+run_rl_full.sh 为顺序编排，无法在运行中只跳过单个 arm；
+中途改脚本/杀子进程会触发 set -e 并中断后续 primary。
+```
+
+记录：
+
+```text
+PPO s42/s43 均标记 implementation unstable/degenerate
+E 的 PPO 结果只作 appendix
+```
