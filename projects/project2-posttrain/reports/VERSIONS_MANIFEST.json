@@ -1,5 +1,5 @@
 {
-  "status": "gate_rerun_ready",
+  "status": "gate_pass",
   "note": "Fill on server after gate; do not commit secrets. Paths are server paths.",
   "base_model": {
     "name": "Qwen3-0.6B-Base-ms",
@@ -50,10 +50,30 @@
   "git": {
     "commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
     "tag": "rl-v23.8",
-    "note": "source amendment commit; release tag rl-v23.8"
+    "note": "gate source commit; release tag target 42a69dc",
+    "release_commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
+    "tag_target": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8"
   },
   "bc_adapter": {
     "path": "/workspace/outputs/p3_bc_06b",
     "sha256": "fa1c7cebdcb9c4985fcaceb6af519284d56785e619276438bb584170c0a3cca6"
+  },
+  "gate": {
+    "decision": "PASS",
+    "checks": 46,
+    "failed": 0,
+    "tag": "rl-v23.8",
+    "commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
+    "release_commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
+    "decision_path": "reports/gate/gate_decision.json",
+    "summary_path": "reports/gate/gate_summary.json",
+    "versions_path": "reports/gate/versions.json",
+    "run_id": "gate_gate_s42_7bfe04f_20261204-0112"
+  },
+  "budget": {
+    "full_package_gpu_h": "61-79",
+    "with_gate_gpu_h": "65-85",
+    "cap_gpu_h": 100,
+    "freeze": "reports/BUDGET_FREEZE.md"
   }
 }

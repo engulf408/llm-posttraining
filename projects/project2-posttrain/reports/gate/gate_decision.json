@@ -1,0 +1,330 @@
+{
+  "gate_decision": "PASS",
+  "checks": [
+    {
+      "name": "record:dpo_06b_gate",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "record:grpo_06b_gate",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "record:ppo_06b_gate",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "record:dapo_06b_gate",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:a2_sft_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:dpo_best_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:grpo_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:ppo_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "eval:dapo_D",
+      "pass": true,
+      "actual": true,
+      "expected": "present",
+      "reason": ""
+    },
+    {
+      "name": "dpo:best_path",
+      "pass": true,
+      "actual": "/workspace/outputs/rl_fix/dpo_06b_gate/best",
+      "expected": "exists",
+      "reason": ""
+    },
+    {
+      "name": "dpo:best_dev_acc>=sft-2pp",
+      "pass": true,
+      "actual": 0.21333333333333335,
+      "expected": ">=0.15333333333333335",
+      "reason": ""
+    },
+    {
+      "name": "dpo:no_nan",
+      "pass": true,
+      "actual": false,
+      "expected": false,
+      "reason": ""
+    },
+    {
+      "name": "dpo:margin>0",
+      "pass": true,
+      "actual": 0.1583984375,
+      "expected": ">0",
+      "reason": ""
+    },
+    {
+      "name": "dpo:acc>0",
+      "pass": true,
+      "actual": 0.5,
+      "expected": ">0 (non-degenerate)",
+      "reason": ""
+    },
+    {
+      "name": "grpo:reward>0.1",
+      "pass": true,
+      "actual": 0.31875,
+      "expected": ">0.1",
+      "reason": ""
+    },
+    {
+      "name": "grpo:zero_var_all<0.35",
+      "pass": true,
+      "actual": 0.125,
+      "expected": "<0.35",
+      "reason": ""
+    },
+    {
+      "name": "grpo:eos_last20>0.05",
+      "pass": true,
+      "actual": 0.7125,
+      "expected": ">0.05 (last20 aggregate)",
+      "reason": ""
+    },
+    {
+      "name": "grpo:eos_last_step_diagnostic",
+      "pass": true,
+      "actual": 0.75,
+      "expected": "diagnostic",
+      "reason": "last-step 噪声大；仅诊断"
+    },
+    {
+      "name": "grpo:trunc_last20_diagnostic",
+      "pass": true,
+      "actual": 0.2875,
+      "expected": "diagnostic",
+      "reason": "截断率仅诊断"
+    },
+    {
+      "name": "grpo:kl<=0.1",
+      "pass": true,
+      "actual": 0.0006900834923726507,
+      "expected": "<=0.1",
+      "reason": ""
+    },
+    {
+      "name": "grpo:kl_lower_diagnostic",
+      "pass": true,
+      "actual": 0.0006900834923726507,
+      "expected": "diagnostic",
+      "reason": "低 KL 不等于没学；只记录"
+    },
+    {
+      "name": "grpo:clipfrac<=0.5",
+      "pass": true,
+      "actual": 0.0011380617215763777,
+      "expected": "<=0.5",
+      "reason": ""
+    },
+    {
+      "name": "grpo:clipfrac_lower_diagnostic",
+      "pass": true,
+      "actual": 0.0011380617215763777,
+      "expected": "diagnostic",
+      "reason": "40 步小更新；下限不硬失败"
+    },
+    {
+      "name": "grpo:no_nan",
+      "pass": true,
+      "actual": false,
+      "expected": false,
+      "reason": ""
+    },
+    {
+      "name": "ppo:reward_mean>0.1",
+      "pass": true,
+      "actual": 0.3,
+      "expected": ">0.1",
+      "reason": ""
+    },
+    {
+      "name": "ppo:no_nan",
+      "pass": true,
+      "actual": false,
+      "expected": false,
+      "reason": ""
+    },
+    {
+      "name": "ppo:eos_last20>0.05",
+      "pass": true,
+      "actual": 0.5375,
+      "expected": ">0.05 (last20 aggregate)",
+      "reason": ""
+    },
+    {
+      "name": "ppo:eos_last_step_diagnostic",
+      "pass": true,
+      "actual": 0.5,
+      "expected": "diagnostic",
+      "reason": "单 batch 4 条噪声大；仅诊断"
+    },
+    {
+      "name": "ppo:trunc_last20_diagnostic",
+      "pass": true,
+      "actual": 0.4625,
+      "expected": "diagnostic",
+      "reason": "截断率仅诊断"
+    },
+    {
+      "name": "ppo:kl<=0.1",
+      "pass": true,
+      "actual": 0.005884212383534759,
+      "expected": "<=0.1",
+      "reason": ""
+    },
+    {
+      "name": "ppo:kl_lower_diagnostic",
+      "pass": true,
+      "actual": 0.005884212383534759,
+      "expected": "diagnostic",
+      "reason": "低 KL 不等于没学；只记录"
+    },
+    {
+      "name": "ppo:clipfrac<=0.5",
+      "pass": true,
+      "actual": 0.001736437901854515,
+      "expected": "<=0.5",
+      "reason": ""
+    },
+    {
+      "name": "ppo:clipfrac_lower_diagnostic",
+      "pass": true,
+      "actual": 0.001736437901854515,
+      "expected": "diagnostic",
+      "reason": "40 步小更新；下限不硬失败"
+    },
+    {
+      "name": "ppo:value_loss_or_ev",
+      "pass": true,
+      "actual": {
+        "value_loss_reduction": 0.448409203271389,
+        "ev": -13.445252299308777
+      },
+      "expected": ">=0.3 or >-1",
+      "reason": ""
+    },
+    {
+      "name": "ppo:ev_diagnostic",
+      "pass": true,
+      "actual": -13.445252299308777,
+      "expected": "diagnostic",
+      "reason": "EV 不参与硬失败"
+    },
+    {
+      "name": "dapo:reward>0.10",
+      "pass": true,
+      "actual": 0.31353027569130065,
+      "expected": ">0.10",
+      "reason": ""
+    },
+    {
+      "name": "dapo:zero_var_all<0.35",
+      "pass": true,
+      "actual": 0.0,
+      "expected": "<0.35",
+      "reason": ""
+    },
+    {
+      "name": "dapo:eos_last20>0.05",
+      "pass": true,
+      "actual": 0.7125,
+      "expected": ">0.05 (last20 aggregate)",
+      "reason": ""
+    },
+    {
+      "name": "dapo:eos_last_step_diagnostic",
+      "pass": true,
+      "actual": 0.375,
+      "expected": "diagnostic",
+      "reason": "last-step 噪声大；仅诊断"
+    },
+    {
+      "name": "dapo:trunc_last20_diagnostic",
+      "pass": true,
+      "actual": 0.2875,
+      "expected": "diagnostic",
+      "reason": "截断率仅诊断"
+    },
+    {
+      "name": "dapo:clipfrac_diagnostic",
+      "pass": true,
+      "actual": 0.0005225370696280152,
+      "expected": "diagnostic",
+      "reason": "0.02 是 GRPO 阈值，不适用于 DAPO"
+    },
+    {
+      "name": "dapo:batch_filled>=0.9",
+      "pass": true,
+      "actual": 1.0,
+      "expected": ">=0.9",
+      "reason": ""
+    },
+    {
+      "name": "dapo:token_level",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "name": "dapo:overlong_shaping",
+      "pass": true,
+      "actual": true,
+      "expected": true,
+      "reason": ""
+    },
+    {
+      "name": "dapo:kl=0",
+      "pass": true,
+      "actual": 0.0,
+      "expected": "0.0",
+      "reason": ""
+    },
+    {
+      "name": "dapo:no_nan",
+      "pass": true,
+      "actual": false,
+      "expected": false,
+      "reason": ""
+    }
+  ]
+}

@@ -31,6 +31,9 @@ def main():
     psha = str(v.get("pairs_sha256", ""))
     if not psha.startswith(args.pairs_sha_prefix):
         errors.append(f"pairs_sha256={psha} != {args.pairs_sha_prefix}...")
+    dirty = v.get("git_dirty")
+    if dirty not in (0, False, "0", "false", None):
+        errors.append(f"git_dirty={dirty}")
     bsha = str((v.get("data_sha256") or {}).get("B_band", ""))
     if not bsha.startswith(args.bband_sha_prefix):
         errors.append(f"B_band sha={bsha} != {args.bband_sha_prefix}...")

@@ -1,0 +1,12 @@
+{
+  "path": "/workspace/project2-posttrain/data/processed/B_band.jsonl",
+  "rows": 481,
+  "sha256": "04c853365af1f4af7eb6dc6a48041a489377f57463f846ce3fa31ef9f2c89d30",
+  "generator": "build_grpo_band.py (server gate run)",
+  "band": [
+    0.2,
+    0.8
+  ],
+  "n1": 8,
+  "limit": 1500
+}

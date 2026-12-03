@@ -6,6 +6,15 @@
       "gate_decision": "PASS",
       "checks": 40,
       "failed": 0
+    },
+    {
+      "run_id": "gate_gate_s42_7bfe04f_20261204-0112",
+      "kind": "gate",
+      "gate_decision": "PASS",
+      "checks": 46,
+      "failed": 0,
+      "tag": "rl-v23.8",
+      "commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8"
     }
   ]
 }
