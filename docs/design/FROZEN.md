@@ -79,7 +79,7 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 ## 7. 入口
 
 - 新人 / 新会话：`docs/00_index.md` → 本文件 → 对应设计文档。
-- 项目 2：v2.2 方案 + `projects/project2-posttrain/reports/EXPERIMENT_PLAN_FINAL_20261202.md`；SFT 旧结果见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md`。
+- 项目 2：v2.2 方案 + `projects/project2-posttrain/reports/archive/EXPERIMENT_PLAN_FINAL_20261202.md`；SFT 旧结果见 `projects/project2-posttrain/reports/archive/FINAL_RESULTS_20261130.md`。
 - 项目 1：`projects/sft-peft-lab/`（只读）。
 
 ---

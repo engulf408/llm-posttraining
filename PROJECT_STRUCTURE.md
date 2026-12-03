@@ -12,7 +12,7 @@
 │  ├─ 00_index.md                # 5 分钟导读
 │  ├─ design/
 │  │  ├─ FROZEN.md               # 设计冻结声明
-│  │  └─ current/                # 4 份权威设计
+│  │  └─ current/                # v2.3 当前 RL 方案 + 历史参考
 │  ├─ architecture/              # 架构审查 + 链接检查
 │  └─ archive/                   # 历史设计版本/路线方案（只读）
 ├─ projects/
@@ -31,10 +31,14 @@
 │  │  ├─ src/ scripts/ tests/
 │  │  ├─ data/ outputs/ results/
 │  │  ├─ reports/
-│  │  │  ├─ INDEX.md             # 报告/图表/证据索引
-│  │  │  ├─ FINAL_RESULTS_20261130.md
-│  │  │  ├─ P0*.md / BUGS_AND_LESSONS.md
-│  │  │  └─ figures/             # ★ 5 张结果图
+│  │  │  ├─ INDEX.md             # 当前报告/证据索引
+│  │  │  ├─ CURRENT_STATUS.md    # 当前状态
+│  │  │  ├─ PREREGISTRATION_RL_20261202.md
+│  │  │  ├─ FULL_PREFLIGHT_FINAL_20261203.md
+│  │  │  ├─ SFT_3SEED_RESULTS.md
+│  │  │  ├─ gate/ evidence/       # 当前证据
+│  │  │  ├─ figures/sft_3seed/    # SFT 图
+│  │  │  └─ archive/              # 旧 plan/preflight/旧结果
 │  │  ├─ results/aggregated/     # 入库证据
 │  │  └─ archive/                # 历史审计（只读）
 │  └─ archive/                   # 旧项目归档（只读）
@@ -46,7 +50,7 @@
 | 项目 | 入口 | 结果图 | 完整细节 |
 |---|---|---|---|
 | 项目 1 | `projects/sft-peft-lab/README.md` | `reports/figures/` | `reports/report_v2.md` |
-| 项目 2 | `projects/project2-posttrain/README.md` | `reports/figures/` | `reports/FINAL_RESULTS_20261130.md` |
+| 项目 2 | `projects/project2-posttrain/reports/CURRENT_STATUS.md` | `reports/figures/sft_3seed/` | `reports/PREREGISTRATION_RL_20261202.md` |
 
 ## 归档规则
 

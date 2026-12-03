@@ -1,127 +1,54 @@
-# 工作区入口 · 5 分钟导读（docs/00_index.md）
+# 工作区入口 · 5 分钟导读
 
-> 更新：2026-11-30（项目分项 + 结果归档后）。
-> **当前状态：实验全部结束**——项目 1 已完成（只读）；项目 2.0 已完成（4090 0.6B 全流程 + A100 1.7B GRPO）；**无训练在跑、不租卡**。
-> 权威声明：`docs/design/FROZEN.md`。找东西前先看本页。
+> 更新：2026-12-03。  
+> 当前：项目 1 完成；项目 2 SFT 多 seed 完成；**RL v2.3.7 gate 重跑中，full 未启动**。
 
----
+## 1. 先读 3 个文件
 
-## 0. 这个仓库是什么
-
-本仓库包含两个独立项目 + 共享文档：
-- **项目 1**（`projects/sft-peft-lab/`）：Qwen3-0.6B / GSM8K 上的 PEFT-SFT 消融（A0–A6 + B1–B3 + 双 seed + ppl），两轮独立审计通过；
-- **项目 2.0**（`projects/project2-posttrain/`）：公开新数据主线 → SFT 选优 → 0.6B DPO/PPO/GRPO+BC → 1.7B DPO/GRPO；4090 + A100 完成；
-
-**如果只读 3 个文件**：`README.md` → 本页 → `docs/design/FROZEN.md`。
-
----
-
-## 1. 五分钟阅读路径
-
-| 顺序 | 读什么 | 为什么 |
+| 顺序 | 文件 | 作用 |
 |---|---|---|
-| 1 | `README.md` | 工作区状态、两个项目的关键结果与边界（1 分钟） |
-| 2 | 本页 | 找到你要的入口（1 分钟） |
-| 3 | `docs/design/FROZEN.md` | 哪些文档是权威设计、哪些是历史、改动流程（2 分钟） |
+| 1 | [`../README.md`](../README.md) | 工作区总入口/当前状态 |
+| 2 | [`design/FROZEN.md`](design/FROZEN.md) | 权威设计/变更流程 |
+| 3 | [`../projects/project2-posttrain/reports/CURRENT_STATUS.md`](../projects/project2-posttrain/reports/CURRENT_STATUS.md) | 项目 2 当前状态 |
 
----
+## 2. 项目 1（已完成、只读）
 
-## 2. 按入口查找
+- 入口：`projects/sft-peft-lab/README.md`
+- 报告：`projects/sft-peft-lab/reports/report_v2.md`
+- 审计：`projects/sft-peft-lab/archive/audits/`
 
-### 2.1 项目 1（已完成、只读）
-
-| 内容 | 路径 |
-|---|---|
-| 代码与说明（结果表/复现命令） | `projects/sft-peft-lab/README.md` |
-| 结果报告 / 主表 / 汇总 | `projects/sft-peft-lab/reports/report_v2.md`、`projects/sft-peft-lab/results/main_table.md`、`projects/sft-peft-lab/results/summary.md` |
-| 实验手册（设计/执行/坑/讲稿） | `projects/sft-peft-lab/docs/项目1_PEFT_SFT消融_实验手册.md` |
-| 评测口径说明 | `projects/sft-peft-lab/docs/评测指标与评测任务构建.md` |
-| **项目 1 审计**（两轮闭环 + 复算脚本） | `projects/sft-peft-lab/archive/audits/`（3 份报告 + 10 个辅助文件） |
-
-> 项目 1 路径**保持不变**（冻结），不要移动/改写；数字对账以 `projects/sft-peft-lab/results/` 原始文件为准。
-
-### 2.2 项目 2.0（已完成：4090 0.6B + A100 1.7B GRPO）
-
-**先读项目入口**：`projects/project2-posttrain/README.md` → 报告索引 `projects/project2-posttrain/reports/INDEX.md`。
+## 3. 项目 2（SFT 完成；RL gate 重跑中）
 
 | 内容 | 路径 |
 |---|---|
-| **最终结果汇总（推荐先读）** | `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md` |
-| 机器可读汇总（全实验数字） | `projects/project2-posttrain/results/aggregated/FINAL_ALL_RESULTS.json` |
-| 4090 P1–P5 聚合表 | `projects/project2-posttrain/results/aggregated/P1_P5_summary.md` |
-| A100 1.7B GRPO 关键 JSON | `projects/project2-posttrain/results/aggregated/a100/`（train_record + GSM8K/MATH-500 eval） |
-| **项目 2 审计**（37 份：29 份设计/方案评审 + 4 份 P0） | `projects/project2-posttrain/archive/audits/` |
-| 服务器产物清单（原始大件不入库） | `projects/project2-posttrain/artifacts/MANIFEST.md` |
-| 数据卡 / 数据库说明 | `projects/project2-posttrain/data/DATA_CARD.md`、`projects/project2-posttrain/data/README.md` |
-| 配置与路径约定 | `projects/project2-posttrain/configs/README.md` |
+| 当前状态 | `projects/project2-posttrain/reports/CURRENT_STATUS.md` |
+| 当前 RL 方案 | `docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md` |
+| 预注册 | `projects/project2-posttrain/reports/PREREGISTRATION_RL_20261202.md` |
+| Full Preflight | `projects/project2-posttrain/reports/FULL_PREFLIGHT_FINAL_20261203.md` |
+| SFT 多 seed | `projects/project2-posttrain/reports/SFT_3SEED_RESULTS.md` |
+| Gate 证据 | `projects/project2-posttrain/reports/gate/` |
+| C 证据 | `projects/project2-posttrain/reports/evidence/` |
+| 报告索引 | `projects/project2-posttrain/reports/INDEX.md` |
+| 最终审计 | `reviews/final/` |
+| 历史审计 | `reviews/archive/`、`projects/project2-posttrain/archive/audits/` |
 
-**冻结设计（执行依据，共 4 份）**：
+## 4. 当前权威设计
 
-| # | 文档 | 角色 |
-|---|---|---|
-| 1 | `docs/design/current/项目2.0_v2.2_完整实验方案_20261202.md` | 数学主线基线（数据/license/revision、DATA_CARD、题级切分、统一口径、评测标准） |
-| 2 | `docs/design/current/项目2.0_PlanB3c_逻辑驱动_100h_v2.md` | SFT 主实验方案（RQ1–RQ4、实验矩阵、100h 预算与砍序） |
-| 3 | `docs/design/current/项目2.0_PlanB3c_调参协议_v4.md` | 等 GPU 预算调参协议（软上限 116h） |
-| 4 | `docs/design/current/项目2.0_PhaseC_RLAIF与整体架构_v1.6.md` | Tier-2 Phase C（**未执行**）+ 五层架构/P0–P5 定义（P6 行经 2026-11-30 脱敏删除） |
-
-- 历史版本（18 份，只读）：`docs/archive/design/`
-- 早期方案（已 superseded）：`docs/archive/roadmap/`（路线图 + 方案评估 v1–v3）
-
-### 2.3 架构与治理
-
-| 内容 | 路径 |
-|---|---|
-| **架构审查（现状/目录设计/迁移映射/风险）** | `docs/architecture/项目架构审查_v1.md` |
-| **公开仓库整改依据/方案** | `reviews/architecture_audit_20261130-1503_three_projects.md`、`reviews/architecture_remediation_plan_20261130.md` |
-| **整改执行记录（阶段 0+1+2）** | `reviews/architecture_remediation_execution_20261130-1745.md` |
-| 设计冻结声明（权威/禁改/变更流程） | `docs/design/FROZEN.md` |
-| Markdown 链接检查脚本 | `docs/architecture/check_links.py`（`python docs/architecture/check_links.py`） |
-| 协作规则 / 写权限 / 审计放置规则 | `TEAM.md` |
-
-### 2.4 审计与评估
-
-| 内容 | 路径 |
-|---|---|
-| **总索引（根跨项目 + 两个项目级审计）** | `reviews/INDEX.md` |
-| 根 `reviews/`（仅跨项目） | 架构审计、整改方案、整改执行记录（3 份文件 + `INDEX.md`） |
-| 项目 1 审计 | `projects/sft-peft-lab/archive/audits/` |
-| 项目 2 审计 | `projects/project2-posttrain/archive/audits/`（37 份，含 P0 4 份） |
-
-> 历史报告中的 `docs/…`/`reviews/…` 旧路径属历史证据，不修；旧→新对照见架构审查 §5 与 `reviews/INDEX.md`。
-
-
----
-
-## 3. 目录速查
-
-```
-大模型后训练项目/
-├── README.md / TEAM.md / .gitignore
-├── docs/
-│   ├── 00_index.md（本页）
-│   ├── architecture/       ← 架构审查 + 链接检查脚本
-│   ├── design/{FROZEN.md,current/}
-│   ├── archive/          ← 历史设计/路线（只读）
-├── projects/
-│   ├── sft-peft-lab/       ← 项目 1（只读）
-│   ├── project2-posttrain/ ← 项目 2（README/configs/src/scripts/tests/data/outputs/results/reports/artifacts）
-│   └── archive/            ← 只读归档
-└── reviews/                ← 仅跨项目审计 + INDEX.md
+```text
+docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md
 ```
 
-## 4. 常见任务：先看哪份
+v2.2 为历史基线；旧 PlanB3c/PhaseC 只作参考，不与 v2.3 混用。
 
-| 你要做什么 | 先读 |
-|---|---|
-| 讲/写项目 1 | `projects/sft-peft-lab/reports/report_v2.md` + 项目 1 README |
-| 讲/写项目 2 | `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md` + 项目 2 README |
-| 查某实验臂的数字 | `results/aggregated/FINAL_ALL_RESULTS.json` → 报告 → `results/aggregated/P1_P5_summary.md` |
-| 查某轮审计结论 | `reviews/INDEX.md` → 对应项目 `archive/audits/` |
-| 复现项目 2（本地 CPU 测试） | 项目 2 README「复现」段 + `requirements.txt`；`pytest tests -q` |
-| 改设计/加实验 | 先读 `docs/design/FROZEN.md`：必须新版本 + 审计通过（当前无 GPU 计划） |
-| 改目录/加文档 | 先读 `docs/architecture/项目架构审查_v1.md` §4 命名规范；改完跑链接检查 |
+## 5. 归档
 
-## 5. 路径与链接说明
+- `docs/archive/`：旧设计版本/路线图；
+- `projects/project2-posttrain/reports/archive/`：旧 plan/preflight/P0/旧批次结果；
+- `reviews/archive/`：过程评审。
 
-- 入口/索引/冻结设计/项目 README 的链接**必须可解析**（由 `docs/architecture/check_links.py` 检查）。
-- 历史审计报告（各项目 `archive/audits/`）与 `docs/archive/design/`、`docs/archive/roadmap/`、`projects/archive/` 中的旧路径属历史链接债（保留原样），查旧→新用 `reviews/INDEX.md`。
+## 6. 维护规则
+
+1. 当前只保留一份 v2.3 方案；
+2. gate/evidence 原始证据不删；
+3. 旧版本只归档，不删除；
+4. 新最终审计放 `reviews/final/`，过程轮次放 `reviews/archive/`。

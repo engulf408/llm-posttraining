@@ -1,9 +1,10 @@
 # 项目 2.0：Qwen3 0.6B/1.7B 数学推理后训练（project2-posttrain）
 
-> **状态（2026-11-30）：实验全部完成**——4090 24G 跑完 P0–P5（0.6B 全流程 + D1 1.7B SFT/DPO），A100 80G 跑完 1.7B GRPO；**无训练在跑、不租卡**。
-> 数据：公开数据主线（OT3 / DeepMath / MATH / GSM8K / GSM-Symbolic / LiveMathBench），题级互斥切分 + 两套 verifier；详见 `data/DATA_CARD.md`。
-> 设计：`docs/design/current/` 的 4 份冻结设计（见 `docs/design/FROZEN.md`）；项目设计审计记录在 `archive/audits/`。
-> **最终结果**：`reports/FINAL_RESULTS_20261130.md`（人读）+ `results/aggregated/FINAL_ALL_RESULTS.json`（机读）。
+> **状态（2026-12-03）**：项目 2 SFT 多 seed 完成；RL v2.3.7 gate 重跑中；**full 未启动**。
+> 当前入口：`reports/CURRENT_STATUS.md`；当前方案：`docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`。
+> 数据：OT3 / DeepMath / MATH / GSM8K / GSM-Symbolic / LiveMathBench；题级互斥切分 + verifier；详见 `data/DATA_CARD.md`。
+> **旧批次结果（2026-11-30）**：`reports/archive/FINAL_RESULTS_20261130.md`（仅历史，不是当前 RL 结论）。
+> 当前 SFT 结果：`reports/SFT_3SEED_RESULTS.md`；RL 预注册：`reports/PREREGISTRATION_RL_20261202.md`。
 
 ---
 
@@ -15,7 +16,7 @@
 - **定位**：**工程选型 + 证据链 + 失败分析**；不宣称新方法/排名/可外推；PPO 与 DPO 的负结果如实写。
 - 学生边界：仅标准 PEFT + 标准 RLHF（DPO/PPO/GRPO），不做变体、不训练 RM、不微调 judge；Phase C（RLAIF）为 Tier-2，**未执行**。
 
-## 2. 关键结果（pass@1；数字全部可在本仓库溯源）
+## 2. 旧批次关键结果（2026-11-30，仅历史）
 
 | 实验臂 | GSM8K (1319) | MATH-500 (500) | GSM-Symbolic (500) | LiveMathBench (200) |
 |---|---:|---:|---:|---:|
@@ -76,7 +77,7 @@ E:\anaconda\envs\qwen\python.exe scripts\build_splits.py
 #    见 reports/INDEX.md → results/aggregated/FINAL_ALL_RESULTS.json
 ```
 
-- 训练/评测的服务器路径约定（`/workspace/...`）见 `configs/README.md`；本机调试见 `reports/LOCAL_DEBUG.md`。
+- 训练/评测的服务器路径约定（`/workspace/...`）见 `configs/README.md`；本机调试见 `reports/archive/LOCAL_DEBUG.md`。
 - 单测不依赖项目 1 的未入库数据：verifier gold 回放使用 `data/fixtures/` 小样本（40 条 dev / 40 条 MATH-500）。
 - `tests/test_splits.py` 需要本地生成 `data/processed/`（无数据时自动 skip）。
 
@@ -88,7 +89,7 @@ E:\anaconda\envs\qwen\python.exe scripts\build_splits.py
 
 ## 6. 已知限制 / 失败分析入口
 
-- PPO 全 0：**实现与冻结设计不一致**（无 ref/KL、每 prompt 单样本 vs G=4/KL=0.02），是“实验未验证”，不是 PPO 方法结论；见 `reports/RL_DIAGNOSIS_20261130.md`；
-- DPO 负结果、GRPO 混合结果：边界写在 `reports/FINAL_RESULTS_20261130.md` §5；
+- PPO 全 0：**实现与冻结设计不一致**（无 ref/KL、每 prompt 单样本 vs G=4/KL=0.02），是“实验未验证”，不是 PPO 方法结论；见 `reports/archive/RL_DIAGNOSIS_20261130.md`；
+- DPO 负结果、GRPO 混合结果：边界写在 `reports/archive/FINAL_RESULTS_20261130.md` §5；
 - 服务器运维（Compshare 自动关机、SSH 断连、vLLM 版本坑）：`reports/BUGS_AND_LESSONS.md`；
 - 复现/版权边界：不随仓库分发服务器原始 preds 与大 JSON（benchmark 输出许可 + 体积），MANIFEST 说明来源与复算路径。

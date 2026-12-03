@@ -2,21 +2,22 @@
 
 > 公开仓库：https://github.com/engulf408/llm-posttraining
 
-> 2026-11-30 更新：**4090 + A100 实验全部结束**；工作区已整理为「**两个独立项目 + 共享 docs/reviews + 只读归档**」。
+> 2026-12-03 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.7 gate 重跑中，full 未启动**。
 > 仓库按**公开作品集**维护（当前文件已脱敏；历史 commit 不改写）。用途：大模型后训练（SFT / RLHF / RL）项目与实验记录。
 
-## 当前状态（2026-11-30）
+## 当前状态（2026-12-03）
 
 | 项 | 状态 |
 |---|---|
-| **总体** | 实验已结束，**无训练在跑、不租卡**；进入「结果整理 → 报告」阶段 |
-| 项目 1 | **已完成、只读**：Qwen3-0.6B / GSM8K 上 PEFT-SFT 消融（A0–A6 + B1–B3 + 双 seed + ppl），两轮独立审计通过 |
-| 项目 2.0 | **已完成**：新公开数据主线 → SFT 选优 → 0.6B DPO/PPO/GRPO+BC → 1.7B DPO/GRPO；4090（0.6B 全部 + D1 1.7B）+ A100 80G（1.7B GRPO） |
-| 项目 2.0 设计 | 冻结版：v0.5.3 数学主线 + B3c v2 主实验（100h）+ 调参协议 v4（软上限 116h）+ Phase C v1.6（Tier-2，**未执行**） |
-| 证据 | 关键 JSON + aggregated metrics 已入库（`projects/project2-posttrain/results/aggregated/`）；服务器原始 preds/大 JSON 不入库（见 `projects/project2-posttrain/artifacts/MANIFEST.md`） |
+| **总体** | 项目 2 SFT 完成；RL gate 重跑中；**full 未启动** |
+| 项目 1 | **已完成、只读**：PEFT-SFT 消融，两轮审计通过 |
+| 项目 2 SFT | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
+| 项目 2 RL | v2.3.7：DPO/PPO/GRPO/DAPO 同 B_band；gate 重跑中；C 14/14 |
+| 项目 2 Full | **未启动**；面试官评分 72/100（full 后预计 78–82） |
+| 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md` |
 
 
-## 关键结果（关键数字可在各项目 `projects/<proj>/results/` 溯源）
+## 关键结果（历史 2026-11-30 批次；当前状态见 CURRENT_STATUS）
 
 **项目 1（0.6B / GSM8K PEFT SFT 消融）**：A1 LoRA r16 两 seed 均值 53.11%（seed42 53.68%），全参 A6 52.54%（未观察到显著差异）；A4 AdaLoRA 修正后 48.82%（有效负结果，Δ−4.28）；详见 `projects/sft-peft-lab/reports/report_v2.md`。
 
@@ -33,7 +34,7 @@
 | P4 1.7B DPO | 0.4261 | 0.250 | **DPO 破坏 1.7B 能力** |
 | 1.7B GRPO（A100） | 0.7703 | **0.526** | 混合结果：MATH-500 高于 D1，GSM8K 略低 |
 
-**边界**：不写 SOTA/首次/人类偏好对齐/规模有效；PPO 全 0 是**实现未按设计验证**（不能写成 PPO 方法失败），DPO 为负结果，GRPO 只能写"接近 SFT/BC，未观察到稳定提升"；单 seed 与预算偏离见项目 2 `projects/project2-posttrain/reports/RL_DIAGNOSIS_20261130.md`。详见 `projects/project2-posttrain/reports/FINAL_RESULTS_20261130.md` 与 `projects/project2-posttrain/results/aggregated/FINAL_ALL_RESULTS.json`。
+**边界**：不写 SOTA/首次/人类偏好对齐/规模有效；PPO 全 0 是**实现未按设计验证**（不能写成 PPO 方法失败），DPO 为负结果，GRPO 只能写"接近 SFT/BC，未观察到稳定提升"；单 seed 与预算偏离见项目 2 `projects/project2-posttrain/reports/archive/RL_DIAGNOSIS_20261130.md`。详见 `projects/project2-posttrain/reports/archive/FINAL_RESULTS_20261130.md` 与 `projects/project2-posttrain/results/aggregated/FINAL_ALL_RESULTS.json`。
 
 ## 目录结构（成项分开）
 
@@ -66,9 +67,10 @@
 
 ## 下一步（按顺序）
 
-1. **总结 v2**：用项目 2 的 8 个工作臂结果写 bullet（必须落在"工程选型 + 证据链 + 失败分析"，PPO/DPO 负结果如实写）。
-2. **可选**：Phase C（RLAIF，Tier-2）——预算与冻结设计见 `docs/design/current/`；当前不执行。
-3. 需要新实验时：先走 `docs/design/FROZEN.md` 变更流程（新版本 + 审计），不原地改冻结设计。
+1. 完成 v2.3.7 gate，确认 PASS；
+2. 收口 VERSIONS/tag/runs_index；
+3. final sign-off + 用户授权后启动 full；
+4. full 完成后写最终报告；历史 2026-11-30 结果只作旧批次。
 
 ## 关键约束（写进所有决策）
 
