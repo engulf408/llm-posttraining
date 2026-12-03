@@ -1,0 +1,20 @@
+{
+  "run": "/workspace/outputs/rl_fix/ppo_06b_gate",
+  "config": "configs/server/tuning/rl_fix/ppo_06b_gate.yaml",
+  "steps": 40,
+  "last_loss": 0.137309018522501,
+  "last_reward": 0.0,
+  "reward_mean": 0.29375,
+  "nan_detected": false,
+  "last_eos_rate": 0.0,
+  "last_trunc_rate": 1.0,
+  "last_kl": 0.009952545166015625,
+  "last_clipfrac": 0.0009765625,
+  "first_value_loss": 0.8655668497085571,
+  "last_value_loss": 0.262190205976367,
+  "value_loss_reduction": 0.6970884385594845,
+  "last_explained_var": -7.3552552461624146,
+  "seconds": 1345.7,
+  "peak_gpu_gb": 4.21,
+  "log": "/workspace/outputs/rl_fix/ppo_06b_gate/train_log.jsonl"
+}

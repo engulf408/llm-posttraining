@@ -302,6 +302,18 @@ def main():
 
     policy.save_pretrained(save_dir)
     tok.save_pretrained(save_dir)
+    def _samples(r):
+        return int(r.get("valid_samples") or r.get("samples") or 0)
+
+    def _weighted_last_k(rows, key, k):
+        tail = rows[-k:]
+        total = sum(_samples(r) for r in tail)
+        num = sum(float(r.get(key, 0.0)) * _samples(r) for r in tail)
+        return (num / total) if total else None
+
+    eos_count_total = sum(round(float(r.get("eos_rate", 0.0)) * _samples(r)) for r in log_rows)
+    trunc_count_total = sum(round(float(r.get("trunc_rate", 0.0)) * _samples(r)) for r in log_rows)
+    samples_total = sum(_samples(r) for r in log_rows)
     rec = {
         "run": str(save_dir),
         "config": args.config,
@@ -320,6 +332,12 @@ def main():
         "dapo_token_level": dapo_token_level,
         "last_eos_rate": log_rows[-1].get("eos_rate") if log_rows else None,
         "last_trunc_rate": log_rows[-1].get("trunc_rate") if log_rows else None,
+        "eos_count_total": eos_count_total,
+        "trunc_count_total": trunc_count_total,
+        "samples_total": samples_total,
+        "eos_rate_mean": (eos_count_total / samples_total) if samples_total else None,
+        "eos_rate_last20": _weighted_last_k(log_rows, "eos_rate", 20),
+        "trunc_rate_last20": _weighted_last_k(log_rows, "trunc_rate", 20),
         "last_kl": log_rows[-1].get("kl") if log_rows else None,
         "last_clipfrac": log_rows[-1].get("clipfrac") if log_rows else None,
         "seconds": round(time.time() - t0, 1),

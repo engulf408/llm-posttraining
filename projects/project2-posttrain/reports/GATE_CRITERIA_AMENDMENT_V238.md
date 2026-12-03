@@ -38,17 +38,26 @@ trunc_rate_last20
 
 ### 2.2 check_gate
 
-硬失败：
+三种方法统一：
 
 ```text
-ppo:eos_last20 > 0.05
+grpo:eos_last20 > 0.05
+ppo:eos_last20  > 0.05
+dapo:eos_last20 > 0.05
 ```
 
 只诊断：
 
 ```text
-ppo:eos_last_step
-ppo:trunc_last20
+*:eos_last_step
+*:trunc_last20
+```
+
+`train_grpo` 也补：
+
+```text
+eos_count_total / trunc_count_total / samples_total
+eos_rate_mean / eos_rate_last20 / trunc_rate_last20
 ```
 
 阈值**不降低**；只是把估计从 4 条 rollout 换成最后 20 步、约 80 条 rollout 的加权聚合。
@@ -72,6 +81,20 @@ no NaN
 kl <= 0.1
 clipfrac <= 0.5
 value_loss_reduction >= 0.3 或 EV > -1
+```
+
+## 2.5 原始 FAIL 归档
+
+v2.3.7 FAIL 原始证据已归档：
+
+```text
+reviews/gate_v237_fail_20261203/
+  gate_decision.json
+  gate_summary.json
+  versions.json
+  四方法 train_record.json
+  ppo_06b_gate_train_log.jsonl
+  run_rl_gate_v237.log
 ```
 
 ## 3. 重跑纪律

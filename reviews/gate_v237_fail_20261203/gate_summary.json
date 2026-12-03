@@ -1,0 +1,129 @@
+{
+  "records": {
+    "dpo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/dpo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/dpo_06b_gate.yaml",
+      "steps": 62,
+      "first_loss": 0.69140625,
+      "last_loss": 0.55078125,
+      "avg_last20": 0.628271484375,
+      "acc_last20": 0.5,
+      "margin_last20": 0.24052734375,
+      "replay_last20": 0.8484703086316585,
+      "pairs": 503,
+      "sft_replay_rows": 10900,
+      "dev_rows": 150,
+      "best_dev_acc": 0.22,
+      "best_step": 50,
+      "best_path": "/workspace/outputs/rl_fix/dpo_06b_gate/best",
+      "nan_detected": false,
+      "seconds": 2789.8,
+      "peak_gpu_gb": 4.79,
+      "log": "/workspace/outputs/rl_fix/dpo_06b_gate/train_log.jsonl"
+    },
+    "grpo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/grpo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/grpo_06b_gate.yaml",
+      "steps": 40,
+      "first_loss": -8.04215669631958e-05,
+      "last_loss": -0.00025635212659835815,
+      "reward_mean": 0.33125,
+      "zero_var_all_mean": 0.125,
+      "zero_var_kept_rate": 0.125,
+      "batch_filled_rate": 1.0,
+      "overlong_penalized_total": 0,
+      "overlong_eos_penalized_total": 0,
+      "nan_detected": false,
+      "dapo_dynamic_sampling": false,
+      "dapo_overlong_shaping": false,
+      "dapo_token_level": false,
+      "last_eos_rate": 0.75,
+      "last_trunc_rate": 0.25,
+      "last_kl": 0.0004843582064495422,
+      "last_clipfrac": 0.0005705113871954381,
+      "seconds": 1282.7,
+      "peak_gpu_gb": 3.66,
+      "log": "/workspace/outputs/rl_fix/grpo_06b_gate/train_log.jsonl"
+    },
+    "ppo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/ppo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/ppo_06b_gate.yaml",
+      "steps": 40,
+      "last_loss": 0.137309018522501,
+      "last_reward": 0.0,
+      "reward_mean": 0.29375,
+      "nan_detected": false,
+      "last_eos_rate": 0.0,
+      "last_trunc_rate": 1.0,
+      "last_kl": 0.009952545166015625,
+      "last_clipfrac": 0.0009765625,
+      "first_value_loss": 0.8655668497085571,
+      "last_value_loss": 0.262190205976367,
+      "value_loss_reduction": 0.6970884385594845,
+      "last_explained_var": -7.3552552461624146,
+      "seconds": 1345.7,
+      "peak_gpu_gb": 4.21,
+      "log": "/workspace/outputs/rl_fix/ppo_06b_gate/train_log.jsonl"
+    },
+    "dapo_06b_gate": {
+      "run": "/workspace/outputs/rl_fix/dapo_06b_gate",
+      "config": "configs/server/tuning/rl_fix/dapo_06b_gate.yaml",
+      "steps": 40,
+      "first_loss": 0.024036194958717977,
+      "last_loss": 0.10168354002562857,
+      "reward_mean": 0.36189941223710775,
+      "zero_var_all_mean": 0.00833333358168602,
+      "zero_var_kept_rate": 0.0,
+      "batch_filled_rate": 1.0,
+      "overlong_penalized_total": 286,
+      "overlong_eos_penalized_total": 161,
+      "nan_detected": false,
+      "dapo_dynamic_sampling": true,
+      "dapo_overlong_shaping": true,
+      "dapo_token_level": true,
+      "last_eos_rate": 0.875,
+      "last_trunc_rate": 0.125,
+      "last_kl": 0.0,
+      "last_clipfrac": 0.0,
+      "seconds": 1527.8,
+      "peak_gpu_gb": 3.71,
+      "log": "/workspace/outputs/rl_fix/dapo_06b_gate/train_log.jsonl"
+    }
+  },
+  "evals": {
+    "a2_sft_D": {
+      "n": 150,
+      "pass@1": 0.17333333333333334,
+      "format_rate": 0.6466666666666666,
+      "verify_timeouts": 0
+    },
+    "dpo_best_D": {
+      "n": 150,
+      "pass@1": 0.20666666666666667,
+      "format_rate": 0.6866666666666666,
+      "verify_timeouts": 0
+    },
+    "grpo_D": {
+      "n": 150,
+      "pass@1": 0.23333333333333334,
+      "format_rate": 0.7333333333333333,
+      "verify_timeouts": 0
+    },
+    "ppo_D": {
+      "n": 150,
+      "pass@1": 0.16666666666666666,
+      "format_rate": 0.49333333333333335,
+      "verify_timeouts": 0
+    },
+    "dapo_D": {
+      "n": 150,
+      "pass@1": 0.19333333333333333,
+      "format_rate": 0.7,
+      "verify_timeouts": 0
+    }
+  },
+  "missing": {
+    "records": [],
+    "evals": []
+  }
+}

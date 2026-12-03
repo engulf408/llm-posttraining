@@ -58,7 +58,10 @@ def main():
     g = recs.get("grpo_06b_gate") or {}
     add("grpo:reward>0.1", finite(g.get("reward_mean")) and g["reward_mean"] > 0.1, g.get("reward_mean"), ">0.1")
     add("grpo:zero_var_all<0.35", finite(g.get("zero_var_all_mean")) and g["zero_var_all_mean"] < 0.35, g.get("zero_var_all_mean"), "<0.35")
-    add("grpo:eos>0.05", finite(g.get("last_eos_rate")) and g["last_eos_rate"] > 0.05, g.get("last_eos_rate"), ">0.05")
+    grpo_eos = g.get("eos_rate_last20")
+    add("grpo:eos_last20>0.05", finite(grpo_eos) and grpo_eos > 0.05, grpo_eos, ">0.05 (last20 aggregate)")
+    checks.append({"name": "grpo:eos_last_step_diagnostic", "pass": True, "actual": g.get("last_eos_rate"), "expected": "diagnostic", "reason": "last-step 噪声大；仅诊断"})
+    checks.append({"name": "grpo:trunc_last20_diagnostic", "pass": True, "actual": g.get("trunc_rate_last20"), "expected": "diagnostic", "reason": "截断率仅诊断"})
     add("grpo:kl<=0.1", finite(g.get("last_kl")) and g["last_kl"] <= 0.1, g.get("last_kl"), "<=0.1")
     checks.append({"name": "grpo:kl_lower_diagnostic", "pass": True, "actual": g.get("last_kl"), "expected": "diagnostic", "reason": "低 KL 不等于没学；只记录"})
     add("grpo:clipfrac<=0.5", finite(g.get("last_clipfrac")) and g["last_clipfrac"] <= 0.5, g.get("last_clipfrac"), "<=0.5")
@@ -87,7 +90,10 @@ def main():
     d = recs.get("dapo_06b_gate") or {}
     add("dapo:reward>0.10", finite(d.get("reward_mean")) and d["reward_mean"] > 0.10, d.get("reward_mean"), ">0.10")
     add("dapo:zero_var_all<0.35", finite(d.get("zero_var_all_mean")) and d["zero_var_all_mean"] < 0.35, d.get("zero_var_all_mean"), "<0.35")
-    add("dapo:eos>0.05", finite(d.get("last_eos_rate")) and d["last_eos_rate"] > 0.05, d.get("last_eos_rate"), ">0.05")
+    dapo_eos = d.get("eos_rate_last20")
+    add("dapo:eos_last20>0.05", finite(dapo_eos) and dapo_eos > 0.05, dapo_eos, ">0.05 (last20 aggregate)")
+    checks.append({"name": "dapo:eos_last_step_diagnostic", "pass": True, "actual": d.get("last_eos_rate"), "expected": "diagnostic", "reason": "last-step 噪声大；仅诊断"})
+    checks.append({"name": "dapo:trunc_last20_diagnostic", "pass": True, "actual": d.get("trunc_rate_last20"), "expected": "diagnostic", "reason": "截断率仅诊断"})
     # DAPO clipfrac 只诊断，不参与硬失败（与 PREREG/PPO EV 一致）
     checks.append({"name": "dapo:clipfrac_diagnostic", "pass": True, "actual": d.get("last_clipfrac"), "expected": "diagnostic", "reason": "0.02 是 GRPO 阈值，不适用于 DAPO"})
     add("dapo:batch_filled>=0.9", finite(d.get("batch_filled_rate")) and d["batch_filled_rate"] >= 0.9, d.get("batch_filled_rate"), ">=0.9")
