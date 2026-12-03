@@ -67,7 +67,7 @@ E：未评
 ```text
 PPO seed42 从 step≈168/170/187 起触发 PREREG §7（reward=0 连续≥10 首步168；EOS=0 连续≥10 首步170；KL>0.2 连续≥10 首步187）
 PREREG §7 停止规则：reward 恒0 或 EOS=0 连续≥10步、KL>0.2 应停止
-实际：full 编排未在 PPO 中途单独终止，继续到 500 步；超出约 250–270 步。raw log 439 行，见 reviews/full_monitoring/20261204_0625/ppo_s42_train_log.jsonl
+实际：full 编排未在 PPO 中途单独终止，继续到 500 步；按最终 500 步计，超出约 313–332 步（截至 439 快照为 252–271 步）。raw log 439 行，见 reviews/full_monitoring/20261204_0625/ppo_s42_train_log.jsonl
 ```
 
 处理：
@@ -144,7 +144,7 @@ full runner log snapshot
 deviation 起始步：reward=0 连续≥10 首步 168
 EOS=0 连续≥10 首步 170
 KL>0.2 连续≥10 首步 187
-PPO 实际跑到 500，超出约 250–270 步
+PPO 实际跑到 500，按最终 500 步计，超出约 313–332 步（截至 439 快照为 252–271 步）
 ```
 
 equal-token ledger P0：
