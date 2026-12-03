@@ -37,7 +37,9 @@
       "eos_rate_last20": 0.0,
       "trunc_rate_last20": 1.0,
       "last_kl": 0.7296295166015625,
-      "note": "implementation unstable; exclude from method conclusions"
+      "note": "implementation unstable; exclude from method conclusions",
+      "record": "reviews/full_monitoring/20261204_0625/ppo_s42_train_record.json",
+      "log": "reviews/full_monitoring/20261204_0625/ppo_s42_train_log_final.jsonl"
     }
   ]
 }
