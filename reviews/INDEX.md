@@ -56,11 +56,11 @@
 
 ```text
 Gate：v2.3.8 PASS（46 checks / 0 failed）；canonical reports/gate/ 9 件已入库
-VERSIONS：status=gate_pass；runs_index 已追加 gate_gate_s42_7bfe04f_20261204-0112（PASS/46/0）
+VERSIONS：status=full_running（gate 段=gate_pass；新增 full 块 status=running）；runs_index 已追加 gate_gate_s42_7bfe04f_20261204-0112（PASS/46/0）
 版本映射：gate source tag rl-v23.8=7bfe04f；gate artifacts commit 22cead7；release/full tag rl-v23.9=52badc0
-Sign-off：auditor 0148 通过 / auditor2 final 通过 / auditor3 0150 通过 / architect 0155 通过（技术/工件侧）；唯一剩余=用户明确 full 启动授权
+Sign-off：auditor 0148 通过 / auditor2 final 通过 / auditor3 0150 通过 / architect 0155 通过（技术/工件侧）；用户已授权
 D1（n=150）：SFT .1733 / DPO .16 / GRPO .20 / PPO .18 / DAPO .22 —— 仅链路+初步信号，不构成方法结论
-Full：未启动；outputs/rl_full 不存在；等用户明确授权（启动 tag rl-v23.9，记录 gate source rl-v23.8/7bfe04f）
+Full：运行中（2026-12-04 01:47 启动；launch tag rl-v23.9=52badc0；PID 1060586；out /workspace/outputs/rl_full；log /workspace/logs/rl_full/run_rl_full_v239.log）；结果未出
 预算：BUDGET_FREEZE.md 61–79（不含 gate）/ 65–85（含 gate）/ cap100；§12 旧表标历史
 历史证据：v2.3.7 FAIL（reviews/gate_v237_fail_20261203/）、首次 FAIL（reviews/gate_fail_20261203/）、v2.3.6 PASS（reports/archive/gate_v236/）均保留
 边界：DAPO 显著/方法结论由 full 2 seed + CI/MDE 决定；PPO/DPO 只写弱 baseline

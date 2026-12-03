@@ -181,16 +181,16 @@ full：NOT STARTED
 ```
 
 
-## 10. 当前状态（2026-12-04，v2.3.8 gate PASS）
+## 10. 当前状态（2026-12-04，v2.3.8 gate PASS；full 运行中）
 
 ```text
 gate：PASS，46 checks / 0 failed（v2.3.6 旧 PASS=40 checks，仅历史）
 canonical：reports/gate/ 9 件（decision/summary/versions/B_band_manifest/4 records/run_rl_gate_v238.log）
 版本映射：gate source rl-v23.8=7bfe04f；gate artifacts 22cead7；release/full tag rl-v23.9=52badc0
-VERSIONS：status=gate_pass；gate 段 PASS/46/0/run_id=gate_gate_s42_7bfe04f_20261204-0112
-runs_index：已追加 gate_gate_s42_7bfe04f_20261204-0112（PASS/46/0/tag/commit）；旧 2f416f4 条目为历史
+VERSIONS：status=full_running（gate 段=gate_pass；full 块 status=running）；gate run_id=gate_gate_s42_7bfe04f_20261204-0112
+runs_index：已追加 gate_gate_s42_7bfe04f_20261204-0112（PASS/46/0/tag/commit）；旧 2f416f4 条目为历史；full 条目待 run_id/结果
 D1（n=150）：SFT .1733 / DPO .16 / GRPO .20 / PPO .18 / DAPO .22（仅链路+初步信号，不构成方法结论）
-sign-off：auditor 0148 通过 / auditor2 final 通过 / auditor3 0150 通过 / architect 0155 通过（技术/工件侧）；唯一剩余=用户明确 full 启动授权
-full：未启动；outputs/rl_full 不存在；等用户明确授权
+sign-off：auditor 0148 通过 / auditor2 final 通过 / auditor3 0150 通过 / architect 0155 通过（技术/工件侧）；用户已授权
+full：运行中（2026-12-04 01:47 启动；PID 1060586；out=/workspace/outputs/rl_full；log=/workspace/logs/rl_full/run_rl_full_v239.log）；结果未出
 预算：reports/BUDGET_FREEZE.md（61–79 / 65–85 / cap100）
 ```

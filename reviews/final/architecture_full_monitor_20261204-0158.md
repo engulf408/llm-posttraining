@@ -57,3 +57,10 @@ Lead 已在 commit `6cd16f7`/`0dbe0d0` 补 full launch provenance；本地独立
 - 待处理：worktree 有文档更新未提交（README/PROJECT_STRUCTURE/CURRENT_STATUS 等，非代码）；两份同行评审与本文 untracked。建议 full 期间只提交文档，不移动 launch tag、不改训练代码；文档统一在 full 结果后提交/tag 亦可。
 
 **结论：provenance 更新无异常，full 未重启；继续按 §2 监控 arm/阶段 artifacts、VERSIONS/runs_index、E marker 与 budget。**
+
+### 5.1 文档异常（不影响 full 运行）
+
+- `2026-12-04 01:49`：`python docs/architecture/check_links.py --only-must` = **FAIL（3 MISSING）**，均为 docs 中把服务器路径 `/workspace/logs/rl_full/run_rl_full_v239.log` 写成可被链接检查器解析的 code path：
+  - `README.md:16/71`、`projects/project2-posttrain/README.md:6`；
+- 影响：仅文档链接检查/最终文档质量，不影响 full 运行/训练代码/工件 provenance；建议把 server log path 改为普通文本/代码块内非链接形式，或在最终文档前修复。
+- 当前 HEAD 81aecf2、launch tag `rl-v23.9=52badc0` 未变；worktree 仅 docs 修改，无 src/scripts/configs 变更。
