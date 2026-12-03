@@ -161,3 +161,22 @@ PPO seed43：
 编排无法只跳过；若随 full 跑满 500，记录额外 protocol deviation
 PPO s43 仍只作 diagnostic，不进统计
 ```
+
+
+## PPO s42 收尾/GRPO 启动（2026-12-04 06:57）
+
+```text
+PPO s42 正常退出，日志出现 ppo s42 -> /workspace/outputs/rl_full/ppo_06b_full_s42
+PPO train_record 已落盘
+GRPO s42 已启动（train_grpo.py）
+runner 连续性确认
+```
+
+PPO final：
+
+```text
+eos_rate_last20 = 0.0
+trunc_rate_last20 = 1.0
+last_kl ≈ 0.73
+status = degraded/invalid
+```

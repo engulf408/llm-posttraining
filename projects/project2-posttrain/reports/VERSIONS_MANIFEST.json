@@ -90,7 +90,9 @@
     "protocol_deviation": "PPO seed42: reward=0 window 159->168 (start159/trigger168); EOS=0 window 161->170 (start161/trigger170); KL>0.2 single-step first at step64=0.2294 (peak step90=3.1387); continued to 500; PPO excluded from conclusions",
     "ppo_s43_decision": "diagnostic only; not replacement; excluded from method conclusions; do not cherry-pick seed",
     "ppo_alert_evidence": "reviews/full_monitoring/20261204_0625/",
-    "ledger_note": "full run used old server snapshot with dpo_pairs_06b.jsonl; after full recompute equal-token ledger with dpo_pairs_06b_band.jsonl (503) and overwrite"
+    "ledger_note": "full run used old server snapshot with dpo_pairs_06b.jsonl; after full recompute equal-token ledger with dpo_pairs_06b_band.jsonl (503) and overwrite",
+    "ppo_s42_status": "completed degraded/invalid",
+    "grpo_s42_status": "started"
   },
   "budget": {
     "full_package_gpu_h": "61-79",
