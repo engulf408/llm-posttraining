@@ -1,8 +1,9 @@
 # 项目 2.0：Qwen3 0.6B/1.7B 数学推理后训练（project2-posttrain）
 
-> **状态（2026-12-04）**：项目 2 SFT 多 seed 完成；RL **v2.3.8 gate PASS（46 checks / 0 failed）**；**full 未启动，等用户明确授权**。
+> **状态（2026-12-04）**：项目 2 SFT 多 seed 完成；RL **v2.3.8 gate PASS（46 checks / 0 failed）**；**full 运行中（2026-12-04 01:47 启动，PID 1060586，结果未出）**。
 > 当前入口：`reports/CURRENT_STATUS.md`；当前方案：`docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`（v2.3.8 见 §19/§20）。
-> Gate 工件：canonical `reports/gate/` **9 件已入库**（含 raw log `run_rl_gate_v238.log`）；版本映射 gate source tag `rl-v23.8`=`7bfe04f`、gate artifacts commit `22cead7`、release/full tag `rl-v23.9`=`52badc0`；`VERSIONS_MANIFEST.status=gate_pass`、`runs_index` 已追加 v2.3.8 run。
+> Gate 工件：canonical `reports/gate/` **9 件已入库**（含 raw log `run_rl_gate_v238.log`）；版本映射 gate source tag `rl-v23.8`=`7bfe04f`、gate artifacts commit `22cead7`、release/full tag `rl-v23.9`=`52badc0`；`VERSIONS_MANIFEST.status=full_running`（gate 段=gate_pass）、`runs_index` 已追加 v2.3.8 run。
+> **Full 启动记录**：`reports/FULL_LAUNCH_20261204.md`（launch tag / gate source / PID / out `/workspace/outputs/rl_full` / log `/workspace/logs/rl_full/run_rl_full_v239.log`）。
 > Gate 历史证据（不删）：v2.3.6 PASS 归档 `reports/archive/gate_v236/`（作废）；v2.3.7 FAIL 在 `../../reviews/gate_v237_fail_20261203/`；首次 FAIL 在 `../../reviews/gate_fail_20261203/`。
 > v2.3.8 判据：GRPO/PPO/DAPO EOS 统一 last20 加权（阈值 0.05 不降）、last-step/trunc 仅诊断（46 checks）；见 `reports/GATE_CRITERIA_AMENDMENT_V238.md`。
 > 预算冻结（唯一口径）：`reports/BUDGET_FREEZE.md`（full 61–79 GPU h / 含 gate 65–85 / cap 100h）。

@@ -52,13 +52,14 @@
     "tag": "rl-v23.8",
     "note": "full launch tag rl-v23.9=52badc0; gate source rl-v23.8=7bfe04f; gate artifacts 22cead7",
     "release_commit": "52badc027b249d47480f94bdbcdd4c8478ab5f6d",
-    "tag_target": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
+    "tag_target": "52badc027b249d47480f94bdbcdd4c8478ab5f6d",
     "release_tag": "rl-v23.9",
     "gate_source_commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
     "gate_artifacts_commit": "22cead727ab1c6a3dd9110ad2aa8903c9ecdfc1a",
     "launch_tag": "rl-v23.9",
     "launch_commit": "52badc027b249d47480f94bdbcdd4c8478ab5f6d",
-    "gate_source_tag": "rl-v23.8"
+    "gate_source_tag": "rl-v23.8",
+    "tag_target_note": "release/full launch tag rl-v23.9; gate source is rl-v23.8=7bfe04f"
   },
   "bc_adapter": {
     "path": "/workspace/outputs/p3_bc_06b",

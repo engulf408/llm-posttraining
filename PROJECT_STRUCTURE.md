@@ -36,7 +36,7 @@
 │  │  │  ├─ PREREGISTRATION_RL_20261202.md
 │  │  │  ├─ FULL_PREFLIGHT_FINAL_20261203.md
 │  │  │  ├─ SFT_3SEED_RESULTS.md
-│  │  │  ├─ GATE_CRITERIA_AMENDMENT_V238.md / BUDGET_FREEZE.md
+│  │  │  ├─ GATE_CRITERIA_AMENDMENT_V238.md / BUDGET_FREEZE.md / FULL_LAUNCH_20261204.md
 │  │  │  ├─ gate/ evidence/       # 证据（gate/ = v2.3.8 PASS 9 件；v2.3.6 PASS→archive/gate_v236/，v2.3.7 FAIL→reviews/）
 │  │  │  ├─ figures/sft_3seed/    # SFT 图
 │  │  │  └─ archive/              # 旧 plan/preflight/旧结果

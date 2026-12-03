@@ -2,18 +2,18 @@
 
 > 公开仓库：https://github.com/engulf408/llm-posttraining
 
-> 2026-12-04 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.8 gate PASS（46 checks / 0 failed，工件已入库、gate/full-launch sign-off 已收口）；full 未启动，等用户明确授权**。
+> 2026-12-04 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.8 gate PASS（46/0，工件已入库、sign-off 均通过）；full 运行中（01:47 启动，PID 1060586，结果未出）**。
 > 仓库按**公开作品集**维护（当前文件已脱敏；历史 commit 不改写）。用途：大模型后训练（SFT / RLHF / RL）项目与实验记录。
 
 ## 当前状态（2026-12-04）
 
 | 项 | 状态 |
 |---|---|
-| **总体** | 项目 2 SFT 完成；**RL v2.3.8 gate PASS（46/0）**；**full 未启动，等用户明确授权** |
+| **总体** | 项目 2 SFT 完成；**RL v2.3.8 gate PASS（46/0）**；**full 运行中（结果未出）** |
 | 项目 1 | **已完成、只读**：PEFT-SFT 消融，两轮审计通过 |
 | 项目 2 SFT | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
 | 项目 2 RL | v2.3.8：DPO/PPO/GRPO/DAPO 同 B_band；**gate PASS 46/0**；C 14/14 |
-| 项目 2 Full | **未启动**（等用户授权）；面试官评分 72/100（full 后预计 78–82） |
+| 项目 2 Full | **运行中**（launch `rl-v23.9`=52badc0；PID 1060586；log `/workspace/logs/rl_full/run_rl_full_v239.log`）；面试官评分 72/100（full 后预计 78–82） |
 | 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md` |
 
 
@@ -67,9 +67,9 @@
 
 ## 下一步（按顺序）
 
-1. 用户明确授权后启动 full（clean tag `rl-v23.9`=`52badc0`；记录 gate source tag `rl-v23.8`/commit `7bfe04f`）；
-2. full 按预注册跑 2 seed + E-once，超 100h 按 `BUDGET_FREEZE.md` 砍序；
-3. full 完成后写最终报告并按主表/CI 做项目最终 sign-off；历史 2026-11-30 结果只作旧批次。
+1. 等待 full 完成（E 只评一次；超 100 GPU h 按 `BUDGET_FREEZE.md` 砍序；记录 launch tag `rl-v23.9`/gate source `rl-v23.8`）；
+2. full 完成后收口结果工件（out `/workspace/outputs/rl_full`、log `/workspace/logs/rl_full/run_rl_full_v239.log`），写最终报告；
+3. 按预注册主表/CI 做项目最终 sign-off；历史 2026-11-30 结果只作旧批次。
 
 ## 关键约束（写进所有决策）
 
