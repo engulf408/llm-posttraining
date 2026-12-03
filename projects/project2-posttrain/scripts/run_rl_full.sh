@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # RL full 2-seed runner（v2.3 草案；未执行）。
 # 规则：PPO/GRPO/DAPO 全部使用 B_band；DPO 使用 B_band pairs；E 只评一次。
 set -euo pipefail
