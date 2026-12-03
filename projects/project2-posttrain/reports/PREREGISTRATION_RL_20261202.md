@@ -206,6 +206,6 @@ DAPO/GRPO + abstention 是否优于 SFT + abstention（K12 coverage，wrong-acce
 
 - v2.3.7 gate FAIL 唯一项是 `ppo:eos>0.05`（last-step=0）。
 - 诊断：最后一步仅 4 条 rollout，噪声大；v2.3.7 PPO log 聚合值：all=0.46875、last20=0.4000。
-- 修订：`train_ppo` 记录 `eos_count_total/samples_total/eos_rate_mean/eos_rate_last20/trunc_rate_last20/trunc_count_total`；`check_gate` 硬判据改为 `ppo:eos_last20>0.05`，last-step/trunc 仅诊断；阈值不降低。
+- 修订：`train_ppo` 与 `train_grpo` 均记录 `eos_count_total/trunc_count_total/samples_total/eos_rate_mean/eos_rate_last20/trunc_rate_last20`；`check_gate` 对 **GRPO/PPO/DAPO** 统一使用 `eos_last20>0.05`（K=20 样本加权），last-step/trunc 仅诊断；阈值仍 0.05 不降低。
 - **失败语义**：若 last20 仍 <=0.05，gate=FAIL，不启动 full；不改成 PPO diagnostic 放行，不做 DAPO 单独绕过。
 - 只重跑一次完整四方法 gate；保留 v2.3.7 FAIL 原始证据。

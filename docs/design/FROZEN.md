@@ -59,7 +59,7 @@ Phase C（Tier-2，独立）：v1 → … → v1.6                              
 
 ### 2026-12-03
 
-- Gate v2.3.8：PPO EOS 判据改为 last20 聚合（阈值 0.05 不变）；last-step/trunc 仅诊断；失败仍拒绝 full；只重跑一次完整四方法 gate。
+- Gate v2.3.8：GRPO/PPO/DAPO EOS 判据统一改为 last20 样本加权聚合（K=20，阈值 0.05 不变）；train_ppo/train_grpo 补聚合字段；last-step/trunc 仅诊断；失败仍拒绝 full；只重跑一次完整四方法 gate。
 
 - Gate 判据 v2.3.5：DPO dev 256→512；GRPO/PPO KL/clipfrac 下限转 diagnostic；PPO gate 不要求超 SFT；C batch4/timeout7200；原始 FAIL 证据归档 `reviews/gate_fail_20261203/`。冻结后只重跑一次 gate。
 
