@@ -13,7 +13,7 @@
 | 项目 1 | **已完成、只读**：PEFT-SFT 消融，两轮审计通过 |
 | 项目 2 SFT | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
 | 项目 2 RL | v2.3.8：DPO/PPO/GRPO/DAPO 同 B_band；**gate PASS 46/0**；C 14/14 |
-| 项目 2 Full | **运行中**（launch `rl-v23.9`=52badc0；PID 1060586；log `/workspace/logs/rl_full/run_rl_full_v239.log`）；面试官评分 72/100（full 后预计 78–82） |
+| 项目 2 Full | **运行中**（launch `rl-v23.9`=52badc0；PID 1060586；server log: workspace/logs/rl_full/run_rl_full_v239.log）；面试官评分 72/100（full 后预计 78–82） |
 | 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md` |
 
 
@@ -68,7 +68,7 @@
 ## 下一步（按顺序）
 
 1. 等待 full 完成（E 只评一次；超 100 GPU h 按 `BUDGET_FREEZE.md` 砍序；记录 launch tag `rl-v23.9`/gate source `rl-v23.8`）；
-2. full 完成后收口结果工件（out `/workspace/outputs/rl_full`、log `/workspace/logs/rl_full/run_rl_full_v239.log`），写最终报告；
+2. full 完成后收口结果工件（out `/workspace/outputs/rl_full`、server log: workspace/logs/rl_full/run_rl_full_v239.log），写最终报告；
 3. 按预注册主表/CI 做项目最终 sign-off；历史 2026-11-30 结果只作旧批次。
 
 ## 关键约束（写进所有决策）
