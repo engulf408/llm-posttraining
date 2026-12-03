@@ -2,6 +2,8 @@
 # RL 修复 gate：preflight -> N1 band -> A2 baseline -> DPO -> GRPO -> PPO -> DAPO。
 # 必须在 SFT 3-seed 队列结束（ALL_SEEDS3_DONE）后执行。
 set -euo pipefail
+GATE_TAG=${GATE_TAG:-rl-v23.7}
+GATE_COMMIT=${GATE_COMMIT:-9d1bec6}
 
 PY=${PY:-/usr/local/miniconda3/envs/py312/bin/python}
 ROOT=${ROOT:-/workspace/project2-posttrain}
