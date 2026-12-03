@@ -1,14 +1,15 @@
-# v2.3.8 EOS 修订最终复核更新（tag rl-v23.8 / 5f6c256）— auditor3 / task-78
+# v2.3.8 EOS 修订最终复核更新（tag rl-v23.8 / 42a69dc）— auditor3 / task-78
 
 - 确认人：**auditor3（task-78 持续角色）**；只读、未跑 GPU、未启动 full、未重跑 gate/C。
-- 时间：2026-12-03 22:42（Asia/Shanghai）
-- 快照：`HEAD = 5f6c256`（`chore(rl): pin v2.3.8 tag/commit contract`）；**tag `rl-v23.8` = 5f6c256**（annotated；`git tag --points-at HEAD` 已确认）；worktree clean；canonical `reports/gate/` 为空；v2.3.7 FAIL 已归档 `reviews/gate_v237_fail_20261203/`；**full 未启动**。
-- 本报告是对 `audit_20261203-2240_v238_eos_final_auditor3.md` 的收尾更新（该报告快照在 db5f56f，未含 7bfe04f/5f6c256 的冻结与 contract pin）。
+- 时间：2026-12-03 22:40（Asia/Shanghai）
+- 快照：`HEAD = 9d32129`（docs/reviews；worktree clean）；**tag `rl-v23.8` = `42a69dc`（release；已从 5f6c256 移到 release commit，含 raw log/BOM 修复）**；canonical `reports/gate/` 为空；v2.3.7 FAIL 已归档；**gate v2.3.8 已启动（Lead 报 GATE_PID=1022655，GATE_COMMIT=7bfe04f/GATE_TAG=rl-v23.8，运行中；本角色无法本地核 PID）；full 未启动**。
+- 本报告是对 `audit_20261203-2240_v238_eos_final_auditor3.md` 的收尾更新（该报告快照在 db5f56f，未含 7bfe04f/5f6c256/4ac9bd4/42a69dc 的冻结、contract pin、日志入库、BOM/ tag release）。
 
 ## 0. 结论
 
-> **通过（附 P1；修订本身通过）。**
-> 诊断/统计、三方法对称 last20、阈值不降、FAIL 归档、失败语义、文档三方法一致、contract tag/commit pin 均已独立核验通过。**原 P0（v2.3.7 原始 gate log 未入库）已由 `4ac9bd4` force-add 关闭**：`reviews/gate_v237_fail_20261203/run_rl_gate_v237.log` 与 `reports/archive/gate_v236/run_rl_gate.log` 均已 `git ls-files` 跟踪。tag `rl-v23.8` 已建立（=5f6c256），gate 重跑可按 clean tag 进行；full 仍未启动。剩余仅为 P1（初始 v2.3.5 FAIL 原始 log 仍未跟踪、BOM、40→46 checks 文案、tag/source commit 映射、VERSIONS/runs_index 事后更新）。
+> **通过（附 P1；修订本身通过；gate 已在运行）。**
+> 诊断/统计、三方法对称 last20、阈值不降、FAIL 归档、失败语义、文档三方法一致、contract tag/commit pin、raw log 入库、BOM 去除均已独立核验通过。**原 P0 全部关闭**：v2.3.7/v2.3.6 原始 log 由 `4ac9bd4` force-add；BOM 由 `42a69dc` 去掉；tag `rl-v23.8` 已移到 release commit `42a69dc`。剩余仅 P1（初始 v2.3.5 FAIL log 仍未跟踪、40→46 checks 文案、tag/source commit 映射、VERSIONS/runs_index 事后更新、eos count 取整/CI）。**gate 运行中；full 仍未启动。**
+> 待 gate 产物到位后需核：46 checks（非 48；见 §3）、三方法 eos_last20、versions tag/commit/pairs/B_band、contract 接受新 PASS、runs_index/VERSIONS、旧 FAIL/PASS archive；若 gate FAIL，full 继续阻断，不得无新会签改判据。
 
 ## 1. 本轮新增变更的独立核验
 
@@ -29,7 +30,7 @@
   - 对归档 v2.3.7 versions（tag=rl-v23.7/commit=9d1bec6）运行当前 contract → **FAIL**（decision/tag/commit 不匹配）；
   - 合成本轮 v2.3.8 versions（tag=rl-v23.8/commit=7bfe04f/pairs 0866/B_band 04c8）+ PASS decision → **GATE_CONTRACT_PASS**；
   - 结论：P0-2（contract 默认未更新）**关闭**；gate PASS 后 full guard 可接受新 PASS、拒绝旧 v2.3.7/v2.3.6 PASS。
-- 注意（P1）：`rl-v23.8` tag 指向 `5f6c256`，而 gate/cversions 记录 `commit=7bfe04f`（父 commit，source amendment）；5f6c256 只改 contract/VERSIONS/评审文件，不含训练逻辑。报告/最终工件应明确“gate source commit=7bfe04f, release tag commit=5f6c256”，避免再次出现“tag 与 commit 不一致”审计争议；若严格要求，也可把 gate versions 也记 tag commit 并在 note 说明。
+- 注意（P1）：`rl-v23.8` tag 现指向 **42a69dc**（release，含 4ac9bd4 raw log、42a69dc BOM 修复与 5f6c256 contract pin），而 gate/versions 记录 `commit=7bfe04f`（source amendment）。最终报告应明确“gate source commit=7bfe04f / release tag commit=42a69dc”；两者的差异仅为 docs/log/contract 元数据与评测脚本 BOM，不含训练逻辑。这样才能避免再次出现“tag 与 commit 不一致”的审计争议。
 
 ### 1.3 代码/check count 复核（db5f56f 已核，本轮无变化）
 
@@ -47,16 +48,17 @@
 ## 3. P1（不阻断 gate 重跑，但 final 报告前）
 
 1. **初始 v2.3.5 FAIL 原始 log 仍未跟踪**：`reviews/gate_fail_20261203/run_rl_gate.log`（约 33KB）本地存在，但被 `*.log` ignore、`git ls-files` 无记录；v2.3.7/v2.3.6 的 log 已由 4ac9bd4 跟踪，建议对初始 FAIL log 一并 force-add 或记录 ignore 决策（S 级历史证据一致性）。
-2. `run_rl_gate.sh`/`run_rl_full.sh` 开头被 5f6c256 引入了 UTF-8 BOM（`EF BB BF`）。`bash -n` 能通过、`bash scripts/...` 可运行，但若直接 `./scripts/run_rl_gate.sh` 由内核执行 shebang 会失败；建议下一次提交去掉 BOM 或明确只以 `bash scripts/...` 启动。
-3. 检查数已从 40→**46**（3 EOS 硬判据 + 6 诊断）；`FULL_PREFLIGHT_FINAL` 仍写 `checks=40`，需在 gate PASS 后同步为 46（或注明按版本）。
-4. tag/commit 映射：见 §1.2 注意；final 报告写清 7bfe04f（source amendment）与 5f6c256（release tag）关系。
-5. gate PASS 后更新 `VERSIONS.status/tag/commit`、canonical `reports/gate/`（新 46-check 工件）、`runs_index`；保留 v2.3.7 FAIL archive 与 v2.3.6 old PASS archive；旧 PASS 不得放回 canonical。
-6. `eos_count_total/trunc_count_total` 当前用 `round(rate*samples)` 反推（PPO 4/GRPO DAPO 8 样本下可精确，但建议以后直接累计整数 count）；报告附样本数与 Wilson/Clopper–Pearson CI；PPO trunc/avg_len 在 full 报告列。
-7. 工作区 clean、tag 已建；本报告为 untracked 新增（doc-maintainer 放入 `reviews/final/` 即可）；tag rl-v23.8 不含本报告不影响 gate。
+2. **BOM（已关闭，42a69dc）**：`run_rl_gate.sh`/`run_rl_full.sh` 原被 5f6c256 写入 UTF-8 BOM；42a69dc 已去掉，实测首字节 `#!/usr/b`，`bash -n` 通过；tag rl-v23.8 已移到含该修复的 42a69dc。
+3. **初始 v2.3.5 FAIL 原始 log（P1，仍开放）**：`reviews/gate_fail_20261203/run_rl_gate.log`（约 33KB）本地存在，但被 `*.log` ignore、`git ls-files` 无记录；v2.3.7/v2.3.6 log 已由 4ac9bd4 跟踪，建议对初始 FAIL log 一并 force-add 或记录 ignore 决策（S 级历史证据一致性）。
+4. 检查数：代码当前为 **46 checks**（CPU 合成：3 EOS 硬判据 + 6 诊断，其余 37 项），Lead 提到“48 检查/46 checks”，**以 gate_decision 实际为准**；若是 48，需先解释多出的 2 项再放行。`FULL_PREFLIGHT_FINAL` 仍写 40，需在 PASS 后同步。
+5. tag/commit 映射（P1）：`rl-v23.8` tag 现指向 **42a69dc**（release，含 raw log/BOM），但 `VERSIONS.git.commit=7bfe04f`（source amendment）、`run_rl_gate GATE_COMMIT=7bfe04f`、full contract 期望 commit=7bfe04f。最终报告需写清“gate source commit=7bfe04f / release tag commit=42a69dc”，并说明两者差异仅 docs/logs/contract 元数据（无训练逻辑）。
+6. gate PASS 后更新 `VERSIONS.status/tag/commit`、canonical `reports/gate/`（46-check 工件）、`runs_index`；保留 v2.3.7 FAIL archive 与 v2.3.6 old PASS archive；旧 PASS 不得放回 canonical。
+7. `eos_count_total/trunc_count_total` 当前用 `round(rate*samples)` 反推（PPO 4/GRPO DAPO 8 样本下可精确，但建议以后直接累计整数 count）；报告附样本数与 Wilson/Clopper–Pearson CI；PPO trunc/avg_len 在 full 报告列。
+8. 工作区 clean、tag 已建；本报告为 untracked 新增（doc-maintainer 放入 `reviews/final/` 即可）；tag rl-v23.8 不含本报告不影响 gate。
 
 ## 4. 最终判定与顺序
 
 - **修订：通过（有条件）。** 条件仅剩“raw gate log 入库/决策 + P1 文案”；核心科学/统计/实现/失败语义均已核。
-- **gate 重跑**：可在强制归档 raw log 后启动（clean tag rl-v23.8，服务器 checkout 该 tag；`GATE_TAG=rl-v23.8`、`GATE_COMMIT=7bfe04f`；只重跑一次完整四方法，不部分、不拼接）；重跑后我核新 gate 工件（46 checks、三方法 last20、versions/contract、旧 FAIL 归档、VERSIONS/runs_index）。
+- **gate**：已启动（Lead 报 `GATE_PID=1022655`，服务器运行中；本角色无法本地核 PID，未启动 full）；**full 未启动**。gate 产物到位后我核（46 checks、三方法 last20、versions/contract、旧 FAIL 归档、VERSIONS/runs_index）。
 - **full：未启动**；gate PASS + final sign-off + 用户授权后才允许。
 - task-78 保持 in_progress。
