@@ -50,11 +50,12 @@
   "git": {
     "commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
     "tag": "rl-v23.8",
-    "note": "gate source commit; release tag target 42a69dc",
+    "note": "gate source commit 7bfe04f; gate artifacts commit 22cead7; release tag rl-v23.9",
     "release_commit": "22cead727ab1c6a3dd9110ad2aa8903c9ecdfc1a",
     "tag_target": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
     "release_tag": "rl-v23.9",
-    "gate_source_commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8"
+    "gate_source_commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
+    "gate_artifacts_commit": "22cead727ab1c6a3dd9110ad2aa8903c9ecdfc1a"
   },
   "bc_adapter": {
     "path": "/workspace/outputs/p3_bc_06b",
