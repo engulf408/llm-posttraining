@@ -1,10 +1,10 @@
 # Full Preflight Final（2026-12-03，v2.3.6）
 
-> **状态注记（2026-12-03 文档维护，20:52 更新）**：本文件是 **v2.3.6 时点**的 full-preflight 快照（技术侧 READY）。
-> 此后 v2.3.7 发现 gate DPO pairs 与 full 配置不一致；auditor3 基线接管（`reviews/final/final_crosscheck_20261203-2052_v237_baseline_auditor3.md`，工作区更新版）维持 **不确认 gate PASS、不放行 full**。
-> 当前：**v2.3.7 gate 重跑中（PASS 工件待回传），full 未启动、未放行**。文中 §1 所述 `reports/gate/` 工件已归档至 `reports/archive/gate_v236/`（已作废、只读），canonical `reports/gate/` 现已清空；§9 的 `VERSIONS：PARTIAL（commit pending）/ clean tag：PENDING` 已被后续 commit/tag 改变，正式更新待 gate 重跑后由 Lead 完成。
+> **状态注记（2026-12-03 文档维护，22:40 更新）**：本文件是 **v2.3.6 时点**的 full-preflight 快照（技术侧 READY）；文中 §1 的 `checks=40`、`decision=PASS` 均为 **v2.3.6 口径**。
+> 此后 v2.3.7 gate **FAIL**（唯一失败 `ppo:eos>0.05`，last-step 4 rollout 噪声，原始件归档 `reviews/gate_v237_fail_20261203/`）→ v2.3.8 将 **GRPO/PPO/DAPO EOS 统一改为 last20 加权聚合**（K=20、阈值 0.05 不降；last-step/trunc_rate_last20 仅诊断），预期 **46 checks**（旧 40 + 三方法 2 项诊断各 3）；修订已会签（auditor `2245` / auditor3 `2240+2242` / architect `2249`）。
+> 当前：**v2.3.8 gate 重跑中（PASS 工件待回传），full 未启动、未放行**。文中 §1 所述 `reports/gate/` 工件已归档至 `reports/archive/gate_v236/`（已作废、只读），canonical `reports/gate/` 现已清空；版本映射：release tag **`rl-v23.8` = `42a69dc`**、gate source commit = **`7bfe04f`**。
 > 预算：本文件 §8 的 **61–79（不含 gate）/65–85（含 gate）GPU h** 为 canonical；current v2.3 §12 旧表 86–114→69–91 为历史未砍上界，不引用。
-> 备注：v2.3.6 的 `reports/gate/run_rl_gate.log` 受 `*.log` 忽略规则**未入库**（本地存在；v2.3.7 重跑 log 同理待定）。
+> 备注：v2.3.6 的 `run_rl_gate.log` 已由 `4ac9bd4` force-add 入库（`reports/archive/gate_v236/run_rl_gate.log`）；原始首个 FAIL 目录中 log 仍为本地件。
 
 > 结论：**READY（技术侧），只差 final sign-off / 用户启动授权。**  
 > full 未启动；GPU 空闲。

@@ -1,8 +1,9 @@
 # 项目 2.0：Qwen3 0.6B/1.7B 数学推理后训练（project2-posttrain）
 
-> **状态（2026-12-03）**：项目 2 SFT 多 seed 完成；RL v2.3.7 gate 重跑中；**full 未启动、未放行**。
-> 当前入口：`reports/CURRENT_STATUS.md`；当前方案：`docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`。
-> Gate 工件：canonical `reports/gate/` 已清空，**v2.3.7 gate PASS 待回传**；v2.3.6 旧 PASS 已归档 `reports/archive/gate_v236/`（已作废，不得放行 full）；首次 FAIL 原始件在 `../../reviews/gate_fail_20261203/`。
+> **状态（2026-12-03）**：项目 2 SFT 多 seed 完成；RL **v2.3.8** gate 重跑中；**full 未启动、未放行**。
+> 当前入口：`reports/CURRENT_STATUS.md`；当前方案：`docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`（v2.3.8 见 §19/§20）。
+> Gate 工件：canonical `reports/gate/` 已清空，**v2.3.8 gate PASS 待回传**；v2.3.6 旧 PASS 归档 `reports/archive/gate_v236/`（作废，不得放行 full）；v2.3.7 FAIL 原始件在 `../../reviews/gate_v237_fail_20261203/`；首次 FAIL 在 `../../reviews/gate_fail_20261203/`。
+> v2.3.8 判据：GRPO/PPO/DAPO EOS 统一 last20 加权（阈值 0.05 不降）、last-step/trunc 仅诊断，预期 46 checks；见 `reports/GATE_CRITERIA_AMENDMENT_V238.md`。
 > 数据：OT3 / DeepMath / MATH / GSM8K / GSM-Symbolic / LiveMathBench；题级互斥切分 + verifier；详见 `data/DATA_CARD.md`。
 > **旧批次结果（2026-11-30）**：`reports/archive/FINAL_RESULTS_20261130.md`（仅历史，不是当前 RL 结论）。
 > 当前 SFT 结果：`reports/SFT_3SEED_RESULTS.md`；RL 预注册：`reports/PREREGISTRATION_RL_20261202.md`。
@@ -59,7 +60,7 @@ projects/project2-posttrain/
 │   ├── INDEX.md         # 报告/证据索引（先看这个）
 │   ├── CURRENT_STATUS.md / PREREGISTRATION_RL_20261202.md / FULL_PREFLIGHT_FINAL_20261203.md
 │   ├── SFT_3SEED_RESULTS.md / DAPO_FULL_SMOKE.md / RL_DATA_SPLIT_MANIFEST.md / BUGS_AND_LESSONS.md
-│   ├── gate/            # gate 工件：canonical 空，v2.3.7 PASS 待回传；旧 v2.3.6 PASS 在 archive/gate_v236/
+│   ├── gate/            # gate 工件：canonical 空，v2.3.8 PASS 待回传；v2.3.6 PASS→archive/gate_v236/；v2.3.7 FAIL→reviews/
 │   ├── evidence/        # C 14/14 证据
 │   ├── figures/         # 旧批次 5 图；sft_3seed/ 为当前 SFT 图
 │   └── archive/         # 旧 plan/preflight/P0/旧批次结果

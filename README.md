@@ -2,17 +2,17 @@
 
 > 公开仓库：https://github.com/engulf408/llm-posttraining
 
-> 2026-12-03 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.7 gate 重跑中（PASS 待回传），full 未启动、未放行**。
+> 2026-12-03 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.8 gate 重跑中（PASS 待回传），full 未启动、未放行**（v2.3.7 gate FAIL 已归档，v2.3.8 为 EOS last20 修订）。
 > 仓库按**公开作品集**维护（当前文件已脱敏；历史 commit 不改写）。用途：大模型后训练（SFT / RLHF / RL）项目与实验记录。
 
 ## 当前状态（2026-12-03）
 
 | 项 | 状态 |
 |---|---|
-| **总体** | 项目 2 SFT 完成；RL v2.3.7 gate 重跑中（PASS 待回传）；**full 未启动、未放行** |
+| **总体** | 项目 2 SFT 完成；RL v2.3.8 gate 重跑中（PASS 待回传）；**full 未启动、未放行** |
 | 项目 1 | **已完成、只读**：PEFT-SFT 消融，两轮审计通过 |
 | 项目 2 SFT | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
-| 项目 2 RL | v2.3.7：DPO/PPO/GRPO/DAPO 同 B_band；gate 重跑中（**PASS 待回传**）；C 14/14 |
+| 项目 2 RL | v2.3.8：DPO/PPO/GRPO/DAPO 同 B_band；gate 重跑中（**PASS 待回传**）；C 14/14 |
 | 项目 2 Full | **未启动**；面试官评分 72/100（full 后预计 78–82） |
 | 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md` |
 
@@ -67,7 +67,7 @@
 
 ## 下一步（按顺序）
 
-1. 完成 v2.3.7 gate，确认 PASS；
+1. 完成 v2.3.8 gate（预期 46 checks），确认 PASS；回填 canonical 工件/VERSIONS/runs_index；
 2. 收口 VERSIONS/tag/runs_index；
 3. final sign-off + 用户授权后启动 full；
 4. full 完成后写最终报告；历史 2026-11-30 结果只作旧批次。

@@ -168,3 +168,33 @@
 - 本轮变更：`README.md`（状态行）、`docs/00_index.md`、`PROJECT_STRUCTURE.md`、`projects/project2-posttrain/README.md`、`reports/{CURRENT_STATUS,INDEX,FULL_PREFLIGHT_FINAL_20261203}.md`、`reports/archive/gate_v236/README.md`、`reviews/{INDEX,final/README}.md`、本文件。
 - **未做**：未跑 GPU/gate/full；未改训练代码/配置/结果 JSON；未删任何文件；未改 `docs/design/current/` 与 `FROZEN.md`；未改审计正文（auditor3 工作区更新版由 Lead 提交，本角色只做索引）。
 - 状态口径：以 `CURRENT_STATUS.md` + `reviews/final/final_crosscheck_20261203-2052_v237_baseline_auditor3.md`（工作区更新版）为准——**v2.3.7 gate 重跑中（PASS 待回传）、full 未启动、未放行**。
+
+---
+
+# 维护记录（第三轮，2026-12-03 22:40 起）
+
+触发：Lead task-74 维护请求——v2.3.8 EOS 修订冻结、gate 重跑中；full 未启动。给定映射：**release tag `rl-v23.8` = `42a69dc`；gate source commit = `7bfe04f`**；checks 由 40 → 预期 **46**（三方法 last20 新增诊断）。
+
+## 8.1 本轮同步（已完成）
+
+1. **版本基线 v2.3.7 → v2.3.8**：`CURRENT_STATUS`、`reports/INDEX`、根 `README`、`docs/00_index`、`PROJECT_STRUCTURE`、项目 2 `README` 统一写 **v2.3.8**、release tag / gate source commit 映射、gate 重跑中（PASS 待回传）、full 未启动、未放行。
+2. **Gate 证据分层（6 处入口）**：canonical `reports/gate/` 为空（只放 v2.3.8 回传工件）；v2.3.6 PASS → `reports/archive/gate_v236/`（作废、只读）；**v2.3.7 FAIL → `reviews/gate_v237_fail_20261203/`**（decision=FAIL/唯一失败 `ppo:eos>0.05`、四方法 record、PPO train log、`run_rl_gate_v237.log`；日志已由 `4ac9bd4` force-add 入库）。首个 FAIL（`reviews/gate_fail_20261203/`）继续保留。
+3. **checks 口径**：明确 v2.3.8 预期 **46**（= v2.3.7 的 40 + GRPO/PPO/DAPO 各 2 项 `last_step`/`trunc_last20` 诊断）；`CURRENT_STATUS`/`reports/INDEX`/`reviews/INDEX`/`FULL_PREFLIGHT` 注记均写“**PASS 后以 `gate_decision.json` 实际为准**”，不手写固定值；`FULL_PREFLIGHT` 正文的 `checks=40` 标注为 v2.3.6 口径（历史快照）。
+4. **`reviews/INDEX.md` 重构**：§1 拆为 1.1 v2.3.8 EOS 批次（10 份：诊断/auditor2 会签/auditor 审计/architect 会签/auditor3 复核/auditor2 v238 会签/auditor 最终会签/architect 版本链会签/auditor3 二次确认+收尾）与 1.2 之前最终审计；§2 结论摘要更新；§5 gate FAIL 证据改为两个目录。
+5. **`reviews/final/README.md`** 更新 v2.3.8 批次清单与 gate 证据去向。
+6. **`reports/INDEX.md`**：新增 `GATE_CRITERIA_AMENDMENT_V238.md` 入口、VERSIONS 状态（`gate_rerun_ready`/`commit=7bfe04f`/`tag=rl-v23.8`）、§5 替换流程更新为 v2.3.8（contract 期望 tag/commit、checks 以实际为准、旧 PASS/FAIL 归档不动）。
+7. 预算口径不变（canonical 61–79/65–85；frozen §12 旧表继续标历史）。
+
+## 8.2 待 v2.3.8 gate PASS 后执行（Lead 触发）
+
+1. canonical `reports/gate/` 回传替换（decision/summary/versions/B_band_manifest/四方法 record/log）；**v2.3.6 PASS 与 v2.3.7 FAIL 归档保持不动**；
+2. `VERSIONS_MANIFEST.json` 的 status/gate 字段由 Lead 按实际产物回填（本角色不虚构）；`results/runs/runs_index.json` 追加 v2.3.8 run（run_id/checks/failed 实际值）；
+3. `CURRENT_STATUS`/`FULL_PREFLIGHT`/各索引的 checks 统一为实际值（预期 46）；`FULL_PREFLIGHT` 正式版或新 final preflight 由 Lead 决定；
+4. 跑 `check_links.py` + `check_gate_contract.py` 校验并追加第四轮维护记录。
+
+## 8.3 验证与边界
+
+- `python docs/architecture/check_links.py`：**PASS**（扫描 210 md / 引用 1826 / **MUST 失败 0**）。
+- 本轮变更：`README.md`、`docs/00_index.md`、`PROJECT_STRUCTURE.md`、项目 2 `README.md`、`projects/project2-posttrain/reports/{CURRENT_STATUS,INDEX,FULL_PREFLIGHT_FINAL_20261203}.md`、`reviews/{INDEX,final/README}.md`、本文件。
+- **未做**：未跑 GPU/gate/full；未改训练代码/配置/结果 JSON；未删文件；未改审计正文；未改 `docs/design/current/` 与 `FROZEN.md` 正文；未改 `VERSIONS_MANIFEST.json`/`runs_index.json` 数值（gate 产物未到）。
+- 状态口径：以 `CURRENT_STATUS.md` + `reviews/final` v2.3.8 EOS 批次（auditor3 `2242` 收尾：**通过，附 P1**）+ `VERSIONS_MANIFEST.json`（`status=gate_rerun_ready`）为准——**v2.3.8 gate 重跑中（PASS 待回传）、full 未启动、未放行**。
