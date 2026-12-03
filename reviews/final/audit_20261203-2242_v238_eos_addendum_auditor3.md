@@ -7,9 +7,8 @@
 
 ## 0. 结论
 
-> **有条件通过（修订本身通过；tag 已建立；仅 1 个证据入库 P0 + 若干 P1）。**
-> 诊断/统计、三方法对称 last20、阈值不降、FAIL 归档、失败语义、文档三方法一致、contract tag/commit pin 均已独立核验通过。**剩余 P0：v2.3.7 原始 gate log 仍未入库（被 `*.log` ignore；amendment 声称已归档）**。该文件本地存在，不影响 gate 重跑启动，但 final sign-off 前必须 force-add 或记录明确的 ignore 决策；v2.3.8 重跑 log 同理。
-> 其余为 P1（BOM、40→46 checks 文案、tag/source commit 映射说明、VERSIONS/runs_index 事后更新）。full 仍未启动。
+> **通过（附 P1；修订本身通过）。**
+> 诊断/统计、三方法对称 last20、阈值不降、FAIL 归档、失败语义、文档三方法一致、contract tag/commit pin 均已独立核验通过。**原 P0（v2.3.7 原始 gate log 未入库）已由 `4ac9bd4` force-add 关闭**：`reviews/gate_v237_fail_20261203/run_rl_gate_v237.log` 与 `reports/archive/gate_v236/run_rl_gate.log` 均已 `git ls-files` 跟踪。tag `rl-v23.8` 已建立（=5f6c256），gate 重跑可按 clean tag 进行；full 仍未启动。剩余仅为 P1（初始 v2.3.5 FAIL 原始 log 仍未跟踪、BOM、40→46 checks 文案、tag/source commit 映射、VERSIONS/runs_index 事后更新）。
 
 ## 1. 本轮新增变更的独立核验
 
@@ -40,18 +39,20 @@
 - 真实值复核：从归档 PPO train_log 复算 all=0.46875、last20=0.4000、last10=0.3750、last5=0.3000，与 amendment 完全一致。
 - 结论：修订实现真实、语义正确；PPO 仍只可写“弱 baseline/trunc 高”（D1 .1667<SFT .1733、format .4933）。
 
-## 2. 剩余 P0（final sign-off / 重跑前）
+## 2. 原 P0 关闭记录
 
-1. **v2.3.7 原始 gate log 未入库**：`reviews/gate_v237_fail_20261203/run_rl_gate_v237.log`（38KB）本地存在，但 `git check-ignore` 命中根 `.gitignore:*.log`，`git ls-files` 不含；amendment §2.5 宣称已归档。需 force-add（推荐，small file）或在 amendment/INDEX 明确“log 本地保留、不入 git”的决策；v2.3.8 重跑 log 同样处理。FAIL decision/summary/versions/records/PPO train_log 已入库，仅缺原始 log。
+1. **v2.3.7 原始 gate log（已关闭，4ac9bd4）**：`reviews/gate_v237_fail_20261203/run_rl_gate_v237.log`（785 行）与 `reports/archive/gate_v236/run_rl_gate.log`（814 行）已 force-add 并 commit；`git ls-files` 已确认跟踪。amendment §2.5 的归档声明现在成立。
+   - 注意：2026-12-03 首次 gate FAIL（v2.3.5）的 `reviews/gate_fail_20261203/run_rl_gate.log` 仍未跟踪（P1，见 §3-1）；gate 重跑不依赖它，但最终审计链建议一并 force-add 或记录 ignore 决策。
 
 ## 3. P1（不阻断 gate 重跑，但 final 报告前）
 
-1. `run_rl_gate.sh`/`run_rl_full.sh` 开头被 5f6c256 引入了 UTF-8 BOM（`EF BB BF`）。`bash -n` 能通过、`bash scripts/...` 可运行，但若直接 `./scripts/run_rl_gate.sh` 由内核执行 shebang 会失败；建议下一次提交去掉 BOM 或明确只以 `bash scripts/...` 启动。
-2. 检查数已从 40→**46**（3 EOS 硬判据 + 6 诊断）；`FULL_PREFLIGHT_FINAL` 仍写 `checks=40`，需在 gate PASS 后同步为 46（或注明按版本）。
-3. tag/commit 映射：见 §1.2 注意；final 报告写清 7bfe04f（source amendment）与 5f6c256（release tag）关系。
-4. gate PASS 后更新 `VERSIONS.status/tag/commit`、canonical `reports/gate/`（新 46-check 工件）、`runs_index`；保留 v2.3.7 FAIL archive 与 v2.3.6 old PASS archive；旧 PASS 不得放回 canonical。
-5. `eos_count_total/trunc_count_total` 当前用 `round(rate*samples)` 反推（PPO 4/GRPO DAPO 8 样本下可精确，但建议以后直接累计整数 count）；报告附样本数与 Wilson/Clopper–Pearson CI；PPO trunc/avg_len 在 full 报告列。
-6. 工作区 clean、tag 已建；本报告为 untracked 新增（doc-maintainer 放入 `reviews/final/` 即可）；tag rl-v23.8 不含本报告不影响 gate。
+1. **初始 v2.3.5 FAIL 原始 log 仍未跟踪**：`reviews/gate_fail_20261203/run_rl_gate.log`（约 33KB）本地存在，但被 `*.log` ignore、`git ls-files` 无记录；v2.3.7/v2.3.6 的 log 已由 4ac9bd4 跟踪，建议对初始 FAIL log 一并 force-add 或记录 ignore 决策（S 级历史证据一致性）。
+2. `run_rl_gate.sh`/`run_rl_full.sh` 开头被 5f6c256 引入了 UTF-8 BOM（`EF BB BF`）。`bash -n` 能通过、`bash scripts/...` 可运行，但若直接 `./scripts/run_rl_gate.sh` 由内核执行 shebang 会失败；建议下一次提交去掉 BOM 或明确只以 `bash scripts/...` 启动。
+3. 检查数已从 40→**46**（3 EOS 硬判据 + 6 诊断）；`FULL_PREFLIGHT_FINAL` 仍写 `checks=40`，需在 gate PASS 后同步为 46（或注明按版本）。
+4. tag/commit 映射：见 §1.2 注意；final 报告写清 7bfe04f（source amendment）与 5f6c256（release tag）关系。
+5. gate PASS 后更新 `VERSIONS.status/tag/commit`、canonical `reports/gate/`（新 46-check 工件）、`runs_index`；保留 v2.3.7 FAIL archive 与 v2.3.6 old PASS archive；旧 PASS 不得放回 canonical。
+6. `eos_count_total/trunc_count_total` 当前用 `round(rate*samples)` 反推（PPO 4/GRPO DAPO 8 样本下可精确，但建议以后直接累计整数 count）；报告附样本数与 Wilson/Clopper–Pearson CI；PPO trunc/avg_len 在 full 报告列。
+7. 工作区 clean、tag 已建；本报告为 untracked 新增（doc-maintainer 放入 `reviews/final/` 即可）；tag rl-v23.8 不含本报告不影响 gate。
 
 ## 4. 最终判定与顺序
 
