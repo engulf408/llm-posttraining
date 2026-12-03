@@ -183,3 +183,12 @@ DAPO/GRPO + abstention 是否优于 SFT + abstention（K12 coverage，wrong-acce
 - **pass@8 不在本次 full 范围**；原 pass@8 secondary 终点转为“未执行/后续单独补”，不得写成已完成。
 - primary 仍为 pass@1（DAPO vs GRPO）与 K12 coverage（DAPO vs SFT）。
 - 预算去掉 pass@8 4–6h，full 约 61–79 GPU h。
+
+
+## 10.7 DPO B_band 修订（2026-12-03）
+
+- DPO full pairs 改为 `dpo_pairs_06b_band.jsonl`（503 对，B_band 481 prompts 过滤）。
+- 目的：DPO 与 PPO/GRPO/DAPO 使用同一 B_band prompt 分布，避免“方法 + 数据分布”混杂。
+- DPO 的 SFT replay/best 作为配方的一部分，报告单列；不与 PPO/GRPO final 混为同配方。
+- gate 使用旧 B 全量 DPO pairs 的结果仅作历史 gate 证据，不进入 full 主比较。
+- full 预算：不含 gate 约 61–79 GPU h；含 gate 约 65–85 GPU h。

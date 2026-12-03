@@ -13,7 +13,14 @@ echo "[$(date -u +%FT%TZ)] watcher start; wait for gate to exit"
 while pgrep -f '[r]un_rl_gate.sh' >/dev/null 2>&1; do
   sleep 60
 done
-echo "[$(date -u +%FT%TZ)] gate process ended; wait 30s for GPU release"
+echo "[$(date -u +%FT%TZ)] gate process ended; check PASS"
+GATE=${GATE_DECISION:-/workspace/outputs/rl_fix/gate_decision.json}
+if [ ! -f "$GATE" ] || ! grep -q '"gate_decision": "PASS"' "$GATE"; then
+  echo "[$(date -u +%FT%TZ)] gate not PASS ($GATE); skip C"
+  echo "$(date -u +%FT%TZ) SKIP gate not PASS" > "$MARK"
+  exit 0
+fi
+echo "[$(date -u +%FT%TZ)] wait 30s for GPU release"
 sleep 30
 cd "$ROOT" || exit 1
 echo "[$(date -u +%FT%TZ)] run C eval: $OUT"

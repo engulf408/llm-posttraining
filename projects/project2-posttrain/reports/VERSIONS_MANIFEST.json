@@ -1,5 +1,5 @@
 {
-  "status": "pending_gate",
+  "status": "full_preflight_ready_pending_signoff",
   "note": "Fill on server after gate; do not commit secrets. Paths are server paths.",
   "base_model": {
     "name": "Qwen3-0.6B-Base-ms",
@@ -24,7 +24,6 @@
     "name": "a2_lora_r64",
     "path": "/workspace/outputs/a2_lora_r64",
     "sha256": {
-      "adapter_config.json": "38d758e29fb09defd17beddc9d73520c1940100a0ecab03482fd769dc3aa19a1",
       "adapter_model.safetensors": "380ffcb5917671afd4ce596e9626e0b810537f5a7f412f7d85271b73aecbbd94"
     },
     "sft_config": "configs/server/phase_a/a2_lora_r64.yaml",
@@ -32,19 +31,29 @@
     "sha_target": "local outputs/a2_lora_r64_server/**"
   },
   "dpo_pairs": {
-    "path": "/workspace/project2-posttrain/data/processed/dpo_pairs_06b.jsonl",
-    "sha256": null
+    "path": "data/processed/dpo_pairs_06b_band.jsonl",
+    "sha256": "086627fad89bcca89095099158c44ac4f0ae316e7803188e2af6be4adc86f9d5",
+    "rows": 503,
+    "source": "B_band-filtered"
   },
   "data": {
     "D1": "data/processed/D1.jsonl",
     "D2": "data/processed/D2.jsonl",
     "K12_calib": "data/processed/K12_calib.jsonl",
     "E_business": "data/processed/E_business.jsonl",
-    "B_band": "data/processed/B_band.jsonl"
+    "B_band": {
+      "path": "data/processed/B_band.jsonl",
+      "rows": 481,
+      "sha256": "04c853365af1f4af7eb6dc6a48041a489377f57463f846ce3fa31ef9f2c89d30"
+    }
   },
   "git": {
     "commit": "",
-    "tag": "rl-v23.4",
-    "note": "password confirmation waived by user; not proof of rotation"
+    "tag": "rl-v23.6",
+    "note": "commit/tag after final preflight commit"
+  },
+  "bc_adapter": {
+    "path": "/workspace/outputs/p3_bc_06b",
+    "sha256": "fa1c7cebdcb9c4985fcaceb6af519284d56785e619276438bb584170c0a3cca6"
   }
 }
