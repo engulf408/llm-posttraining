@@ -1,0 +1,606 @@
+GATE_CONTRACT_PASS
+{"pairs": "/workspace/project2-posttrain/data/processed/dpo_pairs_06b.jsonl", "out": "/workspace/project2-posttrain/data/processed/bc_06b.jsonl", "rows": 2655}
+BC reuse: /workspace/outputs/p3_bc_06b（不重训）
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 103/310 [00:00<00:00, 1023.04it/s]Loading weights:  73%|███████▎  | 225/310 [00:00<00:00, 1128.60it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1127.79it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 90/310 [00:00<00:00, 897.99it/s]Loading weights:  69%|██████▊   | 213/310 [00:00<00:00, 1092.58it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1122.06it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "loss": 0.85546875, "acc": 0.0, "margin": -0.30078125, "replay_loss": 0.5486488938331604, "grad_norm": 24.79150390625, "elapsed": 10.3}
+{"step": 10, "loss": 0.85546875, "acc": 0.0, "margin": -0.30078125, "replay_loss": 1.8539782762527466, "grad_norm": 21.47336196899414, "elapsed": 93.2}
+{"step": 20, "loss": 0.5546875, "acc": 1.0, "margin": 0.30078125, "replay_loss": 1.3046125173568726, "grad_norm": 19.784381866455078, "elapsed": 185.1}
+{"step": 25, "dev": {"pass@1": 0.21333333333333335, "n": 150, "avg_len": 412.18, "eos_rate": 0.6666666666666666}}
+{"step": 30, "loss": 0.69140625, "acc": 0.0, "margin": 0.0, "replay_loss": 0.3868628740310669, "grad_norm": 23.050586700439453, "elapsed": 1445.7}
+{"step": 40, "loss": 0.76953125, "acc": 0.0, "margin": -0.150390625, "replay_loss": 0.4382028877735138, "grad_norm": 24.31714630126953, "elapsed": 1538.0}
+{"step": 50, "loss": 0.33984375, "acc": 1.0, "margin": 0.90234375, "replay_loss": 1.8034100532531738, "grad_norm": 20.96647071838379, "elapsed": 1630.6}
+{"step": 50, "dev": {"pass@1": 0.20666666666666667, "n": 150, "avg_len": 407.38666666666666, "eos_rate": 0.7066666666666667}}
+{"step": 60, "loss": 0.69140625, "acc": 0.0, "margin": 0.0, "replay_loss": 0.2774335443973541, "grad_norm": 18.857500076293945, "elapsed": 2848.9}
+{
+  "run": "/workspace/outputs/rl_full/dpo_06b_full_s42",
+  "config": "/workspace/outputs/rl_full/.dpo_s42.yaml",
+  "steps": 62,
+  "first_loss": 0.69140625,
+  "last_loss": 0.8515625,
+  "avg_last20": 0.6115234375,
+  "acc_last20": 0.5,
+  "margin_last20": 0.27080078125,
+  "replay_last20": 0.8481235772371292,
+  "pairs": 503,
+  "sft_replay_rows": 10900,
+  "dev_rows": 150,
+  "best_dev_acc": 0.21333333333333335,
+  "best_step": 25,
+  "best_path": "/workspace/outputs/rl_full/dpo_06b_full_s42/best",
+  "nan_detected": false,
+  "seconds": 2876.1,
+  "peak_gpu_gb": 4.79,
+  "log": "/workspace/outputs/rl_full/dpo_06b_full_s42/train_log.jsonl"
+}
+dpo s42 -> /workspace/outputs/rl_full/dpo_06b_full_s42
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 143/310 [00:00<00:00, 1429.61it/s]Loading weights:  92%|█████████▏| 286/310 [00:00<00:00, 1284.52it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1306.50it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 68/310 [00:00<00:00, 671.72it/s]Loading weights:  63%|██████▎   | 196/310 [00:00<00:00, 1022.35it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1041.48it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/500 loss=2.0268 reward=0.500 eos=0.75 trunc=0.25 kl=0.0002 clipfrac=0.002 value=4.195 ev=-11.266
+step 5/500 loss=1.7942 reward=0.500 eos=1.00 trunc=0.00 kl=0.0002 clipfrac=0.001 value=3.906 ev=-8.572
+step 10/500 loss=1.8456 reward=0.500 eos=0.75 trunc=0.25 kl=0.0005 clipfrac=0.003 value=3.812 ev=-19.799
+step 15/500 loss=1.3029 reward=0.000 eos=0.50 trunc=0.50 kl=0.0003 clipfrac=0.004 value=2.648 ev=-15.153
+step 20/500 loss=1.2570 reward=0.750 eos=1.00 trunc=0.00 kl=0.0006 clipfrac=0.002 value=2.699 ev=-14.360
+step 25/500 loss=0.9516 reward=0.250 eos=1.00 trunc=0.00 kl=0.0014 clipfrac=0.003 value=2.059 ev=-15.631
+step 30/500 loss=0.7058 reward=0.500 eos=0.50 trunc=0.50 kl=0.0037 clipfrac=0.002 value=1.755 ev=-5.171
+step 35/500 loss=0.7088 reward=0.750 eos=1.00 trunc=0.00 kl=0.0027 clipfrac=0.002 value=1.770 ev=-7.743
+step 40/500 loss=0.5768 reward=0.000 eos=0.25 trunc=0.75 kl=0.0047 clipfrac=0.002 value=1.222 ev=-9.534
+step 45/500 loss=0.4600 reward=0.250 eos=0.00 trunc=1.00 kl=0.0119 clipfrac=0.001 value=0.969 ev=-9.521
+step 50/500 loss=0.5149 reward=0.250 eos=0.25 trunc=0.75 kl=0.0134 clipfrac=0.000 value=1.265 ev=-5.759
+step 55/500 loss=0.4408 reward=0.750 eos=0.50 trunc=0.50 kl=0.0209 clipfrac=0.002 value=1.124 ev=-8.013
+step 60/500 loss=0.3925 reward=0.500 eos=0.50 trunc=0.50 kl=0.0324 clipfrac=0.000 value=0.846 ev=-5.173
+step 65/500 loss=0.2390 reward=0.750 eos=0.25 trunc=0.75 kl=0.0507 clipfrac=0.003 value=0.589 ev=-6.511
+step 70/500 loss=0.2054 reward=0.000 eos=0.00 trunc=1.00 kl=0.0675 clipfrac=0.002 value=0.394 ev=-3.917
+step 75/500 loss=0.1510 reward=0.750 eos=0.25 trunc=0.75 kl=0.0867 clipfrac=0.000 value=0.339 ev=-4.379
+step 80/500 loss=0.1153 reward=0.000 eos=0.00 trunc=1.00 kl=0.0653 clipfrac=0.001 value=0.216 ev=-1.926
+step 85/500 loss=0.0839 reward=0.500 eos=0.25 trunc=0.75 kl=0.1117 clipfrac=0.000 value=0.323 ev=-1.712
+step 90/500 loss=0.1798 reward=0.000 eos=0.25 trunc=0.75 kl=3.1387 clipfrac=0.000 value=0.071 ev=-2.989
+step 95/500 loss=0.0865 reward=0.000 eos=0.00 trunc=1.00 kl=0.0434 clipfrac=0.000 value=0.176 ev=-5.076
+step 100/500 loss=0.0288 reward=0.250 eos=0.00 trunc=1.00 kl=0.1512 clipfrac=0.000 value=0.117 ev=-3.252
+step 105/500 loss=0.0567 reward=0.000 eos=0.00 trunc=1.00 kl=0.1092 clipfrac=0.000 value=0.117 ev=-3.762
+step 110/500 loss=0.0410 reward=0.000 eos=0.00 trunc=1.00 kl=0.1350 clipfrac=0.000 value=0.098 ev=-4.457
+step 115/500 loss=0.0256 reward=0.000 eos=0.00 trunc=1.00 kl=0.1010 clipfrac=0.000 value=0.082 ev=-2.522
+step 120/500 loss=-0.0018 reward=0.000 eos=0.00 trunc=1.00 kl=0.1513 clipfrac=0.000 value=0.067 ev=-6.947
+step 125/500 loss=0.0870 reward=0.000 eos=0.25 trunc=0.75 kl=1.1387 clipfrac=0.000 value=0.103 ev=-5.909
+step 130/500 loss=0.0197 reward=0.000 eos=0.00 trunc=1.00 kl=0.0512 clipfrac=0.000 value=0.058 ev=-7.577
+step 135/500 loss=0.0137 reward=0.000 eos=0.00 trunc=1.00 kl=0.0925 clipfrac=0.000 value=0.053 ev=-5.603
+step 140/500 loss=0.0499 reward=0.000 eos=0.00 trunc=1.00 kl=0.1688 clipfrac=0.000 value=0.109 ev=-1.855
+step 145/500 loss=-0.0152 reward=0.250 eos=0.00 trunc=1.00 kl=0.0822 clipfrac=0.000 value=0.022 ev=0.730
+step 150/500 loss=-0.0079 reward=0.500 eos=0.00 trunc=1.00 kl=0.1937 clipfrac=0.000 value=0.047 ev=-1.054
+step 155/500 loss=0.0127 reward=0.000 eos=0.00 trunc=1.00 kl=0.1075 clipfrac=0.000 value=0.051 ev=-2.812
+step 160/500 loss=0.1400 reward=0.000 eos=0.25 trunc=0.75 kl=1.0398 clipfrac=0.000 value=0.078 ev=-6.097
+step 165/500 loss=-0.0040 reward=0.000 eos=0.00 trunc=1.00 kl=0.2852 clipfrac=0.000 value=0.072 ev=-7.980
+step 170/500 loss=-0.0357 reward=0.000 eos=0.00 trunc=1.00 kl=0.2287 clipfrac=0.000 value=0.021 ev=-16.116
+step 175/500 loss=-0.0252 reward=0.000 eos=0.00 trunc=1.00 kl=0.2723 clipfrac=0.000 value=0.019 ev=-2.971
+step 180/500 loss=-0.0210 reward=0.000 eos=0.00 trunc=1.00 kl=0.3447 clipfrac=0.000 value=0.027 ev=-0.666
+step 185/500 loss=-0.0252 reward=0.000 eos=0.00 trunc=1.00 kl=0.3555 clipfrac=0.000 value=0.029 ev=-1.300
+step 190/500 loss=-0.0081 reward=0.000 eos=0.00 trunc=1.00 kl=0.2192 clipfrac=0.000 value=0.019 ev=-1.484
+step 195/500 loss=-0.0205 reward=0.000 eos=0.00 trunc=1.00 kl=0.3230 clipfrac=0.000 value=0.019 ev=-5.976
+step 200/500 loss=-0.0138 reward=0.000 eos=0.00 trunc=1.00 kl=0.3583 clipfrac=0.000 value=0.031 ev=-2.611
+step 205/500 loss=-0.0193 reward=0.000 eos=0.00 trunc=1.00 kl=0.5928 clipfrac=0.000 value=0.025 ev=-7.544
+step 210/500 loss=-0.0232 reward=0.000 eos=0.00 trunc=1.00 kl=0.6037 clipfrac=0.000 value=0.015 ev=-1.418
+step 215/500 loss=-0.0402 reward=0.000 eos=0.00 trunc=1.00 kl=0.5521 clipfrac=0.000 value=0.013 ev=-5.984
+step 220/500 loss=-0.0378 reward=0.000 eos=0.00 trunc=1.00 kl=0.6153 clipfrac=0.000 value=0.024 ev=-5.997
+step 225/500 loss=-0.0462 reward=0.000 eos=0.00 trunc=1.00 kl=0.6866 clipfrac=0.000 value=0.011 ev=-5.846
+step 230/500 loss=-0.0435 reward=0.000 eos=0.00 trunc=1.00 kl=0.5416 clipfrac=0.000 value=0.017 ev=-3.600
+step 235/500 loss=-0.0368 reward=0.000 eos=0.00 trunc=1.00 kl=0.5298 clipfrac=0.000 value=0.025 ev=-3.138
+step 240/500 loss=-0.0353 reward=0.000 eos=0.00 trunc=1.00 kl=0.5940 clipfrac=0.000 value=0.007 ev=-3.838
+step 245/500 loss=-0.0318 reward=0.000 eos=0.00 trunc=1.00 kl=0.6179 clipfrac=0.000 value=0.008 ev=-0.698
+step 250/500 loss=-0.0489 reward=0.000 eos=0.00 trunc=1.00 kl=0.7532 clipfrac=0.000 value=0.009 ev=-12.489
+step 255/500 loss=-0.0422 reward=0.000 eos=0.00 trunc=1.00 kl=0.6798 clipfrac=0.000 value=0.015 ev=-1.547
+step 260/500 loss=-0.0294 reward=0.000 eos=0.00 trunc=1.00 kl=0.7990 clipfrac=0.000 value=0.008 ev=-4.400
+step 265/500 loss=-0.0451 reward=0.000 eos=0.00 trunc=1.00 kl=0.7151 clipfrac=0.000 value=0.021 ev=-3.808
+step 270/500 loss=-0.0773 reward=0.000 eos=0.00 trunc=1.00 kl=0.6788 clipfrac=0.000 value=0.044 ev=-3.890
+step 275/500 loss=-0.0432 reward=0.000 eos=0.00 trunc=1.00 kl=0.8251 clipfrac=0.000 value=0.011 ev=-4.576
+step 280/500 loss=-0.0457 reward=0.000 eos=0.00 trunc=1.00 kl=0.7966 clipfrac=0.000 value=0.009 ev=-11.715
+step 285/500 loss=-0.0486 reward=0.000 eos=0.00 trunc=1.00 kl=0.7709 clipfrac=0.000 value=0.015 ev=-4.305
+step 290/500 loss=-0.0510 reward=0.000 eos=0.00 trunc=1.00 kl=0.7280 clipfrac=0.000 value=0.009 ev=-3.387
+step 295/500 loss=-0.0535 reward=0.000 eos=0.00 trunc=1.00 kl=0.5977 clipfrac=0.000 value=0.014 ev=-2.776
+step 300/500 loss=-0.0245 reward=0.000 eos=0.00 trunc=1.00 kl=0.6973 clipfrac=0.000 value=0.015 ev=-3.515
+step 305/500 loss=-0.0402 reward=0.000 eos=0.00 trunc=1.00 kl=0.6677 clipfrac=0.000 value=0.019 ev=-1.411
+step 310/500 loss=-0.0337 reward=0.000 eos=0.00 trunc=1.00 kl=0.7692 clipfrac=0.000 value=0.012 ev=-0.824
+step 315/500 loss=-0.0295 reward=0.000 eos=0.00 trunc=1.00 kl=0.9047 clipfrac=0.000 value=0.016 ev=-3.233
+step 320/500 loss=-0.0304 reward=0.000 eos=0.00 trunc=1.00 kl=0.8517 clipfrac=0.000 value=0.031 ev=-6.600
+step 325/500 loss=-0.0358 reward=0.000 eos=0.00 trunc=1.00 kl=0.7191 clipfrac=0.000 value=0.026 ev=0.374
+step 330/500 loss=-0.0219 reward=0.000 eos=0.00 trunc=1.00 kl=0.6946 clipfrac=0.000 value=0.034 ev=-0.521
+step 335/500 loss=-0.0280 reward=0.000 eos=0.00 trunc=1.00 kl=0.8148 clipfrac=0.000 value=0.017 ev=-1.725
+step 340/500 loss=-0.0239 reward=0.000 eos=0.00 trunc=1.00 kl=0.6395 clipfrac=0.000 value=0.035 ev=-1.346
+step 345/500 loss=-0.0440 reward=0.000 eos=0.00 trunc=1.00 kl=0.7734 clipfrac=0.000 value=0.016 ev=-6.896
+step 350/500 loss=-0.0505 reward=0.000 eos=0.00 trunc=1.00 kl=0.9204 clipfrac=0.000 value=0.020 ev=-11.326
+step 355/500 loss=-0.0264 reward=0.000 eos=0.00 trunc=1.00 kl=0.7873 clipfrac=0.000 value=0.030 ev=-5.776
+step 360/500 loss=-0.0287 reward=0.000 eos=0.00 trunc=1.00 kl=0.8092 clipfrac=0.000 value=0.022 ev=-3.164
+step 365/500 loss=-0.0339 reward=0.000 eos=0.00 trunc=1.00 kl=0.7631 clipfrac=0.000 value=0.022 ev=-7.928
+step 370/500 loss=-0.0509 reward=0.250 eos=0.00 trunc=1.00 kl=0.8786 clipfrac=0.000 value=0.025 ev=-1.174
+step 375/500 loss=-0.0573 reward=0.250 eos=0.00 trunc=1.00 kl=0.7573 clipfrac=0.000 value=0.020 ev=-4.511
+step 380/500 loss=-0.0321 reward=0.000 eos=0.00 trunc=1.00 kl=0.7527 clipfrac=0.000 value=0.015 ev=-10.838
+step 385/500 loss=-0.0261 reward=0.250 eos=0.00 trunc=1.00 kl=0.7465 clipfrac=0.000 value=0.020 ev=-0.955
+step 390/500 loss=-0.0393 reward=0.000 eos=0.00 trunc=1.00 kl=0.7336 clipfrac=0.000 value=0.025 ev=-7.270
+step 395/500 loss=-0.0385 reward=0.000 eos=0.00 trunc=1.00 kl=1.0923 clipfrac=0.000 value=0.015 ev=-0.347
+step 400/500 loss=-0.0464 reward=0.250 eos=0.00 trunc=1.00 kl=1.0007 clipfrac=0.000 value=0.019 ev=-0.852
+step 405/500 loss=-0.0558 reward=0.250 eos=0.00 trunc=1.00 kl=0.8547 clipfrac=0.000 value=0.032 ev=-0.648
+step 410/500 loss=-0.0263 reward=0.000 eos=0.00 trunc=1.00 kl=0.9212 clipfrac=0.000 value=0.032 ev=-3.756
+step 415/500 loss=-0.0187 reward=0.000 eos=0.00 trunc=1.00 kl=0.8828 clipfrac=0.000 value=0.025 ev=-12.099
+step 420/500 loss=-0.0325 reward=0.000 eos=0.00 trunc=1.00 kl=0.8998 clipfrac=0.000 value=0.031 ev=-0.277
+step 425/500 loss=-0.0186 reward=0.000 eos=0.00 trunc=1.00 kl=0.8233 clipfrac=0.001 value=0.031 ev=-3.077
+step 430/500 loss=-0.0368 reward=0.000 eos=0.00 trunc=1.00 kl=1.1522 clipfrac=0.000 value=0.016 ev=-3.544
+step 435/500 loss=-0.0570 reward=0.500 eos=0.00 trunc=1.00 kl=1.0789 clipfrac=0.000 value=0.016 ev=-9.120
+step 440/500 loss=-0.0638 reward=0.500 eos=0.00 trunc=1.00 kl=1.2081 clipfrac=0.000 value=0.018 ev=-2.324
+step 445/500 loss=-0.0447 reward=0.250 eos=0.00 trunc=1.00 kl=0.9799 clipfrac=0.000 value=0.022 ev=-10.409
+step 450/500 loss=-0.0308 reward=0.000 eos=0.25 trunc=0.75 kl=0.9076 clipfrac=0.000 value=0.020 ev=-9.983
+step 455/500 loss=-0.0445 reward=0.500 eos=0.00 trunc=1.00 kl=0.8087 clipfrac=0.000 value=0.028 ev=-1.904
+step 460/500 loss=-0.0328 reward=0.000 eos=0.00 trunc=1.00 kl=0.9095 clipfrac=0.000 value=0.013 ev=-1.805
+step 465/500 loss=-0.0421 reward=0.000 eos=0.00 trunc=1.00 kl=1.0839 clipfrac=0.000 value=0.017 ev=-0.762
+step 470/500 loss=-0.0382 reward=0.000 eos=0.00 trunc=1.00 kl=1.0779 clipfrac=0.001 value=0.024 ev=-4.418
+step 475/500 loss=-0.0352 reward=0.000 eos=0.00 trunc=1.00 kl=1.2837 clipfrac=0.001 value=0.028 ev=-6.723
+step 480/500 loss=-0.0383 reward=0.000 eos=0.00 trunc=1.00 kl=1.0254 clipfrac=0.000 value=0.019 ev=-3.482
+step 485/500 loss=-0.0446 reward=0.000 eos=0.00 trunc=1.00 kl=0.8473 clipfrac=0.000 value=0.022 ev=-10.023
+step 490/500 loss=-0.0419 reward=0.250 eos=0.00 trunc=1.00 kl=0.9950 clipfrac=0.001 value=0.027 ev=-2.189
+step 495/500 loss=-0.0723 reward=1.000 eos=0.00 trunc=1.00 kl=0.8834 clipfrac=0.000 value=0.037 ev=-1.124
+step 500/500 loss=-0.0352 reward=0.000 eos=0.00 trunc=1.00 kl=0.7296 clipfrac=0.000 value=0.028 ev=-5.570
+{
+  "run": "/workspace/outputs/rl_full/ppo_06b_full_s42",
+  "config": "/workspace/outputs/rl_full/.ppo_s42.yaml",
+  "steps": 500,
+  "last_loss": -0.03520085685886443,
+  "last_reward": 0.0,
+  "reward_mean": 0.122,
+  "nan_detected": false,
+  "last_eos_rate": 0.0,
+  "last_trunc_rate": 1.0,
+  "eos_count_total": 184,
+  "trunc_count_total": 1816,
+  "samples_total": 2000,
+  "eos_rate_mean": 0.092,
+  "trunc_rate_mean": 0.908,
+  "eos_rate_last20": 0.0,
+  "trunc_rate_last20": 1.0,
+  "last_kl": 0.7296295166015625,
+  "last_clipfrac": 0.000244140625,
+  "first_value_loss": 4.195047616958618,
+  "last_value_loss": 0.028070224914699793,
+  "value_loss_reduction": 0.9933087231712877,
+  "last_explained_var": -5.570071697235107,
+  "generated_tokens_total": 985704,
+  "seconds": 15684.6,
+  "peak_gpu_gb": 4.5,
+  "log": "/workspace/outputs/rl_full/ppo_06b_full_s42/train_log.jsonl"
+}
+ppo s42 -> /workspace/outputs/rl_full/ppo_06b_full_s42
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [03:01<15:32:59, 181.16s/it]Loading weights:   6%|▋         | 20/310 [03:31<38:32,  7.97s/it]   Loading weights:  16%|█▌        | 49/310 [03:31<11:11,  2.57s/it]Loading weights:  16%|█▌        | 49/310 [03:50<11:11,  2.57s/it]Loading weights:  25%|██▍       | 77/310 [04:01<07:10,  1.85s/it]Loading weights:  32%|███▏      | 99/310 [04:01<04:13,  1.20s/it]Loading weights:  40%|████      | 124/310 [04:01<02:22,  1.31it/s]Loading weights:  47%|████▋     | 146/310 [04:02<01:26,  1.90it/s]Loading weights:  54%|█████▍    | 167/310 [04:02<00:53,  2.69it/s]Loading weights:  60%|██████    | 187/310 [04:02<00:32,  3.77it/s]Loading weights:  66%|██████▋   | 206/310 [04:02<00:19,  5.21it/s]Loading weights:  73%|███████▎  | 225/310 [04:02<00:11,  7.21it/s]Loading weights:  79%|███████▉  | 246/310 [04:02<00:06, 10.33it/s]Loading weights:  86%|████████▋ | 268/310 [04:02<00:02, 14.80it/s]Loading weights:  94%|█████████▎| 290/310 [04:02<00:00, 20.85it/s]Loading weights: 100%|██████████| 310/310 [04:02<00:00,  1.28it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 71/310 [00:00<00:00, 699.43it/s]Loading weights:  69%|██████▉   | 214/310 [00:00<00:00, 1119.15it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1176.05it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/250 loss=-0.0001 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0002 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 5/250 loss=0.0006 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0002 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 10/250 loss=-0.0004 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0004 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 15/250 loss=-0.0003 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0002 eos=0.38 trunc=0.62 dropped=0 attempts=1
+step 20/250 loss=0.0006 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0004 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 25/250 loss=-0.0011 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0003 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 30/250 loss=0.0003 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0010 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 35/250 loss=-0.0006 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0005 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 40/250 loss=-0.0000 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0008 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 45/250 loss=0.0008 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0007 eos=0.38 trunc=0.62 dropped=0 attempts=1
+step 50/250 loss=0.0002 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0027 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 55/250 loss=-0.0002 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0028 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 60/250 loss=0.0010 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0019 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 65/250 loss=0.0015 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0036 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 70/250 loss=-0.0001 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0007 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 75/250 loss=0.0000 reward=1.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0013 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 80/250 loss=0.0003 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0021 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 85/250 loss=-0.0002 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0028 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 90/250 loss=-0.0001 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0012 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 95/250 loss=0.0008 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0011 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 100/250 loss=0.0011 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0056 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 105/250 loss=-0.0006 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0019 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 110/250 loss=-0.0006 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0012 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 115/250 loss=-0.0003 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0049 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 120/250 loss=0.0013 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0043 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 125/250 loss=-0.0004 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0013 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 130/250 loss=-0.0008 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0034 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 135/250 loss=-0.0010 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0027 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 140/250 loss=-0.0002 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0041 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 145/250 loss=-0.0007 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0016 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 150/250 loss=0.0010 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0038 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 155/250 loss=-0.0001 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0058 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 160/250 loss=0.0000 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0044 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 165/250 loss=0.0001 reward=1.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0054 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 170/250 loss=0.0001 reward=1.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0033 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 175/250 loss=0.0012 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0048 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 180/250 loss=0.0000 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0035 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 185/250 loss=0.0000 reward=0.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0021 eos=0.38 trunc=0.62 dropped=0 attempts=1
+step 190/250 loss=0.0008 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0038 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 195/250 loss=0.0009 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0034 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 200/250 loss=-0.0001 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0031 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 205/250 loss=-0.0001 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0042 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 210/250 loss=0.0011 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0056 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 215/250 loss=-0.0007 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0037 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 220/250 loss=-0.0000 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0066 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 225/250 loss=0.0001 reward=0.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0031 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 230/250 loss=0.0008 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0040 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 235/250 loss=-0.0000 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0050 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 240/250 loss=0.0014 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0059 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 245/250 loss=0.0001 reward=1.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0059 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 250/250 loss=-0.0002 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0042 eos=1.00 trunc=0.00 dropped=0 attempts=1
+{
+  "run": "/workspace/outputs/rl_full/grpo_06b_full_s42",
+  "config": "/workspace/outputs/rl_full/.grpo_s42.yaml",
+  "steps": 250,
+  "first_loss": -8.04215669631958e-05,
+  "last_loss": -0.00016616284847259521,
+  "reward_mean": 0.455,
+  "zero_var_all_mean": 0.116,
+  "zero_var_kept_rate": 0.116,
+  "batch_filled_rate": 1.0,
+  "overlong_penalized_total": 0,
+  "overlong_eos_penalized_total": 0,
+  "nan_detected": false,
+  "dapo_dynamic_sampling": false,
+  "dapo_overlong_shaping": false,
+  "dapo_token_level": false,
+  "last_eos_rate": 1.0,
+  "last_trunc_rate": 0.0,
+  "eos_count_total": 1573,
+  "trunc_count_total": 427,
+  "samples_total": 2000,
+  "eos_rate_mean": 0.7865,
+  "eos_rate_last20": 0.93125,
+  "trunc_rate_last20": 0.06875,
+  "last_kl": 0.004171579523244873,
+  "last_clipfrac": 0.001048915961291641,
+  "seconds": 7648.1,
+  "peak_gpu_gb": 3.79,
+  "log": "/workspace/outputs/rl_full/grpo_06b_full_s42/train_log.jsonl"
+}
+grpo s42 -> /workspace/outputs/rl_full/grpo_06b_full_s42
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  30%|███       | 93/310 [00:00<00:00, 928.03it/s]Loading weights:  60%|██████    | 186/310 [00:00<00:00, 886.64it/s]Loading weights:  60%|██████    | 186/310 [00:20<00:00, 886.64it/s]Loading weights:  80%|███████▉  | 247/310 [00:30<00:11,  5.63it/s] Loading weights:  93%|█████████▎| 289/310 [00:30<00:02,  7.56it/s]Loading weights: 100%|██████████| 310/310 [00:30<00:00, 10.09it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 88/310 [00:00<00:00, 874.81it/s]Loading weights:  72%|███████▏  | 222/310 [00:00<00:00, 1147.08it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1157.65it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/250 loss=-0.0001 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 5/250 loss=0.0006 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 10/250 loss=-0.0003 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 15/250 loss=-0.0011 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 20/250 loss=-0.0008 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 25/250 loss=-0.0004 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 30/250 loss=-0.0002 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 35/250 loss=0.0001 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 40/250 loss=0.0002 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 45/250 loss=0.0000 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 50/250 loss=-0.0004 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 55/250 loss=0.0007 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 60/250 loss=0.0001 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 65/250 loss=-0.0014 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 70/250 loss=0.0006 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 75/250 loss=-0.0007 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 80/250 loss=-0.0010 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 85/250 loss=0.0001 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 90/250 loss=0.0005 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 95/250 loss=0.0000 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 100/250 loss=-0.0007 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 105/250 loss=-0.0006 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 110/250 loss=0.0001 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 115/250 loss=-0.0004 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 120/250 loss=0.0001 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 125/250 loss=-0.0001 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 130/250 loss=0.0005 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 135/250 loss=-0.0004 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 140/250 loss=0.0005 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 145/250 loss=-0.0004 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 150/250 loss=-0.0013 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 155/250 loss=-0.0001 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 160/250 loss=0.0008 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 165/250 loss=0.0004 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 170/250 loss=0.0009 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 175/250 loss=0.0000 reward=0.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 180/250 loss=0.0000 reward=1.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 185/250 loss=0.0005 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 190/250 loss=-0.0001 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 195/250 loss=0.0000 reward=1.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 200/250 loss=0.0001 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 205/250 loss=0.0009 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 210/250 loss=0.0002 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 215/250 loss=0.0000 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 220/250 loss=0.0000 reward=1.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 225/250 loss=0.0006 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 230/250 loss=0.0001 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 235/250 loss=0.0010 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 240/250 loss=0.0004 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 245/250 loss=0.0000 reward=1.000 zero_var_all=1.00 zero_var_kept=1.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 250/250 loss=0.0004 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+{
+  "run": "/workspace/outputs/rl_full/grpo_kl0_06b_full_s42",
+  "config": "/workspace/outputs/rl_full/.grpo_kl0_s42.yaml",
+  "steps": 250,
+  "first_loss": -8.353590965270996e-05,
+  "last_loss": 0.0003711692988872528,
+  "reward_mean": 0.4695,
+  "zero_var_all_mean": 0.136,
+  "zero_var_kept_rate": 0.136,
+  "batch_filled_rate": 1.0,
+  "overlong_penalized_total": 0,
+  "overlong_eos_penalized_total": 0,
+  "nan_detected": false,
+  "dapo_dynamic_sampling": false,
+  "dapo_overlong_shaping": false,
+  "dapo_token_level": false,
+  "last_eos_rate": 0.875,
+  "last_trunc_rate": 0.125,
+  "eos_count_total": 1625,
+  "trunc_count_total": 375,
+  "samples_total": 2000,
+  "eos_rate_mean": 0.8125,
+  "eos_rate_last20": 0.91875,
+  "trunc_rate_last20": 0.08125,
+  "last_kl": 0.0,
+  "last_clipfrac": 0.0013885382504668087,
+  "seconds": 7631.6,
+  "peak_gpu_gb": 3.79,
+  "log": "/workspace/outputs/rl_full/grpo_kl0_06b_full_s42/train_log.jsonl"
+}
+grpo_kl0 s42 -> /workspace/outputs/rl_full/grpo_kl0_06b_full_s42
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:   0%|          | 1/310 [00:00<02:49,  1.83it/s]Loading weights:   7%|▋         | 21/310 [00:00<00:06, 42.84it/s]Loading weights:  12%|█▏        | 38/310 [00:00<00:03, 70.48it/s]Loading weights:  19%|█▉        | 60/310 [00:00<00:02, 105.95it/s]Loading weights:  26%|██▋       | 82/310 [00:00<00:01, 134.00it/s]Loading weights:  34%|███▎      | 104/310 [00:01<00:01, 153.52it/s]Loading weights:  41%|████      | 126/310 [00:01<00:01, 167.45it/s]Loading weights:  47%|████▋     | 146/310 [00:01<00:00, 174.28it/s]Loading weights:  54%|█████▍    | 167/310 [00:01<00:00, 182.51it/s]Loading weights:  60%|██████    | 187/310 [00:01<00:00, 182.30it/s]Loading weights:  67%|██████▋   | 207/310 [00:01<00:00, 181.24it/s]Loading weights:  75%|███████▍  | 231/310 [00:01<00:00, 194.14it/s]Loading weights:  75%|███████▍  | 231/310 [00:31<00:00, 194.14it/s]Loading weights:  80%|███████▉  | 247/310 [00:31<00:29,  2.15it/s] Loading weights:  86%|████████▋ | 268/310 [00:31<00:13,  3.12it/s]Loading weights:  94%|█████████▎| 290/310 [00:32<00:04,  4.56it/s]Loading weights: 100%|██████████| 310/310 [00:32<00:00,  9.65it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 111/310 [00:00<00:00, 1104.45it/s]Loading weights:  79%|███████▉  | 245/310 [00:00<00:00, 1239.14it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1239.96it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/250 loss=-0.0001 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0002 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 5/250 loss=0.0007 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0003 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 10/250 loss=0.0001 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0003 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 15/250 loss=0.0000 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0003 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 20/250 loss=-0.0000 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0002 eos=0.50 trunc=0.50 dropped=0 attempts=1
+step 25/250 loss=-0.0002 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0004 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 30/250 loss=-0.0000 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0007 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 35/250 loss=0.0001 reward=0.250 zero_var_all=0.50 zero_var_kept=0.00 kl=0.0005 eos=0.75 trunc=0.25 dropped=1 attempts=2
+step 40/250 loss=0.0001 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0005 eos=0.38 trunc=0.62 dropped=0 attempts=1
+step 45/250 loss=-0.0007 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0010 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 50/250 loss=-0.0015 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0007 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 55/250 loss=-0.0002 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0006 eos=0.12 trunc=0.88 dropped=0 attempts=1
+step 60/250 loss=0.0009 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0019 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 65/250 loss=0.0005 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0008 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 70/250 loss=0.0003 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0008 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 75/250 loss=0.0001 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0016 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 80/250 loss=-0.0001 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0014 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 85/250 loss=-0.0002 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0017 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 90/250 loss=-0.0005 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0011 eos=0.38 trunc=0.62 dropped=0 attempts=1
+step 95/250 loss=-0.0011 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0014 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 100/250 loss=-0.0001 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0013 eos=0.38 trunc=0.62 dropped=0 attempts=1
+step 105/250 loss=-0.0001 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0019 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 110/250 loss=0.0001 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0013 eos=0.12 trunc=0.88 dropped=0 attempts=1
+step 115/250 loss=-0.0008 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0038 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 120/250 loss=-0.0001 reward=0.125 zero_var_all=0.50 zero_var_kept=0.00 kl=0.0015 eos=0.75 trunc=0.25 dropped=1 attempts=2
+step 125/250 loss=-0.0007 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0014 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 130/250 loss=-0.0003 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0015 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 135/250 loss=0.0002 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0015 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 140/250 loss=0.0003 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0030 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 145/250 loss=-0.0008 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0035 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 150/250 loss=0.0006 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0043 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 155/250 loss=0.0001 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0029 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 160/250 loss=0.0002 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0043 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 165/250 loss=0.0001 reward=0.750 zero_var_all=0.75 zero_var_kept=0.00 kl=0.0032 eos=0.75 trunc=0.25 dropped=3 attempts=4
+step 170/250 loss=-0.0000 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0063 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 175/250 loss=-0.0001 reward=0.500 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0070 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 180/250 loss=0.0009 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0068 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 185/250 loss=0.0003 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0058 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 190/250 loss=0.0001 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0054 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 195/250 loss=0.0001 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0026 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 200/250 loss=-0.0012 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0030 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 205/250 loss=0.0011 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0073 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 210/250 loss=-0.0006 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0033 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 215/250 loss=0.0006 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0074 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 220/250 loss=-0.0007 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0044 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 225/250 loss=0.0010 reward=0.625 zero_var_all=0.50 zero_var_kept=0.00 kl=0.0045 eos=0.75 trunc=0.25 dropped=1 attempts=2
+step 230/250 loss=0.0003 reward=0.875 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0057 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 235/250 loss=0.0008 reward=0.625 zero_var_all=0.50 zero_var_kept=0.00 kl=0.0082 eos=1.00 trunc=0.00 dropped=1 attempts=2
+step 240/250 loss=-0.0007 reward=0.625 zero_var_all=0.50 zero_var_kept=0.00 kl=0.0053 eos=1.00 trunc=0.00 dropped=1 attempts=2
+step 245/250 loss=0.0001 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0051 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 250/250 loss=-0.0005 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0061 eos=1.00 trunc=0.00 dropped=0 attempts=1
+{
+  "run": "/workspace/outputs/rl_full/grpo_ds_control_06b_full_s42",
+  "config": "/workspace/outputs/rl_full/.grpo_ds_control_s42.yaml",
+  "steps": 250,
+  "first_loss": -8.04215669631958e-05,
+  "last_loss": -0.00047678500413894653,
+  "reward_mean": 0.4455,
+  "zero_var_all_mean": 0.06700000023841858,
+  "zero_var_kept_rate": 0.0,
+  "batch_filled_rate": 1.0,
+  "overlong_penalized_total": 0,
+  "overlong_eos_penalized_total": 0,
+  "nan_detected": false,
+  "dapo_dynamic_sampling": true,
+  "dapo_overlong_shaping": false,
+  "dapo_token_level": false,
+  "last_eos_rate": 1.0,
+  "last_trunc_rate": 0.0,
+  "eos_count_total": 1594,
+  "trunc_count_total": 406,
+  "samples_total": 2000,
+  "eos_rate_mean": 0.797,
+  "eos_rate_last20": 0.95,
+  "trunc_rate_last20": 0.05,
+  "last_kl": 0.006095858698245138,
+  "last_clipfrac": 0.0013255634403321892,
+  "seconds": 8621.2,
+  "peak_gpu_gb": 3.79,
+  "log": "/workspace/outputs/rl_full/grpo_ds_control_06b_full_s42/train_log.jsonl"
+}
+grpo_ds_control s42 -> /workspace/outputs/rl_full/grpo_ds_control_06b_full_s42
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  41%|████▏     | 128/310 [00:00<00:00, 1278.33it/s]Loading weights:  83%|████████▎ | 256/310 [00:00<00:00, 1262.24it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1272.29it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  31%|███       | 96/310 [00:00<00:00, 957.03it/s]Loading weights:  71%|███████▏  | 221/310 [00:00<00:00, 1126.12it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1137.71it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/250 loss=0.0240 reward=0.585 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 5/250 loss=0.1150 reward=0.398 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 10/250 loss=-0.0101 reward=0.027 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 15/250 loss=0.0280 reward=0.452 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 20/250 loss=0.0287 reward=0.160 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 25/250 loss=0.0305 reward=0.265 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 30/250 loss=0.0430 reward=0.397 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 35/250 loss=0.1860 reward=0.691 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=2 attempts=3
+step 40/250 loss=0.0209 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 45/250 loss=0.0844 reward=0.114 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 50/250 loss=-0.0937 reward=0.188 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 55/250 loss=0.1387 reward=0.421 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 60/250 loss=0.1541 reward=0.550 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 65/250 loss=0.0887 reward=0.359 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.38 trunc=0.62 dropped=0 attempts=1
+step 70/250 loss=-0.0368 reward=0.163 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=1 attempts=2
+step 75/250 loss=-0.0097 reward=0.288 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 80/250 loss=-0.0283 reward=0.167 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 85/250 loss=-0.0830 reward=0.449 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 90/250 loss=0.0453 reward=0.009 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=1 attempts=2
+step 95/250 loss=0.0622 reward=0.613 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=1 attempts=2
+step 100/250 loss=-0.0047 reward=0.236 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 105/250 loss=0.1722 reward=0.677 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 110/250 loss=0.1301 reward=0.977 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 115/250 loss=0.0069 reward=0.359 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 120/250 loss=0.0381 reward=0.211 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 125/250 loss=-0.0125 reward=0.434 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.75 trunc=0.25 dropped=0 attempts=1
+step 130/250 loss=0.0544 reward=0.456 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 135/250 loss=-0.0745 reward=0.750 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 140/250 loss=-0.0684 reward=0.205 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 145/250 loss=0.0017 reward=0.862 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=1 attempts=2
+step 150/250 loss=-0.1270 reward=0.362 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 155/250 loss=0.1901 reward=0.831 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 160/250 loss=0.0869 reward=0.436 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 165/250 loss=0.0324 reward=0.745 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 170/250 loss=-0.0139 reward=0.592 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 175/250 loss=0.0880 reward=0.476 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 180/250 loss=0.0538 reward=0.134 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 185/250 loss=0.0047 reward=0.175 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 190/250 loss=-0.0767 reward=0.707 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 195/250 loss=-0.0214 reward=0.107 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 200/250 loss=-0.0991 reward=0.625 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 205/250 loss=-0.0165 reward=0.146 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.62 trunc=0.38 dropped=0 attempts=1
+step 210/250 loss=-0.0345 reward=0.371 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 215/250 loss=0.0932 reward=0.692 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 220/250 loss=0.1178 reward=0.062 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 225/250 loss=0.0421 reward=0.622 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 230/250 loss=0.1037 reward=0.472 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+step 235/250 loss=0.1502 reward=0.594 zero_var_all=0.50 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=1 attempts=2
+step 240/250 loss=-0.0243 reward=0.250 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=0 attempts=1
+step 245/250 loss=0.0093 reward=0.365 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=1.00 trunc=0.00 dropped=1 attempts=2
+step 250/250 loss=-0.0256 reward=0.475 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0000 eos=0.88 trunc=0.12 dropped=0 attempts=1
+{
+  "run": "/workspace/outputs/rl_full/dapo_06b_full_s42",
+  "config": "/workspace/outputs/rl_full/.dapo_s42.yaml",
+  "steps": 250,
+  "first_loss": 0.024036194958717977,
+  "last_loss": -0.025578002513333073,
+  "reward_mean": 0.44756093761324883,
+  "zero_var_all_mean": 0.006,
+  "zero_var_kept_rate": 0.0,
+  "batch_filled_rate": 1.0,
+  "overlong_penalized_total": 1129,
+  "overlong_eos_penalized_total": 674,
+  "nan_detected": false,
+  "dapo_dynamic_sampling": true,
+  "dapo_overlong_shaping": true,
+  "dapo_token_level": true,
+  "last_eos_rate": 0.875,
+  "last_trunc_rate": 0.125,
+  "eos_count_total": 1657,
+  "trunc_count_total": 343,
+  "samples_total": 2000,
+  "eos_rate_mean": 0.8285,
+  "eos_rate_last20": 0.975,
+  "trunc_rate_last20": 0.025,
+  "last_kl": 0.0,
+  "last_clipfrac": 0.0007486769754905254,
+  "seconds": 8527.7,
+  "peak_gpu_gb": 3.79,
+  "log": "/workspace/outputs/rl_full/dapo_06b_full_s42/train_log.jsonl"
+}
+dapo s42 -> /workspace/outputs/rl_full/dapo_06b_full_s42
+BC reuse: /workspace/outputs/p3_bc_06b（不重训）
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 136/310 [00:00<00:00, 1338.40it/s]Loading weights:  87%|████████▋ | 270/310 [00:00<00:00, 1279.97it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1292.45it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 67/310 [00:00<00:00, 665.70it/s]Loading weights:  58%|█████▊    | 180/310 [00:00<00:00, 928.35it/s]Loading weights:  94%|█████████▍| 291/310 [00:00<00:00, 1005.82it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 977.26it/s] 
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"step": 1, "loss": 0.85546875, "acc": 0.0, "margin": -0.30078125, "replay_loss": 0.5365123748779297, "grad_norm": 21.21257972717285, "elapsed": 10.7}
+{"step": 10, "loss": 0.26171875, "acc": 1.0, "margin": 1.203125, "replay_loss": 0.6415001153945923, "grad_norm": 20.22125816345215, "elapsed": 92.3}
+{"step": 20, "loss": 0.76953125, "acc": 0.0, "margin": -0.150390625, "replay_loss": 0.31937864422798157, "grad_norm": 23.37446403503418, "elapsed": 182.6}
+{"step": 25, "dev": {"pass@1": 0.20666666666666667, "n": 150, "avg_len": 419.35333333333335, "eos_rate": 0.6466666666666666}}
+{"step": 30, "loss": 0.4375, "acc": 1.0, "margin": 0.59765625, "replay_loss": 2.208751916885376, "grad_norm": 19.133197784423828, "elapsed": 1410.7}
+{"step": 40, "loss": 0.69140625, "acc": 0.0, "margin": 0.0, "replay_loss": 0.6494900584220886, "grad_norm": 28.42990493774414, "elapsed": 1501.1}
+{"step": 50, "loss": 0.5546875, "acc": 1.0, "margin": 0.296875, "replay_loss": 0.5306010246276855, "grad_norm": 17.093639373779297, "elapsed": 1592.1}
+{"step": 50, "dev": {"pass@1": 0.25333333333333335, "n": 150, "avg_len": 411.86, "eos_rate": 0.6933333333333334}}
+{"step": 60, "loss": 0.85546875, "acc": 0.0, "margin": -0.30078125, "replay_loss": 0.6192142367362976, "grad_norm": 19.620147705078125, "elapsed": 2792.6}
+{
+  "run": "/workspace/outputs/rl_full/dpo_06b_full_s43",
+  "config": "/workspace/outputs/rl_full/.dpo_s43.yaml",
+  "steps": 62,
+  "first_loss": 0.85546875,
+  "last_loss": 0.1162109375,
+  "avg_last20": 0.58525390625,
+  "acc_last20": 0.6,
+  "margin_last20": 0.45625,
+  "replay_last20": 0.8211326554417611,
+  "pairs": 503,
+  "sft_replay_rows": 10900,
+  "dev_rows": 150,
+  "best_dev_acc": 0.25333333333333335,
+  "best_step": 50,
+  "best_path": "/workspace/outputs/rl_full/dpo_06b_full_s43/best",
+  "nan_detected": false,
+  "seconds": 2818.9,
+  "peak_gpu_gb": 4.79,
+  "log": "/workspace/outputs/rl_full/dpo_06b_full_s43/train_log.jsonl"
+}
+dpo s43 -> /workspace/outputs/rl_full/dpo_06b_full_s43
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  50%|█████     | 155/310 [00:00<00:00, 1540.23it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1424.94it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1438.75it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  26%|██▋       | 82/310 [00:00<00:00, 818.65it/s]Loading weights:  65%|██████▌   | 202/310 [00:00<00:00, 1042.33it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1058.18it/s]
+/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 1/500 loss=0.4194 reward=0.500 eos=0.75 trunc=0.25 kl=0.0004 clipfrac=0.004 value=0.961 ev=-7.846
+step 5/500 loss=0.5838 reward=0.250 eos=0.75 trunc=0.25 kl=0.0002 clipfrac=0.001 value=1.123 ev=-5.904
+step 10/500 loss=0.4651 reward=0.250 eos=0.50 trunc=0.50 kl=0.0003 clipfrac=0.002 value=0.904 ev=-6.065
+step 15/500 loss=0.5554 reward=0.000 eos=0.25 trunc=0.75 kl=0.0002 clipfrac=0.000 value=1.029 ev=-11.102
+step 20/500 loss=0.6339 reward=0.000 eos=0.50 trunc=0.50 kl=0.0011 clipfrac=0.002 value=1.143 ev=-6.928
+step 25/500 loss=0.3923 reward=0.250 eos=0.75 trunc=0.25 kl=0.0009 clipfrac=0.002 value=0.788 ev=-7.301
+step 30/500 loss=0.3548 reward=0.000 eos=0.50 trunc=0.50 kl=0.0023 clipfrac=0.002 value=0.692 ev=-6.567
+step 35/500 loss=0.3434 reward=0.250 eos=0.50 trunc=0.50 kl=0.0025 clipfrac=0.002 value=0.725 ev=-10.215
+step 40/500 loss=0.2930 reward=0.000 eos=0.25 trunc=0.75 kl=0.0031 clipfrac=0.001 value=0.564 ev=-5.827
+step 45/500 loss=0.3803 reward=0.500 eos=0.50 trunc=0.50 kl=0.0034 clipfrac=0.002 value=0.774 ev=-9.814
+step 50/500 loss=0.2870 reward=0.750 eos=0.25 trunc=0.75 kl=0.0130 clipfrac=0.002 value=0.616 ev=-8.052
+step 55/500 loss=0.3381 reward=0.500 eos=0.50 trunc=0.50 kl=0.0110 clipfrac=0.002 value=0.686 ev=-5.158
+step 60/500 loss=0.2740 reward=0.500 eos=0.00 trunc=1.00 kl=0.0151 clipfrac=0.001 value=0.522 ev=-5.065
+step 65/500 loss=0.1958 reward=1.000 eos=0.25 trunc=0.75 kl=0.0218 clipfrac=0.002 value=0.416 ev=-4.946
+step 70/500 loss=0.2512 reward=0.250 eos=0.25 trunc=0.75 kl=0.0301 clipfrac=0.002 value=0.464 ev=-9.720
+step 75/500 loss=0.2127 reward=0.500 eos=0.00 trunc=1.00 kl=0.0405 clipfrac=0.000 value=0.435 ev=-7.168
+step 80/500 loss=0.1018 reward=0.500 eos=0.50 trunc=0.50 kl=0.0862 clipfrac=0.001 value=0.260 ev=-3.826
+step 85/500 loss=0.0948 reward=0.250 eos=0.00 trunc=1.00 kl=0.0538 clipfrac=0.001 value=0.187 ev=-5.304
+step 90/500 loss=0.0705 reward=0.250 eos=0.00 trunc=1.00 kl=0.0705 clipfrac=0.001 value=0.190 ev=-5.282
+step 95/500 loss=0.0306 reward=0.750 eos=0.00 trunc=1.00 kl=0.0750 clipfrac=0.002 value=0.140 ev=-5.271
+step 100/500 loss=0.0369 reward=0.500 eos=0.00 trunc=1.00 kl=0.0422 clipfrac=0.001 value=0.138 ev=-2.267
+step 105/500 loss=0.0489 reward=0.000 eos=0.00 trunc=1.00 kl=0.0690 clipfrac=0.000 value=0.092 ev=-4.454
+step 110/500 loss=0.0233 reward=0.000 eos=0.00 trunc=1.00 kl=0.1226 clipfrac=0.000 value=0.093 ev=-3.695
+step 115/500 loss=0.0176 reward=0.000 eos=0.00 trunc=1.00 kl=0.1268 clipfrac=0.001 value=0.089 ev=-4.453
+step 120/500 loss=0.0190 reward=0.000 eos=0.00 trunc=1.00 kl=0.1473 clipfrac=0.000 value=0.068 ev=-9.963
+step 125/500 loss=-0.0366 reward=0.500 eos=0.00 trunc=1.00 kl=0.1772 clipfrac=0.000 value=0.058 ev=-4.223
+step 130/500 loss=-0.0023 reward=0.000 eos=0.00 trunc=1.00 kl=0.1942 clipfrac=0.000 value=0.051 ev=-5.226
+step 135/500 loss=-0.0135 reward=0.000 eos=0.00 trunc=1.00 kl=0.1586 clipfrac=0.000 value=0.053 ev=-7.843
+step 140/500 loss=0.0031 reward=0.000 eos=0.00 trunc=1.00 kl=0.1550 clipfrac=0.000 value=0.067 ev=-2.325
+step 145/500 loss=-0.0088 reward=0.000 eos=0.00 trunc=1.00 kl=0.1644 clipfrac=0.000 value=0.042 ev=-4.627
+step 150/500 loss=-0.0127 reward=0.000 eos=0.00 trunc=1.00 kl=0.2546 clipfrac=0.001 value=0.035 ev=-2.439
+step 155/500 loss=-0.0196 reward=0.000 eos=0.00 trunc=1.00 kl=0.2434 clipfrac=0.000 value=0.022 ev=-2.391
+step 160/500 loss=-0.0264 reward=0.000 eos=0.00 trunc=1.00 kl=0.3334 clipfrac=0.000 value=0.023 ev=-3.513
+step 165/500 loss=0.0072 reward=0.000 eos=0.00 trunc=1.00 kl=0.2715 clipfrac=0.000 value=0.056 ev=-2.324
