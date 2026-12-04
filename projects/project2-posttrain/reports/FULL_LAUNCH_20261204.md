@@ -305,3 +305,16 @@ full 报告的方法比较使用 filtered ledger：
 ```
 
 resume 自动生成的 ledger 只作 actual token/GPU 审计，不直接用于方法比较；full 结束后补跑 filtered ledger 并覆盖方法比较口径。
+
+
+## 2026-12-05 06:22 训练完成/E 进行
+
+```text
+DAPO s43：完成（250步；reward .4549；eos_last20 .931；trunc .069；KL 0）
+KL0 s43：完成（unplanned diagnostic；不进 E/统计）
+E：run_rl_eval 已启动
+  SFT s42 E_gsm8k 752/1319
+E_EVAL_DONE：未生成
+```
+
+训练 arm 已完成；E 评测进行中。

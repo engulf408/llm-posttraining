@@ -79,7 +79,7 @@
     "release_tag": "rl-v23.9"
   },
   "full": {
-    "status": "resume_running",
+    "status": "eval_running",
     "launch_tag": "rl-v23.9",
     "launch_commit": "52badc027b249d47480f94bdbcdd4c8478ab5f6d",
     "pid": 1060586,
@@ -116,7 +116,10 @@
       "note": "wall-clock estimate; update after completion"
     },
     "resume_evidence": "reviews/full_monitoring/20261204_2320_resume/",
-    "ledger_policy": "method comparison uses filtered ledger excluding PPO s42/s43 (invalid) and KL0 s43 (unplanned diagnostic); raw ledger only for actual token audit"
+    "ledger_policy": "method comparison uses filtered ledger excluding PPO s42/s43 (invalid) and KL0 s43 (unplanned diagnostic); raw ledger only for actual token audit",
+    "dapo_s43_status": "completed",
+    "grpo_kl0_s43_status": "unplanned diagnostic completed",
+    "eval_status": "running SFT s42 E_gsm8k"
   },
   "budget": {
     "full_package_gpu_h": "61-79",

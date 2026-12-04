@@ -114,9 +114,15 @@
       "kind": "arm",
       "method": "grpo_kl0",
       "seed": 43,
-      "status": "unplanned_diagnostic",
+      "status": "unplanned_diagnostic_completed",
       "note": "control arm only seed42 in prereg; E excludes control s43; record extra deviation",
-      "included_in_analysis": false
+      "included_in_analysis": false,
+      "steps": 250,
+      "reward_mean": 0.468,
+      "eos_rate_last20": 0.8875,
+      "trunc_rate_last20": 0.1125,
+      "last_kl": 0.0,
+      "record": "reviews/full_monitoring/20261205_0622/grpo_kl0_s43_train_record.json"
     }
   ]
 }
