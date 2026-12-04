@@ -220,3 +220,31 @@ step165：观察点，不是 PREREG 首触发
 ```
 
 PPO s43 仍 invalid / diagnostic only；跑满500则记录额外 deviation；不参与统计。
+
+
+## 2026-12-04 23:12 PPO s43 挂死 + resume
+
+```text
+PPO s43 last log step312 / 500
+last write 11:39 UTC
+detected 15:12 UTC (stale ~3h33m)
+GPU 0% util, 11.5GB memory
+full PID 1060586 / PPO PID 1264579 stayed alive but no progress
+```
+
+处理：
+
+```text
+kill PPO/full
+保存 partial log + full log
+resume runner: skip PPO, run GRPO s43 / KL0 s43 / DAPO s43
+then band-503 ledger + E once (PPO excluded)
+resume PID 1334678
+```
+
+PPO s43 结果：
+
+```text
+incomplete + implementation unstable/invalid
+diagnostic only; exclude from all method conclusions
+```
