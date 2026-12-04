@@ -248,3 +248,13 @@ PPO s43 结果：
 incomplete + implementation unstable/invalid
 diagnostic only; exclude from all method conclusions
 ```
+
+
+## Resume 元数据（2026-12-04 23:20）
+
+```text
+old full pid 1060586: killed after PPO s43 hang
+resume pid 1334678
+resume log: /workspace/logs/rl_full/run_rl_full_resume_v239.log
+PPO s43: partial step312, killed/hung/incomplete/invalid
+```

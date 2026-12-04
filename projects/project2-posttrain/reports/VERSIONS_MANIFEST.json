@@ -79,7 +79,7 @@
     "release_tag": "rl-v23.9"
   },
   "full": {
-    "status": "running_resume",
+    "status": "resume_running",
     "launch_tag": "rl-v23.9",
     "launch_commit": "52badc027b249d47480f94bdbcdd4c8478ab5f6d",
     "pid": 1060586,
@@ -99,9 +99,12 @@
     "dapo_s42_reward_mean": 0.44756093761324883,
     "dpo_s43_status": "completed",
     "dpo_s43_best_dev_acc": 0.25333333333333335,
-    "ppo_s43_status": "degraded/invalid extra deviation; first trigger EOS step93 / KL step118; diagnostic only",
+    "ppo_s43_status": "killed/hung/incomplete/invalid; partial_steps=312; diagnostic only",
     "resume_pid": 1334678,
-    "incident": "PPO s43 hung at step312 after 11:39 UTC; killed 15:12 UTC; resumed from GRPO s43; PPO excluded"
+    "incident": "PPO s43 hung at step312 after 11:39 UTC; killed 15:12 UTC; resumed from GRPO s43; PPO excluded",
+    "resume_log": "/workspace/logs/rl_full/run_rl_full_resume_v239.log",
+    "old_full_pid": 1060586,
+    "old_full_status": "killed after PPO s43 hang"
   },
   "budget": {
     "full_package_gpu_h": "61-79",
@@ -115,6 +118,6 @@
     "pid": 1060586,
     "log": "/workspace/logs/rl_full/run_rl_full_v239.log",
     "out": "/workspace/outputs/rl_full",
-    "status": "running"
+    "status": "superseded_by_resume"
   }
 }
