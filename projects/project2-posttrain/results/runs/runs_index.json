@@ -54,6 +54,37 @@
       "last_kl": 0.004171579523244873,
       "record": "reviews/full_monitoring/20261204_1022/grpo_s42_train_record.json",
       "log": "reviews/full_monitoring/20261204_1022/grpo_s42_train_log.jsonl"
+    },
+    {
+      "run_id": "dapo_06b_full_s42_52badc0",
+      "kind": "arm",
+      "method": "dapo",
+      "seed": 42,
+      "status": "completed",
+      "steps": 250,
+      "reward_mean": 0.44756093761324883,
+      "eos_rate_last20": 0.975,
+      "trunc_rate_last20": 0.025,
+      "last_kl": 0.0,
+      "record": "reviews/full_monitoring/20261204_1822/dapo_s42_train_record.json"
+    },
+    {
+      "run_id": "dpo_06b_full_s43_52badc0",
+      "kind": "arm",
+      "method": "dpo",
+      "seed": 43,
+      "status": "completed",
+      "steps": 62,
+      "best_dev_acc": 0.25333333333333335,
+      "record": "reviews/full_monitoring/20261204_1822/dpo_s43_train_record.json"
+    },
+    {
+      "run_id": "ppo_06b_full_s43_52badc0",
+      "kind": "arm",
+      "method": "ppo",
+      "seed": 43,
+      "status": "degraded/invalid",
+      "note": "extra protocol deviation; diagnostic only; exclude"
     }
   ]
 }

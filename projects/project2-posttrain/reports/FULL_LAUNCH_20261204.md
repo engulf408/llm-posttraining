@@ -194,3 +194,16 @@ E：未评
 ```
 
 预算/时长：启动约8.5h，仍按3–4天估算。
+
+
+## 2026-12-04 18:22 进度
+
+```text
+DAPO s42：完成（250步；reward .4476；eos_last20 .975；trunc_last20 .025；KL 0；dynamic/overlong 生效）
+DPO s43：完成（62步早停；best_dev .2533）
+PPO s43：再次退化（step165 eos0/trunc1/KL>0.27）
+GRPO/DAPO s43：未开始
+E：未评
+```
+
+PPO s43 触发额外 protocol deviation，仅 diagnostic/invalid。

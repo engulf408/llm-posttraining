@@ -87,13 +87,19 @@
     "out": "/workspace/outputs/rl_full",
     "note": "full started 2026-12-04 01:47 CST; no result yet",
     "alert": "PPO seed42 triggered PREREG section 7 at step64 (KL>0.2), reward/EOS trigger 168/170; continued to 500",
-    "protocol_deviation": "PPO seed42: reward=0 window 159->168 (start159/trigger168); EOS=0 window 161->170 (start161/trigger170); KL>0.2 single-step first at step64=0.2294 (peak step90=3.1387); continued to 500; PPO excluded from conclusions",
+    "protocol_deviation": "PPO seed42 + seed43 triggered PREREG section 7 and continued; both invalid; other arms unaffected",
     "ppo_s43_decision": "diagnostic only; not replacement; excluded from method conclusions; do not cherry-pick seed",
     "ppo_alert_evidence": "reviews/full_monitoring/20261204_0625/",
     "ledger_note": "full run used old server snapshot with dpo_pairs_06b.jsonl; after full recompute equal-token ledger with dpo_pairs_06b_band.jsonl (503) and overwrite",
     "ppo_s42_status": "completed degraded/invalid",
     "grpo_s42_status": "completed",
-    "grpo_s42_eos_last20": 0.93125
+    "grpo_s42_eos_last20": 0.93125,
+    "dapo_s42_status": "completed",
+    "dapo_s42_eos_last20": 0.975,
+    "dapo_s42_reward_mean": 0.44756093761324883,
+    "dpo_s43_status": "completed",
+    "dpo_s43_best_dev_acc": 0.25333333333333335,
+    "ppo_s43_status": "degraded/invalid (extra deviation; diagnostic only)"
   },
   "budget": {
     "full_package_gpu_h": "61-79",
