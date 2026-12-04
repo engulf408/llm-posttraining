@@ -107,7 +107,15 @@
     "old_full_status": "killed after PPO s43 hang",
     "resume_script_commit": "3881179",
     "resume_status": "running",
-    "unplanned_arms": "grpo_kl0 s43 (diagnostic only; not evaluated by E; record extra protocol deviation)"
+    "unplanned_arms": "grpo_kl0 s43 (diagnostic only; not evaluated by E; record extra protocol deviation)",
+    "actual_gpu_h_approx": 21.8,
+    "budget_segments": {
+      "segment1_h": 21.4,
+      "hang_h": 3.55,
+      "segment2_resume_h": 0.3,
+      "note": "wall-clock estimate; update after completion"
+    },
+    "resume_evidence": "reviews/full_monitoring/20261204_2320_resume/"
   },
   "budget": {
     "full_package_gpu_h": "61-79",

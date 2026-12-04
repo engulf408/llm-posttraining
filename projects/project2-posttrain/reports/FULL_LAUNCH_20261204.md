@@ -281,3 +281,13 @@ resume script commit 3881179
 resume PID 1334678
 resume log /workspace/logs/rl_full/run_rl_full_resume_v239.log
 ```
+
+
+## Resume 证据与预算（2026-12-04 23:20）
+
+```text
+resume log: reviews/full_monitoring/20261204_2320_resume/run_rl_full_resume_v239.log
+GRPO s43 snapshot: reviews/full_monitoring/20261204_2320_resume/grpo_s43_train_log_snapshot.jsonl
+GRPO s43 step1-5 正常
+approx actual GPU h: 21.8 (segment1 21.4 + resume 0.3; hang 3.55 计入 wall/预算)
+```
