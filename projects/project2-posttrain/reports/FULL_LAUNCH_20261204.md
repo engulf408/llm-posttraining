@@ -291,3 +291,17 @@ GRPO s43 snapshot: reviews/full_monitoring/20261204_2320_resume/grpo_s43_train_l
 GRPO s43 step1-5 正常
 approx actual GPU h: 21.8 (segment1 21.4 + resume 0.3; hang 3.55 计入 wall/预算)
 ```
+
+
+## Ledger 口径（2026-12-04 23:30）
+
+`equal_token_ledger.py` 默认扫描全部 run；KL0 s43 是计划外 arm，因此：
+
+```text
+full 报告的方法比较使用 filtered ledger：
+  include: s42 主方法/控制臂 + s43 主方法（DPO/GRPO/DAPO）
+  exclude: PPO s42/s43（invalid）、KL0 s43（unplanned diagnostic）
+  baseline: SFT/BC
+```
+
+resume 自动生成的 ledger 只作 actual token/GPU 审计，不直接用于方法比较；full 结束后补跑 filtered ledger 并覆盖方法比较口径。

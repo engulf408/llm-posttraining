@@ -115,7 +115,8 @@
       "segment2_resume_h": 0.3,
       "note": "wall-clock estimate; update after completion"
     },
-    "resume_evidence": "reviews/full_monitoring/20261204_2320_resume/"
+    "resume_evidence": "reviews/full_monitoring/20261204_2320_resume/",
+    "ledger_policy": "method comparison uses filtered ledger excluding PPO s42/s43 (invalid) and KL0 s43 (unplanned diagnostic); raw ledger only for actual token audit"
   },
   "budget": {
     "full_package_gpu_h": "61-79",
