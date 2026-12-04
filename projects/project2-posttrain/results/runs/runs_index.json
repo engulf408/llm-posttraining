@@ -83,8 +83,16 @@
       "kind": "arm",
       "method": "ppo",
       "seed": 43,
-      "status": "degraded/invalid",
-      "note": "extra protocol deviation; diagnostic only; exclude"
+      "status": "running (degraded/invalid snapshot)",
+      "note": "extra protocol deviation; diagnostic only; exclude",
+      "snapshot_steps": 167,
+      "eos_rate_last20": 0.025,
+      "trunc_rate_last20": 0.975,
+      "last_kl": 0.2874,
+      "first_eos_zero_trigger": 93,
+      "first_kl_gt_02": 118,
+      "snapshot_log": "reviews/full_monitoring/20261204_1822/ppo_s43_train_log_snapshot.jsonl",
+      "record": "pending"
     }
   ]
 }
