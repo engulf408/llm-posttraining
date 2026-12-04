@@ -202,9 +202,21 @@ E：未评
 ```text
 DAPO s42：完成（250步；reward .4476；eos_last20 .975；trunc_last20 .025；KL 0；dynamic/overlong 生效）
 DPO s43：完成（62步早停；best_dev .2533）
-PPO s43：再次退化（step165 eos0/trunc1/KL>0.27）
+PPO s43：再次退化；首触发 EOS=0 连续≥10 窗口 84→93（trigger 93），KL>0.2 单步首步 118=0.3804；reward=0 连续10未出现；step165 是观察点，不是首触发
 GRPO/DAPO s43：未开始
 E：未评
 ```
 
 PPO s43 触发额外 protocol deviation，仅 diagnostic/invalid。
+
+
+## PPO s43 记录修正（2026-12-04 18:30）
+
+```text
+EOS=0 连续≥10：窗口 84→93，trigger step93
+KL>0.2 单步：首次 step118=0.3804
+reward=0 连续10：未出现（偶发 .25/.5）
+step165：观察点，不是 PREREG 首触发
+```
+
+PPO s43 仍 invalid / diagnostic only；跑满500则记录额外 deviation；不参与统计。
