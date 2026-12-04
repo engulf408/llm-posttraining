@@ -92,7 +92,8 @@
     "ppo_alert_evidence": "reviews/full_monitoring/20261204_0625/",
     "ledger_note": "full run used old server snapshot with dpo_pairs_06b.jsonl; after full recompute equal-token ledger with dpo_pairs_06b_band.jsonl (503) and overwrite",
     "ppo_s42_status": "completed degraded/invalid",
-    "grpo_s42_status": "started"
+    "grpo_s42_status": "completed",
+    "grpo_s42_eos_last20": 0.93125
   },
   "budget": {
     "full_package_gpu_h": "61-79",

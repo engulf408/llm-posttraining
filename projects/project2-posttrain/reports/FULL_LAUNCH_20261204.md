@@ -180,3 +180,17 @@ trunc_rate_last20 = 1.0
 last_kl ≈ 0.73
 status = degraded/invalid
 ```
+
+
+## 2026-12-04 10:22 进度
+
+```text
+DPO s42：完成
+PPO s42：完成但 invalid
+GRPO s42：完成（250步；eos_last20=.931；trunc_last20=.069；reward=.455；KL=.0042）
+GRPO+KL0 s42：运行中 step135/250
+DAPO s42：待跑
+E：未评
+```
+
+预算/时长：启动约8.5h，仍按3–4天估算。

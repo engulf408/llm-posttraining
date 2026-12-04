@@ -40,6 +40,20 @@
       "note": "implementation unstable; exclude from method conclusions",
       "record": "reviews/full_monitoring/20261204_0625/ppo_s42_train_record.json",
       "log": "reviews/full_monitoring/20261204_0625/ppo_s42_train_log_final.jsonl"
+    },
+    {
+      "run_id": "grpo_06b_full_s42_52badc0",
+      "kind": "arm",
+      "method": "grpo",
+      "seed": 42,
+      "status": "completed",
+      "steps": 250,
+      "reward_mean": 0.455,
+      "eos_rate_last20": 0.93125,
+      "trunc_rate_last20": 0.06875,
+      "last_kl": 0.004171579523244873,
+      "record": "reviews/full_monitoring/20261204_1022/grpo_s42_train_record.json",
+      "log": "reviews/full_monitoring/20261204_1022/grpo_s42_train_log.jsonl"
     }
   ]
 }
