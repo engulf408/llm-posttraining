@@ -144,6 +144,7 @@ full runner log snapshot
 reward=0 连续≥10：窗口 159→168（start 159 / trigger 168）
 EOS=0 连续≥10：窗口 161→170（start 161 / trigger 170）
 KL>0.2：单步条件，首次 step64=0.2294；step90 峰值 3.1387
+注意：187 不是 PREREG §7 触发点；187 只是旧“连续10步窗口”的第10步表述，已废弃。
 按最终 500 步：KL 触发后约436步；reward/EOS 触发后约330–332步
 ```
 
