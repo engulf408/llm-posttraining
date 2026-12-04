@@ -258,3 +258,26 @@ resume pid 1334678
 resume log: /workspace/logs/rl_full/run_rl_full_resume_v239.log
 PPO s43: partial step312, killed/hung/incomplete/invalid
 ```
+
+
+## KL0 s43 计划外记录（2026-12-04 23:20）
+
+resume 脚本原计划包含 `grpo_kl0 43`，但冻结设计控制臂仅 seed42；`run_rl_eval.sh` 会跳过 control seed≠42，因此：
+
+```text
+KL0 s43 = 计划外 arm
+不进 E / primary / secondary / 控制臂统计
+仅 diagnostic；记录额外 protocol deviation
+预算计入 actual GPU h
+```
+
+不停止 resume（for-loop 已解析，无法只跳过该 arm）；不重跑/不替换。
+
+## Resume provenance
+
+```text
+launch tag rl-v23.9=52badc0
+resume script commit 3881179
+resume PID 1334678
+resume log /workspace/logs/rl_full/run_rl_full_resume_v239.log
+```
