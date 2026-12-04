@@ -26,7 +26,10 @@
       "pid": 1060586,
       "log": "/workspace/logs/rl_full/run_rl_full_v239.log",
       "out": "/workspace/outputs/rl_full",
-      "status": "running"
+      "status": "hung_killed/superseded_by_resume",
+      "killed_at": "2026-12-04T23:12+08:00",
+      "resume_pid": 1334678,
+      "resume_run_id": "full_resume_v239_20261204-2312"
     },
     {
       "run_id": "ppo_06b_full_s42_52badc0",
@@ -83,18 +86,19 @@
       "kind": "arm",
       "method": "ppo",
       "seed": 43,
-      "status": "killed/hung/incomplete/invalid",
+      "status": "incomplete/hung/invalid",
       "note": "hung after step312; killed; exclude from all conclusions",
-      "snapshot_steps": 167,
       "eos_rate_last20": 0.0,
       "trunc_rate_last20": 1.0,
       "last_kl": 0.6361,
       "first_eos_zero_trigger": 93,
       "first_kl_gt_02": 118,
       "snapshot_log": "reviews/full_monitoring/20261204_1822/ppo_s43_train_log_snapshot.jsonl",
-      "record": "partial only",
+      "record": "pending/invalid",
       "partial_steps": 312,
-      "partial_log": "reviews/full_monitoring/20261204_2312_hang/ppo_s43_train_log_partial.jsonl"
+      "partial_log": "reviews/full_monitoring/20261204_2312_hang/ppo_s43_train_log_partial.jsonl",
+      "last_step": 312,
+      "engine": "killed after no progress >3h"
     },
     {
       "run_id": "full_resume_v239_20261204-2312",
