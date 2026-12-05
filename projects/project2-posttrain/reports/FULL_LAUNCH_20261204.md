@@ -318,3 +318,33 @@ E_EVAL_DONE：未生成
 ```
 
 训练 arm 已完成；E 评测进行中。
+
+
+## 2026-12-06 02:22 E 完成（primary 初步）
+
+```text
+E_EVAL_DONE 已生成
+aggregate: 50 files
+SFT .3965 / BC .3969 / DPO .4026 / GRPO .4062 / DS .4069 / KL0 .4063 / DAPO .4084
+```
+
+主比较（paired macro）：
+
+```text
+DAPO vs GRPO：
+  seed42 -0.269pp
+  seed43 -0.174pp
+  2seed mean -0.222pp
+  CI 均跨 0；未观察到显著差异
+
+DAPO vs SFT：+1.28pp，CI [-0.32,+2.88]，不显著
+GRPO vs SFT：+1.01pp，CI [-0.60,+2.65]，不显著
+```
+
+结论：
+
+```text
+DAPO 未显著优于 GRPO；不能写 DAPO 显著/优于 GRPO。
+```
+
+后续：LOO / abstention 运行中，完整 full 报告待所有分析。

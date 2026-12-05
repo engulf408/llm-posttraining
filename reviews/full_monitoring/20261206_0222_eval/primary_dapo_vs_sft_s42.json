@@ -1,0 +1,17 @@
+{
+  "benchmarks": {
+    "E_gsm8k": 0.012130401819560273,
+    "E_math500": -0.002,
+    "E_gsmsymbolic": 0.026,
+    "E_livemathbench": 0.015
+  },
+  "pooled_mean_diff_b_minus_a": 0.012782600454890068,
+  "ci95": [
+    -0.0031895375284306283,
+    0.02880705079605762
+  ],
+  "mde": 0.015,
+  "significant_at_mde": false,
+  "verdict": "未观察到显著差异",
+  "n_bench": 4
+}

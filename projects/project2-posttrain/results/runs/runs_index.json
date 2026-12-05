@@ -123,6 +123,16 @@
       "trunc_rate_last20": 0.1125,
       "last_kl": 0.0,
       "record": "reviews/full_monitoring/20261205_0622/grpo_kl0_s43_train_record.json"
+    },
+    {
+      "run_id": "e_eval_v239_2seed_20261206",
+      "kind": "e_eval",
+      "status": "completed",
+      "e_once": true,
+      "marker": "/workspace/logs/rl_eval/E_EVAL_DONE",
+      "aggregate": "reviews/full_monitoring/20261206_0222_eval/aggregate_v23.json",
+      "primary_dapo_vs_grpo_2seed": "reviews/full_monitoring/20261206_0222_eval/primary_dapo_vs_grpo_2seed.json",
+      "verdict": "DAPO vs GRPO mean -0.22pp, CI crosses 0, not significant"
     }
   ]
 }
