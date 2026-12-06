@@ -1,0 +1,27 @@
+# 1.7B minimal DAPO scale check
+# Same bounded diagnostic as grpo_17b_scale.yaml.
+
+model: /workspace/models/Qwen3-1.7B-Base-ms
+sft_adapter: /workspace/outputs/project2_seeds3/d1_qwen17b_lora_r16_seed44
+data: /workspace/project2-posttrain/data/processed/B_band.jsonl
+save_dir: /workspace/outputs/rl_scale_17b/dapo_s42
+batch_prompts: 1
+group_size: 4
+max_steps: 100
+max_new_tokens: 512
+max_len: 1024
+lr: 5.0e-6
+clip: 0.2
+clip_low: 0.2
+clip_high: 0.28
+kl_coef: 0.0
+temperature: 0.8
+top_p: 0.95
+dapo_dynamic_sampling: true
+dapo_overlong_shaping: true
+overlong_max_len: 384
+overlong_buffer_len: 128
+overlong_penalty_factor: 0.2
+dapo_max_attempts: 4
+dapo_token_level: true
+seed: 42

@@ -1,0 +1,19 @@
+# 1.7B minimal RL scale check
+# Purpose: test whether the 0.6B null result is plausibly capacity-limited.
+# This is a bounded diagnostic, NOT a new primary experiment.
+
+model: /workspace/models/Qwen3-1.7B-Base-ms
+sft_adapter: /workspace/outputs/project2_seeds3/d1_qwen17b_lora_r16_seed44
+data: /workspace/project2-posttrain/data/processed/B_band.jsonl
+save_dir: /workspace/outputs/rl_scale_17b/grpo_s42
+batch_prompts: 1
+group_size: 4
+max_steps: 100
+max_new_tokens: 512
+max_len: 1024
+lr: 5.0e-6
+clip: 0.2
+kl_coef: 0.02
+seed: 42
+temperature: 0.8
+top_p: 0.95
