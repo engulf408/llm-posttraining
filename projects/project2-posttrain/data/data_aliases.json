@@ -44,7 +44,7 @@
       "domain": "SFT",
       "role": "TRAIN",
       "allowed_use": "sft_control",
-      "sha256_16": null
+      "sha256_16": "e7f58bd0805d3dc7"
     },
     "D-SFT-TRAIN-A6P": {
       "legacy": "A6p",
@@ -57,7 +57,7 @@
       "role": "TRAIN",
       "allowed_use": "sft_token_control",
       "derived_from": "D-SFT-TRAIN-A",
-      "sha256_16": null
+      "sha256_16": "176a4868cf37a33a"
     },
     "D-SFT-TUNE-G": {
       "legacy": "G",
@@ -71,7 +71,7 @@
       "domain": "SFT",
       "role": "TUNE",
       "allowed_use": "tune_only",
-      "sha256_16": null
+      "sha256_16": "1ef707df0ae546b5"
     },
     "D-RL-TRAIN-B": {
       "legacy": "B",
@@ -102,6 +102,7 @@
       "local_variant": {
         "path": "data/processed/B_band_local.jsonl",
         "rows": 32,
+        "sha256_16": "0dcaf23e",
         "note": "local debug subset; NOT canonical; not used in full"
       }
     },
@@ -130,7 +131,7 @@
       "domain": "RL",
       "role": "TUNE",
       "allowed_use": "tune_only",
-      "sha256_16": null
+      "sha256_16": "30b7f9aaa3b0a4d5"
     },
     "D-SFT-DEV-C": {
       "legacy": "C",
@@ -211,7 +212,7 @@
       "role": "TEST",
       "allowed_use": "test_once",
       "derived_from": "D-EVAL-TEST-E",
-      "sha256_16": null
+      "sha256_16": "db97e0daf9f03f4c"
     },
     "D-EVAL-TEST-EMATH500": {
       "legacy": "E_math500",
@@ -224,7 +225,7 @@
       "role": "TEST",
       "allowed_use": "test_once",
       "derived_from": "D-EVAL-TEST-E",
-      "sha256_16": null
+      "sha256_16": "b29c97f19d4cb217"
     },
     "D-EVAL-TEST-EGSMSYM": {
       "legacy": "E_gsmsymbolic",
@@ -237,7 +238,7 @@
       "role": "TEST",
       "allowed_use": "test_once",
       "derived_from": "D-EVAL-TEST-E",
-      "sha256_16": null
+      "sha256_16": "c722241a40a2644d"
     },
     "D-EVAL-TEST-ELIVEMATH": {
       "legacy": "E_livemathbench",
@@ -250,7 +251,7 @@
       "role": "TEST",
       "allowed_use": "test_once",
       "derived_from": "D-EVAL-TEST-E",
-      "sha256_16": null
+      "sha256_16": "913319b0e02ae69a"
     },
     "D-PPL-EVAL-F": {
       "legacy": "F",
@@ -264,7 +265,7 @@
       "domain": "PPL",
       "role": "EVAL",
       "allowed_use": "ppl_only",
-      "sha256_16": null
+      "sha256_16": "8ef5fabe2726688c"
     },
     "D-BIZ-CAL-K12": {
       "legacy": "K12",
@@ -290,7 +291,7 @@
       "role": "TEST",
       "allowed_use": "business_view_only_not_second_test",
       "derived_from": "D-EVAL-TEST-EGSM8K",
-      "sha256_16": null
+      "sha256_16": "edfcba8cfd1637e5"
     }
   },
   "known_overlaps": [

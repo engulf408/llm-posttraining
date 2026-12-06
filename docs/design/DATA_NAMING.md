@@ -64,7 +64,7 @@ D-BIZ-CAL-K12 ⊂ D-SFT-TRAIN-A6
 ## 5. 使用规则
 
 1. 新文档、报告、PREREG 用 canonical v3 名。
-2. 代码/配置继续用 legacy 物理文件名；不加 alias 文件；映射见 `data_aliases.json`。
+2. 代码/配置继续用 legacy 物理文件名；不新增物理 alias 文件，只维护 `data_aliases.json` 这一份映射。
 3. 历史结果保留旧名，不重命名。
 4. 禁止新增 A–H 式无角色编号；新增 split 必须按文法。
 5. `D-EVAL-TEST-*` 只评一次；不得用于训练/选型/阈值。
