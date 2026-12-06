@@ -26,7 +26,7 @@ for method in sft grpo dapo; do
     --model "$MODEL" --adapter "$adapter" \
     --calib "$DATA/K12_calib.jsonl" \
     --eval "$DATA/E_business.jsonl" \
-    --k 8 --target-risk 0.05 --dump-rows \
+    --k 8 --target-risk 0.05 \
     --out "$OUT/${method}_k12.json" 2>&1 | tee "$LOG/${method}.log"
 done
 
