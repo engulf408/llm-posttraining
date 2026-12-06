@@ -1,4 +1,4 @@
-"""pass@k evaluation (n samples per prompt, unbiased estimator).
+﻿"""pass@k evaluation (n samples per prompt, unbiased estimator).
 
 Usage:
   python src/eval_passk.py --model ... --adapter ... --data E_math500.jsonl \
@@ -126,7 +126,7 @@ def main():
                 c = 0
                 for j in range(args.n):
                     text = texts[i * args.n + j]
-                    ok, _ = verify_with_timeout(text, golds[i], args.verify_timeout)
+                    ok, _, _ = verify_with_timeout(text, golds[i], args.verify_timeout)
                     c += int(bool(ok))
                     fmt += int("\\boxed" in text)
                     eos_ct += int(tok.eos_token in text or text.rstrip().endswith("<|im_end|>"))
@@ -157,3 +157,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
