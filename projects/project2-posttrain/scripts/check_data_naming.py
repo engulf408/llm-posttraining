@@ -43,6 +43,11 @@ def main() -> int:
         parent = v.get("derived_from")
         if parent and parent not in splits:
             errors.append(f"missing parent {parent} for {key}")
+        lv = v.get("local_variant") or {}
+        if lv.get("path") and "local" not in str(lv.get("path", "")):
+            errors.append(f"local_variant path should be local: {key}")
+        if lv.get("path") and lv.get("note", "").lower().find("not canonical") < 0:
+            errors.append(f"local_variant note must mark non-canonical: {key}")
         if key.startswith("D-EVAL-TEST-") and v.get("allowed_use") != "test_once":
             errors.append(f"E split must be test_once: {key}")
     overlaps = {(o["a"], o["b"]): o for o in m.get("known_overlaps", [])}

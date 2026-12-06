@@ -90,8 +90,7 @@
     "D-RL-TRAIN-BBAND": {
       "legacy": "B_band",
       "physical": [
-        "data/processed/B_band.jsonl",
-        "data/processed/B_band_local.jsonl"
+        "data/processed/B_band.jsonl"
       ],
       "design_aliases": [],
       "rows": 481,
@@ -99,7 +98,12 @@
       "role": "TRAIN",
       "allowed_use": "rl_train",
       "derived_from": "D-RL-TRAIN-B",
-      "sha256_16": "04c853365af1f4af"
+      "sha256_16": "04c853365af1f4af",
+      "local_variant": {
+        "path": "data/processed/B_band_local.jsonl",
+        "rows": 32,
+        "note": "local debug subset; NOT canonical; not used in full"
+      }
     },
     "D-RL-PAIRS-BBAND": {
       "legacy": "DPO pairs",

@@ -1,7 +1,7 @@
-# 数据集切分与实验使用表（v2.3.9 full，canonical v2）
+# 数据集切分与实验使用表（v2.3.9 full，canonical v3）
 
 > 命名规范：`docs/design/DATA_NAMING.md`；机器可读 alias：`data/data_aliases.json`。  
-> 物理文件名仍保留 legacy 名；本表统一用 canonical v2。
+> 物理文件名仍保留 legacy 名；本表统一用 canonical v3。
 
 ## 1. 数据组
 

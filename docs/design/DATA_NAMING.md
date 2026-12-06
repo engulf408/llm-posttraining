@@ -24,7 +24,7 @@ D-<domain>-<role>-<token>
 | `D-SFT-TRAIN-A6P` | A6p | 1,599 | A 的 token 对齐子采样 | SFT token control |
 | `D-SFT-TUNE-G` | G | 200 | SFT lr 调参 | tune only |
 | `D-RL-TRAIN-B` | B | 5,000 | RL prompt 候选池 | candidate only |
-| `D-RL-TRAIN-BBAND` | B_band / B_band_local | 481 | B 的难度带子集 | RL train |
+| `D-RL-TRAIN-BBAND` | B_band | 481 | B 的难度带子集 | RL train |
 | `D-RL-PAIRS-BBAND` | DPO pairs | 503 | BBAND 偏好对 | DPO offline |
 | `D-RL-TUNE-H` | H | 150 | RL lr 调参 | tune only |
 | `D-SFT-DEV-C` | C | 300 | SFT selection dev | SFT selection |
@@ -82,7 +82,8 @@ D-BIZ-CAL-K12 ⊂ D-SFT-TRAIN-A6
 - `F` → `MATH-PPL`
 - `G` → `TUNE-G`
 - `H` → `TUNE-H`
-- `B_band` / `B_band_local` → `D-RL-TRAIN-BBAND`
+- `B_band` → `D-RL-TRAIN-BBAND`
+- `B_band_local`（32 行）是 local debug 子集，**非 canonical，不参与 full**
 - `A6p` → `D-SFT-TRAIN-A6P`
 
 物理路径以 `data_aliases.json` 为唯一来源；本表不改 configs/runner 路径。

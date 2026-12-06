@@ -1,4 +1,4 @@
-# RL 数据切分 manifest（canonical v2，2026-12-06）
+# RL 数据切分 manifest（canonical v3，2026-12-06）
 
 > Canonical schema：`D-<domain>-<role>-<token>`；机器可读 alias：`data/data_aliases.json`。  
 > 物理文件名不变，legacy 名保留。
@@ -16,7 +16,7 @@
 | `D-BIZ-CAL-K12` | K12 | 200 | `39a033163d1e6190` |
 | `D-EVAL-TEST-E` | E | 2,519 | `9dba236603f2eb52` |
 
-> `A6` 7,473 / `A6P` 1,599 / `G` 200 / `H` 150 / `F` 2,000 / `E_business` 500 / `B_band` 481 / DPO pairs 503 的 canonical 见 `data/data_aliases.json`。
+> `A6` 7,473 / `A6P` 1,599 / `G` 200 / `H` 150 / `F` 2,000 / `E_business` 500 / `B_band` 481 / DPO pairs 503 的 canonical 见 `data/data_aliases.json`；`B_band_local` 32 行是 local debug 子集，非 canonical，不参与 full。
 
 ## 2. 关键交集（题级）
 
