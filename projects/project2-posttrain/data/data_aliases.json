@@ -1,0 +1,318 @@
+{
+  "schema": "D-<domain>-<role>-<token>",
+  "token_pattern": "^[A-Z0-9]+$",
+  "domains": [
+    "SFT",
+    "RL",
+    "GEN",
+    "EVAL",
+    "PPL",
+    "BIZ"
+  ],
+  "roles": [
+    "TRAIN",
+    "DEV",
+    "TEST",
+    "TUNE",
+    "CAL",
+    "PAIRS",
+    "EVAL"
+  ],
+  "note": "Physical files stay legacy; this is the single canonical alias map. Token contains no hyphen.",
+  "splits": {
+    "D-SFT-TRAIN-A": {
+      "legacy": "A",
+      "physical": [
+        "data/processed/A.jsonl"
+      ],
+      "design_aliases": [
+        "MATH-TRAIN"
+      ],
+      "rows": 10900,
+      "domain": "SFT",
+      "role": "TRAIN",
+      "allowed_use": "sft_train",
+      "sha256_16": "a077d4352c1eb777"
+    },
+    "D-SFT-TRAIN-A6": {
+      "legacy": "A6",
+      "physical": [
+        "data/processed/A6.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 7473,
+      "domain": "SFT",
+      "role": "TRAIN",
+      "allowed_use": "sft_control",
+      "sha256_16": null
+    },
+    "D-SFT-TRAIN-A6P": {
+      "legacy": "A6p",
+      "physical": [
+        "data/processed/A6p.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 1599,
+      "domain": "SFT",
+      "role": "TRAIN",
+      "allowed_use": "sft_token_control",
+      "derived_from": "D-SFT-TRAIN-A",
+      "sha256_16": null
+    },
+    "D-SFT-TUNE-G": {
+      "legacy": "G",
+      "physical": [
+        "data/processed/G.jsonl"
+      ],
+      "design_aliases": [
+        "TUNE-G"
+      ],
+      "rows": 200,
+      "domain": "SFT",
+      "role": "TUNE",
+      "allowed_use": "tune_only",
+      "sha256_16": null
+    },
+    "D-RL-TRAIN-B": {
+      "legacy": "B",
+      "physical": [
+        "data/processed/B.jsonl"
+      ],
+      "design_aliases": [
+        "MATH-RLHF-TRAIN"
+      ],
+      "rows": 5000,
+      "domain": "RL",
+      "role": "TRAIN",
+      "allowed_use": "rl_candidate_pool",
+      "sha256_16": "6be436d065b8bd6f"
+    },
+    "D-RL-TRAIN-BBAND": {
+      "legacy": "B_band",
+      "physical": [
+        "data/processed/B_band.jsonl",
+        "data/processed/B_band_local.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 481,
+      "domain": "RL",
+      "role": "TRAIN",
+      "allowed_use": "rl_train",
+      "derived_from": "D-RL-TRAIN-B",
+      "sha256_16": "04c853365af1f4af"
+    },
+    "D-RL-PAIRS-BBAND": {
+      "legacy": "DPO pairs",
+      "physical": [
+        "data/processed/dpo_pairs_06b_band.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 503,
+      "domain": "RL",
+      "role": "PAIRS",
+      "allowed_use": "dpo_offline",
+      "derived_from": "D-RL-TRAIN-BBAND",
+      "sha256_16": "086627fad89bcca8"
+    },
+    "D-RL-TUNE-H": {
+      "legacy": "H",
+      "physical": [
+        "data/processed/H.jsonl"
+      ],
+      "design_aliases": [
+        "TUNE-H"
+      ],
+      "rows": 150,
+      "domain": "RL",
+      "role": "TUNE",
+      "allowed_use": "tune_only",
+      "sha256_16": null
+    },
+    "D-SFT-DEV-C": {
+      "legacy": "C",
+      "physical": [
+        "data/processed/C.jsonl"
+      ],
+      "design_aliases": [
+        "MATH-SELDEV"
+      ],
+      "rows": 300,
+      "domain": "SFT",
+      "role": "DEV",
+      "allowed_use": "sft_selection",
+      "sha256_16": "4777e3b9e7a48b4d"
+    },
+    "D-RL-DEV-D": {
+      "legacy": "D",
+      "physical": [
+        "data/processed/D.jsonl"
+      ],
+      "design_aliases": [
+        "MATH-RLHFDEV"
+      ],
+      "rows": 300,
+      "domain": "RL",
+      "role": "DEV",
+      "allowed_use": "rl_dev_parent",
+      "sha256_16": "a3a41871b08b668a"
+    },
+    "D-RL-DEV-D1": {
+      "legacy": "D1",
+      "physical": [
+        "data/processed/D1.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 150,
+      "domain": "RL",
+      "role": "DEV",
+      "allowed_use": "rl_gate_and_early_stop",
+      "derived_from": "D-RL-DEV-D",
+      "sha256_16": "8b5c3f273a44eb2d"
+    },
+    "D-GEN-DEV-D2": {
+      "legacy": "D2",
+      "physical": [
+        "data/processed/D2.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 150,
+      "domain": "GEN",
+      "role": "DEV",
+      "allowed_use": "general_dev",
+      "derived_from": "D-RL-DEV-D",
+      "sha256_16": "4e8c3ecec2f7e031"
+    },
+    "D-EVAL-TEST-E": {
+      "legacy": "E",
+      "physical": [
+        "data/processed/E.jsonl"
+      ],
+      "design_aliases": [
+        "MATH-TEST"
+      ],
+      "rows": 2519,
+      "domain": "EVAL",
+      "role": "TEST",
+      "allowed_use": "test_once",
+      "sha256_16": "9dba236603f2eb52"
+    },
+    "D-EVAL-TEST-EGSM8K": {
+      "legacy": "E_gsm8k",
+      "physical": [
+        "data/processed/E_gsm8k.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 1319,
+      "domain": "EVAL",
+      "role": "TEST",
+      "allowed_use": "test_once",
+      "derived_from": "D-EVAL-TEST-E",
+      "sha256_16": null
+    },
+    "D-EVAL-TEST-EMATH500": {
+      "legacy": "E_math500",
+      "physical": [
+        "data/processed/E_math500.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 500,
+      "domain": "EVAL",
+      "role": "TEST",
+      "allowed_use": "test_once",
+      "derived_from": "D-EVAL-TEST-E",
+      "sha256_16": null
+    },
+    "D-EVAL-TEST-EGSMSYM": {
+      "legacy": "E_gsmsymbolic",
+      "physical": [
+        "data/processed/E_gsmsymbolic.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 500,
+      "domain": "EVAL",
+      "role": "TEST",
+      "allowed_use": "test_once",
+      "derived_from": "D-EVAL-TEST-E",
+      "sha256_16": null
+    },
+    "D-EVAL-TEST-ELIVEMATH": {
+      "legacy": "E_livemathbench",
+      "physical": [
+        "data/processed/E_livemathbench.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 200,
+      "domain": "EVAL",
+      "role": "TEST",
+      "allowed_use": "test_once",
+      "derived_from": "D-EVAL-TEST-E",
+      "sha256_16": null
+    },
+    "D-PPL-EVAL-F": {
+      "legacy": "F",
+      "physical": [
+        "data/processed/F.jsonl"
+      ],
+      "design_aliases": [
+        "MATH-PPL"
+      ],
+      "rows": 2000,
+      "domain": "PPL",
+      "role": "EVAL",
+      "allowed_use": "ppl_only",
+      "sha256_16": null
+    },
+    "D-BIZ-CAL-K12": {
+      "legacy": "K12",
+      "physical": [
+        "data/processed/K12_calib.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 200,
+      "domain": "BIZ",
+      "role": "CAL",
+      "allowed_use": "business_calibration_only",
+      "derived_from": "D-SFT-TRAIN-A6",
+      "sha256_16": "39a033163d1e6190"
+    },
+    "D-BIZ-TEST-EBUSINESS": {
+      "legacy": "E_business",
+      "physical": [
+        "data/processed/E_business.jsonl"
+      ],
+      "design_aliases": [],
+      "rows": 500,
+      "domain": "BIZ",
+      "role": "TEST",
+      "allowed_use": "business_view_only_not_second_test",
+      "derived_from": "D-EVAL-TEST-EGSM8K",
+      "sha256_16": null
+    }
+  },
+  "known_overlaps": [
+    {
+      "a": "D-BIZ-CAL-K12",
+      "b": "D-SFT-TRAIN-A6",
+      "intersection_rows": 200,
+      "note": "K12 is a subset of A6; A6 is excluded from business table; K12 is NOT held-out vs A6"
+    },
+    {
+      "a": "D-BIZ-TEST-EBUSINESS",
+      "b": "D-EVAL-TEST-EGSM8K",
+      "intersection_rows": 500,
+      "note": "E_business is a business view of E-GSM8K; NOT a second test; E evaluated once"
+    },
+    {
+      "a": "D-SFT-TRAIN-A6P",
+      "b": "D-SFT-TRAIN-A",
+      "intersection_rows": 1599,
+      "note": "A6P is a token-matched subset of A"
+    },
+    {
+      "a": "D-RL-DEV-D1",
+      "b": "D-GEN-DEV-D2",
+      "intersection_rows": 0,
+      "note": "D1/D2 split D with no overlap"
+    }
+  ]
+}
