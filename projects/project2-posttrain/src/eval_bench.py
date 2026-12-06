@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import signal
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -59,6 +60,29 @@ def _verify_with_timeout(pred, gold, timeout_s: int):
         signal.signal(signal.SIGALRM, old)
 
 
+def _verify_subprocess(pred, gold, timeout_s: int):
+    """Hard-timeout verifier in a separate process; safe against sympy/re hangs."""
+    payload = json.dumps({"pred": pred, "gold": gold}, ensure_ascii=False)
+    worker = Path(__file__).resolve().parent / "verify_one.py"
+    try:
+        cp = subprocess.run(
+            [sys.executable, str(worker)],
+            input=payload,
+            text=True,
+            capture_output=True,
+            timeout=timeout_s if timeout_s > 0 else None,
+        )
+    except subprocess.TimeoutExpired:
+        return False, "", True
+    if cp.returncode != 0:
+        return False, "", True
+    try:
+        data = json.loads(cp.stdout.strip().splitlines()[-1])
+        return bool(data.get("ok")), data.get("norm", ""), False
+    except Exception:
+        return False, "", True
+
+
 def read_jsonl(path):
     """读取 JSONL；空行跳过。"""
     with open(path, encoding="utf-8") as f:
@@ -76,6 +100,8 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="只评测前 N 条，调试用")
     ap.add_argument("--verify-timeout", type=int, default=10,
                     help="单条 verifier 超时秒数；0=禁用（Linux 用 SIGALRM）")
+    ap.add_argument("--verify-subprocess", action="store_true",
+                    help="用独立进程跑 verifier，硬超时；用于病理输出")
     args = ap.parse_args()
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -115,8 +141,10 @@ def main():
         texts = tok.batch_decode(new, skip_special_tokens=True)
         for r, text in zip(batch, texts):
             # 注意：verify 返回 (bool, normalized_gold)，必须解包后再判 truthiness
-            ok, norm_gold, timed_out = _verify_with_timeout(
-                text, r.get("answer") or r.get("gold") or "", args.verify_timeout
+            ok, norm_gold, timed_out = (
+                _verify_subprocess(text, r.get("answer") or r.get("gold") or "", args.verify_timeout)
+                if args.verify_subprocess
+                else _verify_with_timeout(text, r.get("answer") or r.get("gold") or "", args.verify_timeout)
             )
             verify_timeouts += int(timed_out)
             preds.append({"id": r.get("id"), "ok": bool(ok), "gold_norm": norm_gold,

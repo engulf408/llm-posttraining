@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Final secondary chain after DAPO holdout pathological hang:
-# - DAPO holdout evaluated on first 96 prompts only (same subset available for SFT/GRPO)
+# Final secondary chain:
+# - DAPO held-out full 204 with subprocess verifier (hard timeout)
 # - pass@k on E_math500 for 5 arms
 # - abstention
 # - 1.7B minimal scale check
@@ -21,13 +21,16 @@ declare -A ADAPTER=(
   [dapo43]="/workspace/outputs/rl_full/dapo_06b_full_s43"
 )
 
-echo "=== DAPO held-out on first 96 (known pathological sample avoided) ==="
+echo "=== DAPO held-out full 204 with subprocess verifier ==="
 for name in dapo42 dapo43; do
-  f="$OUT/band_holdout_${name}_96.json"
+  word=${name#dapo}
+  f="$OUT/band_holdout_${name}_safe.json"
   [ -f "$f" ] && { echo "skip $name"; continue; }
-  timeout 900 "$PY" src/eval_bench.py --model "$MODEL" --adapter "${ADAPTER[$name]}" \
-    --data "$DATA/B_band_holdout.jsonl" --limit 96 --out "$f" \
-    --batch-size 8 --max-new-tokens 512 --verify-timeout 5 || echo "WARN: $name failed"
+  timeout 2400 "$PY" src/eval_bench.py --model "$MODEL" \
+    --adapter "/workspace/outputs/rl_full/dapo_06b_full_s${word}" \
+    --data "$DATA/B_band_holdout.jsonl" --out "$f" \
+    --batch-size 8 --max-new-tokens 512 --verify-timeout 5 --verify-subprocess \
+    || echo "WARN: $name failed"
 done
 
 echo "=== pass@k E_math500 (5 arms) ==="
