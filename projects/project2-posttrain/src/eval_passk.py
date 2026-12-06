@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import signal
 import sys
 import time
 from pathlib import Path
@@ -35,6 +36,30 @@ def pass_at_k(n: int, c: int, k: int) -> float:
     return 1.0 - math.comb(n - c, k) / math.comb(n, k)
 
 
+class _VerifyTimeout(Exception):
+    pass
+
+
+def verify_with_timeout(pred, gold, timeout_s: int):
+    if timeout_s <= 0 or not hasattr(signal, "SIGALRM"):
+        ok, norm = verify(pred, gold)
+        return ok, norm, False
+
+    def _handler(signum, frame):
+        raise _VerifyTimeout()
+
+    old = signal.signal(signal.SIGALRM, _handler)
+    signal.setitimer(signal.ITIMER_REAL, float(timeout_s))
+    try:
+        ok, norm = verify(pred, gold)
+        return ok, norm, False
+    except _VerifyTimeout:
+        return False, "", True
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0.0)
+        signal.signal(signal.SIGALRM, old)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -48,6 +73,7 @@ def main():
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--top-p", type=float, default=0.95)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--verify-timeout", type=int, default=5)
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
     if args.n <= 0 or any(k <= 0 or k > args.n for k in args.k):
@@ -100,7 +126,7 @@ def main():
                 c = 0
                 for j in range(args.n):
                     text = texts[i * args.n + j]
-                    ok, _ = verify(text, golds[i])
+                    ok, _ = verify_with_timeout(text, golds[i], args.verify_timeout)
                     c += int(bool(ok))
                     fmt += int("\\boxed" in text)
                     eos_ct += int(tok.eos_token in text or text.rstrip().endswith("<|im_end|>"))
