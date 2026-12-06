@@ -5,7 +5,7 @@
 
 ## 1. 行数与 legacy 名
 
-| Canonical v2 | Legacy | 行数 | sha256[:16] |
+| Canonical v3 | Legacy | 行数 | sha256[:16] |
 |---|---|---:|---|
 | `D-SFT-TRAIN-A` | A | 10,900 | `a077d4352c1eb777` |
 | `D-RL-TRAIN-B` | B | 5,000 | `6be436d065b8bd6f` |

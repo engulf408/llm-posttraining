@@ -98,6 +98,8 @@ D-BIZ-CAL-K12 ⊂ D-SFT-TRAIN-A6
 
 ## 8. 权威数据根
 
+验证 evidence：`reviews/final/data_naming_validation_server_20261206.txt`。
+
 ```text
 authoritative root = /workspace/project2-posttrain/data/processed
 ```
