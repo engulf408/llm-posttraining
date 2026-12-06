@@ -27,7 +27,7 @@
 | `G.jsonl` | `TUNE-G.jsonl` | 200 | SFT lr 调参（不进训练） |
 | `H.jsonl` | `TUNE-H.jsonl` | 150 | RLHF lr 调参（不进训练/N1/评测） |
 | `A6.jsonl` | （无别名） | 7,473 | GSM8K 自然 token 对照 |
-| `A6p.jsonl` | （无别名；设计中写作 A6′） | 1,599 | OT3 同 token 子采样对照 |
+| `A6p.jsonl` | （无独立别名；A6p / 历史 A6′） | 1,599 | OT3 同 token 子采样对照 |
 
 - **别名是硬链接（hardlink）**：`A.jsonl` 与 `MATH-TRAIN.jsonl` 是同一 inode（可用 `fsutil hardlink list <file>` 核实），**不占双倍磁盘**。
 - ⚠️ 但硬链接在**跨机器复制/压缩包/上传**后会变成两份真实拷贝；因此**新代码/新报告用 `D-*` canonical（见 `docs/design/DATA_NAMING.md`）；MATH-* 只是 design/physical alias**，历史脚本/配置中的短名保留（可通过 `splits_manifest.json` 的 `alias` 字段对应）。
