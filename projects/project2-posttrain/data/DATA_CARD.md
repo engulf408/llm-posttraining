@@ -241,3 +241,8 @@ E:\anaconda\envs\qwen\python.exe -m pytest tests\test_splits.py -q
 ```
 
 固定 seed=42；A6′ 用 `closest prefix`，不在线调参。所有下载失败/降级都写入 `data/raw/download_manifest.json` 与 `reports/P0_data.md`。
+
+
+## 统一命名
+
+自 2026-12-06 起，文档统一使用 `D-<任务>-<角色>-<token>` canonical 名；物理文件名保留 A/B/C/D1/E 等 legacy 名。映射见 `docs/design/DATA_NAMING.md`，使用表见 `reports/DATA_SPLIT_USAGE.md`。

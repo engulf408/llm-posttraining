@@ -39,3 +39,27 @@
 | K12&E | 0 |
 
 说明：K12 来自 GSM8K train，A6 已训练；K12 业务表排除 A6；A2/BC/DPO/PPO/GRPO/DAPO 未训练 GSM8K。
+
+
+## Canonical 命名（2026-12-06）
+
+物理文件名不变，文档统一使用 canonical 名；完整映射见 `docs/design/DATA_NAMING.md`。
+
+| Legacy | Canonical |
+|---|---|
+| A | `D-SFT-TRAIN-A` |
+| A6 | `D-SFT-TRAIN-A6` |
+| A6′ | `D-SFT-TRAIN-A6P` |
+| G | `D-SFT-TUNE-G` |
+| B | `D-RL-TRAIN-B` |
+| B_band | `D-RL-TRAIN-BBAND` |
+| DPO pairs | `D-RL-PAIRS-BBAND` |
+| H | `D-RL-TUNE-H` |
+| C | `D-DEV-SFT-C` |
+| D1 | `D-DEV-RL-D1` |
+| D2 | `D-DEV-GEN-D2` |
+| E | `D-TEST-E` |
+| E_* | `D-TEST-E-*` |
+| F | `D-PPL-F` |
+| K12 | `D-BIZ-CAL-K12` |
+| E_business | `D-BIZ-TEST-500` |
