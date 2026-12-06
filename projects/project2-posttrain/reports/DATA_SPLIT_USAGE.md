@@ -94,3 +94,12 @@ pass@k 只作 secondary，不能用于选 checkpoint/阈值。
 旧 dpo_pairs_06b.jsonl（2655）deprecated，不用于 v2.3.9 full。
 13-gram 污染检查见 data/DATA_CARD.md（A&E 9 个近重复低于警告线）。
 ```
+
+
+## 7. 权威 root
+
+```text
+authoritative root = /workspace/project2-posttrain/data/processed
+```
+
+D1/D2/K12 的本地文件可能 stale，manifest 标 server_only；最终以 server `PASS[SCHEMA+FILES]` 为准。

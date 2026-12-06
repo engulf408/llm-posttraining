@@ -33,7 +33,7 @@ D-<domain>-<role>-<token>
 | `D-GEN-DEV-D2` | D2 | 150 | 通用对照 dev | general dev |
 | `D-EVAL-TEST-E` | E | 2,519 | 最终 test | test once |
 | `D-EVAL-TEST-EGSM8K` | E_gsm8k | 1,319 | E 子集 | test once |
-| `D-EVAL-TEST-EMATH500` | E_math500 | 500 | E 子集 | test once |
+| `D-EVAL-TEST-EMATH500` | E_math500 | 500 | E 子集 | E once；pass@k 仅 secondary |
 | `D-EVAL-TEST-EGSMSYM` | E_gsmsymbolic | 500 | E 子集 | test once |
 | `D-EVAL-TEST-ELIVEMATH` | E_livemathbench | 200 | E 子集 | test once |
 | `D-PPL-EVAL-F` | F | 2,000 | PPL | PPL only |
@@ -94,3 +94,12 @@ D-BIZ-CAL-K12 ⊂ D-SFT-TRAIN-A6
 ## 7. 一句话
 
 > **物理文件名不变；文档统一用 `D-domain-role-token`（token 无连字符）；K12⊂A6、E_business⊂E-GSM8K 已显式声明，E once 不变。**
+
+
+## 8. 权威数据根
+
+```text
+authoritative root = /workspace/project2-posttrain/data/processed
+```
+
+`D-RL-DEV-D1` / `D-GEN-DEV-D2` / `D-BIZ-CAL-K12` 的本地 checkout 可能 stale，manifest 标 server_only；最终文件/hash 校验以 server `PASS[SCHEMA+FILES]` 为准。本地 `--data-root` 只校验非 server_only split。

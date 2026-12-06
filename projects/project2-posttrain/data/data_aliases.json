@@ -175,7 +175,9 @@
       "role": "DEV",
       "allowed_use": "rl_gate_and_early_stop",
       "derived_from": "D-RL-DEV-D",
-      "sha256_16": "900b4beccd624ce2"
+      "sha256_16": "900b4beccd624ce2",
+      "server_only": true,
+      "server_note": "server hash is authoritative; local checkout may be stale"
     },
     "D-GEN-DEV-D2": {
       "legacy": "D2",
@@ -188,7 +190,9 @@
       "role": "DEV",
       "allowed_use": "general_dev",
       "derived_from": "D-RL-DEV-D",
-      "sha256_16": "fad8cf530cd031b0"
+      "sha256_16": "fad8cf530cd031b0",
+      "server_only": true,
+      "server_note": "server hash is authoritative; local checkout may be stale"
     },
     "D-EVAL-TEST-E": {
       "legacy": "E",
@@ -286,7 +290,9 @@
       "role": "CAL",
       "allowed_use": "business_calibration_only",
       "derived_from": "D-SFT-TRAIN-A6",
-      "sha256_16": "e92fbecc82007523"
+      "sha256_16": "e92fbecc82007523",
+      "server_only": true,
+      "server_note": "server hash is authoritative; local checkout may be stale"
     },
     "D-BIZ-TEST-EBUSINESS": {
       "legacy": "E_business",
@@ -375,5 +381,6 @@
     }
   ],
   "authoritative_root": "/workspace/project2-posttrain/data/processed",
-  "authoritative_note": "Server is the authoritative processed-data root; local checkout may have stale/partial files."
+  "authoritative_note": "Server is the authoritative processed-data root; local checkout may have stale/partial files.",
+  "local_root_note": "local data/processed may be stale; only non-server_only splits are checked locally; final evidence is server PASS"
 }
