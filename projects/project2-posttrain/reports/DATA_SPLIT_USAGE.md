@@ -5,11 +5,11 @@
 
 ## 1. 数据组
 
-| Canonical v2 | Legacy | 行数 | 来源 | 角色 | 本轮 full 用途 |
+| Canonical v3 | Legacy | 行数 | 来源 | 角色 | 本轮 full 用途 |
 |---|---|---:|---|---|---|
 | `D-SFT-TRAIN-A` | A | 10,900 | OT3 math | SFT 主训练 | 训练 A2 LoRA r64 |
 | `D-SFT-TRAIN-A6` | A6 | 7,473 | GSM8K train | SFT 数据量对照 | 不用于当前 RL |
-| `D-SFT-TRAIN-A6P` | A6′ | 1,599 | A 的 token 对齐子采样 | SFT token 对照 | 不用于当前 RL |
+| `D-SFT-TRAIN-A6P` | A6p | 1,599 | A 的 token 对齐子采样 | SFT token 对照 | 不用于当前 RL |
 | `D-SFT-TUNE-G` | G | 200 | OT3 math 留出 | SFT lr 调参 | 不进训练/评测 |
 | `D-RL-TRAIN-B` | B | 5,000 | DeepMath | RL prompt 候选池 | 只作 BBAND 候选 |
 | `D-RL-TRAIN-BBAND` | B_band | 481 | B 过滤，A2 pass_rate 0.2–0.8 | RL 训练分布 | GRPO/PPO/DAPO full；gate |
@@ -33,7 +33,7 @@
 ```text
 D-SFT-TRAIN-A6P ⊂ D-SFT-TRAIN-A
 D-RL-TRAIN-BBAND ⊂ D-RL-TRAIN-B
-D-RL-PAIRS-BBAND ⊂ D-RL-TRAIN-BBAND
+D-RL-PAIRS-BBAND derived from BBAND prompts（503 pairs，不是行子集）
 D-RL-DEV-D1 / D-GEN-DEV-D2 ⊂ D-RL-DEV-D，且 D1∩D2=0
 D-EVAL-TEST-* ⊂ D-EVAL-TEST-E
 D-BIZ-TEST-EBUSINESS ⊂ D-EVAL-TEST-EGSM8K
@@ -76,3 +76,21 @@ LOO 用 GSM8K/MATH-500 诊断，不能替代 E primary
 ## 6. 一句话
 
 > **A 训 SFT，BBAND 训 RL，DPO pairs 来自 BBAND，C/D1 只做选择/早停，E 只在最后评一次；K12⊂A6、E_business⊂E 已显式声明。**
+
+
+## 6. Post-full secondary（planned，不替代 E primary）
+
+| Canonical | Legacy | 行数 | 用途 | 状态 |
+|---|---|---:|---|---|
+| `D-RL-EVAL-BHOLDOUTCAND` | B_holdout_candidates | 800 | 从 B\B_band 抽的候选 | planned；尚未跑 |
+| `D-RL-EVAL-BHOLDOUT` | B_band_holdout | tbd | held-out 难度带诊断 | planned；需先补 B∩/B_band∩=0 |
+| `D-EVAL-TEST-EMATH500` | E_math500 | 500 | pass@k secondary | 只用 E-MATH500；E pass@1 仍只评一次 |
+
+补充：
+
+```text
+B_band_holdout 在用于 held-out 结论前，必须记录题级重叠与来源；
+pass@k 只作 secondary，不能用于选 checkpoint/阈值。
+旧 dpo_pairs_06b.jsonl（2655）deprecated，不用于 v2.3.9 full。
+13-gram 污染检查见 data/DATA_CARD.md（A&E 9 个近重复低于警告线）。
+```

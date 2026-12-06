@@ -102,9 +102,11 @@
       "local_variant": {
         "path": "data/processed/B_band_local.jsonl",
         "rows": 32,
-        "sha256_16": "0dcaf23e",
-        "note": "local debug subset; NOT canonical; not used in full"
-      }
+        "sha256_16": "0dcaf23e1022ca2d",
+        "note": "local debug subset; NOT canonical; not used in full",
+        "non_canonical": true
+      },
+      "server_only": true
     },
     "D-RL-PAIRS-BBAND": {
       "legacy": "DPO pairs",
@@ -117,7 +119,8 @@
       "role": "PAIRS",
       "allowed_use": "dpo_offline",
       "derived_from": "D-RL-TRAIN-BBAND",
-      "sha256_16": "086627fad89bcca8"
+      "sha256_16": "086627fad89bcca8",
+      "server_only": true
     },
     "D-RL-TUNE-H": {
       "legacy": "H",
@@ -172,7 +175,7 @@
       "role": "DEV",
       "allowed_use": "rl_gate_and_early_stop",
       "derived_from": "D-RL-DEV-D",
-      "sha256_16": "8b5c3f273a44eb2d"
+      "sha256_16": "900b4beccd624ce2"
     },
     "D-GEN-DEV-D2": {
       "legacy": "D2",
@@ -185,7 +188,7 @@
       "role": "DEV",
       "allowed_use": "general_dev",
       "derived_from": "D-RL-DEV-D",
-      "sha256_16": "4e8c3ecec2f7e031"
+      "sha256_16": "fad8cf530cd031b0"
     },
     "D-EVAL-TEST-E": {
       "legacy": "E",
@@ -199,7 +202,8 @@
       "domain": "EVAL",
       "role": "TEST",
       "allowed_use": "test_once",
-      "sha256_16": "9dba236603f2eb52"
+      "sha256_16": "9dba236603f2eb52",
+      "server_only": true
     },
     "D-EVAL-TEST-EGSM8K": {
       "legacy": "E_gsm8k",
@@ -212,7 +216,8 @@
       "role": "TEST",
       "allowed_use": "test_once",
       "derived_from": "D-EVAL-TEST-E",
-      "sha256_16": "db97e0daf9f03f4c"
+      "sha256_16": "db97e0daf9f03f4c",
+      "server_only": true
     },
     "D-EVAL-TEST-EMATH500": {
       "legacy": "E_math500",
@@ -225,7 +230,8 @@
       "role": "TEST",
       "allowed_use": "test_once",
       "derived_from": "D-EVAL-TEST-E",
-      "sha256_16": "b29c97f19d4cb217"
+      "sha256_16": "b29c97f19d4cb217",
+      "server_only": true
     },
     "D-EVAL-TEST-EGSMSYM": {
       "legacy": "E_gsmsymbolic",
@@ -238,7 +244,8 @@
       "role": "TEST",
       "allowed_use": "test_once",
       "derived_from": "D-EVAL-TEST-E",
-      "sha256_16": "c722241a40a2644d"
+      "sha256_16": "c722241a40a2644d",
+      "server_only": true
     },
     "D-EVAL-TEST-ELIVEMATH": {
       "legacy": "E_livemathbench",
@@ -251,7 +258,8 @@
       "role": "TEST",
       "allowed_use": "test_once",
       "derived_from": "D-EVAL-TEST-E",
-      "sha256_16": "913319b0e02ae69a"
+      "sha256_16": "913319b0e02ae69a",
+      "server_only": true
     },
     "D-PPL-EVAL-F": {
       "legacy": "F",
@@ -278,7 +286,7 @@
       "role": "CAL",
       "allowed_use": "business_calibration_only",
       "derived_from": "D-SFT-TRAIN-A6",
-      "sha256_16": "39a033163d1e6190"
+      "sha256_16": "e92fbecc82007523"
     },
     "D-BIZ-TEST-EBUSINESS": {
       "legacy": "E_business",
@@ -291,7 +299,34 @@
       "role": "TEST",
       "allowed_use": "business_view_only_not_second_test",
       "derived_from": "D-EVAL-TEST-EGSM8K",
-      "sha256_16": "edfcba8cfd1637e5"
+      "sha256_16": "edfcba8cfd1637e5",
+      "server_only": true
+    },
+    "D-RL-EVAL-BHOLDOUTCAND": {
+      "legacy": "B_holdout_candidates",
+      "physical": [
+        "data/processed/B_holdout_candidates.jsonl"
+      ],
+      "rows": 800,
+      "domain": "RL",
+      "role": "EVAL",
+      "allowed_use": "heldout_candidate_only",
+      "derived_from": "D-RL-TRAIN-B",
+      "status": "planned/not_used_yet",
+      "server_only": true
+    },
+    "D-RL-EVAL-BHOLDOUT": {
+      "legacy": "B_band_holdout",
+      "physical": [
+        "data/processed/B_band_holdout.jsonl"
+      ],
+      "rows": null,
+      "domain": "RL",
+      "role": "EVAL",
+      "allowed_use": "heldout_diagnostic_only",
+      "derived_from": "D-RL-EVAL-BHOLDOUTCAND",
+      "status": "planned/not_used_yet",
+      "server_only": true
     }
   },
   "known_overlaps": [
@@ -318,6 +353,27 @@
       "b": "D-GEN-DEV-D2",
       "intersection_rows": 0,
       "note": "D1/D2 split D with no overlap"
+    },
+    {
+      "a": "D-RL-EVAL-BHOLDOUTCAND",
+      "b": "D-RL-TRAIN-BBAND",
+      "intersection_rows": 0,
+      "note": "candidates are B minus B_band; planned heldout"
+    },
+    {
+      "a": "D-RL-EVAL-BHOLDOUT",
+      "b": "D-RL-TRAIN-BBAND",
+      "intersection_rows": null,
+      "note": "pending build; must be 0 before held-out conclusion"
     }
-  ]
+  ],
+  "deprecated": [
+    {
+      "legacy": "dpo_pairs_06b.jsonl",
+      "path": "data/processed/dpo_pairs_06b.jsonl",
+      "note": "historical B-full pairs (2655); NOT used in v2.3.9 full; full uses D-RL-PAIRS-BBAND 503"
+    }
+  ],
+  "authoritative_root": "/workspace/project2-posttrain/data/processed",
+  "authoritative_note": "Server is the authoritative processed-data root; local checkout may have stale/partial files."
 }

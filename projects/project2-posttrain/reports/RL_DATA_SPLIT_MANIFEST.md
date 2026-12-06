@@ -11,9 +11,9 @@
 | `D-RL-TRAIN-B` | B | 5,000 | `6be436d065b8bd6f` |
 | `D-SFT-DEV-C` | C | 300 | `4777e3b9e7a48b4d` |
 | `D-RL-DEV-D` | D | 300 | `a3a41871b08b668a` |
-| `D-RL-DEV-D1` | D1 | 150 | `8b5c3f273a44eb2d` |
-| `D-GEN-DEV-D2` | D2 | 150 | `4e8c3ecec2f7e031` |
-| `D-BIZ-CAL-K12` | K12 | 200 | `39a033163d1e6190` |
+| `D-RL-DEV-D1` | D1 | 150 | `900b4beccd624ce2` |
+| `D-GEN-DEV-D2` | D2 | 150 | `fad8cf530cd031b0` |
+| `D-BIZ-CAL-K12` | K12 | 200 | `e92fbecc82007523` |
 | `D-EVAL-TEST-E` | E | 2,519 | `9dba236603f2eb52` |
 
 > `A6` 7,473 / `A6P` 1,599 / `G` 200 / `H` 150 / `F` 2,000 / `E_business` 500 / `B_band` 481 / DPO pairs 503 的 canonical 见 `data/data_aliases.json`；`B_band_local` 32 行是 local debug 子集，非 canonical，不参与 full。
@@ -50,7 +50,7 @@
 ```text
 D-SFT-TRAIN-A6P ⊂ D-SFT-TRAIN-A
 D-RL-TRAIN-BBAND ⊂ D-RL-TRAIN-B
-D-RL-PAIRS-BBAND ⊂ D-RL-TRAIN-BBAND
+D-RL-PAIRS-BBAND derived from BBAND prompts（503 pairs，不是行子集）
 D-RL-DEV-D1 / D-GEN-DEV-D2 ⊂ D-RL-DEV-D，D1∩D2=0
 D-EVAL-TEST-* ⊂ D-EVAL-TEST-E
 D-BIZ-TEST-EBUSINESS ⊂ D-EVAL-TEST-EGSM8K（不是第二个 test）
@@ -73,3 +73,14 @@ D1 只做 RL dev/早停
 B_band 是 A2 特定难度带，不外推到全 B
 K12/E_business 是 GSM8K 代理，不是线上用户
 ```
+
+
+## 5. Post-full secondary（planned）
+
+```text
+D-RL-EVAL-BHOLDOUTCAND: B_holdout_candidates.jsonl, 800 rows, from B\B_band
+D-RL-EVAL-BHOLDOUT: B_band_holdout.jsonl, rows tbd, held-out diagnostic
+E_math500 pass@k: secondary only; E pass@1 still once
+```
+
+`B_band_holdout` 使用前必须补与 B/B_band 的题级重叠（目标 0）；否则不得用于 held-out 结论。

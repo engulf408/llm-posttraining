@@ -39,13 +39,16 @@ D-<domain>-<role>-<token>
 | `D-PPL-EVAL-F` | F | 2,000 | PPL | PPL only |
 | `D-BIZ-CAL-K12` | K12 | 200 | 业务阈值校准 | calibration only |
 | `D-BIZ-TEST-EBUSINESS` | E_business | 500 | 业务 coverage/risk | business view only |
+| `D-RL-EVAL-BHOLDOUTCAND` | B_holdout_candidates | 800 | B\B_band 候选 | heldout candidate |
+| `D-RL-EVAL-BHOLDOUT` | B_band_holdout | tbd | 难度带 held-out 诊断 | diagnostic only |
 
 ## 3. 派生/子集关系
 
 ```text
 D-SFT-TRAIN-A6P ⊂ D-SFT-TRAIN-A
 D-RL-TRAIN-BBAND ⊂ D-RL-TRAIN-B
-D-RL-PAIRS-BBAND ⊂ D-RL-TRAIN-BBAND
+D-RL-PAIRS-BBAND derived from BBAND prompts（503 pairs，不是行子集）
+D-RL-EVAL-BHOLDOUTCAND ⊂ D-RL-TRAIN-B；D-RL-EVAL-BHOLDOUT 需在 B_band_holdout 构建后补 overlap
 D-RL-DEV-D1 / D-GEN-DEV-D2 ⊂ D-RL-DEV-D，且 D1∩D2=0
 D-EVAL-TEST-* ⊂ D-EVAL-TEST-E
 D-BIZ-TEST-EBUSINESS ⊂ D-EVAL-TEST-EGSM8K

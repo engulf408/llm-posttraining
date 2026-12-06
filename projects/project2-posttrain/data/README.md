@@ -12,11 +12,11 @@
 | `raw/` | HF/ModelScope 原始下载（parquet/jsonl，约 1.2GB）+ 下载 manifest/log | ❌ |
 | `processed/` | 题级切分产物（约 66MB；大文件 gitignored） | ❌ |
 
-## 2. 切分组命名：canonical 与硬链接别名（重要）
+## 2. 切分组命名：v3 canonical 与 design/physical alias（重要）
 
 `scripts/build_splits.py` 输出两套名字（**同一份数据**）：
 
-| 短名（历史/脚本在用） | canonical 设计名（新代码/报告请用） | 行数 | 用途 |
+| 短名（历史/脚本在用） | 设计/物理 alias（不再称 canonical） | 行数 | 用途 |
 |---|---|---:|---|
 | `A.jsonl` | `MATH-TRAIN.jsonl` | 10,900 | SFT 训练主池（OT3 math） |
 | `B.jsonl` | `MATH-RLHF-TRAIN.jsonl` | 5,000 | RLHF 训练 prompt 池（DeepMath） |
@@ -30,7 +30,7 @@
 | `A6p.jsonl` | （无别名；设计中写作 A6′） | 1,599 | OT3 同 token 子采样对照 |
 
 - **别名是硬链接（hardlink）**：`A.jsonl` 与 `MATH-TRAIN.jsonl` 是同一 inode（可用 `fsutil hardlink list <file>` 核实），**不占双倍磁盘**。
-- ⚠️ 但硬链接在**跨机器复制/压缩包/上传**后会变成两份真实拷贝；因此**新代码、新报告、新数据卡描述一律用 canonical 名**，历史脚本/配置中的短名保留（可通过 `splits_manifest.json` 的 `alias` 字段对应）。
+- ⚠️ 但硬链接在**跨机器复制/压缩包/上传**后会变成两份真实拷贝；因此**新代码/新报告用 `D-*` canonical（见 `docs/design/DATA_NAMING.md`）；MATH-* 只是 design/physical alias**，历史脚本/配置中的短名保留（可通过 `splits_manifest.json` 的 `alias` 字段对应）。
 - `splits_manifest.json` 记录：每组的 `file`/`alias`/行数/来源、A6 与 A6′ token 对齐（rel_diff 0.04%）、去重统计、组间互斥说明、exclusions。
 
 ## 3. 重新生成数据（本地，不入库）

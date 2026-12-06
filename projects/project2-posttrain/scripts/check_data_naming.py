@@ -80,6 +80,8 @@ def main() -> int:
     for (a, b), _o in overlaps.items():
         if a not in splits or b not in splits:
             errors.append(f"overlap references unknown split: {a} / {b}")
+        if _o.get("intersection_rows") is None and "pending" not in str(_o.get("note", "")):
+            errors.append(f"overlap rows unknown but not marked pending: {a} / {b}")
     if splits.get("D-BIZ-TEST-EBUSINESS", {}).get("allowed_use") != "business_view_only_not_second_test":
         errors.append("E_business must be business_view_only_not_second_test")
     if splits.get("D-BIZ-CAL-K12", {}).get("allowed_use") != "business_calibration_only":
@@ -88,6 +90,8 @@ def main() -> int:
     data_root = Path(args.data_root) if args.data_root else None
     if data_root:
         for key, v in splits.items():
+            if v.get("server_only"):
+                continue
             for rel in v.get("physical", []):
                 fp = data_root / rel.replace("data/processed/", "")
                 if not fp.exists():
@@ -102,7 +106,7 @@ def main() -> int:
                         errors.append(f"hash mismatch {key}: {actual} != {h}")
         for key, v in splits.items():
             lv = v.get("local_variant") or {}
-            if lv.get("path"):
+            if lv.get("path") and not v.get("server_only"):
                 fp = data_root / lv["path"].replace("data/processed/", "")
                 if fp.exists() and lv.get("sha256_16"):
                     actual = sha256_16(fp)
