@@ -193,7 +193,7 @@ def main() -> None:
                 sh.text_frame.text = "Δ(GRPO−DAPO) −0.22pp"
                 for para in sh.text_frame.paragraphs:
                     for run in para.runs:
-                        run.font.size = Pt(14)
+                        run.font.size = Pt(16)
         replace_text(s2, "DAPO vs SFT +1.28pp", "DAPO−SFT +1.28pp（s42 paired）")
         # fixed-height cards: shorten body so 8.5pt does not overflow
         for sh in s2.shapes:
@@ -219,11 +219,11 @@ def main() -> None:
                         run.font.size = Pt(10.8)
     if len(prs.slides) >= 14:
         s14 = prs.slides[13]
-        replace_text(s14, "反例｜", "边界｜")
-        replace_text(s14, "反例", "边界")
+        replace_text(s14, "反例｜", "参照｜")
+        replace_text(s14, "反例", "参照")
         for sh in s14.shapes:
             if sh.has_text_frame and "0.6B DAPO 在 E_math500" in sh.text:
-                sh.text_frame.text = ("边界｜0.6B DAPO E_math500 34.8%，低于 1.7B 52.4%。\n"
+                sh.text_frame.text = ("参照｜0.6B DAPO E_math500 34.8%，低于 1.7B 52.4%。\n"
                                       "→ 0.6B null 可能部分来自容量，但 1.7B 也不足以证明。")
                 for para in sh.text_frame.paragraphs:
                     for run in para.runs:
@@ -241,8 +241,9 @@ def main() -> None:
                 label = tbl.cell(idx, 0).text.strip()
                 if label not in keep:
                     tbl._tbl.remove(tbl.rows[idx]._tr)
-        add_textbox(s9, 0.62, 5.15, 11.9, 1.35,
-                    "怎么读｜结果行是 Δ=GRPO−DAPO：负值表示 DAPO 点估计更高，但 CI 跨 0。"
+        add_rect(s9, 0.62, 5.02, 12.09, 1.28, PANEL)
+        add_textbox(s9, 0.82, 5.12, 11.7, 1.05,
+                    "怎么读｜结果行是 Δ=GRPO−DAPO：负值表示 DAPO 点估计更高，但 CI 跨 0。\n"
                     "完整 11 字段见附录 A1；这里只保留 6 个便于投影的字段。",
                     9, False, INK2)
 
@@ -257,6 +258,12 @@ def main() -> None:
                 remove_shapes.append(sh)
         for sh in remove_shapes:
             sh._element.getparent().remove(sh._element)
+        for sh in s16.shapes:
+            if sh.has_text_frame and "sympy/math_verify 对病态" in sh.text:
+                sh.text_frame.text = "根因｜sympy 缺硬超时；SIGALRM 与 --verify-timeout 打不断 → 主进程阻塞"
+                for para in sh.text_frame.paragraphs:
+                    for run in para.runs:
+                        run.font.size = Pt(9)
         add_rect(s16, 0.62, 5.62, 12.09, 0.58, RGBColor(0xEC, 0xF7, 0xF5), TEAL)
         add_textbox(s16, 0.82, 5.62, 11.7, 0.58,
                     "结论｜修复的是评测基础设施：204/204 跑完；生产化应把 verifier 放独立服务/队列。",
@@ -403,6 +410,13 @@ def main() -> None:
                 "解读｜LOO MATH-500 与完整 DAPO 同量级（32.2–36.2 vs 34.8），不存在“MATH 异常大”。"
                 "GSM8K 上 no_token -4.7pp、no_ds -1.6pp 是方向性；单 seed，不能写机制显著。"
                 "RQ2 只能写“未观察到稳定可归因机制贡献”。", 10.2, False, INK2)
+    add_rect(s, 9.45, 1.90, 3.15, 2.95, PANEL)
+    add_textbox(s, 9.62, 2.02, 2.82, 0.24, "读法", 9, True, TEAL)
+    add_textbox(s, 9.62, 2.30, 2.82, 2.35,
+                "完整 DAPO 34.8 是 E_math500 的正确值；\n"
+                "LOO 32.2–36.2 与其同量级。\n\n"
+                "GSM8K 的 -4.7/-1.6 是单 seed 方向性，\n"
+                "不能写成机制显著。", 8.5, False, INK2)
     add_footer(s, 20, 20, True)
 
     prs.save(PPT)

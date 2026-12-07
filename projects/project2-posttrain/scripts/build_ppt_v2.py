@@ -307,6 +307,9 @@ def verify_numbers(src: dict[str, Any]) -> None:
 # --------------------------------------------------------------------------------------
 # Pillow figure canvas
 # --------------------------------------------------------------------------------------
+FIG_TEXT_SCALE = 1.28  # enlarge chart labels for projection
+
+
 class Fig:
     """Tiny chart canvas: all coordinates in inches, rendered at DPI."""
 
@@ -323,6 +326,7 @@ class Fig:
         return int(round(v * self.dpi))
 
     def font(self, pt: float, bold: bool = False):
+        pt = float(pt) * FIG_TEXT_SCALE
         key = (round(float(pt), 2), bold)
         if key not in self._fonts:
             size = max(7, int(round(pt / 72.0 * self.dpi)))
@@ -339,7 +343,7 @@ class Fig:
         """Draw text at (x, y) inches. anchor follows PIL ('lm', 'rm', 'mm', 'la' ...)."""
         lines = str(s).split("\n")
         f = self.font(pt, bold)
-        line_h = pt / 72.0 * spacing
+        line_h = (pt * FIG_TEXT_SCALE) / 72.0 * spacing
         total_h = line_h * len(lines)
         # vertical offset for 'm' anchor
         if anchor[1] == "m":
@@ -372,7 +376,7 @@ class Fig:
                     lines.append(cur)
                     cur = ch
             lines.append(cur)
-        line_h = pt / 72.0 * spacing
+        line_h = (pt * FIG_TEXT_SCALE) / 72.0 * spacing
         for i, line in enumerate(lines):
             self.d.text((self.P(x), self.P(y + i * line_h)), line, font=f, fill="#" + color)
         return line_h * len(lines)
@@ -486,7 +490,7 @@ def fig_forest(src: dict, path: Path) -> Path:
         f.text(xm(gv), H - bottom + 0.14, f"{gv:+d}" if gv else "0", 7.0, False, MUTED_HEX, "mm")
     f.text((x0 + x1) / 2, H - bottom + 0.31, f"差值（pp）· 灰带 = ±MDE {MDE}pp", 6.6, False, MUTED_HEX, "mm")
 
-    rows = CONTRASTS + [dict(name="GRPO - DAPO", seed="2seed", delta=DAPO_GRPO_2SEED,
+    rows = CONTRASTS + [dict(name="GRPO - DAPO", seed="2 seed", delta=DAPO_GRPO_2SEED,
                              lo=None, hi=None)]
     n = len(rows)
     slot = (y1 - y0) / n
@@ -535,7 +539,7 @@ def fig_sft_select(src: dict, path: Path) -> Path:
     series = [("A2 LoRA r64", GRAY_HEX), ("A3 DoRA r16", TEAL_HEX)]
     for gi, bench in enumerate(SFT_BENCH):
         gx = x0 + gw * gi
-        f.text(x0, H - bottom + 0.17, bench, 7.0, False, MUTED_HEX, "mm")
+        f.text(gx + gw / 2, H - bottom + 0.17, bench, 7.0, False, MUTED_HEX, "mm")
         for si, (name, color) in enumerate(series):
             val = SFT_SELECT[name][gi]
             bx = gx + gw / 2 - bw + si * bw + 0.02

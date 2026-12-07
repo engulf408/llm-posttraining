@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-07",
   "project": "project2-posttrain",
-  "note": "PPT v2 polished: 18 main/backup + 2 appendices, 20 slides; notes 2195 chars; E raw per-benchmark JSON unavailable locally.",
+  "note": "PPT v2 polished: 18 main/backup + 2 appendices, 20 slides; notes 2195 chars; chart labels enlarged.",
   "files": [
     {
       "path": "projects/project2-posttrain/reports/CURRENT_STATUS.md",
@@ -215,48 +215,48 @@
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F1_e_macro.png",
-      "bytes": 58643,
-      "sha256": "f411e28db9f8f8c8ced1d7416dda88861e2bdeff13abf1751944d8f33bd4b11e"
+      "bytes": 76903,
+      "sha256": "cc390d89f8e63040e268d1ad4ecfe22b8b3cbd92ec47f551e69e564dec1d4c06"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F2_forest.png",
-      "bytes": 60803,
-      "sha256": "0213165f168382dc9a383963b98a5b53f4d8a9282bc0570b0f3b536de1bfd7c4"
+      "bytes": 76731,
+      "sha256": "a2d2b5c84a91d8a07045a773842aebf0d0b9fcf8a38afec0fd6474759ef8bec3"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F3_sft_select.png",
-      "bytes": 42547,
-      "sha256": "7c3408657c4b7ec1d6607d43a9981047dbc07bf37c26db843eaa5e3e37dc5c17"
+      "bytes": 58030,
+      "sha256": "2c1efc5f21a88e98a9562020c94a7f6750754d6e1f42d6c393ccbe7887fe1a53"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F4_holdout.png",
-      "bytes": 50359,
-      "sha256": "6c41b4577721d85fe3fe51398ed7f956e410186c6b51c5213d98c5169de09418"
+      "bytes": 63567,
+      "sha256": "e2ddc40b4d1680ccec5fd4179439f111ac873a2f33701f8f60b2fe516f376521"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F5_transfer.png",
-      "bytes": 41023,
-      "sha256": "27e98eea4165399401503da48181ee0e6f9bf9fa219c45ce562badda29932a99"
+      "bytes": 51214,
+      "sha256": "a77264ebba9a086a98b6a68523b266873a15b524f1586703732888b9ceb5b91b"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F6_passk.png",
-      "bytes": 59796,
-      "sha256": "a395aae187c593c43597e720ac79dd5915de899e8f2714db15cdd10e0a39841e"
+      "bytes": 75008,
+      "sha256": "97ce83c8a3188007fc3871b53215ffe622af217d37490bf3a5adccb1393dd6bc"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F7_abstention.png",
-      "bytes": 55677,
-      "sha256": "451fc1af6577c45cf08da337550674bf63c0f9d9b19ba826f06b06ccfb0d83c2"
+      "bytes": 69568,
+      "sha256": "881379b78b12547da1b3acec3f76ecf2009e76300ef6463479c926f7ca49b6ce"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F8_scale17b.png",
-      "bytes": 49548,
-      "sha256": "27fb06fef8b9c4174b0f85f12f5ad9200d5940c2ad07918546c7b2c1cd820edd"
+      "bytes": 62132,
+      "sha256": "cbc72f49519515f542f8bdd39822243e1975280e6e97f44df4ceee7989039025"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F9_ppo.png",
-      "bytes": 66498,
-      "sha256": "cdb637c8fbcdffd088094516fff4799079c87e411578497b71742b12aca35536"
+      "bytes": 79678,
+      "sha256": "ef8e78eea20c3c5b0f78bc59f9d7603b2b17671876027e5a1b0f7a9b82413d1f"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/PPT_V2_FIGURE_PLAN.md",
@@ -275,8 +275,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx",
-      "bytes": 561866,
-      "sha256": "add8ed149350643b6add80144663b01304f9afe89f59e1876f4831737196b089"
+      "bytes": 686043,
+      "sha256": "311ec767af7e8a976f3c019d723cabe182511c5f193f27748e3e3e9895fddf66"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/README.md",
@@ -620,13 +620,13 @@
     },
     {
       "path": "projects/project2-posttrain/scripts/build_ppt_v2.py",
-      "bytes": 123083,
-      "sha256": "7a25e98167200a705429e59bd119c176e9d74f216d9a59eb49f7bbb730e81870"
+      "bytes": 123238,
+      "sha256": "478bed4d2a6bc6ca06ac80d8b561dbd51eb2e5123ba1872fcdb60c45bcb37109"
     },
     {
       "path": "projects/project2-posttrain/scripts/polish_ppt_v2.py",
-      "bytes": 20683,
-      "sha256": "2314cfad5c73ff4b7fa5cedf71b271613bfb31158f4789c553652cced0da628a"
+      "bytes": 21543,
+      "sha256": "481b809281f5702d1865bdfbb4bc4cae7b03e89387ce1be778ea794286ad0327"
     },
     {
       "path": "projects/project2-posttrain/scripts/run_final_secondary.sh",
