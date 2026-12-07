@@ -1,0 +1,177 @@
+{
+  "model": "/workspace/models/Qwen3-0.6B-Base-ms",
+  "adapter": "/workspace/outputs/a2_lora_r64",
+  "calib": {
+    "tau": 0.625,
+    "n": 200,
+    "accepted": 122,
+    "coverage": 0.61,
+    "selective_accuracy": 0.9508196721311475,
+    "wrong_accept_rate": 0.04918032786885246,
+    "review_rate": 0.39,
+    "feasible": true,
+    "ece": 0.181875,
+    "wrong_accept_ci": [
+      0.01639344262295082,
+      0.09016393442622951
+    ]
+  },
+  "eval": {
+    "tau": 0.625,
+    "n": 500,
+    "accepted": 250,
+    "coverage": 0.5,
+    "selective_accuracy": 0.9359999999999999,
+    "wrong_accept_rate": 0.064,
+    "review_rate": 0.5,
+    "ece": 0.09199999999999998,
+    "wrong_accept_ci": [
+      0.036,
+      0.096
+    ]
+  },
+  "k": 8,
+  "target_risk": 0.05,
+  "chosen_threshold": 0.625,
+  "threshold_feasible": true,
+  "calib_curve": [
+    {
+      "tau": 0.0,
+      "n": 200,
+      "accepted": 200,
+      "coverage": 1.0,
+      "selective_accuracy": 0.81,
+      "wrong_accept_rate": 0.19,
+      "review_rate": 0.0
+    },
+    {
+      "tau": 0.125,
+      "n": 200,
+      "accepted": 200,
+      "coverage": 1.0,
+      "selective_accuracy": 0.81,
+      "wrong_accept_rate": 0.19,
+      "review_rate": 0.0
+    },
+    {
+      "tau": 0.25,
+      "n": 200,
+      "accepted": 194,
+      "coverage": 0.97,
+      "selective_accuracy": 0.8350515463917526,
+      "wrong_accept_rate": 0.16494845360824742,
+      "review_rate": 0.030000000000000027
+    },
+    {
+      "tau": 0.375,
+      "n": 200,
+      "accepted": 171,
+      "coverage": 0.855,
+      "selective_accuracy": 0.9005847953216375,
+      "wrong_accept_rate": 0.09941520467836257,
+      "review_rate": 0.14500000000000002
+    },
+    {
+      "tau": 0.5,
+      "n": 200,
+      "accepted": 150,
+      "coverage": 0.75,
+      "selective_accuracy": 0.9333333333333333,
+      "wrong_accept_rate": 0.06666666666666667,
+      "review_rate": 0.25
+    },
+    {
+      "tau": 0.625,
+      "n": 200,
+      "accepted": 122,
+      "coverage": 0.61,
+      "selective_accuracy": 0.9508196721311475,
+      "wrong_accept_rate": 0.04918032786885246,
+      "review_rate": 0.39,
+      "feasible": true
+    },
+    {
+      "tau": 0.75,
+      "n": 200,
+      "accepted": 96,
+      "coverage": 0.48,
+      "selective_accuracy": 0.9583333333333334,
+      "wrong_accept_rate": 0.041666666666666664,
+      "review_rate": 0.52
+    },
+    {
+      "tau": 0.875,
+      "n": 200,
+      "accepted": 66,
+      "coverage": 0.33,
+      "selective_accuracy": 0.9696969696969697,
+      "wrong_accept_rate": 0.030303030303030304,
+      "review_rate": 0.6699999999999999
+    },
+    {
+      "tau": 1.0,
+      "n": 200,
+      "accepted": 34,
+      "coverage": 0.17,
+      "selective_accuracy": 0.9705882352941176,
+      "wrong_accept_rate": 0.029411764705882353,
+      "review_rate": 0.83
+    }
+  ],
+  "eval_curve": [
+    {
+      "tau": 0.0,
+      "n": 500,
+      "accepted": 500,
+      "coverage": 1.0,
+      "selective_accuracy": 0.656,
+      "wrong_accept_rate": 0.344,
+      "review_rate": 0.0
+    },
+    {
+      "tau": 0.2,
+      "n": 500,
+      "accepted": 466,
+      "coverage": 0.932,
+      "selective_accuracy": 0.701716738197425,
+      "wrong_accept_rate": 0.2982832618025751,
+      "review_rate": 0.06799999999999995
+    },
+    {
+      "tau": 0.4,
+      "n": 500,
+      "accepted": 322,
+      "coverage": 0.644,
+      "selective_accuracy": 0.8633540372670807,
+      "wrong_accept_rate": 0.13664596273291926,
+      "review_rate": 0.356
+    },
+    {
+      "tau": 0.6,
+      "n": 500,
+      "accepted": 250,
+      "coverage": 0.5,
+      "selective_accuracy": 0.9359999999999999,
+      "wrong_accept_rate": 0.064,
+      "review_rate": 0.5
+    },
+    {
+      "tau": 0.8,
+      "n": 500,
+      "accepted": 122,
+      "coverage": 0.244,
+      "selective_accuracy": 0.9836065573770492,
+      "wrong_accept_rate": 0.01639344262295082,
+      "review_rate": 0.756
+    },
+    {
+      "tau": 1.0,
+      "n": 500,
+      "accepted": 58,
+      "coverage": 0.116,
+      "selective_accuracy": 1.0,
+      "wrong_accept_rate": 0.0,
+      "review_rate": 0.884
+    }
+  ]
+}

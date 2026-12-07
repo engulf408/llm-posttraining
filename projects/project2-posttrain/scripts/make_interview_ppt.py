@@ -556,16 +556,95 @@ bullets(s, 6.8, 3.8, 5.7, 2.2, [
 ], 12.5)
 rect(s, 0.65, 5.95, 12.0, 0.55, LIGHT, LINE, True)
 text(s, 0.9, 6.06, 11.4, 0.3,
-     "状态：脚本参数错误已修，排队中；结果未出，不写业务结论。",
+     "状态：已完成；GRPO coverage 最高，DAPO wrong-accept 最差。",
      11.5, GRAY)
-footer_note(s, "业务页的目标是展示设计能力，不是拿未完成结果下结论。")
+footer_note(s, "业务结果已完成：GRPO coverage 最高，DAPO wrong-accept 最差。")
 notes(s, "abstention 页讲设计，明确还在跑；不要编 coverage 数字。")
+
+
+# ----------------------------------------------------------------------------
+# 15 heldout
+# ----------------------------------------------------------------------------
+s = add_slide()
+header(s, "14 / 补充实验", "B_band held-out：RL 学到分布内行为", "完整 204 条；DAPO s42 有 1 条 verifier timeout")
+rows = [
+    ["Arm", "pass@1", "说明"],
+    ["SFT", "18.63%", "起点"],
+    ["GRPO s42 / s43", "21.57% / 22.06%", "2seed 均值 21.81%"],
+    ["DAPO s42 / s43", "22.06% / 26.47%", "2seed 均值 24.26%"],
+]
+table(s, rows, 0.65, 2.12, 7.2, 2.25, [1.6, 2.0, 3.0], 11.5,
+      align=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.LEFT], first_col_bold=True)
+rect(s, 8.1, 2.12, 4.55, 2.25, LIGHT, LINE, True)
+text(s, 8.35, 2.30, 4.0, 0.3, "读数", 11, TEAL, True)
+text(s, 8.35, 2.65, 4.0, 1.6,
+     "SFT 18.63%\nGRPO 21.81%\nDAPO 24.26%\n\n分布内方向性提升",
+     11.5, NAVY)
+text(s, 0.7, 4.8, 11.9, 1.1,
+     "但 E 主结果仍是：DAPO vs GRPO -0.22pp，不显著。\n"
+     "结论：RL 可能改善 B_band 分布内行为，但没有迁移到 E 四 benchmark。",
+     12.5, SLATE)
+footer_note(s, "held-out 只作分布内诊断；不写“DAPO 泛化更好”。")
+notes(s, "held-out 204 条：SFT 18.63、GRPO 21.81、DAPO 24.26；但 E 仍 null，说明分布内适应没有迁移。")
+
+# ----------------------------------------------------------------------------
+# 16 passk + abstention
+# ----------------------------------------------------------------------------
+s = add_slide()
+header(s, "15 / 补充实验", "pass@k 与 abstention：没有形成业务优势", "pass@k n=250；abstention K12 校准 5% 风险")
+rows = [
+    ["pass@k（250）", "pass@1", "pass@4", "pass@8"],
+    ["SFT", "28.25%", "49.50%", "58.00%"],
+    ["GRPO 2seed", "30.30%", "50.95%", "60.00%"],
+    ["DAPO 2seed", "29.53%", "50.55%", "59.20%"],
+]
+table(s, rows, 0.65, 2.12, 5.9, 2.1, [1.7, 1.3, 1.3, 1.3], 10,
+      align=[PP_ALIGN.LEFT] + [PP_ALIGN.CENTER] * 3, first_col_bold=True)
+rows2 = [
+    ["abstention", "coverage", "wrong-accept"],
+    ["SFT", "50.0%", "6.4%"],
+    ["GRPO", "55.4%", "6.5%"],
+    ["DAPO", "52.0%", "8.5%"],
+]
+table(s, rows2, 6.95, 2.12, 5.7, 2.1, [1.8, 1.7, 1.8], 10,
+      align=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER], first_col_bold=True)
+text(s, 0.7, 4.62, 11.9, 1.3,
+     "DAPO pass@8 均值 59.2% < GRPO 60.0%；abstention 的 wrong-accept 8.5% > GRPO 6.5%。\n"
+     "结论：DAPO 没有稳定改善采样覆盖，也没有改善风险—覆盖。",
+     12, SLATE)
+footer_note(s, "pass@k 与 abstention 都是 secondary；E primary 不变。")
+notes(s, "pass@k：DAPO pass@8 59.2 低于 GRPO 60.0；abstention：DAPO wrong-accept 8.5 最差。")
+
+# ----------------------------------------------------------------------------
+# 17 scale17b
+# ----------------------------------------------------------------------------
+s = add_slide()
+header(s, "16 / 补充实验", "1.7B 最小 scale check：方向性 +1.4pp", "100 步 / group_size 4 / 单 seed / E_math500")
+rows = [
+    ["1.7B arm", "E_math500 pass@1", "format"],
+    ["SFT", "49.80%", "76.0%"],
+    ["GRPO", "51.00%", "80.6%"],
+    ["DAPO", "52.40%", "83.4%"],
+]
+table(s, rows, 0.65, 2.15, 7.2, 2.2, [2.0, 2.6, 1.5], 11.5,
+      align=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER], first_col_bold=True)
+rect(s, 8.1, 2.15, 4.55, 2.2, LIGHT, LINE, True)
+text(s, 8.35, 2.33, 4.0, 0.3, "怎么读", 11, TEAL, True)
+text(s, 8.35, 2.68, 4.0, 1.5,
+     "DAPO vs GRPO：+1.4pp\nDAPO vs SFT：+2.6pp\n\n方向性，不显著",
+     11, NAVY)
+text(s, 0.7, 4.72, 11.9, 1.2,
+     "边界：0.6B DAPO E_math500 57.6%，仍高于 1.7B DAPO 52.4%。\n"
+     "1.7B 只有 100 步、单 seed，不能证明“0.6B null 是容量导致”，也不能外推 7B。",
+     11.5, SLATE)
+footer_note(s, "1.7B scale 只回答“方向性是否值得继续追”，不是显著性检验。")
+notes(s, "1.7B：SFT 49.8、GRPO 51.0、DAPO 52.4；方向性 +1.4，但步数/seed 不足，不能宣称容量结论。")
 
 # ----------------------------------------------------------------------------
 # 15 contribution
 # ----------------------------------------------------------------------------
 s = add_slide()
-header(s, "14 / 个人贡献", "我实际负责的不是“跑脚本”", "从设计、执行、审计到失败定位")
+header(s, "17 / 个人贡献", "我实际负责的不是“跑脚本”", "从设计、执行、审计到失败定位")
 cards = [
     ("设计", "预注册 / gate-full / E once / MDE"),
     ("执行", "SFT、DPO、PPO、GRPO、DAPO、LOO、远端恢复"),
@@ -590,12 +669,12 @@ notes(s, "个人贡献页是简历落点：不要只说“我跑了实验”，�
 # ----------------------------------------------------------------------------
 s = add_slide()
 rect(s, 0, 0, SW, SH, NAVY)
-text(s, 0.8, 0.65, 10, 0.35, "15 / CONCLUSION", 11, TEAL, True)
+text(s, 0.8, 0.65, 10, 0.35, "18 / CONCLUSION", 11, TEAL, True)
 text(s, 0.8, 1.05, 11.7, 0.8, "结论与下一步", 32, WHITE, True)
 rect(s, 0.8, 1.98, 4.0, 0.04, TEAL)
 text(s, 0.8, 2.3, 5.6, 0.3, "已经可以写", 11, TEAL, True)
 text(s, 0.8, 2.68, 5.6, 1.7,
-     "SFT 选 A2；\nDAPO 未显著优于 GRPO；\nDAPO vs SFT +1.28pp，不显著。",
+     "SFT 选 A2；\nDAPO 未显著优于 GRPO；\nDAPO vs SFT +1.28pp，不显著；\nRL 在 B_band 分布内有提升；\n1.7B DAPO +1.4pp，不显著。",
      13.5, WHITE)
 text(s, 0.8, 4.45, 5.6, 0.3, "不能写", 11, RED, True)
 text(s, 0.8, 4.82, 5.6, 1.4,
@@ -603,10 +682,10 @@ text(s, 0.8, 4.82, 5.6, 1.4,
      13, RGBColor(0xFB, 0xBF, 0xBF))
 text(s, 7.0, 2.3, 5.6, 0.3, "下一步", 11, TEAL, True)
 bullets(s, 7.0, 2.68, 5.4, 3.0, [
-    "B_band held-out / pass@k：区分迁移与采样",
-    "1.7B 最小 scale check：检验容量假设",
-    "abstention：业务风险—覆盖",
     "最终报告：负结果 + 可复现包",
+    "1.7B 扩 seed / 7B scale：仅在有资源时",
+    "业务侧：先解决 DAPO wrong-accept",
+    "面试材料：负结果 + 边界 + 失败定位",
 ], 12, WHITE)
 text(s, 0.8, 6.75, 11.0, 0.3, "谢谢  ·  欢迎追问统计口径、失败定位与数据切分", 10, RGBColor(0x94, 0xA3, 0xB8))
 notes(s, "收尾：先讲能写的三句，再讲不能写的三句，最后下一步。")
