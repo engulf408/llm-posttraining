@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-07",
   "project": "project2-posttrain",
-  "note": "Phase3 final layout + evidence/interview READMEs. E raw per-benchmark JSON unavailable locally.",
+  "note": "PPT v2 polished: 18 main/backup + 2 appendices, 20 slides; notes 2195 chars; E raw per-benchmark JSON unavailable locally.",
   "files": [
     {
       "path": "projects/project2-posttrain/reports/CURRENT_STATUS.md",
@@ -200,8 +200,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/INDEX.md",
-      "bytes": 2043,
-      "sha256": "c98e64dc355db4d42f3e5ef1d1edaa7bcfdc6c76ad34340791165151d8609be8"
+      "bytes": 2084,
+      "sha256": "4f69546f57c237a8b510ce43cdc6434ed4ba9a100749f1bc52440f94e14bc7e2"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/INTERVIEW_QA.md",
@@ -210,8 +210,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/interview/PPT_TALK_SCRIPT_V2.md",
-      "bytes": 3074,
-      "sha256": "56449f84ce6b19b45585d597815f5fc55394697daebfb97ef8530e219c00a205"
+      "bytes": 3343,
+      "sha256": "0f878464824362445edbbe2110f61939588144b9f414a0e801407629c740ee93"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F1_e_macro.png",
@@ -265,8 +265,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/PPT_V2_PLAN.md",
-      "bytes": 24569,
-      "sha256": "0e5c4d41bad028d237a897f8c1258a03b3ffcf39eb3a8abf153a234c25db98dc"
+      "bytes": 24815,
+      "sha256": "5f6b0bd02156350c785ce4d8a3497cfd0536424b96bc8d617618df125c97a465"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/PPT_V2_RENDER_CHECK.md",
@@ -275,13 +275,13 @@
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx",
-      "bytes": 560782,
-      "sha256": "0c20a73c28c87e38b6ff1b49670738dabc6ec0783ef3e338d851496e8e5eead6"
+      "bytes": 561868,
+      "sha256": "6e21e94e789b1fac51bc90b43e414b7af6053f235338f3bc9d882ba1669bff72"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/README.md",
-      "bytes": 570,
-      "sha256": "4d02f03b154e3ea3748cd549491e45b6ad96d35ccd6b5714aae684545753ff64"
+      "bytes": 702,
+      "sha256": "8229d0a24d9385d550cdf3b1da375f6adb7d9c8a87f7fc247dbe14adf8ab934f"
     },
     {
       "path": "reviews/final/architecture_engineering_review_20261207.md",
@@ -622,6 +622,11 @@
       "path": "projects/project2-posttrain/scripts/build_ppt_v2.py",
       "bytes": 123083,
       "sha256": "7a25e98167200a705429e59bd119c176e9d74f216d9a59eb49f7bbb730e81870"
+    },
+    {
+      "path": "projects/project2-posttrain/scripts/polish_ppt_v2.py",
+      "bytes": 20216,
+      "sha256": "a78d03eb2c26bee3f902ae199d229c441fd80cab9791e5200521ba4dc4c54123"
     },
     {
       "path": "projects/project2-posttrain/scripts/run_final_secondary.sh",

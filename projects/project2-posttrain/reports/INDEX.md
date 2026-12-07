@@ -13,12 +13,12 @@ reports/
 
 ## final/
 
-| 内容 | 路径 |
-|---|---|
+| 内容   | 路径                                        |
+| ---- | ----------------------------------------- |
 | 最终结果 | `final/FINAL_RESULTS_SUMMARY_20261207.md` |
-| 技术报告 | `final/FINAL_REPORT_20261207.md` |
-| 决策备忘 | `final/DECISION_MEMO_20261207.md` |
-| 迁移分析 | `final/TRANSFER_ANALYSIS_20261207.md` |
+| 技术报告 | `final/FINAL_REPORT_20261207.md`          |
+| 决策备忘 | `final/DECISION_MEMO_20261207.md`         |
+| 迁移分析 | `final/TRANSFER_ANALYSIS_20261207.md`     |
 
 ## evidence/
 

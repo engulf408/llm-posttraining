@@ -1,7 +1,7 @@
 # PPT v2 逐页大纲（叙事 + 图表 + 归因版）
 
 > 项目：项目 2 后训练实验（Qwen3-0.6B / 1.7B）
-> 版本：v2（2026-12-07）；旧版 v1 保留在 外部 `大模型后训练实习_archive_20261207/ppt_v1.zip`
+> 版本：v2.1（2026-12-07，18 主线 + 2 附录）；旧版 v1 保留在 外部 `大模型后训练实习_archive_20261207/ppt_v1.zip`
 > 输出：`reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx`
 > 构建脚本：`projects/project2-posttrain/scripts/build_ppt_v2.py`
 > 读者：后训练 / 算法 / 工程实习面试官、技术评审、导师
@@ -308,3 +308,10 @@
 [x] python-pptx 重新打开：页数 / 标题 / notes 长度 / 图表计数
 [x] 真实渲染检查（PowerPoint COM 导出 18 页 PNG 逐页目检）→ 见 PPT_V2_RENDER_CHECK.md
 ```
+
+
+## 附录（不计入 18 页主线）
+
+- A1 `S19`：完整 E primary 11 字段归因表
+- A2 `S20`：DAPO LOO 单 seed 诊断表
+- 构建：`scripts/polish_ppt_v2.py` 在 v2 基础上加字号下限/notes/附录

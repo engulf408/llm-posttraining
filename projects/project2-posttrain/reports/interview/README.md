@@ -10,7 +10,13 @@
 | 面试追问 | `INTERVIEW_QA.md` |
 | PPT v2 | `ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
 
-## 2. PPT 构建
+## 2. 页数
+
+```text
+18 页主线/备用 + 2 页附录（A1 完整归因 / A2 LOO）
+```
+
+## 3. PPT 构建
 
 ```text
 ppt_v2/
@@ -26,7 +32,7 @@ ppt_v2/
 ../../scripts/build_ppt_v2.py
 ```
 
-## 3. 使用顺序
+## 4. 使用顺序
 
 ```text
 1. 打开 PPT v2
