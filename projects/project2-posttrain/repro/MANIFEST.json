@@ -1,12 +1,12 @@
 {
   "generated_at": "2026-12-07",
   "project": "project2-posttrain",
-  "note": "Phase3 final layout. E raw per-benchmark JSON unavailable locally; aggregate/primary archived.",
+  "note": "Phase3 final layout + evidence/interview READMEs. E raw per-benchmark JSON unavailable locally.",
   "files": [
     {
       "path": "projects/project2-posttrain/reports/CURRENT_STATUS.md",
-      "bytes": 1890,
-      "sha256": "3ff0bbd873206d843d488748d28605f4229f26adbc2f8a3f060ca8016f111b26"
+      "bytes": 1968,
+      "sha256": "ecaefc7d3a53356ca2bdb73dd6f1b6219f73f46a6f4f60154e71b7a7451ba422"
     },
     {
       "path": "projects/project2-posttrain/reports/evidence/BUDGET_FREEZE.md",
@@ -19,12 +19,12 @@
       "sha256": "f05ce8cc73a2838f0c12205df436dcf09c4c0a8dd747cb4a10e0844d9e10e081"
     },
     {
-      "path": "projects/project2-posttrain/reports/evidence/c/C_AFTER_GATE_DONE.txt",
+      "path": "projects/project2-posttrain/reports/evidence/c_dev/C_AFTER_GATE_DONE.txt",
       "bytes": 24,
       "sha256": "cd560df04b93d9b9f20cb8c471b028406a76bea8872e23cc3eee8d532a065ef6"
     },
     {
-      "path": "projects/project2-posttrain/reports/evidence/c/d1_qwen17b_lora_r16_seed44_C.json",
+      "path": "projects/project2-posttrain/reports/evidence/c_dev/d1_qwen17b_lora_r16_seed44_C.json",
       "bytes": 532879,
       "sha256": "961227e5270c1a90a43178bf70ae86f4a5894878db6f58a2c1e29c21c5f21a3f"
     },
@@ -154,6 +154,11 @@
       "sha256": "b664224473eab702e94ce99aab3c24c19f3fd26ca60f52520ebca0593b423908"
     },
     {
+      "path": "projects/project2-posttrain/reports/evidence/README.md",
+      "bytes": 994,
+      "sha256": "89c3906f039128c31dbe54bbde98aa1b9683c9235119e31fc19810bf20c1aecf"
+    },
+    {
       "path": "projects/project2-posttrain/reports/evidence/RL_DATA_SPLIT_MANIFEST.md",
       "bytes": 2706,
       "sha256": "875a2d6672285f1f8a004643121f7944e2bb56b205c212776ae75e0e1061d5ee"
@@ -195,8 +200,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/INDEX.md",
-      "bytes": 1975,
-      "sha256": "a539604b6982387b46eaff8b66dfeb9996254ed87db38e6d153ebe70c6bfffba"
+      "bytes": 2043,
+      "sha256": "c98e64dc355db4d42f3e5ef1d1edaa7bcfdc6c76ad34340791165151d8609be8"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/INTERVIEW_QA.md",
@@ -272,6 +277,11 @@
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx",
       "bytes": 560782,
       "sha256": "0c20a73c28c87e38b6ff1b49670738dabc6ec0783ef3e338d851496e8e5eead6"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/interview/README.md",
+      "bytes": 570,
+      "sha256": "4d02f03b154e3ea3748cd549491e45b6ad96d35ccd6b5714aae684545753ff64"
     },
     {
       "path": "reviews/final/architecture_engineering_review_20261207.md",
@@ -559,6 +569,11 @@
       "sha256": "8793bcd56b6eae8871ce422fbab058349beb4f1d5daeb1be720b8aa57eab3865"
     },
     {
+      "path": "reviews/evidence/README.md",
+      "bytes": 697,
+      "sha256": "0482e01371a135f394c29b5f7d57a1c60f58aaff951b7cb4f11267decfea5c41"
+    },
+    {
       "path": "README.md",
       "bytes": 6075,
       "sha256": "796a5af6036978d6277bdb4b0642b4103e169e4cc46b324befc65b761872881e"
@@ -590,13 +605,13 @@
     },
     {
       "path": "docs/architecture/READABILITY_PROPOSAL_20261207.md",
-      "bytes": 4189,
-      "sha256": "3d3494c8e624e3e970112408d54c887ca0da10265ece9097a95f9c5c99da792a"
+      "bytes": 4418,
+      "sha256": "4c40dc124221c424b00be78ab66f98cf247684bdb0841531ced49dc73ae883db"
     },
     {
       "path": "projects/project2-posttrain/README.md",
-      "bytes": 3945,
-      "sha256": "5eb0d001a120da9fd346b406816c29a907b17ef3c6dcb1353295822159b3f115"
+      "bytes": 3949,
+      "sha256": "96a54ae3e0bb41c63e04e16917d3deea6ce1c5ddcce7e1d6f808ed740c12d427"
     },
     {
       "path": "projects/project2-posttrain/repro/README.md",

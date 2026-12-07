@@ -32,7 +32,7 @@ reviews/
 
 ## 2. 可读性问题（按优先级）
 
-### P1：`reports/evidence/c` 命名不直观
+### P1（已执行）：`reports/evidence/c` 命名不直观
 
 问题：
 
@@ -44,7 +44,7 @@ c/ 里是 C-dev 证据（C_after_gate.log、d1_qwen17b...json）
 建议：
 
 ```text
-c/ -> c_dev/
+c/ -> c_dev/（已完成）
 ```
 
 影响：中；需要改 `reports/INDEX`、`reports/evidence/figures` 少量路径。

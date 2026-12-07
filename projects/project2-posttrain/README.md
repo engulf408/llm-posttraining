@@ -85,7 +85,7 @@ held-out 提升 = E 提升
 
 ```text
 reports/evidence/gate/                    # gate 9 件
-reports/evidence/c/                       # C 证据
+reports/evidence/c_dev/                       # C 证据
 reports/evidence/figures/                 # 结果图
 reviews/evidence/final_results_20261207/  # E / held-out / passk / abstention / 1.7B
 reviews/evidence/full_monitoring/20261206_0222_eval/   # E aggregate/primary

@@ -27,7 +27,7 @@ reports/
 | 预注册 | `evidence/PREREGISTRATION_RL_20261202.md` |
 | gate 判据 | `evidence/GATE_CRITERIA_AMENDMENT_V238.md` |
 | gate 工件 | `evidence/gate/` |
-| C 证据 | `evidence/c/` |
+| C 证据 | `evidence/c_dev/` |
 | 结果图 | `evidence/figures/` |
 | 数据切分 | `evidence/DATA_SPLIT_USAGE.md` |
 | 数据清单 | `evidence/RL_DATA_SPLIT_MANIFEST.md` |
