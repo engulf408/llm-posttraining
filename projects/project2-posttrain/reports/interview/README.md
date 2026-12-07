@@ -39,3 +39,11 @@ ppt_v2/
 2. 按 PPT_TALK_SCRIPT_V2 的 13 页主线讲
 3. 被追问再翻 INTERVIEW_QA
 ```
+
+## 5. 简洁版（14 页）
+
+```text
+../ppt_concise/项目2_后训练实验_简洁版_20261208.pptx
+```
+
+面向 10 分钟面试：结论先行、每页一个 claim、无附录。

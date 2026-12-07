@@ -45,6 +45,7 @@ reports/
 |---|---|
 | PPT v2 | `interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
 | 10 分钟讲稿 | `interview/PPT_TALK_SCRIPT_V2.md` |
+| 简洁版 PPT（14 页） | `../ppt_concise/项目2_后训练实验_简洁版_20261208.pptx` |
 | 面试追问 | `interview/INTERVIEW_QA.md` |
 
 ## 原始结果
