@@ -275,8 +275,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx",
-      "bytes": 561868,
-      "sha256": "6e21e94e789b1fac51bc90b43e414b7af6053f235338f3bc9d882ba1669bff72"
+      "bytes": 561866,
+      "sha256": "add8ed149350643b6add80144663b01304f9afe89f59e1876f4831737196b089"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/README.md",
@@ -625,8 +625,8 @@
     },
     {
       "path": "projects/project2-posttrain/scripts/polish_ppt_v2.py",
-      "bytes": 20216,
-      "sha256": "a78d03eb2c26bee3f902ae199d229c441fd80cab9791e5200521ba4dc4c54123"
+      "bytes": 20683,
+      "sha256": "2314cfad5c73ff4b7fa5cedf71b271613bfb31158f4789c553652cced0da628a"
     },
     {
       "path": "projects/project2-posttrain/scripts/run_final_secondary.sh",

@@ -209,6 +209,14 @@ def main() -> None:
                 for para in sh.text_frame.paragraphs:
                     for run in para.runs:
                         run.font.size = Pt(8.5)
+    if len(prs.slides) >= 8:
+        s8 = prs.slides[7]
+        for sh in s8.shapes:
+            if sh.has_text_frame and "DAPO 没有显著优于 GRPO：40.84" in sh.text:
+                sh.text_frame.text = ("结论｜DAPO 40.84 vs GRPO 40.62；Δ=GRPO−DAPO -0.22pp，CI 跨 0；未观察到显著差异。")
+                for para in sh.text_frame.paragraphs:
+                    for run in para.runs:
+                        run.font.size = Pt(10.8)
     if len(prs.slides) >= 14:
         s14 = prs.slides[13]
         replace_text(s14, "反例｜", "边界｜")
