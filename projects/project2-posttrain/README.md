@@ -5,11 +5,11 @@
 > 当前状态：`reports/CURRENT_STATUS.md`；当前方案：`docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md`。
 > Gate 工件：canonical `reports/gate/` **9 件已入库**（含 raw log `run_rl_gate_v238.log`）；版本映射 gate source tag `rl-v23.8`=`7bfe04f`、gate artifacts commit `22cead7`、release/full tag `rl-v23.9`=`52badc0`；`VERSIONS_MANIFEST.status=full_running`（gate 段=gate_pass）、`runs_index` 已追加 v2.3.8 run。
 > **Full 启动记录**：`reports/FULL_LAUNCH_20261204.md`（launch tag / gate source / PID / server out: workspace/outputs/rl_full；server log: workspace/logs/rl_full/run_rl_full_v239.log）。
-> Gate 历史证据（不删）：v2.3.6 PASS 归档 `reports/archive/gate_v236/`（作废）；v2.3.7 FAIL 在 `../../reviews/gate_v237_fail_20261203/`；首次 FAIL 在 `../../reviews/gate_fail_20261203/`。
+> Gate 历史证据（不删）：v2.3.6 PASS 归档 旧 gate v2.3.6 归档（作废）；v2.3.7 FAIL 在 `../../reviews/gate_v237_fail_20261203/`；首次 FAIL 在 `../../reviews/gate_fail_20261203/`。
 > v2.3.8 判据：GRPO/PPO/DAPO EOS 统一 last20 加权（阈值 0.05 不降）、last-step/trunc 仅诊断（46 checks）；见 `reports/GATE_CRITERIA_AMENDMENT_V238.md`。
 > 预算冻结（唯一口径）：`reports/BUDGET_FREEZE.md`（full 61–79 GPU h / 含 gate 65–85 / cap 100h）。
 > 数据：OT3 / DeepMath / MATH / GSM8K / GSM-Symbolic / LiveMathBench；题级互斥切分 + verifier；详见 `data/DATA_CARD.md`。
-> **旧批次结果（2026-11-30）**：`reports/archive/FINAL_RESULTS_20261130.md`（仅历史，不是当前 RL 结论）。
+> **旧批次结果（2026-11-30）**：旧批次结果归档（仅历史，不是当前 RL 结论）。
 > 当前 SFT 结果：`reports/SFT_3SEED_RESULTS.md`；RL 预注册：`reports/PREREGISTRATION_RL_20261202.md`。
 
 ---
@@ -74,7 +74,7 @@ projects/project2-posttrain/
 ```
 
 - **证据分层**：`results/aggregated/` = 入库的可审计数字；`results/raw/`（服务器原始件）与 `artifacts/server/`（adapter/大 JSON）**不入库**，清单见 `artifacts/MANIFEST.md`。
-- **报告索引**：`reports/INDEX.md`（当前报告/可复现证据/历史归档/维护规则的映射）；当前状态见 `reports/CURRENT_STATUS.md`；结果图见 `reports/figures/`。
+- **报告索引**：`reports/CURRENT_STATUS.md`（当前报告/可复现证据/历史归档/维护规则的映射）；当前状态见 `reports/CURRENT_STATUS.md`；结果图见 `reports/figures/`。
 - **项目级审计**：`archive/audits/`（33 份 `.md` 审计 + 4 份辅助脚本/输出；正文未改，仅归档）。
 
 ## 4. 复现（本地 CPU 可跑的部分）
@@ -90,7 +90,7 @@ E:\anaconda\envs\qwen\python.exe scripts\build_splits.py
 #    见 reports/INDEX.md → results/aggregated/FINAL_ALL_RESULTS.json
 ```
 
-- 训练/评测的服务器路径约定（`/workspace/...`）见 `configs/README.md`；本机调试见 `reports/archive/LOCAL_DEBUG.md`。
+- 训练/评测的服务器路径约定（`/workspace/...`）见 `configs/README.md`；本机调试见 旧本地调试归档。
 - 单测不依赖项目 1 的未入库数据：verifier gold 回放使用 `data/fixtures/` 小样本（40 条 dev / 40 条 MATH-500）。
 - `tests/test_splits.py` 需要本地生成 `data/processed/`（无数据时自动 skip）。
 
@@ -102,7 +102,7 @@ E:\anaconda\envs\qwen\python.exe scripts\build_splits.py
 
 ## 6. 已知限制 / 失败分析入口
 
-- PPO 全 0：**实现与冻结设计不一致**（无 ref/KL、每 prompt 单样本 vs G=4/KL=0.02），是“实验未验证”，不是 PPO 方法结论；见 `reports/archive/RL_DIAGNOSIS_20261130.md`；
-- DPO 负结果、GRPO 混合结果：边界写在 `reports/archive/FINAL_RESULTS_20261130.md` §5；
+- PPO 全 0：**实现与冻结设计不一致**（无 ref/KL、每 prompt 单样本 vs G=4/KL=0.02），是“实验未验证”，不是 PPO 方法结论；见 旧 PPO 诊断归档；
+- DPO 负结果、GRPO 混合结果：边界写在 旧批次结果归档 §5；
 - 服务器运维（Compshare 自动关机、SSH 断连、vLLM 版本坑）：`reports/BUGS_AND_LESSONS.md`；
 - 复现/版权边界：不随仓库分发服务器原始 preds 与大 JSON（benchmark 输出许可 + 体积），MANIFEST 说明来源与复算路径。

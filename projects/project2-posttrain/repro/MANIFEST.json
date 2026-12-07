@@ -59,11 +59,6 @@
       "sha256": "46929ea9f5892f531e548bc06e90962108ba1e25c17db90cafcaf7cde1e41398"
     },
     {
-      "path": "projects/project2-posttrain/reports/PPT_TALK_SCRIPT.md",
-      "bytes": 3642,
-      "sha256": "a64efe2bd3daffb736e0b006a828833b20ed5e33b932b93c74fa4901b4b74ed3"
-    },
-    {
       "path": "projects/project2-posttrain/reports/PPT_TALK_SCRIPT_V2.md",
       "bytes": 3074,
       "sha256": "56449f84ce6b19b45585d597815f5fc55394697daebfb97ef8530e219c00a205"
@@ -87,11 +82,6 @@
       "path": "projects/project2-posttrain/reports/RL_DATA_SPLIT_MANIFEST.md",
       "bytes": 2706,
       "sha256": "875a2d6672285f1f8a004643121f7944e2bb56b205c212776ae75e0e1061d5ee"
-    },
-    {
-      "path": "projects/project2-posttrain/reports/ppt/项目2_后训练实验_面试汇报_20261206.pptx",
-      "bytes": 105131,
-      "sha256": "2638b25cc24de12770377731119cbe57b277c087e04ecf9d501fb92a7f40037d"
     },
     {
       "path": "projects/project2-posttrain/reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx",
@@ -319,9 +309,14 @@
       "sha256": "913ca6fca4fb88f74f713d09c209447a73a3ea3534ebe7b650c17b6e2075ac5b"
     },
     {
-      "path": "projects/project2-posttrain/reports/ppt/README.md",
-      "bytes": 499,
-      "sha256": "ac11243b0d4ef255baa78de5afcfd03c9ef4f98cb6af8364bde09fc3945a2b51"
+      "path": "docs/00_index.md",
+      "bytes": 1241,
+      "sha256": "09e6c186501a2d16910f8bf7e6898efe9ddcf5a1ecd8c6ee853391cb0a88b3c7"
+    },
+    {
+      "path": "reviews/INDEX.md",
+      "bytes": 767,
+      "sha256": "ddff10acb0df2029a3c606c89f30e0c84e8b971ea2595e704231902bb0caa753"
     }
   ]
 }

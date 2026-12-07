@@ -1,9 +1,0 @@
-GATE_CONTRACT_PASS
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 115/310 [00:00<00:00, 1135.27it/s]Loading weights:  77%|███████▋  | 239/310 [00:00<00:00, 1195.96it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1190.63it/s]
-Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  25%|██▍       | 77/310 [00:00<00:00, 764.12it/s]Loading weights:  65%|██████▌   | 202/310 [00:00<00:00, 1043.05it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1082.15it/s]
-/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
-  warnings.warn(
-[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
-step 1/250 loss=-0.0016 reward=0.375 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0004 eos=1.00 trunc=0.00 dropped=0 attempts=1
-step 5/250 loss=0.0004 reward=0.125 zero_var_all=0.00 zero_var_kept=0.00 kl=0.0001 eos=0.25 trunc=0.75 dropped=0 attempts=1

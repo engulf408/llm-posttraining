@@ -106,8 +106,8 @@ Lead 的义务：
 
 - **项目 1**（`projects/sft-peft-lab`）：已完成、只读；两轮审计通过（现位于 `projects/sft-peft-lab/archive/audits/`）；报告 `projects/sft-peft-lab/reports/report_v2.md`。
 - **项目 2.0 设计**：current 以 `docs/design/current/项目2.0_v2.3_RL实验方案_20261203.md` 为准，见 `docs/design/FROZEN.md`；历史审计在 `projects/project2-posttrain/archive/audits/`。
-- **项目 2.0 执行**：SFT 多 seed 完成；RL v2.3.7 gate 重跑中；**full 未启动**；当前状态见 `projects/project2-posttrain/reports/CURRENT_STATUS.md`；旧批次结果在 `projects/project2-posttrain/reports/archive/`。
-- **架构**：2026-11-30 执行整改阶段 0+1+2（公开仓库/项目分项）；执行记录 `reviews/archive/architecture_remediation_execution_20261130-1745.md`；依据 `reviews/archive/architecture_audit_20261130-1503_three_projects.md`。
+- **项目 2.0 执行**：SFT 多 seed 完成；RL v2.3.7 gate 重跑中；**full 未启动**；当前状态见 `projects/project2-posttrain/reports/CURRENT_STATUS.md`；旧批次结果在 旧批次报告归档（外部 archive_20261207）。
+- **架构**：2026-11-30 执行整改阶段 0+1+2（公开仓库/项目分项）；执行记录 旧架构审计归档；依据 旧架构审计归档。
 - **架构（后续）**：stage3 `configs/{local,server}` 物理分离（commit `c6fe086`，scripts/configs 路径已同步）；privacy 脱敏（commit `0e64ffd`：删除历史文档/个人笔记两类文档，全树去目的性措辞）。
 
 
@@ -115,7 +115,7 @@ Lead 的义务：
 
 1. 每个版本变更后，更新：`README.md`、`docs/00_index.md`、`projects/project2-posttrain/reports/CURRENT_STATUS.md`、`projects/project2-posttrain/reports/INDEX.md`、`reviews/INDEX.md`。
 2. S 级证据绝不删除：PREREG、FROZEN、current 方案、gate/evidence、DATA_CARD/manifests、最终审计。
-3. 旧版本只归档，不删除；中间过程评审放 `reviews/archive/`，最终审计放 `reviews/final/`。
+3. 旧版本只归档，不删除；中间过程评审放 旧评审归档（外部 archive_20261207），最终审计放 `reviews/final/`。
 4. 每次整理后跑 `python docs/architecture/check_links.py`，必须 PASS。
 5. 文档状态必须与真实实验状态一致；full 未启动就不得写“实验完成”。
 

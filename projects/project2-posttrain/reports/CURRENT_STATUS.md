@@ -44,7 +44,7 @@ DAPO s42 的 E_math500 = 34.8%，不是 57.6%
 - E primary 证据：`reviews/final/final_results_20261207/E_primary/`
 - 最终 PPT：`reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx`
 - 可复现包：`repro/README.md`、`repro/MANIFEST.json`
-- 讲稿/追问：`reports/PPT_TALK_SCRIPT.md`、`reports/INTERVIEW_QA.md`
+- 讲稿/追问：`reports/PPT_TALK_SCRIPT_V2.md`、`reports/INTERVIEW_QA.md`
 - 7 天计划：`docs/plan/7DAY_IMPROVEMENT_PLAN.md`
 
 ## 5. 不可写

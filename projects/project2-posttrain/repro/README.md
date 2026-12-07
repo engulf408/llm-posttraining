@@ -105,7 +105,7 @@ bash scripts/run_rl_scale17b.sh
 | 迁移分析 | `reports/TRANSFER_ANALYSIS_20261207.md` |
 | verifier 修复 | `reports/VERIFIER_SUBPROCESS_FIX.md` |
 | PPT（最终） | `reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
-| PPT（v1 归档） | `reports/ppt/项目2_后训练实验_面试汇报_20261206.pptx` |
+| PPT（v1 归档） | 外部 `大模型后训练实习_archive_20261207/ppt_v1.zip` |
 | E primary 证据 | `reviews/final/final_results_20261207/E_primary/` |
 | 1.7B E_math500 JSON | `reviews/final/final_results_20261207/{sft17,grpo,dapo}_E_math500.json` |
 | 结果 JSON | `reviews/final/final_results_20261207/` |
