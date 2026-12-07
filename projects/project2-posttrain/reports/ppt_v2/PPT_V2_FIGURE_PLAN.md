@@ -111,7 +111,7 @@
 
 ### F9 · PPO s42 四联时间序列（500 步）
 
-- 数据源：`reviews/full_monitoring/20261204_0625/ppo_s42_train_log_final.jsonl`（500 行）；早期触发点见 `FULL_LAUNCH_20261204.md`
+- 数据源：`reviews/full_monitoring/20261204_0625/ppo_s42_train_log_final.jsonl`（500 行）；早期触发点见旧 launch 记录（已归档）
 - 四个 panel（共享 x=1..500）：
   1. reward（0–1）：step1 0.50 → step90 0 → 末步 0
   2. EOS / trunc 率（0–1）：EOS 0.75 → 0；trunc 0.25 → 1.0

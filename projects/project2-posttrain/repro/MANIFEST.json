@@ -317,6 +317,26 @@
       "path": "reviews/INDEX.md",
       "bytes": 767,
       "sha256": "ddff10acb0df2029a3c606c89f30e0c84e8b971ea2595e704231902bb0caa753"
+    },
+    {
+      "path": "projects/project2-posttrain/README.md",
+      "bytes": 3602,
+      "sha256": "a2a75e3d5d51ba8d51e4dfcd464ad87c10821a92301e2cdb2325cbd32f0b7648"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/INDEX.md",
+      "bytes": 1492,
+      "sha256": "c9d73b85a93cdad2ff2b0b3c9ddfd5abfdb71aa96a1c2bbaa91d78348d57ca25"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/VERSIONS_MANIFEST.json",
+      "bytes": 6634,
+      "sha256": "e32f1a0493214ca6fbcb37bd865f4c4700c51c4a3d571752f1407098dcf9a4ea"
+    },
+    {
+      "path": "PROJECT_STRUCTURE.md",
+      "bytes": 3478,
+      "sha256": "82fe377bd206331c7972275e375578ff302847bff2ddac92f46ce1696112f85c"
     }
   ]
 }

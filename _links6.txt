@@ -1,0 +1,13 @@
+﻿
+=== 汇总 ===
+仓库根          : C:\Users\33709\Desktop\大模型后训练实习
+扫描 Markdown   : 121 个文件
+引用总数        : 720
+  可解析        : 282
+  已移动(MOVED) : 237
+  缺失(MISSING) : 201
+  MUST 失败     : 0 MOVED + 0 MISSING = 0
+  冻结设计残留  : 88 处（docs/design/current 与项目 1 中的未来/历史路径，不可修）
+  架构文档说明  : 80 处（架构审查中的旧路径/未来路径，按设计保留）
+  历史残留(INFO): 270 处（reviews/archive/roadmap 等历史文档，不修）
+RESULT: PASS —— 必须可解析集合 0 处失效；历史链接债见上方 INFO/JSON。
