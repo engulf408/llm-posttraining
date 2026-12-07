@@ -1,0 +1,197 @@
+{
+  "generated_at": "2026-12-07",
+  "project": "project2-posttrain",
+  "note": "Canonical local repro manifest; server container cannot self-poweroff; stop via console.",
+  "files": [
+    {
+      "path": "docs/design/DATA_NAMING.md",
+      "bytes": 4992,
+      "sha256": "2d7c73397edf88c820379938c9cf0ee666e9ac2ae9dd038146c4a7a4f9022341"
+    },
+    {
+      "path": "docs/plan/7DAY_IMPROVEMENT_PLAN.md",
+      "bytes": 5566,
+      "sha256": "b10671cc29080af6ac3d368131d1698ecd028c4fc405cf436bac2e5513146569"
+    },
+    {
+      "path": "projects/project2-posttrain/repro/README.md",
+      "bytes": 3657,
+      "sha256": "6c1253106fce52bf65f5ab83a61d62f45396134a08f3c280178c28970189dab5"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/FINAL_RESULTS_SUMMARY_20261207.md",
+      "bytes": 3357,
+      "sha256": "44b6218d34b73c17669125b8dad0cd4287dd544dfae22fa08be83a31eebeef6b"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/FINAL_REPORT_20261207.md",
+      "bytes": 2775,
+      "sha256": "e959772d6275ab3715e07bcaf44bc8418592136b1ed96d90e13b69b688e48ae9"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/DECISION_MEMO_20261207.md",
+      "bytes": 3250,
+      "sha256": "46a2b25b5c32ae62bf423b10a32efc59360f7151ebbb887a368488aaf03d8470"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/TRANSFER_ANALYSIS_20261207.md",
+      "bytes": 1977,
+      "sha256": "29478f0d0a479c4061790e020dfed7141f6013b46af5736be5216d515eb9e36b"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/VERIFIER_SUBPROCESS_FIX.md",
+      "bytes": 1677,
+      "sha256": "c250ea55834f2d5fba585183b230a018246b9f66f1aa3c343b00a035aa2cb28a"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/HOLDOUT_HANG_ROOTCAUSE_20261206.md",
+      "bytes": 1667,
+      "sha256": "46929ea9f5892f531e548bc06e90962108ba1e25c17db90cafcaf7cde1e41398"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/PPT_TALK_SCRIPT.md",
+      "bytes": 3469,
+      "sha256": "99f6bc109f079e5aa99ca813f3328c76d70a4920f2dfda6b3d6bab93f7d152a1"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/INTERVIEW_QA.md",
+      "bytes": 3164,
+      "sha256": "598d1a8c68a26cbdf1f3674a67de56de9c79de6ab306eb9eb84cd0cb88fee63c"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/ppt/项目2_后训练实验_面试汇报_20261206.pptx",
+      "bytes": 105131,
+      "sha256": "2638b25cc24de12770377731119cbe57b277c087e04ecf9d501fb92a7f40037d"
+    },
+    {
+      "path": "projects/project2-posttrain/scripts/make_interview_ppt.py",
+      "bytes": 34512,
+      "sha256": "896c5918708669476797429b5d9fd8da4e36ca56b9399681f4baeb063defa52e"
+    },
+    {
+      "path": "projects/project2-posttrain/scripts/check_data_naming.py",
+      "bytes": 5788,
+      "sha256": "592e39c98ebff563199938d22df3a56250e6cf24621149ac50359dfb74df4a54"
+    },
+    {
+      "path": "projects/project2-posttrain/scripts/run_final_secondary.sh",
+      "bytes": 1991,
+      "sha256": "69997a147c722dbf38cad5a5bb3374726760b3095b6f3a85fca06356064b3b40"
+    },
+    {
+      "path": "projects/project2-posttrain/src/eval_bench.py",
+      "bytes": 7181,
+      "sha256": "ade86b22c984df480fb860da6cfea7621c172bca9291abf2b39fc4fefd193f9c"
+    },
+    {
+      "path": "projects/project2-posttrain/src/eval_passk.py",
+      "bytes": 5564,
+      "sha256": "523493fcffdea1d64d090c06c49efb507d3a1c7779b570b6c51f48f1537d686a"
+    },
+    {
+      "path": "projects/project2-posttrain/src/eval_verifier.py",
+      "bytes": 30455,
+      "sha256": "361283ae65f748433aff969dd58cf509a73fe30ea2a603b639556593ed5aab92"
+    },
+    {
+      "path": "projects/project2-posttrain/src/verify_one.py",
+      "bytes": 726,
+      "sha256": "7bb91bd0e5e369a463da23be188015075baefa76f2328bb87ae94200612da0fd"
+    },
+    {
+      "path": "projects/project2-posttrain/data/data_aliases.json",
+      "bytes": 10419,
+      "sha256": "b50a549ddeead4aebe479e3fb006aeafb309ffce9a0799e543a0b1ebdcfdb291"
+    },
+    {
+      "path": "projects/project2-posttrain/configs/server/tuning/rl_scale17b/grpo_17b_scale.yaml",
+      "bytes": 556,
+      "sha256": "599832276bc8ae99dc64a63c6bff227dd21becec4bb2ed351c65d7df3c2d8f6e"
+    },
+    {
+      "path": "projects/project2-posttrain/configs/server/tuning/rl_scale17b/dapo_17b_scale.yaml",
+      "bytes": 675,
+      "sha256": "89783a498c433733ece73abf88827aa89f9cafc94131179910d00dc236696428"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/band_holdout_dapo42_safe.json",
+      "bytes": 312119,
+      "sha256": "6ed8cc2d33d8db5c0c1584c80161147e35e70e74ee848e39bf5c8ade0ad0536a"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/band_holdout_dapo43_safe.json",
+      "bytes": 308401,
+      "sha256": "542f07d31ebeff594dce23a05700f1408f3a58a550105f3b4817b738330879cc"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/band_holdout_grpo42.json",
+      "bytes": 330200,
+      "sha256": "7d72ed74f0a16a478dde3d8c71376574d966a2f183231cce710273c64e21c73d"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/band_holdout_grpo43.json",
+      "bytes": 320288,
+      "sha256": "6855bf85aac570f27452d0b1f5dd4b6dc4b9c70e1f516a71a0452b29722d9fef"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/band_holdout_sft.json",
+      "bytes": 367078,
+      "sha256": "5540705391fb8fa3a2f39c45eeb07718b9f4d68e0700f55833a9f843e66d9ef5"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/dapo_E_math500.json",
+      "bytes": 662597,
+      "sha256": "8b33e2c551cc55a60fb507925a545dd0bea03c5777c58ff73954f934c1891557"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/dapo_k12.json",
+      "bytes": 4164,
+      "sha256": "8c5fdd42dc373982fa905defdae8ab36fa910e5585c19496b7f514a3b910f91f"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/grpo_E_math500.json",
+      "bytes": 674463,
+      "sha256": "e8601441a2cf80a86dbc254087e7743d633ae7ef797b2338b612232aae17c6d0"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/grpo_k12.json",
+      "bytes": 4212,
+      "sha256": "878324d582d8282d89c9bbd8c463356526caa93b6146882f8f17970f098c6d9a"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/passk_e_math500_dapo42.json",
+      "bytes": 2111,
+      "sha256": "684fa55f9d505750710d88bd33532450b56e1574c2846d4fc2278522a526f97b"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/passk_e_math500_dapo43.json",
+      "bytes": 2114,
+      "sha256": "fcce3531f7888aec6f4ea5959756db525d29747f4f25b266120e151c21618433"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/passk_e_math500_grpo42.json",
+      "bytes": 2113,
+      "sha256": "d93870228f4c0314fad33b95df1546606266dbfd9edbd536a431954c89d866fa"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/passk_e_math500_grpo43.json",
+      "bytes": 2112,
+      "sha256": "38b7e64f89e15c694dbda1db33ccebd532fe41253f4381634a607c2d7dfa3618"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/passk_e_math500_sft.json",
+      "bytes": 2100,
+      "sha256": "9e7d936d4cce37c1fbe04dea65214d5a214d4195dfd83269254aaaa2ad013d97"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/sft17_E_math500.json",
+      "bytes": 712348,
+      "sha256": "17c3cfbd9bd57e89a0171e4aaebf0465c590e2e56214b378705bdd83566b80a2"
+    },
+    {
+      "path": "reviews/final/final_results_20261207/sft_k12.json",
+      "bytes": 4056,
+      "sha256": "595a53b8de2f0318c6dbd6c41c8bfdcebf903af3fb558785d6fa1d01e681478f"
+    }
+  ]
+}
