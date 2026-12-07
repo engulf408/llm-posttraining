@@ -1,7 +1,7 @@
 # 项目归档（projects/archive）
 
 > 状态：**只读**。归档项目不再更新、不参与当前主线、不删除文件。
-> 归档原则与目录规范见 `docs/architecture/项目架构审查_v1.md` §4；冻结/权威设计见 `docs/design/FROZEN.md`。
+> 归档原则与目录规范见 `外部 archive_20261207/docs_architecture_v1.md` §4；冻结/权威设计见 `docs/design/FROZEN.md`。
 
 ## 归档内容
 
@@ -13,5 +13,5 @@
 ## 规则
 
 1. 归档目录**只读**：不修改、不新增实验、不修正其内部旧路径引用（历史原样）。
-2. 归档文档中的旧路径（如 `docs/大模型后训练项目项目路线图.md`、`projects/dpo-pref-align/…`）已随 2026-11-28 重排失效；旧→新对照见 `docs/architecture/项目架构审查_v1.md` §5。
+2. 归档文档中的旧路径（如 `docs/大模型后训练项目项目路线图.md`、`projects/dpo-pref-align/…`）已随 2026-11-28 重排失效；旧→新对照见 `外部 archive_20261207/docs_architecture_v1.md` §5。
 3. 需要复活某个归档方向时：不要直接改归档文件，而是在 `docs/design/` 新建版本文件并走审计流程。

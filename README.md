@@ -34,7 +34,7 @@
 | P4 1.7B DPO | 0.4261 | 0.250 | **DPO 破坏 1.7B 能力** |
 | 1.7B GRPO（A100） | 0.7703 | **0.526** | 混合结果：MATH-500 高于 D1，GSM8K 略低 |
 
-**边界**：不写 SOTA/首次/人类偏好对齐/规模有效；PPO 全 0 是**实现未按设计验证**（不能写成 PPO 方法失败），DPO 为负结果，GRPO 只能写"接近 SFT/BC，未观察到稳定提升"；单 seed 与预算偏离见项目 2 旧批次诊断（已归档）。详见 旧批次结果（已归档） 与 `projects/project2-posttrain/results/aggregated/FINAL_ALL_RESULTS.json`。
+**边界**：不写 SOTA/首次/人类偏好对齐/规模有效；PPO 全 0 是**实现未按设计验证**（不能写成 PPO 方法失败），DPO 为负结果，GRPO 只能写"接近 SFT/BC，未观察到稳定提升"；单 seed 与预算偏离见项目 2 旧批次诊断（已归档）。详见 旧批次结果（已归档） 与 `reviews/final/final_results_20261207/`。
 
 ## 目录结构（成项分开）
 
@@ -83,6 +83,6 @@
 - 新会话先读 `docs/00_index.md`，再读 `docs/design/FROZEN.md`；项目细节读各项目 `README.md`。
 - 修改任何**设计内容**前先读 `docs/design/FROZEN.md`（须新建版本 + 审计通过，禁止原地改 `docs/design/current/`）。
 - 查审计/整改记录先读 `reviews/INDEX.md`（根 `reviews/` 仅跨项目；项目级审计在 `projects/<proj>/archive/audits/`）。
-- 目录/文档规范见 `docs/architecture/项目架构审查_v1.md` §4；改完跑 `python docs/architecture/check_links.py`。
+- 目录/文档规范见 外部 archive_20261207/docs_architecture_v1.md §4；改完跑 `python docs/architecture/check_links.py`。
 - 过程文档维护记录（每次版本变更更新）：旧文档维护记录（已归档）。
 - 课程代码在另一处本机目录（不在本仓库，仅本地参考）。

@@ -337,6 +337,21 @@
       "path": "PROJECT_STRUCTURE.md",
       "bytes": 3478,
       "sha256": "82fe377bd206331c7972275e375578ff302847bff2ddac92f46ce1696112f85c"
+    },
+    {
+      "path": "TEAM.md",
+      "bytes": 2555,
+      "sha256": "5fb02fb082076cd3515a8724080c437fcf9f720fd8eb7f0c4c4832d832643124"
+    },
+    {
+      "path": "docs/design/FROZEN.md",
+      "bytes": 1842,
+      "sha256": "48caa06ab1b9beb0b820d5db5bb2255c044c27134b3a142a468aa4773d7a7cc1"
+    },
+    {
+      "path": "reviews/final/README.md",
+      "bytes": 855,
+      "sha256": "eee4a7f394c1a0c00338a7f36a92dd8a593ffd0aa31bddbf8ce76da80caf11a2"
     }
   ]
 }

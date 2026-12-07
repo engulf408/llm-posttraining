@@ -1,8 +1,0 @@
-{
-  "timestamp": "2026-11-28 18:02:30",
-  "gpu": "NVIDIA GeForce RTX 5070",
-  "mode": "forward_17b",
-  "status": "ok",
-  "peak_gpu_gb": 3.22,
-  "seconds": 0.62
-}

@@ -1,0 +1,19 @@
+﻿[FAIL] projects/archive/README.md:4 MISSING (code) docs/architecture/项目架构审查_v1.md
+[FAIL] README.md:37 MISSING (code) projects/project2-posttrain/results/aggregated/FINAL_ALL_RESULTS.json
+[FAIL] README.md:86 MISSING (code) docs/architecture/项目架构审查_v1.md
+[FAIL] TEAM.md:69 MISSING (code) gate/
+[FAIL] TEAM.md:69 MISSING (code) evidence/
+[FAIL] TEAM.md:69 MISSING (code) final_results_20261207/
+
+=== 汇总 ===
+仓库根          : C:\Users\33709\Desktop\大模型后训练实习
+扫描 Markdown   : 79 个文件
+引用总数        : 344
+  可解析        : 146
+  已移动(MOVED) : 109
+  缺失(MISSING) : 89
+  MUST 失败     : 0 MOVED + 6 MISSING = 6
+  冻结设计残留  : 24 处（docs/design/current 与项目 1 中的未来/历史路径，不可修）
+  架构文档说明  : 0 处（架构审查中的旧路径/未来路径，按设计保留）
+  历史残留(INFO): 168 处（reviews/archive/roadmap 等历史文档，不修）
+RESULT: FAIL —— 必须可解析集合存在失效引用，请修复。
