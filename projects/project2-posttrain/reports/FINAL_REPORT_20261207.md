@@ -52,7 +52,7 @@ RL 在 B_band held-out 有提升，但没有迁移到 E
 
 | 对比 | 差值 | 95% CI | 判定 |
 |---|---:|---:|---|
-| DAPO vs GRPO, 2seed | -0.22pp | 两 seed 跨 0 | 不显著 |
+| GRPO − DAPO, 2seed | -0.22pp（DAPO 高 0.22pp） | 两 seed 跨 0 | 不显著 |
 | DAPO vs SFT | +1.28pp | [-0.32,+2.88] | 不显著 |
 | GRPO vs SFT | +1.01pp | [-0.60,+2.65] | 不显著 |
 
@@ -130,3 +130,22 @@ RL 在 B_band 分布内有适配收益，但未迁移到 E
 ## 8. 复现
 
 见 `repro/README.md`；结果 JSON 见 `reviews/final/final_results_20261207/`。
+
+
+## 9. DAPO LOO（修正后，1 seed 诊断）
+
+| Arm | GSM8K | MATH-500 |
+|---|---:|---:|
+| 完整 DAPO s42（E_math500 正确值） | 63.31% | 34.80% |
+| no_ds | 61.71% | 32.20% |
+| no_clip_high | 62.32% | 34.40% |
+| no_token_level | 58.61% | 36.20% |
+| no_overlong | 63.99% | 35.20% |
+
+结论：
+
+```text
+LOO MATH-500 与完整 DAPO 同量级（32–36 vs 34.8），不存在“MATH 差距异常大”
+GSM8K 上 no_token_level -4.7pp、no_ds -1.6pp 是方向性下降
+单 seed，不能写机制显著；RQ2 只能写“未观察到可归因的稳定机制贡献”
+```

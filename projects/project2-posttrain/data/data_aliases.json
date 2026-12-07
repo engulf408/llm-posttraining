@@ -318,7 +318,7 @@
       "role": "EVAL",
       "allowed_use": "heldout_candidate_only",
       "derived_from": "D-RL-TRAIN-B",
-      "status": "planned/not_used_yet",
+      "status": "completed_candidate_pool_used",
       "server_only": true
     },
     "D-RL-EVAL-BHOLDOUT": {
@@ -326,13 +326,24 @@
       "physical": [
         "data/processed/B_band_holdout.jsonl"
       ],
-      "rows": null,
+      "rows": 204,
       "domain": "RL",
       "role": "EVAL",
       "allowed_use": "heldout_diagnostic_only",
       "derived_from": "D-RL-EVAL-BHOLDOUTCAND",
-      "status": "planned/not_used_yet",
-      "server_only": true
+      "status": "completed_secondary_used",
+      "server_only": true,
+      "source": "B minus B_band candidates; filtered A2 pass_rate 0.2-0.8",
+      "data_sha256_16": null,
+      "data_hash_status": "server-only; not available after container shutdown",
+      "result_jsons": [
+        "reviews/final/final_results_20261207/band_holdout_sft.json",
+        "..._grpo42.json",
+        "..._grpo43.json",
+        "..._dapo42_safe.json",
+        "..._dapo43_safe.json"
+      ],
+      "note": "204 rows; DAPO s42 1 verify_timeout; used as diagnostic, not E primary"
     }
   },
   "known_overlaps": [
@@ -369,8 +380,8 @@
     {
       "a": "D-RL-EVAL-BHOLDOUT",
       "b": "D-RL-TRAIN-BBAND",
-      "intersection_rows": null,
-      "note": "pending build; must be 0 before held-out conclusion"
+      "intersection_rows": 0,
+      "note": "confirmed: heldout built from candidates outside B_band"
     }
   ],
   "deprecated": [

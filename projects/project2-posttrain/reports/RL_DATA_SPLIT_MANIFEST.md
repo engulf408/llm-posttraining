@@ -75,12 +75,12 @@ K12/E_business 是 GSM8K 代理，不是线上用户
 ```
 
 
-## 5. Post-full secondary（planned）
+## 5. Post-full secondary（completed）
 
 ```text
 D-RL-EVAL-BHOLDOUTCAND: B_holdout_candidates.jsonl, 800 rows, from B\B_band
-D-RL-EVAL-BHOLDOUT: B_band_holdout.jsonl, rows tbd, held-out diagnostic
+D-RL-EVAL-BHOLDOUT: B_band_holdout.jsonl, 204 rows, held-out diagnostic; completed
 E_math500 pass@k: secondary only; E pass@1 still once
 ```
 
-`B_band_holdout` 使用前必须补与 B/B_band 的题级重叠（目标 0）；否则不得用于 held-out 结论。
+`B_band_holdout` 已使用；结果仅作描述性诊断；DAPO s42 1 条 verify_timeout。

@@ -104,7 +104,10 @@ bash scripts/run_rl_scale17b.sh
 | 最终报告 | `reports/FINAL_REPORT_20261207.md` |
 | 迁移分析 | `reports/TRANSFER_ANALYSIS_20261207.md` |
 | verifier 修复 | `reports/VERIFIER_SUBPROCESS_FIX.md` |
-| PPT | `reports/ppt/项目2_后训练实验_面试汇报_20261206.pptx` |
+| PPT（最终） | `reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
+| PPT（v1 归档） | `reports/ppt/项目2_后训练实验_面试汇报_20261206.pptx` |
+| E primary 证据 | `reviews/final/final_results_20261207/E_primary/` |
+| 1.7B E_math500 JSON | `reviews/final/final_results_20261207/{sft17,grpo,dapo}_E_math500.json` |
 | 结果 JSON | `reviews/final/final_results_20261207/` |
 
 ## 7. 重要边界
@@ -125,4 +128,22 @@ DAPO 显著优于 GRPO
 RL 无效
 容量是唯一原因
 held-out 提升等于 E 提升
+```
+
+
+## 9. 已知证据缺口
+
+```text
+E primary 的 50 个 raw per-benchmark eval JSON 在服务器；
+服务器容器已停机，未回传本地。
+本地 E_primary/aggregate_v23.json + primary_*.json 是证据；
+可用 aggregate_v23.json 的 values 复算 macro，但无法从 raw 重跑。
+```
+
+## 10. 方向符号
+
+```text
+PREREG: a=DAPO, b=GRPO, Δ=GRPO−DAPO
+Δ=-0.22pp => DAPO 点估计高 0.22pp，CI 跨 0，不显著
+DAPO vs SFT +1.28pp 是 s42 paired secondary
 ```

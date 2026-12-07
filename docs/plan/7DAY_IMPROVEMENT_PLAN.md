@@ -14,7 +14,7 @@
 3. 可复现包：configs/scripts/manifests/results + 校验命令
 4. 迁移分析：为什么 B_band 有提升、E 没有
 5. 工程说明：verifier 病态样本卡死与 subprocess 修复
-6. 面试 PPT：19 页最终版
+6. 面试 PPT：18 页最终版
 7. 10 分钟讲稿 + 追问清单
 ```
 
@@ -133,7 +133,7 @@ reports/TRANSFER_ANALYSIS_20261207.md
 
 ```text
 B_band held-out：SFT 18.63 / GRPO 21.81 / DAPO 24.26
-E：DAPO vs GRPO -0.22pp，不显著
+E：Δ=GRPO−DAPO -0.22pp（DAPO 高 0.22pp），不显著
 pass@k：DAPO pass@8 59.2 < GRPO 60.0
 abstention：DAPO wrong-accept 8.5 > GRPO 6.5
 1.7B：DAPO 52.4 > GRPO 51.0，但 100 步/单 seed
@@ -194,7 +194,7 @@ reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx
 验收：
 
 ```text
-19 页
+18 页
 包含 held-out / pass@k / abstention / 1.7B
 结论页不 overclaim
 每页能讲 30–60 秒
@@ -290,7 +290,7 @@ P2：Day 6 PPT polish
 | D3 | 最终技术报告 `reports/FINAL_REPORT_20261207.md` | 完成 |
 | D4 | 迁移分析 `reports/TRANSFER_ANALYSIS_20261207.md` | 完成 |
 | D5 | verifier 修复说明 `reports/VERIFIER_SUBPROCESS_FIX.md` | 完成 |
-| D6 | PPT 19 页最终版 | 完成 |
+| D6 | PPT 18 页最终版 | 完成 |
 | D7 | 讲稿 `reports/PPT_TALK_SCRIPT.md` + 追问 `reports/INTERVIEW_QA.md` | 完成 |
 
 说明：以上为文档/交付提前完成；Day 7 的“实际练习”仍需本人过一遍讲稿。

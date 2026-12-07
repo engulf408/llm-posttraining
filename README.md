@@ -2,19 +2,19 @@
 
 > 公开仓库：https://github.com/engulf408/llm-posttraining
 
-> 2026-12-04 更新：项目 1 已完成；项目 2 SFT 多 seed 完成；**RL v2.3.8 gate PASS（46/0，工件已入库、sign-off 均通过）；full 运行中（01:47 启动，PID 1060586，结果未出）**。
+> 2026-12-07 更新：项目 1/2 均已完成；项目 2 full 训练/评测完成；**E primary null（DAPO 未显著优于 GRPO）**；B_band held-out 描述性提升、未迁移到 E；**决策：不上线 DAPO**。
 > 仓库按**公开作品集**维护（当前文件已脱敏；历史 commit 不改写）。用途：大模型后训练（SFT / RLHF / RL）项目与实验记录。
 
-## 当前状态（2026-12-04）
+## 当前状态（2026-12-07 FINAL）
 
 | 项 | 状态 |
 |---|---|
-| **总体** | 项目 2 SFT 完成；**RL v2.3.8 gate PASS（46/0）**；**full 运行中（结果未出）** |
+| **总体** | 项目 2 已完成；E primary null；B_band 描述性、未迁移；**决策：不上线 DAPO** |
 | 项目 1 | **已完成、只读**：PEFT-SFT 消融，两轮审计通过 |
 | 项目 2 SFT | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
 | 项目 2 RL | v2.3.8：DPO/PPO/GRPO/DAPO 同 B_band；**gate PASS 46/0**；C 14/14 |
-| 项目 2 Full | **运行中**（launch `rl-v23.9`=52badc0；PID 1060586；server log: workspace/logs/rl_full/run_rl_full_v239.log）；面试官评分 72/100（full 后预计 78–82） |
-| 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md` |
+| 项目 2 Full | **已完成**；E primary null；held-out/pass@k/abstention/1.7B 全部完成；最终入口见 `FINAL_RESULTS_SUMMARY_20261207.md` |
+| 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md`；`FINAL_RESULTS_SUMMARY_20261207.md`；`repro/README.md`；`reports/ppt_v2/` |
 
 
 ## 关键结果（历史 2026-11-30 批次；当前状态见 CURRENT_STATUS）
@@ -56,7 +56,7 @@
 │   │   ├── README.md             ← 简洁入口 + 主结果
 │   │   ├── reports/{report_v2.md,figures/}
 │   │   └── archive/              ← 旧 README + 历史审计
-│   ├── project2-posttrain/       ← 项目 2（独立；进行中：SFT 完成、RL gate 重跑）
+│   ├── project2-posttrain/       ← 项目 2（独立；已完成：final null + no-go 决策）
 │   │   ├── README.md
 │   │   ├── results/aggregated/   ← 入库证据
 │   │   ├── reports/              ← INDEX/CURRENT_STATUS/预注册/preflight/gate/evidence/figures/archive

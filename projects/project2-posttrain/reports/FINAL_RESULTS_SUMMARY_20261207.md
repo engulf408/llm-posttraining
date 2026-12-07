@@ -1,6 +1,6 @@
 # 项目 2 最终结果汇总（2026-12-07）
 
-> 状态：所有训练/评测已完成；GPU 已空闲。服务器为容器且无 systemd，内部 shutdown/poweroff 失败，实例仍可达，需要在 Compshare 控制台停止。  
+> 状态：所有训练/评测已完成；GPU 已空闲。服务器为容器且无 systemd，内部 shutdown/poweroff 失败；当前 SSH 已不可达，实际实例状态以 Compshare 控制台为准。  
 > E 只评一次；以下补充实验均为 secondary/diagnostic，不改变 E primary。
 
 ## 1. E 主结果（0.6B）
@@ -18,7 +18,7 @@
 主比较：
 
 ```text
-DAPO vs GRPO, 2seed = -0.22pp，CI 跨 0，不显著
+Δ=GRPO−DAPO, 2seed = -0.22pp（DAPO 高 0.22pp），CI 跨 0，不显著
 DAPO vs SFT = +1.28pp，CI [-0.32,+2.88]，不显著
 GRPO vs SFT = +1.01pp，CI [-0.60,+2.65]，不显著
 ```
@@ -104,17 +104,31 @@ DAPO 没有改善风险—覆盖
 ```text
 100 步 / group_size 4 / 单 seed / E_math500 only
 不是显著性检验，不是 7B 外推
-0.6B DAPO E_math500 57.6%，仍高于 1.7B DAPO 52.4%
+0.6B DAPO E_math500 34.8%，低于 1.7B DAPO 52.4%
 ```
 
 结论：
 
-> **1.7B 的 DAPO 方向性高于 GRPO/SFT，但规模/步数不足，不能证明“0.6B null 是容量导致”。**
+> **1.7B DAPO 方向性高于 GRPO/SFT，且高于 0.6B DAPO 的 34.8%；但 100 步/单 seed/E_math500 only，不能证明“0.6B null 是容量导致”，也不能说容量已排除。**
+
+## 5b. DAPO LOO（修正后）
+
+| Arm | GSM8K | MATH-500 |
+|---|---:|---:|
+| 完整 DAPO s42 | 63.31% | 34.80% |
+| no_ds | 61.71% | 32.20% |
+| no_clip_high | 62.32% | 34.40% |
+| no_token_level | 58.61% | 36.20% |
+| no_overlong | 63.99% | 35.20% |
+
+```text
+LOO MATH-500 与完整 DAPO 同量级；GSM8K 上 no_token/no_ds 方向性下降；单 seed，不写机制显著。
+```
 
 ## 6. 最终判断
 
 ```text
-E primary：DAPO vs GRPO 不显著
+E primary：DAPO 不显著优于 GRPO（Δ=GRPO−DAPO -0.22pp）
 B_band held-out：DAPO > GRPO > SFT（描述性）
 pass@k：DAPO 没有稳定优势
 abstention：DAPO 风险—覆盖不优

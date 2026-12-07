@@ -64,7 +64,7 @@ C dev 14/14；A6 GSM8K 53.68%/52.92%，F PPL 20.25。
 
 ## 4. Full E（四 benchmark，E once）
 
-| Arm | seed | GSM8K | MATH-500 | GSM-Sym | LiveMath | macro |
+| Arm | seed | GSM8K | GSM-Sym | LiveMath | MATH-500 | macro |
 |---|---:|---:|---:|---:|---:|---:|
 | SFT A2 | 42 | 62.09% | 55.00% | 6.50% | 35.00% | 39.65% |
 | BC | 42 | 60.96% | 54.40% | 7.00% | 36.40% | 39.69% |
@@ -82,9 +82,9 @@ C dev 14/14；A6 GSM8K 53.68%/52.92%，F PPL 20.25。
 
 | 对比 | 差值 | 95% CI | 判定 |
 |---|---:|---:|---|
-| DAPO vs GRPO, s42 | -0.269pp | [-1.844, +1.327] | 不显著 |
-| DAPO vs GRPO, s43 | -0.174pp | [-1.852, +1.418] | 不显著 |
-| **DAPO vs GRPO, 2seed** | **-0.222pp** | 两 seed CI 均跨 0 | **不显著** |
+| GRPO − DAPO, s42 | -0.269pp（DAPO 高 0.269pp） | [-1.844, +1.327] | 不显著 |
+| GRPO − DAPO, s43 | -0.174pp（DAPO 高 0.174pp） | [-1.852, +1.418] | 不显著 |
+| **GRPO − DAPO, 2seed** | **-0.222pp（DAPO 高 0.222pp）** | 两 seed CI 均跨 0 | **不显著** |
 | DAPO vs SFT | +1.278pp | [-0.319, +2.881] | 不显著 |
 | GRPO vs SFT | +1.009pp | [-0.603, +2.650] | 不显著 |
 
@@ -99,7 +99,7 @@ DAPO vs SFT 只有方向性 +1.28pp，不显著
 
 | Arm | GSM8K | MATH-500 |
 |---|---:|---:|
-| 完整 DAPO s42（E 参考） | 63.31% | 57.60% |
+| 完整 DAPO s42（E 参考） | 63.31% | 34.80% |
 | no_ds | 61.71% | 32.20% |
 | no_clip_high | 62.32% | 34.40% |
 | no_token_level | 58.61% | 36.20% |
@@ -110,7 +110,7 @@ DAPO vs SFT 只有方向性 +1.28pp，不显著
 ```text
 LOO 只在 GSM8K + MATH-500 两 benchmark 评测
 与完整 DAPO 的 E 主表不是同一评测表
-MATH-500 差距异常大，先做 config/run 审计
+LOO MATH-500 与完整 DAPO 同量级；GSM8K 上 no_token/no_ds 有方向性下降，但单 seed
 不得据此写“机制显著有效”
 ```
 
@@ -146,5 +146,5 @@ E 只评一次
 PPO invalid，不进方法结论
 DAPO LOO 仅机制诊断
 K12/E_business 是 GSM8K 代理
-DAPO vs GRPO 不显著
+DAPO 不显著优于 GRPO（Δ=GRPO−DAPO -0.22pp）
 ```

@@ -22,3 +22,5 @@ results/local/
 # ===== 本地临时 =====
 tmp/
 .run/
+
+~$*

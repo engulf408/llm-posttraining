@@ -110,8 +110,8 @@ E_MACRO = [
 CONTRASTS = [
     dict(name="GRPO - SFT", seed="s42", delta=+1.009, lo=-0.603, hi=+2.650),
     dict(name="DAPO - SFT", seed="s42", delta=+1.278, lo=-0.319, hi=+2.881),
-    dict(name="DAPO - GRPO", seed="s43", delta=-0.174, lo=-1.852, hi=+1.418),
-    dict(name="DAPO - GRPO", seed="s42", delta=-0.269, lo=-1.844, hi=+1.327),
+    dict(name="GRPO - DAPO", seed="s43", delta=-0.174, lo=-1.852, hi=+1.418),
+    dict(name="GRPO - DAPO", seed="s42", delta=-0.269, lo=-1.844, hi=+1.327),
 ]
 DAPO_GRPO_2SEED = -0.222
 MDE = 1.5
@@ -137,7 +137,7 @@ GATE = [("SFT A2", 17.33, 64.67), ("DPO", 16.00, 64.00), ("GRPO", 20.00, 72.00),
 
 # 1.7B scale check (FINAL_RESULTS_SUMMARY §5), E_math500 n=500
 SCALE_17B = [("SFT", 49.8, 76.0), ("GRPO", 51.0, 80.6), ("DAPO", 52.4, 83.4)]
-DAPO_06B_MATH500 = 57.6   # FULL_RESULTS_TABLE §1: DAPO s42, E_math500 subset
+DAPO_06B_MATH500 = 34.8   # correct E_math500 (aggregate order: gsm8k, gsm-sym, livemath, math500)
 
 # data split (DATA_SPLIT_USAGE.md)
 DATA_ROWS = [
@@ -486,7 +486,7 @@ def fig_forest(src: dict, path: Path) -> Path:
         f.text(xm(gv), H - bottom + 0.14, f"{gv:+d}" if gv else "0", 7.0, False, MUTED_HEX, "mm")
     f.text((x0 + x1) / 2, H - bottom + 0.31, f"差值（pp）· 灰带 = ±MDE {MDE}pp", 6.6, False, MUTED_HEX, "mm")
 
-    rows = CONTRASTS + [dict(name="DAPO - GRPO", seed="2seed", delta=DAPO_GRPO_2SEED,
+    rows = CONTRASTS + [dict(name="GRPO - DAPO", seed="2seed", delta=DAPO_GRPO_2SEED,
                              lo=None, hi=None)]
     n = len(rows)
     slot = (y1 - y0) / n
@@ -503,7 +503,7 @@ def fig_forest(src: dict, path: Path) -> Path:
             pts = [(xm(c["delta"]), cy - 0.062), (xm(c["delta"]) + 0.062, cy),
                    (xm(c["delta"]), cy + 0.062), (xm(c["delta"]) - 0.062, cy)]
             f.d.polygon([(f.P(a), f.P(b)) for a, b in pts], fill="#" + TEAL_HEX)
-            ci_txt = "CI 端点未汇总"
+            ci_txt = "两 seed CI 均跨 0"
         f.text(W - 0.06, cy - 0.085, f"{c['delta']:+.2f}", 7.6, True, RED_HEX, "rm")
         f.text(W - 0.06, cy + 0.09, ci_txt, 6.4, False, MUTED_HEX, "rm")
     # legend note (top-left, keeps the tick labels clear)
@@ -630,7 +630,7 @@ def fig_transfer(src: dict, path: Path) -> Path:
     groups = [
         ("DAPO - SFT", 5.63, 1.278, (-0.319, 2.881)),
         ("GRPO - SFT", 3.18, 1.009, (-0.603, 2.650)),
-        ("DAPO - GRPO", 2.45, DAPO_GRPO_2SEED, None),
+        ("GRPO - DAPO", 2.45, DAPO_GRPO_2SEED, None),
     ]
     gw = (x1 - x0) / len(groups)
     bw = gw * 0.24
@@ -790,21 +790,21 @@ def fig_scale17b(src: dict, path: Path) -> Path:
     left, right, top, bottom = 0.52, 0.22, 0.20, 0.62
     x0, x1 = left, W - right
     y0, y1 = top, H - bottom
-    vmin, vmax = 40.0, 62.0
+    vmin, vmax = 30.0, 62.0
 
     def ym(v: float) -> float:
         return _lerp(y1, y0, (v - vmin) / (vmax - vmin))
 
-    for gv in (40, 45, 50, 55, 60):
+    for gv in (30, 35, 40, 45, 50, 55, 60):
         gy = ym(gv)
         f.line([(x0, gy), (x1, gy)], LINE_HEX, 0.9)
         f.text(x0 - 0.06, gy, f"{gv}", 6.8, False, MUTED_HEX, "rm")
-    f.text(x0 - 0.06, y0 - 0.15, "E_math500 pass@1（%）；y 轴起点 40", 6.5, False, MUTED_HEX, "lm")
+    f.text(x0 - 0.06, y0 - 0.15, "E_math500 pass@1（%）；y 轴起点 30", 6.5, False, MUTED_HEX, "lm")
 
     # 0.6B reference line
     ry = ym(DAPO_06B_MATH500)
     f.line([(x0, ry), (x1 - 0.05, ry)], TEAL_HEX, 1.2, dash=(0.06, 0.045))
-    f.text(x0 + 0.06, ry + 0.10, "0.6B DAPO 57.6（E_math500, s42）", 6.4, True, TEAL_HEX, "lm")
+    # reference label moved below plot to avoid overlapping the SFT bar
 
     gw = (x1 - x0) / 3
     bw = gw * 0.42
@@ -1229,16 +1229,16 @@ def s01_cover(prs: Presentation) -> None:
 def s02_overview(prs: Presentation) -> None:
     page = 2
     notes = ("这一页先给三张卡：第一张是统计结论，E 上 DAPO 40.84、GRPO 40.62、SFT 39.65，"
-             "但 2seed 差值 -0.22pp、CI 跨 0，所以只能写“未观察到显著差异”。"
+             "但 Δ=GRPO−DAPO 2seed 差值 -0.22pp（DAPO 高 0.22pp）、CI 跨 0，所以只能写“未观察到显著差异”。"
              "第二张是迁移：held-out 204 条上 DAPO 对 SFT +5.63pp，到 E 只剩 +1.28pp 且 CI 跨 0，"
              "说明收益是分布内适配。第三张是决策：DAPO 不进部署候选。"
              "最后一行是“不能写”清单：不写显著、不写 RL 无效、不写容量唯一原因、不把 held-out 当 E。")
     slide = add_slide(prs, "00 / 速览", "一页速览：三个结论、一个决策",
-                      "E 上 DAPO vs GRPO -0.22pp（CI 跨 0）；分布内有提升但未迁移到 E；决策是不上线 DAPO。",
+                      "E 上 Δ=GRPO−DAPO -0.22pp（DAPO 高 0.22pp）（CI 跨 0）；分布内有提升但未迁移到 E；决策是不上线 DAPO。",
                       notes, page)
     y, h, w = 1.80, 2.45, 3.84
     xs = [0.62, 4.75, 8.88]
-    card(slide, xs[0], y, w, h, "E PRIMARY · 统计", "-0.22pp", 
+    card(slide, xs[0], y, w, h, "E PRIMARY · 统计", "Δ −0.22pp", 
          "DAPO 40.84% vs GRPO 40.62%（2 seed）；95% CI 跨 0 → 未观察到显著差异。"
          "DAPO vs SFT +1.28pp，CI [-0.32, +2.88]，未达 MDE 1.5pp。", BLUE, 21,
          "判定：未观察到显著差异")
@@ -1280,7 +1280,7 @@ def s03_questions(prs: Presentation) -> None:
         ("RQ1 · 起点", "0.6B SFT 选 A2 还是 A3？", "宏平均 Δ ≥ MDE 且 95% CI 不含 0 才算稳定差异",
          "→ S6：+0.26pp，未观察到稳定差异，选 A2", BLUE),
         ("RQ2 · 方法", "DAPO 是否优于 DPO / PPO / GRPO？", "E 上 paired macro Δ ≥ 1.5pp 且 CI 不含 0",
-         "→ S8–S9：DAPO vs GRPO -0.22pp，null", TEAL),
+         "→ S8–S9：Δ=GRPO−DAPO -0.22pp（DAPO 高 0.22pp），null", TEAL),
         ("RQ3 · 业务", "RL 能否改善 K12 风险—覆盖？", "wrong-accept ≤ 5% 下 coverage Δ ≥ 2pp 且 CI 不含 0",
          "→ S13：DAPO wrong-accept 8.5%，不支持", RED),
     ]
@@ -1502,7 +1502,7 @@ def s08_e_primary(prs: Presentation) -> None:
              "DAPO 减 SFT +1.28，CI [-0.32, +2.88]；GRPO 减 SFT +1.01。MDE 是 1.5pp，所以最大方向性也没过线。"
              "2 seed 均值 -0.22pp 只有点估计，最终汇总没给 CI 端点，所以图上不画 whisker，只标注“两 seed CI 均跨 0”。")
     slide = add_slide(prs, "03 / 证据 · E PRIMARY", "E 主结果：DAPO 最高，但不显著优于 GRPO",
-                      "DAPO 没有显著优于 GRPO：40.84% vs 40.62%（2seed -0.22pp，CI 跨 0）；vs SFT +1.28pp 也未过 MDE。",
+                      "DAPO 没有显著优于 GRPO：40.84% vs 40.62%（Δ=GRPO−DAPO 2seed -0.22pp，即 DAPO 高 0.22pp；CI 跨 0）；vs SFT +1.28pp 也未过 MDE。",
                       notes, page)
     slide.shapes.add_picture(str(FIG_DIR / "F1_e_macro.png"), Inches(0.62), Inches(1.78),
                              width=Inches(6.05), height=Inches(2.95))
@@ -1530,7 +1530,7 @@ def s09_e_attribution(prs: Presentation) -> None:
     page = 9
     notes = ("这是项目的中心页：E primary 的完整归因。假设是 DAPO 四机制在 0.6B、B_band、250 步下应该优于 GRPO；"
              "自变量是 DAPO recipe；对照是 GRPO 两个 seed、SFT 锚点；判定是 Δ≥1.5pp 且 CI 不含 0。"
-             "结果 -0.22pp，直接原因是统计上 CI 跨 0 且效应小于 MDE。"
+             "结果 Δ=GRPO−DAPO -0.22pp（DAPO 高 0.22pp），直接原因是统计上 CI 跨 0 且效应小于 MDE。"
              "竞争解释有五类：250 步预算、B_band 到 E 的迁移、0.6B 容量、机制可能 no-op、recipe 差异；"
              "这些非互斥，当前实验不能分离。所以证据强度是“对稳定大效应的否定强，对小效应弱”。"
              "决策含义：不把 DAPO 作为上线候选，也不追加 0.6B 同配方预算。")
@@ -1542,7 +1542,7 @@ def s09_e_attribution(prs: Presentation) -> None:
         ("对照", "GRPO 2 seed（s42/s43）；SFT A2 为锚点；BC / DPO / KL0 / DS control 单 seed 辅助"),
         ("数据/评测", "D-EVAL-TEST-E 2,519 题（4 benchmark），benchmark-macro pass@1，2 seed"),
         ("判定标准", "Δ ≥ MDE 1.5pp 且 paired bootstrap 95% CI 不含 0"),
-        ("结果", "DAPO 40.84% / GRPO 40.62% / SFT 39.65%；2seed -0.22pp；vs SFT +1.28pp [-0.32, +2.88]"),
+        ("结果", "DAPO 40.84% / GRPO 40.62% / SFT 39.65%；Δ=GRPO−DAPO 2seed -0.22pp（DAPO 高 0.22pp）；vs SFT +1.28pp [-0.32, +2.88]"),
         ("直接原因", "统计：CI 跨 0 且 |Δ| < MDE；0.22pp 只有 MDE 的约 1/7"),
         ("竞争解释", "250 步预算 / B_band→E 迁移 / 0.6B 容量 / 机制 no-op / recipe 差异（非互斥，不能分离）"),
         ("证据强度", "强：否定 >1.5pp 的稳定大效应；弱：不能排除 <1.5pp 的小效应"),
@@ -1641,7 +1641,7 @@ def s11_transfer(prs: Presentation) -> None:
         ("对照", "同一组方法对照（vs SFT / GRPO）"),
         ("数据/评测", "held-out 204（描述性）/ E 2,519（paired macro）"),
         ("判定标准", "迁移 = 方向一致且 E 上 CI 不含 0"),
-        ("结果", "分布内 +5.63/+3.18 → E +1.28/+1.01；DAPO-GRPO -0.22"),
+        ("结果", "分布内 +5.63/+3.18 → E +1.28/+1.01；GRPO-DAPO -0.22（DAPO 高 0.22pp）"),
         ("直接原因", "E 上效应缩小到 <MDE 且 CI 跨 0"),
         ("竞争解释", "预算 / 分布 / 容量 / 机制 / recipe，非互斥"),
         ("证据强度", "中（方向清楚，原因不可分离）"),
@@ -1748,10 +1748,10 @@ def s14_scale17b(prs: Presentation) -> None:
              "GRPO 和 DAPO 各 100 步、group_size 4、单 seed 42，只评 E_math500 500 题。"
              "结果 SFT 49.8、GRPO 51.0、DAPO 52.4，DAPO 对 GRPO +1.4pp、对 SFT +2.6pp，方向一致。"
              "但这不是显著性检验：没有 CI、单 seed、单 benchmark、只有 100 步。"
-             "更关键的是 0.6B 的 DAPO 在 E_math500 是 57.6%，仍然高于 1.7B 的 52.4%，"
-             "所以不能把 0.6B 的 null 归因于容量；要判断容量，得 250 步 × 2 seed × full E。")
+             "0.6B 的 DAPO 在 E_math500 是 34.8%，低于 1.7B 的 52.4%，方向反而支持容量假设；但这不是证明。"
+             "0.6B null 可能部分来自容量；但 1.7B 只有 100 步/单 seed，不能证明容量为唯一因素。")
     slide = add_slide(prs, "03 / 证据 · 1.7B SCALE", "1.7B scale check：只有方向性",
-                      "1.7B DAPO 52.4% > GRPO 51.0% > SFT 49.8%，但 100 步/单 seed/E_math500 only，不能证明容量假设。",
+                      "1.7B DAPO 52.4% > GRPO 51.0% > SFT 49.8%，方向性支持容量假设；但 100 步/单 seed/E_math500 only，不能证明唯一原因。",
                       notes, page)
     slide.shapes.add_picture(str(FIG_DIR / "F8_scale17b.png"), Inches(0.62), Inches(1.78),
                              width=Inches(6.20), height=Inches(2.75))
@@ -1764,13 +1764,13 @@ def s14_scale17b(prs: Presentation) -> None:
     add_text(slide, 7.20, 2.10, 5.36, 1.02, [
         P(T("100 步 · group_size 4 · 单 seed 42 · E_math500 only（n=500）", 8.4, True, INK2), ls=1.16),
         P(T("不是显著性检验；不是 7B 外推；不改 E primary 结论", 8.2, False, INK2), ls=1.16),
-        P(T("→ 结论只到「方向性」，不能证明容量假设", 8.0, True, AMBER), ls=1.16),
+        P(T("→ 方向性支持容量假设；不能证明唯一原因", 8.0, True, AMBER), ls=1.16),
         P(T("要证明容量：1.7B 250 步 × 2 seed × full E", 8.0, False, MUTED), ls=1.16),
     ])
     add_shape(slide, 7.05, 3.32, 5.66, 1.02, PANEL)
     add_text(slide, 7.20, 3.40, 5.4, 0.88, [
-        P(T("反例｜", 8.2, True, RED), T("0.6B DAPO 在 E_math500 是 57.6%，仍高于 1.7B DAPO 52.4%", 8.2, False, INK2)),
-        P(T("→ 不能把 0.6B 的 null 归因于「容量不够」", 7.9, False, MUTED), sb=3),
+        P(T("反例｜", 8.2, True, RED), T("0.6B DAPO 在 E_math500 是 34.8%，低于 1.7B DAPO 52.4%", 8.2, False, INK2)),
+        P(T("→ 0.6B null 可能部分来自容量，但 1.7B 也不足以证明", 7.9, False, MUTED), sb=3),
     ])
     add_text(slide, 0.62, 5.10, 6.0, 0.18, [P(T("归因表 · 1.7B scale check", 7.8, True, INK))])
     attr = [
@@ -1905,7 +1905,7 @@ def s17_total(prs: Presentation) -> None:
                       notes, page)
     rows = [
         ("实验", "关键数字", "判定", "证据强度", "不能说明"),
-        ("E primary（七臂）", "DAPO 40.84 / GRPO 40.62；-0.22pp", "未观察到显著差异", "强（大效应）/ 弱（小效应）", "<1.5pp 小效应、7B"),
+        ("E primary（七臂）", "DAPO 40.84 / GRPO 40.62；Δ=GRPO−DAPO -0.22pp（DAPO 高 0.22pp）", "未观察到显著差异", "强（大效应）/ 弱（小效应）", "<1.5pp 小效应、7B"),
         ("held-out 204", "24.26 / 21.81 / 18.63", "分布内描述性提升", "中", "泛化 / 上线"),
         ("迁移", "+5.63 → +1.28（CI 跨 0）", "无 E 迁移", "中", "迁移损失的原因"),
         ("pass@k 250", "pass@8 59.2 vs 60.0", "无采样优势", "中", "完整 E / 推理上限"),
@@ -2124,7 +2124,7 @@ ALLOW_BEFORE = ["不写", "不能写", "不等于", "不是", "避免", "禁止"
 
 
 REQUIRED = [
-    "DAPO 没有显著优于 GRPO", "-0.22pp", "40.84", "40.62", "39.65",
+    "DAPO 没有显著优于 GRPO", "Δ −0.22pp", "40.84", "40.62", "39.65",
     "204", "18.63", "21.81", "24.26", "+5.63pp",
     "pass@8", "59.2", "60.0", "250",
     "abstention", "55.4", "8.5",

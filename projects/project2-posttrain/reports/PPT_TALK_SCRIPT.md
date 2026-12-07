@@ -1,3 +1,5 @@
+> **已废弃：本文件按旧 19 页 v1 编号；v2 讲稿见 `PPT_TALK_SCRIPT_V2.md`。**
+
 # PPT 10 分钟讲稿
 
 > 对象：后训练/算法/工程实习面试  
@@ -25,7 +27,7 @@
 
 ## 4:20–5:20 E 主结果（Slide 9–10）
 
-“E 只评一次。DAPO macro 40.84%，GRPO 40.62%，SFT 39.65%。但 paired CI 显示：DAPO vs GRPO 2seed -0.22pp，CI 跨 0；DAPO vs SFT +1.28pp，CI 跨 0；MDE 1.5pp。所以结论是 null，不是 DAPO 显著。”
+“E 只评一次。DAPO macro 40.84%，GRPO 40.62%，SFT 39.65%。但 paired CI 显示：Δ=GRPO−DAPO 2seed −0.22pp（DAPO 高 0.22pp），CI 跨 0；DAPO vs SFT +1.28pp，CI 跨 0；MDE 1.5pp。所以结论是 null，不是 DAPO 显著。”
 
 ## 5:20–6:10 为什么 null（Slide 11）
 

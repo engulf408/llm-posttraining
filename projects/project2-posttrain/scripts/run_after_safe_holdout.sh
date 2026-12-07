@@ -20,9 +20,9 @@ echo "=== pass@k ==="
 for name in sft grpo42 grpo43 dapo42 dapo43; do
   f="$OUT/passk_e_math500_${name}.json"
   [ -f "$f" ] && { echo "skip $name"; continue; }
-  timeout 7200 "$PY" src/eval_passk.py --model "$MODEL" --adapter "${ADAPTER[$name]}" \
+  timeout 5400 "$PY" src/eval_passk.py --model "$MODEL" --adapter "${ADAPTER[$name]}" \
     --data data/processed/E_math500.jsonl --out "$f" \
-    --n 8 --k 1 4 8 --batch-prompts 2 --max-new-tokens 512 --verify-timeout 5 \
+    --limit 250 --n 8 --k 1 4 8 --batch-prompts 2 --max-new-tokens 512 --verify-timeout 5 \
     || echo "WARN: passk $name failed"
 done
 

@@ -29,7 +29,7 @@
 
 | 对比 | 差值 | 95% CI | 判定 |
 |---|---:|---:|---|
-| DAPO vs GRPO, 2seed | -0.22pp | 两 seed 均跨 0 | 不显著 |
+| GRPO − DAPO, 2seed | -0.22pp（DAPO 高 0.22pp） | 两 seed 均跨 0 | 不显著 |
 | DAPO vs SFT | +1.28pp | [-0.32, +2.88] | 不显著 |
 | GRPO vs SFT | +1.01pp | [-0.60, +2.65] | 不显著 |
 
@@ -113,7 +113,7 @@ DAPO vs GRPO +1.4pp
 
 ```text
 100 步 / group_size 4 / 单 seed / E_math500 only
-0.6B DAPO E_math500 57.6%，仍高于 1.7B
+0.6B DAPO E_math500 34.8%，低于 1.7B
 ```
 
 结论：

@@ -6,7 +6,7 @@
 
 ## 1. E 四 benchmark pass@1
 
-| Arm | seed | GSM8K | MATH-500 | GSM-Symbolic | LiveMathBench | macro pass@1 |
+| Arm | seed | GSM8K | GSM-Symbolic | LiveMathBench | MATH-500 | macro pass@1 |
 |---|---:|---:|---:|---:|---:|---:|
 | SFT A2 | 42 | 0.6209 | 0.5500 | 0.0650 | 0.3500 | 0.3965 |
 | BC | 42 | 0.6096 | 0.5440 | 0.0700 | 0.3640 | 0.3969 |
@@ -38,9 +38,9 @@
 
 | 对比 | 差值 | 95% CI | 判定 |
 |---|---:|---:|---|
-| DAPO vs GRPO, s42 | -0.269pp | [-1.844, +1.327]pp | 不显著 |
-| DAPO vs GRPO, s43 | -0.174pp | [-1.852, +1.418]pp | 不显著 |
-| **DAPO vs GRPO, 2seed** | **-0.222pp** | 两 seed CI 均跨 0 | **未观察到显著差异** |
+| GRPO − DAPO, s42 | -0.269pp（DAPO 高 0.269pp） | [-1.844, +1.327]pp | 不显著 |
+| GRPO − DAPO, s43 | -0.174pp（DAPO 高 0.174pp） | [-1.852, +1.418]pp | 不显著 |
+| **GRPO − DAPO, 2seed** | **-0.222pp（DAPO 高 0.222pp）** | 两 seed CI 均跨 0 | **未观察到显著差异** |
 | DAPO vs SFT, s42 | +1.278pp | [-0.319, +2.881]pp | 不显著 |
 | GRPO vs SFT, s42 | +1.009pp | [-0.603, +2.650]pp | 不显著 |
 
@@ -80,7 +80,7 @@ abstention / K12：待
 ```text
 E 只评一次
 不跑 vLLM / pass@8
-DAPO vs GRPO 不显著
+DAPO 不显著优于 GRPO（Δ=GRPO−DAPO -0.22pp）
 DAPO 四机制已实现 ≠ 均有效
 LOO 只作机制诊断
 K12 是 GSM8K proxy

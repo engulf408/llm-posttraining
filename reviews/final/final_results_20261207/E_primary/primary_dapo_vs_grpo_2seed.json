@@ -1,0 +1,15 @@
+{
+  "n_seeds": 2,
+  "per_seed": [
+    -0.002689537528430629,
+    -0.001741849886277483
+  ],
+  "mean": -0.002215693707354056,
+  "min": -0.002689537528430629,
+  "max": -0.001741849886277483,
+  "estimand": "benchmark equal-weight macro, paired question-level bootstrap",
+  "seed_jsons": [
+    "/workspace/logs/rl_full/eval_resume/primary_dapo_vs_grpo_s42.json",
+    "/workspace/logs/rl_full/eval_resume/primary_dapo_vs_grpo_s43.json"
+  ]
+}

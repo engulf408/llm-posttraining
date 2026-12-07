@@ -78,18 +78,18 @@ LOO 用 GSM8K/MATH-500 诊断，不能替代 E primary
 > **A 训 SFT，BBAND 训 RL，DPO pairs 来自 BBAND，C/D1 只做选择/早停，E 只在最后评一次；K12⊂A6、E_business⊂E 已显式声明。**
 
 
-## 6. Post-full secondary（planned，不替代 E primary）
+## 6. Post-full secondary（completed，不替代 E primary）
 
 | Canonical | Legacy | 行数 | 用途 | 状态 |
 |---|---|---:|---|---|
-| `D-RL-EVAL-BHOLDOUTCAND` | B_holdout_candidates | 800 | 从 B\B_band 抽的候选 | planned；尚未跑 |
-| `D-RL-EVAL-BHOLDOUT` | B_band_holdout | tbd | held-out 难度带诊断 | planned；需先补 B∩/B_band∩=0 |
+| `D-RL-EVAL-BHOLDOUTCAND` | B_holdout_candidates | 800 | 从 B\B_band 抽的候选 | completed；候选池 |
+| `D-RL-EVAL-BHOLDOUT` | B_band_holdout | 204 | held-out 难度带诊断 | completed；DAPO s42 1 timeout；描述性 |
 | `D-EVAL-TEST-EMATH500` | E_math500 | 500 | pass@k secondary | 只用 E-MATH500；E pass@1 仍只评一次 |
 
 补充：
 
 ```text
-B_band_holdout 在用于 held-out 结论前，必须记录题级重叠与来源；
+B_band_holdout 已用完：204 条，来自 B\B_band 候选，不与 B_band 训练 prompt 重叠；结果 JSON 在 final_results_20261207；
 pass@k 只作 secondary，不能用于选 checkpoint/阈值。
 旧 dpo_pairs_06b.jsonl（2655）deprecated，不用于 v2.3.9 full。
 13-gram 污染检查见 data/DATA_CARD.md（A&E 9 个近重复低于警告线）。

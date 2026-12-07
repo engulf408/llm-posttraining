@@ -15,7 +15,7 @@
 | F5 | S11 左 | 分组柱（分布内 vs 分布外）+ CI | 同组对比在 held-out +5.63/+3.18pp，在 E 只剩 +1.28/+1.01pp 且不显著 |
 | F6 | S12 左 | 折线（pass@1/4/8，含 per-seed 淡线） | DAPO pass@8 59.2% < GRPO 60.0%，无采样覆盖优势 |
 | F7 | S13 左 | 双面板柱（coverage 堆叠 + wrong-accept + CI） | GRPO coverage 55.4% 最高；DAPO wrong-accept 8.5% 最差 |
-| F8 | S14 左 | 柱状 + 参考线 | 1.7B 52.4/51.0/49.8，方向性 +1.4pp；0.6B DAPO 57.6% 仍更高 |
+| F8 | S14 左 | 柱状 + 参考线 | 1.7B 52.4/51.0/49.8，方向性 +1.4pp；0.6B DAPO 34.8% 低于 1.7B |
 | F9 | S15 上 | 四联时间序列（500 步） | PPO s42：KL 爆、reward→0、EOS→0、len→512、trunc→1.0 |
 | F10 | S16 左 | 形状流程 + 96/204→204/204 条 | verifier 病态 LaTeX 卡死被 subprocess 硬超时修复 |
 | T1 | S4 左 | 数据表 | 题级互斥 + E once |
@@ -103,9 +103,9 @@
 
 ### F8 · 1.7B scale check
 
-- 数据源：`FINAL_RESULTS_SUMMARY_20261207.md` §5；`sft17_E_math500.json` 49.8/76.0、`grpo_E_math500.json` 51.0/80.6、`dapo_E_math500.json` 52.4/83.4；0.6B DAPO E_math500 57.6% 来自 `FULL_RESULTS_TABLE_20261206.md` §1（E_math500 子集 pass@1）
+- 数据源：`FINAL_RESULTS_SUMMARY_20261207.md` §5；`sft17_E_math500.json` 49.8/76.0、`grpo_E_math500.json` 51.0/80.6、`dapo_E_math500.json` 52.4/83.4；0.6B DAPO E_math500 34.8% 来自 `FULL_RESULTS_TABLE_20261206.md` §1（E_math500 子集 pass@1）
 - 图型：柱状（SFT 灰 / GRPO 蓝 / DAPO 青）+ 参考虚线
-- 标注：柱顶 pass@1 与 format；虚线 `0.6B DAPO 57.6（E_math500，s42）`；右下边界框 `100 步 / group_size 4 / 单 seed 42 / E_math500 only（n=500）`
+- 标注：柱顶 pass@1 与 format；虚线 `0.6B DAPO 34.8（E_math500，s42）`；图注说明；右下边界框 `100 步 / group_size 4 / 单 seed 42 / E_math500 only（n=500）`
 - 这张图说明：1.7B 上 DAPO 方向性高于 GRPO/SFT（+1.4 / +2.6pp）
 - 这张图不能说明：容量假设成立；7B 外推；显著性（单 seed，无 CI）
 

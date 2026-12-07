@@ -2,11 +2,11 @@
 
 ## Q1 为什么 DAPO 不显著？
 
-E 上 DAPO vs GRPO 2seed -0.22pp，CI 跨 0；MDE 1.5pp。当前设计只能排除 >1.5pp 的稳定提升，不能排除小效应。不能写“DAPO 无效”。
+E 上 Δ=GRPO−DAPO 2seed −0.22pp（即 DAPO 点估计高 0.22pp），CI 跨 0；MDE 1.5pp。当前设计只能排除 >1.5pp 的稳定提升，不能排除小效应。不能写“DAPO 无效”。
 
 ## Q2 是不是模型太小？
 
-容量是合理假设，但没有被隔离。1.7B 只有 100 步、单 seed、单 benchmark；0.6B DAPO 在 E_math500 的 57.6% 仍高于 1.7B 的 52.4%。所以不能把 null 归因于容量。
+容量是合理假设，但没有被隔离。1.7B 只有 100 步、单 seed、单 benchmark；0.6B DAPO 在 E_math500 的 34.8% 低于 1.7B 的 52.4%；1.7B 方向性更高，但 100 步/单 seed，容量未隔离。所以不能把 null 归因于容量。
 
 ## Q3 为什么 held-out 有提升、E 没有？
 

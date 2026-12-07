@@ -19,7 +19,7 @@ DAPO vs GRPO：+2.45pp
 ### 分布外（E 四 benchmark）
 
 ```text
-DAPO vs GRPO 2seed：-0.22pp，CI 跨 0
+Δ=GRPO−DAPO 2seed：−0.22pp（DAPO 高 0.22pp），CI 跨 0
 DAPO vs SFT：+1.28pp，CI [-0.32,+2.88]，不显著
 ```
 

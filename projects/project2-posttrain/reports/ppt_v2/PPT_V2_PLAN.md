@@ -44,7 +44,7 @@
 
 - 章节：00 速览
 - 标题：一页速览：三个结论、一个决策
-- 一句话结论：E 上 DAPO vs GRPO −0.22pp（CI 跨 0）；分布内有提升但未迁移到 E；决策是不上线 DAPO。
+- 一句话结论：E 上 Δ=GRPO−DAPO −0.22pp（DAPO 高 0.22pp，CI 跨 0）；分布内有提升但未迁移到 E；决策是不上线 DAPO。
 - 内容要素：三张结论卡
   1. E primary：DAPO 40.84% / GRPO 40.62% / SFT 39.65% → −0.22pp，CI 跨 0，未观察到显著差异
   2. 分布内 vs 分布外：held-out 204 条 DAPO 24.26% vs SFT 18.63%（+5.63pp）；E 上 DAPO vs SFT +1.28pp，CI [−0.32,+2.88]
@@ -123,7 +123,7 @@
 
 - 章节：03 证据
 - 标题：E 主结果：DAPO 最高，但没有显著优于 GRPO
-- 一句话结论：DAPO 40.84% / GRPO 40.62% / SFT 39.65%；DAPO vs GRPO 2seed −0.22pp，CI 跨 0。
+- 一句话结论：DAPO 40.84% / GRPO 40.62% / SFT 39.65%；Δ=GRPO−DAPO 2seed −0.22pp（DAPO 高 0.22pp），CI 跨 0。
 - 内容要素：
   - 图 F1（左）：E 四 benchmark macro pass@1 七臂柱状（SFT 39.65 / BC 39.69 / DPO 40.26 / GRPO 40.62 / KL0 40.63 / DS control 40.69 / DAPO 40.84）；标注 DPO/GRPO/DAPO 为 2 seed，其余 1 seed；轴起点 38 并在图注声明
   - 图 F2（右）：主比较差值 + 95% CI forest（DAPO−GRPO s42 −0.269 [−1.844,+1.327]；s43 −0.174 [−1.852,+1.418]；DAPO−SFT +1.278 [−0.319,+2.881]；GRPO−SFT +1.009 [−0.603,+2.650]）；±MDE 1.5pp 阴影；2seed 均值 −0.22pp 单独标注（端点未汇总，不画 whisker）
@@ -206,11 +206,11 @@
 - 标题：1.7B scale check：只有方向性 +1.4pp
 - 一句话结论：1.7B DAPO 52.4% > GRPO 51.0% > SFT 49.8%，但 100 步/单 seed/E_math500 only，不能证明容量假设。
 - 内容要素：
-  - 图 F8（左）：三臂柱状 + 格式率标注（49.8/76.0、51.0/80.6、52.4/83.4）；参考虚线 0.6B DAPO E_math500 57.6%（单 seed s42）
+  - 图 F8（左）：三臂柱状 + 格式率标注（49.8/76.0、51.0/80.6、52.4/83.4）；参考虚线 0.6B DAPO E_math500 34.8%（单 seed s42）
   - 右侧边界框（必写）：100 步 / group_size 4 / 单 seed 42 / E_math500 only / 非显著性检验 / 非 7B 外推
   - 归因表（compact）：假设=0.6B null 由容量限制；变量=1.7B + 100 步；对照=1.7B GRPO/SFT；数据=E_math500 500；判定=方向性支持容量假设；结果=+1.4pp（DAPO−GRPO）、+2.6pp（DAPO−SFT）；直接原因=方向一致但无 CI；竞争解释=步数不足/单 seed/单 benchmark/起点不同；证据强度=弱；不能说明=容量是原因 / 7B；决策=不据此改结论
 - 图/表：F8 + 边界框 + 归因表
-- speaker notes 要点：0.6B DAPO 在 E_math500 的 57.6% 仍高于 1.7B DAPO 52.4%，正好反驳“容量是唯一原因”；只有 1.7B 250 步 × 2 seed × full E 才能进一步判断。
+- speaker notes 要点：0.6B DAPO 在 E_math500 的 34.8% 低于 1.7B DAPO 52.4%；方向性支持容量假设，但 100 步/单 seed 不能证明；只有 1.7B 250 步 × 2 seed × full E 才能进一步判断。
 
 ### S15 · PPO 失败归因
 
