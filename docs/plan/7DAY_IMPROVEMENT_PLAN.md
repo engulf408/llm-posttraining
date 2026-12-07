@@ -188,7 +188,7 @@ DAPO s42 1 条 timeout 仍按错误计入
 产出：
 
 ```text
-reports/ppt/项目2_后训练实验_面试汇报_20261206.pptx
+reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx
 ```
 
 验收：

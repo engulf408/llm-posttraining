@@ -192,6 +192,36 @@
       "path": "reviews/final/final_results_20261207/sft_k12.json",
       "bytes": 4056,
       "sha256": "595a53b8de2f0318c6dbd6c41c8bfdcebf903af3fb558785d6fa1d01e681478f"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx",
+      "bytes": 563207,
+      "sha256": "a72e13acc1af081d0d314ab17e0dc22b02a3d5f50de53a59131d914f6732135c"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/ppt_v2/PPT_V2_PLAN.md",
+      "bytes": 24188,
+      "sha256": "039fbc9710bb4970fef1fe54b4296ef915f7b18fd0e7662cc286c315f61fea67"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/ppt_v2/PPT_V2_FIGURE_PLAN.md",
+      "bytes": 11480,
+      "sha256": "0c54c89dee6af8ddb0130006c08e2a72f6ea83b48b1e09af73384c9ec5e808e7"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/ppt_v2/PPT_V2_RENDER_CHECK.md",
+      "bytes": 5272,
+      "sha256": "8d5398ef15c12c00075da8265c663752d55bb4b12c2f20b40eccd3de0f3d9a67"
+    },
+    {
+      "path": "projects/project2-posttrain/scripts/build_ppt_v2.py",
+      "bytes": 120823,
+      "sha256": "8dba2a0fda8d2ae379cb5f9d68ce5acd34135867a2247be0466a4823f8c0516a"
+    },
+    {
+      "path": "docs/agents/PPT_AGENT_PROMPT.md",
+      "bytes": 2108,
+      "sha256": "93bb453e6e3aea7db1f2f5e355f33051528f99a0d464a5526879ca54d3d4aa77"
     }
   ]
 }
