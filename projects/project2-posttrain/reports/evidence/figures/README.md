@@ -1,4 +1,4 @@
-# 实验图表（reports/figures/）
+# 实验图表（reports/evidence/figures/）
 
 > 状态（2026-12-03）：本目录 `fig1`–`fig5` 为**旧批次（2026-11-30）**图，仅作历史；
 > 当前 SFT 多 seed 图见 `sft_3seed/`；当前 RL 状态以 `../CURRENT_STATUS.md` 与 `../INDEX.md` 为准。

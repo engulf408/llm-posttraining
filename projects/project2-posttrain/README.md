@@ -8,13 +8,13 @@
 | 内容 | 路径 |
 |---|---|
 | 当前状态 | `reports/CURRENT_STATUS.md` |
-| 最终结果 | `reports/FINAL_RESULTS_SUMMARY_20261207.md` |
-| 技术报告 | `reports/FINAL_REPORT_20261207.md` |
-| 决策备忘 | `reports/DECISION_MEMO_20261207.md` |
-| 迁移分析 | `reports/TRANSFER_ANALYSIS_20261207.md` |
-| 最终 PPT | `reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
-| 10 分钟讲稿 | `reports/PPT_TALK_SCRIPT_V2.md` |
-| 面试追问 | `reports/INTERVIEW_QA.md` |
+| 最终结果 | `reports/final/FINAL_RESULTS_SUMMARY_20261207.md` |
+| 技术报告 | `reports/final/FINAL_REPORT_20261207.md` |
+| 决策备忘 | `reports/final/DECISION_MEMO_20261207.md` |
+| 迁移分析 | `reports/final/TRANSFER_ANALYSIS_20261207.md` |
+| 最终 PPT | `reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
+| 10 分钟讲稿 | `reports/interview/PPT_TALK_SCRIPT_V2.md` |
+| 面试追问 | `reports/interview/INTERVIEW_QA.md` |
 | 复现包 | `repro/README.md`、`repro/MANIFEST.json` |
 
 ## 2. 主结果
@@ -84,12 +84,12 @@ held-out 提升 = E 提升
 ## 4. 证据与复现
 
 ```text
-reports/gate/                         # gate 9 件
-reports/evidence/                     # C 证据
-reports/figures/                      # 结果图
-reviews/final/final_results_20261207/ # E / held-out / passk / abstention / 1.7B
-reviews/full_monitoring/20261206_0222_eval/   # E aggregate/primary
-reviews/full_monitoring/20261206_loo/         # LOO raw
+reports/evidence/gate/                    # gate 9 件
+reports/evidence/c/                       # C 证据
+reports/evidence/figures/                 # 结果图
+reviews/evidence/final_results_20261207/  # E / held-out / passk / abstention / 1.7B
+reviews/evidence/full_monitoring/20261206_0222_eval/   # E aggregate/primary
+reviews/evidence/full_monitoring/20261206_loo/         # LOO raw
 ```
 
 可复现命令：
@@ -117,8 +117,8 @@ pass@k 只评 250 条，是 secondary
 ## 5. 数据与命名
 
 - canonical 名见 `data/data_aliases.json` 与 `docs/design/DATA_NAMING.md`；
-- 数据切分见 `reports/DATA_SPLIT_USAGE.md`；
-- 题目级互斥 + E once 口径见 `reports/PREREGISTRATION_RL_20261202.md`。
+- 数据切分见 `reports/evidence/DATA_SPLIT_USAGE.md`；
+- 题目级互斥 + E once 口径见 `reports/evidence/PREREGISTRATION_RL_20261202.md`。
 
 ## 6. 目录
 
@@ -127,8 +127,11 @@ src/         训练/评测/verifier
 scripts/     数据/评测/编排/PPT 构建
 configs/     实验配置
 data/        数据卡 + aliases
-reports/     最终报告/证据/PPT
-reviews/     评审与原始结果
+reports/     报告
+  final/       最终结论
+  evidence/    证据与过程口径
+  interview/   PPT / 讲稿 / 追问
+reviews/     当前评审 + 原始结果
 repro/       可复现包
 ```
 

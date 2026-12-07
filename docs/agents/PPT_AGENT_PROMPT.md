@@ -84,7 +84,7 @@ PPO 四联时间序列
 ## 输出目录
 
 ```text
-projects/project2-posttrain/reports/ppt_v2/
+projects/project2-posttrain/reports/interview/ppt_v2/
   PPT_V2_PLAN.md
   PPT_V2_FIGURE_PLAN.md
   项目2_后训练实验_面试汇报_v2_20261207.pptx

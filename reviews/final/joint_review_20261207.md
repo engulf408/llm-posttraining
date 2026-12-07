@@ -1,7 +1,7 @@
 # 项目 2 最终联合评审（task-81，2026-12-07 23:30）
 
 - 审核人：审核智能体 auditor（只读；未跑 GPU）
-- 对象：`reports/FINAL_RESULTS_SUMMARY_20261207.md`、`FINAL_REPORT_20261207.md`、`DECISION_MEMO_20261207.md`、`TRANSFER_ANALYSIS_20261207.md`、`repro/README.md`、`repro/MANIFEST.json`、`ppt_v2/`、`reviews/final/final_results_20261207/`、`docs/plan/7DAY_IMPROVEMENT_PLAN.md`
+- 对象：`reports/final/FINAL_RESULTS_SUMMARY_20261207.md`、`FINAL_REPORT_20261207.md`、`DECISION_MEMO_20261207.md`、`TRANSFER_ANALYSIS_20261207.md`、`repro/README.md`、`repro/MANIFEST.json`、`ppt_v2/`、`reviews/evidence/final_results_20261207/`、`docs/plan/7DAY_IMPROVEMENT_PLAN.md`
 - 结论：**不通过（当前交付不能签为“结论可复现”）**。结论方向（E null、B_band 描述性提升、DAPO 不显著、no-go）**表述诚实且边界清楚**，但核心 E primary 与 1.7B 的数字缺少可核对 JSON/日志，repro 包指向缺失文件；修完 P0 后可转有条件通过。
 
 ## 0. 已核通过/合理项
@@ -20,7 +20,7 @@
 
 ### P0-1 E primary 宏平均/CI 无可核对证据
 - `FINAL_RESULTS_SUMMARY:8-28` 和 `FINAL_REPORT:43-57` 给出 E macro：SFT 39.65 / GRPO 40.62 / DAPO 40.84，以及 DAPO vs GRPO -0.22pp、DAPO vs SFT +1.28pp/CI、GRPO vs SFT +1.01pp/CI。
-- 但 `reviews/final/final_results_20261207/` 只有：
+- 但 `reviews/evidence/final_results_20261207/` 只有：
   - `dapo_E_math500.json`、`grpo_E_math500.json`（仅 E_math500）；
   - 无 SFT/BC/DPO/KL0/DS/DAPO 的 E_gsm8k/E_gsmsym/E_livemath 全量 JSON，也无 E macro/CI 计算文件。
 - 结论：**核心 E primary 数字不能从 repro 包复算**；`FINAL_REPORT` 写“结果 JSON 见 final_results”与目录内容不一致。期望：归档每臂 4 benchmark 的 eval JSON + 汇总/CI 脚本输出，或明确 E macro 由哪个 server artifact 生成并入库。
@@ -31,7 +31,7 @@
 - 结论：1.7B 方向性数字无法核验；PPT/讲稿中的 F8 scale 图同样缺证据。期望：归档 1.7B GRPO/DAPO E_math500 JSON+run record/log；若未保留，改为“未归档，不作数字结论”。
 
 ### P0-3 repro 包链接/清单与实际文件不一致
-- `repro/README.md:107` 指向已删除的 `reports/ppt/项目2_后训练实验_面试汇报_20261206.pptx`；实际交付是 `reports/ppt_v2/...v2_20261207.pptx`。
+- `repro/README.md:107` 指向已删除的 `reports/ppt/项目2_后训练实验_面试汇报_20261206.pptx`；实际交付是 `reports/interview/ppt_v2/...v2_20261207.pptx`。
 - `repro/MANIFEST.json` 同时包含旧 `reports/ppt/...20261206.pptx`（已删除）和 `ppt_v2`；E primary/1.7B 文件未列入。
 - `repro/README` 称“结果 JSON 见 final_results”，但缺 E macro/1.7B；快速校验命令 `check_data_naming.py --data-root data\processed` 在当前 server-only 数据上可能失败（本地无 B_band/dpo pairs）。
 - 结论：repro 包当前不能“新机器按 README 定位/复算所有结论”；修清单/路径后才满足交付。

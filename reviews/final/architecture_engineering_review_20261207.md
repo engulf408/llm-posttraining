@@ -2,7 +2,7 @@
 
 - 评审人：项目架构师 / architect（task-77 持续工件职责；**只读**、未跑 GPU、未改代码/数据/PPT）
 - 快照：`HEAD=b15e865`；worktree **dirty**（旧 PPT 删除、`run_after_safe_holdout.sh` 修改、`run_after_holdout.sh` untracked、PPT v2 临时锁文件 untracked）。
-- 评审对象：目录/模块化、scripts 可复现性、repro 包、data/results/PPT 工件边界、旧/新命名、monitoring/恢复、verifier 修复的工程价值；结论有效性参考 `FINAL_RESULTS_SUMMARY_20261207`、`FINAL_REPORT`、`DECISION_MEMO`、`TRANSFER_ANALYSIS`、`repro/`、`ppt_v2/`、`reviews/final/final_results_20261207/`。
+- 评审对象：目录/模块化、scripts 可复现性、repro 包、data/results/PPT 工件边界、旧/新命名、monitoring/恢复、verifier 修复的工程价值；结论有效性参考 `FINAL_RESULTS_SUMMARY_20261207`、`FINAL_REPORT`、`DECISION_MEMO`、`TRANSFER_ANALYSIS`、`repro/`、`ppt_v2/`、`reviews/evidence/final_results_20261207/`。
 
 ## 结论：**有条件通过（工程方向/结论可用；交付冻结与 repro 一致性还有 P0）**
 
@@ -11,7 +11,7 @@
 ## P0（交付前必须）
 
 1. **最终树未冻结/不干净**
-   - `git status`：旧 PPT 被删除（tracked D）；`run_after_safe_holdout.sh` 修改未提交；`run_after_holdout.sh` 未跟踪；`reports/ppt_v2/~$...pptx` 临时锁文件未跟踪。
+   - `git status`：旧 PPT 被删除（tracked D）；`run_after_safe_holdout.sh` 修改未提交；`run_after_holdout.sh` 未跟踪；`reports/interview/ppt_v2/~$...pptx` 临时锁文件未跟踪。
    - 影响：final 结果用的 pass@k/heldout 逻辑可能来自未提交脚本；交付压缩包/commit 与本地结果不一致。
    - 要求：提交/清理所有 final 脚本与 PPT 变更；删除/忽略 Office 锁文件；重新出 clean tree，记录 final commit。
 
@@ -21,7 +21,7 @@
    - 要求：统一 PPT 边界（保留旧版→恢复并 commit；否则删除引用并归档）；最终用脚本重新生成 MANIFEST（不能手工过期）；README 加 `repro/MANIFEST` 校验命令。
 
 3. **E primary 原始结果 JSON 不在 repro/最终 results 目录**
-   - `FINAL_REPORT_20261207.md` §8 写“结果 JSON 见 `reviews/final/final_results_20261207/`”；但该目录只有 held-out/pass@k/abstention/1.7B 等 19 个文件，**没有 E 四 benchmark 各 arm 的逐样本/逐 benchmark JSON**；E macro 39.65/40.84 只能追到 `FULL_RESULTS_TABLE_20261206.md`/PPT，无法按 JSON 独立复算。
+   - `FINAL_REPORT_20261207.md` §8 写“结果 JSON 见 `reviews/evidence/final_results_20261207/`”；但该目录只有 held-out/pass@k/abstention/1.7B 等 19 个文件，**没有 E 四 benchmark 各 arm 的逐样本/逐 benchmark JSON**；E macro 39.65/40.84 只能追到 `FULL_RESULTS_TABLE_20261206.md`/PPT，无法按 JSON 独立复算。
    - 要求：把 E primary 原始 eval JSON（或至少 per-benchmark per-arm JSON + aggregate）纳入 results/repro 并在 FINAL_REPORT 指向；否则 E primary 的“结果 JSON 可核”不成立。
 
 4. **final pass@k/held-out 与 committed 脚本不一致**

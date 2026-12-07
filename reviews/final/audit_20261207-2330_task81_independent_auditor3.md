@@ -1,7 +1,7 @@
 # task-81 独立复核：实际结论、数字一致性、E once、held-out、1.7B、PPO、repro/PPT
 
 - 只读、未跑 GPU；HEAD `b15e865`（`feat(ppt): add narrative/figure/attribution PPT v2`）+ 前序交付 commit；本地无服务端 GPU/原始 per-benchmark E JSON（`E_PRIMARY_EVIDENCE.md` 已注明服务器容器停止，原始 50 个 per-bench json 未回传）。
-- 复核对象：`FINAL_REPORT_20261207.md`、`FINAL_RESULTS_SUMMARY_20261207.md`、`FULL_RESULTS_AND_DATASETS_20261206.md`、`FULL_RESULTS_TABLE_20261206.md`、`DECISION_MEMO_20261207.md`、`TRANSFER_ANALYSIS_20261207.md`、`INTERVIEW_QA.md`、`PPT_TALK_SCRIPT.md`、ppt_v2（18 slides）与 ppt v1、`repro/README.md`、`repro/MANIFEST.json`、`reviews/final/final_results_20261207/`（E_primary、held-out、passk、K12、1.7B）。
+- 复核对象：`FINAL_REPORT_20261207.md`、`FINAL_RESULTS_SUMMARY_20261207.md`、`FULL_RESULTS_AND_DATASETS_20261206.md`、`FULL_RESULTS_TABLE_20261206.md`、`DECISION_MEMO_20261207.md`、`TRANSFER_ANALYSIS_20261207.md`、`INTERVIEW_QA.md`、`PPT_TALK_SCRIPT.md`、ppt_v2（18 slides）与 ppt v1、`repro/README.md`、`repro/MANIFEST.json`、`reviews/evidence/final_results_20261207/`（E_primary、held-out、passk、K12、1.7B）。
 - 原始结果复核：held-out 204、pass@k 250×8、K12/E_business、1.7B E_math500、E_primary aggregate/primary JSON；E_EVAL_DONE 仅一个（2026-12-05T18:23:25Z）。
 
 > # 结论：**不通过（当前交付版本）；P0 修正后复审可转通过**
@@ -60,7 +60,7 @@
 4. **1.7B raw 通过/边界未通过**：raw `sft17_E_math500` .498、`grpo_E_math500` .510、`dapo_E_math500` .524；configs `max_steps:100, group_size:4, seed:42`；数值和 100 步/单 seed 边界本身正确，但 0.6B 对照错误（P0-2）。
 5. **Repro 清单完整性/一致性**：
    - `repro/README.md:107` 仍指向旧 **ppt v1** `reports/ppt/项目2...20261206.pptx`；final v2 deck 未在 README 突出，且旧 v1 含错误 E per-bench 表；应改指 v2。
-   - `repro/MANIFEST.json` 未包含 `reviews/final/final_results_20261207/E_primary/` 的 aggregate/primary/E_EVAL_DONE；E primary 的可复现证据未入包（README 只写结果 JSON 目录）。
+   - `repro/MANIFEST.json` 未包含 `reviews/evidence/final_results_20261207/E_primary/` 的 aggregate/primary/E_EVAL_DONE；E primary 的可复现证据未入包（README 只写结果 JSON 目录）。
    - MANIFEST 44 files 中 1 个 hash 不符：`docs/plan/7DAY_IMPROVEMENT_PLAN.md`（declared b10671… vs actual 2b204f…）；需 regenerate/修正。
    - 工作区有 PPT 锁文件 `~$...v2...pptx`、`run_after_safe_holdout.sh` 修改、untracked `run_after_holdout.sh`；交付前 clean。
 6. **E raw per-benchmark 未回传**：`E_PRIMARY_EVIDENCE.md` 注明原始 50 个 server `/workspace/logs/rl_full/eval_resume/*.json` 未拉回；本地只有 aggregate/primary。做 E per-bench 表复核时只能依赖 aggregate order + primary diffs；建议把 50 个原始 JSON 同步入 `reviews/final/.../E_primary/raw/`（或明确 server-only + 校验脚本）。

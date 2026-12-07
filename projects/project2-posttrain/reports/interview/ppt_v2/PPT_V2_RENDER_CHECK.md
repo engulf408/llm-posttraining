@@ -1,7 +1,7 @@
 # PPT v2 渲染 / 校验记录
 
 > 日期：2026-12-07
-> 对象：`projects/project2-posttrain/reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx`
+> 对象：`projects/project2-posttrain/reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx`
 > 构建脚本：`projects/project2-posttrain/scripts/build_ppt_v2.py`（单脚本完成：读结果 JSON → 断言数字 → 画 9 张图 → 生成 18 页 PPT → 重新打开自检）
 
 ## 1. 结构校验（python-pptx 重新打开，脚本内自动执行）
@@ -52,7 +52,7 @@ $pres.Export($out, "PNG", 1600, 900)                            # 18 页全部�
 ```
 
 ```text
-导出结果：18/18 页 PNG，1600x900，位于 reports/ppt_v2/_work/preview/幻灯片{1..18}.PNG
+导出结果：18/18 页 PNG，1600x900，位于 reports/interview/ppt_v2/_work/preview/幻灯片{1..18}.PNG
 人工复核：18 页逐页目检（重点：S02/S04/S07/S08/S10/S11/S12/S13/S14/S15/S16/S17/S18）
 修复过的渲染问题（均已回归验证）：
   1  图 F1 的 -0.22pp 虚线标注压住 40.84% 数值标签 -> 移除图内标注，差值只留在 F2

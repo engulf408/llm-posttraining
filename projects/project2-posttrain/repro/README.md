@@ -14,7 +14,7 @@ pass@k / abstention / 1.7B scale 的边界
 ## 2. 关键结论
 
 ```text
-E primary：DAPO vs GRPO -0.22pp，不显著
+E primary：Δ=GRPO−DAPO -0.22pp（DAPO 高 0.22pp），不显著
 E primary：DAPO vs SFT +1.28pp，不显著
 held-out：SFT 18.63 / GRPO 21.81 / DAPO 24.26
 pass@k：DAPO 无稳定优势
@@ -35,8 +35,10 @@ projects/project2-posttrain/
   src/verify_one.py                     verifier 子进程 worker
   data/data_aliases.json                canonical/legacy 映射
   scripts/check_data_naming.py          命名/alias 校验
-  reports/                              最终报告、决策、迁移、PPT
-  reviews/final/final_results_20261207/ 最终结果 JSON
+  reports/final/                        最终报告/决策/迁移
+  reports/evidence/                     gate/figures/C 证据
+  reports/interview/                    PPT/讲稿/追问
+  reviews/evidence/final_results_20261207/ 最终结果 JSON
 ```
 
 ## 4. 快速校验（CPU，无 GPU）
@@ -99,16 +101,16 @@ bash scripts/run_rl_scale17b.sh
 
 | 内容 | 路径 |
 |---|---|
-| 最终汇总 | `reports/FINAL_RESULTS_SUMMARY_20261207.md` |
-| 决策备忘 | `reports/DECISION_MEMO_20261207.md` |
-| 最终报告 | `reports/FINAL_REPORT_20261207.md` |
-| 迁移分析 | `reports/TRANSFER_ANALYSIS_20261207.md` |
-| verifier 修复 | `reports/VERIFIER_SUBPROCESS_FIX.md` |
-| PPT（最终） | `reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
+| 最终汇总 | `reports/final/FINAL_RESULTS_SUMMARY_20261207.md` |
+| 决策备忘 | `reports/final/DECISION_MEMO_20261207.md` |
+| 最终报告 | `reports/final/FINAL_REPORT_20261207.md` |
+| 迁移分析 | `reports/final/TRANSFER_ANALYSIS_20261207.md` |
+| verifier 修复 | `reports/evidence/VERIFIER_SUBPROCESS_FIX.md` |
+| PPT（最终） | `reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
 | PPT（v1 归档） | 外部 `大模型后训练实习_archive_20261207/ppt_v1.zip` |
-| E primary 证据 | `reviews/final/final_results_20261207/E_primary/` |
-| 1.7B E_math500 JSON | `reviews/final/final_results_20261207/{sft17,grpo,dapo}_E_math500.json` |
-| 结果 JSON | `reviews/final/final_results_20261207/` |
+| E primary 证据 | `reviews/evidence/final_results_20261207/E_primary/` |
+| 1.7B E_math500 JSON | `reviews/evidence/final_results_20261207/{sft17,grpo,dapo}_E_math500.json` |
+| 结果 JSON | `reviews/evidence/final_results_20261207/` |
 
 ## 7. 重要边界
 

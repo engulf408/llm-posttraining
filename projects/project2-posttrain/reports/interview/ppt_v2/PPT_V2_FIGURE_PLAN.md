@@ -28,7 +28,7 @@
 
 ### F1 · E 四 benchmark macro pass@1（七臂）
 
-- 数据源：`reports/FINAL_RESULTS_SUMMARY_20261207.md` §1；`FULL_RESULTS_TABLE_20261206.md` §2
+- 数据源：`reports/final/FINAL_RESULTS_SUMMARY_20261207.md` §1；`FULL_RESULTS_TABLE_20261206.md` §2
 - 数据：SFT 39.65（1 seed）、BC 39.69（1 seed）、DPO 40.26（2 seed）、GRPO 40.62（2 seed）、KL0 40.63（1 seed，仅 s42）、DS control 40.69（1 seed，仅 s42）、DAPO 40.84（2 seed）
 - 图型：横向柱；x 轴 38–41.5，起点截断必须在轴旁注明“轴起点 38，差异被放大”
 - 标注：每柱数值标签（40.84%）；DAPO/GRPO/SFT 加粗；控制臂名称后加 `(1 seed)`；标题“E macro pass@1（%）”
@@ -51,7 +51,7 @@
 
 ### F3 · SFT 选型：A2 vs A3（P5，2 seed 43/44）
 
-- 数据源：`reports/SFT_3SEED_RESULTS.md` §1；`FULL_RESULTS_AND_DATASETS_20261206.md` §2
+- 数据源：`reports/evidence/SFT_3SEED_RESULTS.md` §1；`FULL_RESULTS_AND_DATASETS_20261206.md` §2
 - 数据：
   - A2 LoRA r64：GSM8K 61.18、MATH-500 32.10、GSM-Symbolic 57.50、LiveMathBench 6.50、macro 39.32
   - A3 DoRA r16：60.58、32.60、55.30、7.75、macro 39.06
@@ -62,7 +62,7 @@
 
 ### F4 · B_band held-out 204 条（dumbbell）
 
-- 数据源：`FINAL_RESULTS_SUMMARY_20261207.md` §2；`reviews/final/final_results_20261207/band_holdout_*.json`
+- 数据源：`FINAL_RESULTS_SUMMARY_20261207.md` §2；`reviews/evidence/final_results_20261207/band_holdout_*.json`
 - 数据：SFT 18.63%（38/204）；GRPO s42 21.57%（44）、s43 22.06%（45）、均值 21.81%；DAPO s42 22.06%（45，1 timeout 计入）、s43 26.47%（54）、均值 24.26%
 - 图型：dumbbell（三行）；每行 per-seed 圆点 + 2seed 均值菱形；x 轴 16–29%
 - 标注：+3.18pp（GRPO vs SFT）、+5.63pp（DAPO vs SFT）、+2.45pp（DAPO vs GRPO）；n=204；`描述性，无 CI`
@@ -111,7 +111,7 @@
 
 ### F9 · PPO s42 四联时间序列（500 步）
 
-- 数据源：`reviews/full_monitoring/20261204_0625/ppo_s42_train_log_final.jsonl`（500 行）；早期触发点见旧 launch 记录（已归档）
+- 数据源：`reviews/evidence/full_monitoring/20261204_0625/ppo_s42_train_log_final.jsonl`（500 行）；早期触发点见旧 launch 记录（已归档）
 - 四个 panel（共享 x=1..500）：
   1. reward（0–1）：step1 0.50 → step90 0 → 末步 0
   2. EOS / trunc 率（0–1）：EOS 0.75 → 0；trunc 0.25 → 1.0
@@ -148,7 +148,7 @@ PPO → implementation invalid，不能写“PPO 方法失败”
 配色：见第 0 节；同一方法在所有图中同色
 坐标：截断轴必须显式标注；误差棒只画有真实端点的 CI；没有 CI 的写“描述性”
 文字：图内不写结论句（结论放幻灯片标题/一句话结论），图内只放数值与必要标注
-产物：reports/ppt_v2/figures/F1..F9*.png；F10 为 pptx 原生形状 + 表格（不落 PNG）
+产物：reports/interview/ppt_v2/figures/F1..F9*.png；F10 为 pptx 原生形状 + 表格（不落 PNG）
 校验：脚本内断言“数字与 FINAL_RESULTS_SUMMARY 一致”；PPT 用 PowerPoint COM
       导出 18 页 PNG 做真实渲染目检，记录见 PPT_V2_RENDER_CHECK.md
 ```

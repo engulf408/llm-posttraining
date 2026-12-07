@@ -14,7 +14,7 @@
 | 项目 2 SFT | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
 | 项目 2 RL | v2.3.8：DPO/PPO/GRPO/DAPO 同 B_band；**gate PASS 46/0**；C 14/14 |
 | 项目 2 Full | **已完成**；E primary null；held-out/pass@k/abstention/1.7B 全部完成；最终入口见 `FINAL_RESULTS_SUMMARY_20261207.md` |
-| 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md`；`FINAL_RESULTS_SUMMARY_20261207.md`；`projects/project2-posttrain/repro/README.md`；`projects/project2-posttrain/reports/ppt_v2/` |
+| 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md`；`FINAL_RESULTS_SUMMARY_20261207.md`；`projects/project2-posttrain/repro/README.md`；`projects/project2-posttrain/reports/interview/ppt_v2/` |
 
 
 ## 关键结果（历史 2026-11-30 批次；当前状态见 CURRENT_STATUS）
@@ -34,7 +34,7 @@
 | P4 1.7B DPO | 0.4261 | 0.250 | **DPO 破坏 1.7B 能力** |
 | 1.7B GRPO（A100） | 0.7703 | **0.526** | 混合结果：MATH-500 高于 D1，GSM8K 略低 |
 
-**边界**：不写 SOTA/首次/人类偏好对齐/规模有效；PPO 全 0 是**实现未按设计验证**（不能写成 PPO 方法失败），DPO 为负结果，GRPO 只能写"接近 SFT/BC，未观察到稳定提升"；单 seed 与预算偏离见项目 2 旧批次诊断（已归档）。详见 旧批次结果（已归档） 与 `reviews/final/final_results_20261207/`。
+**边界**：不写 SOTA/首次/人类偏好对齐/规模有效；PPO 全 0 是**实现未按设计验证**（不能写成 PPO 方法失败），DPO 为负结果，GRPO 只能写"接近 SFT/BC，未观察到稳定提升"；单 seed 与预算偏离见项目 2 旧批次诊断（已归档）。详见 旧批次结果（已归档） 与 `reviews/evidence/final_results_20261207/`。
 
 ## 目录结构（成项分开）
 
@@ -47,33 +47,45 @@
 ├── PROJECT_STRUCTURE.md          ← 干净目录导航
 ├── .gitignore
 ├── docs/
-│   ├── 00_index.md               ← 5 分钟入口
+│   ├── 00_index.md
 │   ├── design/{FROZEN.md,current/}
-│   ├── architecture/             ← 架构审查 + 链接检查
-│   └── archive/                  ← 历史设计版本/路线方案（只读）
+│   ├── architecture/check_links.py
+│   └── plan/7DAY_IMPROVEMENT_PLAN.md
 ├── projects/
-│   ├── sft-peft-lab/             ← 项目 1（独立；已完成）
-│   │   ├── README.md             ← 简洁入口 + 主结果
-│   │   ├── reports/{report_v2.md,figures/}
-│   │   └── archive/              ← 旧 README + 历史审计
-│   ├── project2-posttrain/       ← 项目 2（独立；已完成：final null + no-go 决策）
+│   ├── sft-peft-lab/             ← 项目 1（已完成、只读）
 │   │   ├── README.md
-│   │   ├── results/aggregated/   ← 入库证据
-│   │   ├── reports/              ← INDEX/CURRENT_STATUS/预注册/preflight/gate/evidence/figures/archive
-│   │   └── archive/              ← 历史审计（只读）
-│   └── archive/                  ← 旧项目归档
-└── reviews/                      ← 跨项目审计：final/ 最终审计、archive/ 过程轮次、gate_fail_20261203/ 原始 FAIL 证据
+│   │   └── reports/{report_v2.md,figures/}
+│   └── project2-posttrain/       ← 项目 2（已完成：E null + no-go）
+│       ├── README.md
+│       ├── reports/
+│       │   ├── final/            最终结论
+│       │   ├── evidence/         gate/figures/C 证据/预注册
+│       │   ├── interview/        PPT/讲稿/追问
+│       │   ├── INDEX.md
+│       │   └── CURRENT_STATUS.md
+│       ├── repro/
+│       └── results/              raw 说明 + runs 索引
+└── reviews/
+    ├── final/                    当前评审
+    ├── evidence/                 final_results + full_monitoring
+    └── INDEX.md
 ```
 
-## 下一步（按顺序）
+## 当前状态
 
-1. 等待 full 完成（E 只评一次；超 100 GPU h 按 `BUDGET_FREEZE.md` 砍序；记录 launch tag `rl-v23.9`/gate source `rl-v23.8`）；
-2. full 完成后收口结果工件（out `/workspace/outputs/rl_full`、server log: workspace/logs/rl_full/run_rl_full_v239.log），写最终报告；
-3. 按预注册主表/CI 做项目最终 sign-off；历史 2026-11-30 结果只作旧批次。
+```text
+项目 1/2 均已完成
+E primary：DAPO 40.84 / GRPO 40.62
+Δ = GRPO − DAPO = -0.22pp（DAPO 高 0.22pp），CI 跨 0，不显著
+B_band held-out：描述性提升，未迁移到 E
+决策：不上线 DAPO
+```
+
+入口见 `projects/project2-posttrain/reports/INDEX.md`。
 
 ## 关键约束（写进所有决策）
 
-- **算力**：本机 RTX 5070 12G；租用 4090 24G / A100 80G 均已结束；项目 2 预算 cap 100h（本次 full package 61–79 GPU h、含 gate 65–85 GPU h，唯一口径见 `projects/project2-posttrain/reports/BUDGET_FREEZE.md`），总成本 ≤¥400。
+- **算力**：本机 RTX 5070 12G；租用 4090 24G / A100 80G 均已结束；项目 2 预算 cap 100h（本次 full package 61–79 GPU h、含 gate 65–85 GPU h，唯一口径见 `projects/project2-posttrain/reports/evidence/BUDGET_FREEZE.md`），总成本 ≤¥400。
 - **时间**：目标 2027 年寒假（约 1 月中）交付；12 月上旬总结 v1，现已可出 v2。
 - **方向/边界**：PEFT 为实验轴；RLHF 只用标准 **DPO/PPO/GRPO** + **DAPO 论文方法适配**（不训练 RM、不微调 judge）；不宣称创新/排名/可外推。
 - **公开仓库纪律**：凭据、`.env`、私钥、`.idea/`、`.run/`、服务器原始大件一律不入库；当前文件已脱敏，**历史 commit 不改写**（旧 commit 中可能残留已移除的本地脚本，属已知限制）。

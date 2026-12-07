@@ -66,7 +66,7 @@ reviews/INDEX.md
 
 1. 只维护当前入口 + 最终证据；
 2. S 级证据不删除：
-   `projects/project2-posttrain/reports/PREREGISTRATION_RL_20261202.md`、`docs/design/FROZEN.md`、`projects/project2-posttrain/reports/gate/`、`projects/project2-posttrain/reports/evidence/`、`reviews/final/final_results_20261207/`
+   `projects/project2-posttrain/reports/evidence/PREREGISTRATION_RL_20261202.md`、`docs/design/FROZEN.md`、`projects/project2-posttrain/reports/evidence/gate/`、`projects/project2-posttrain/reports/evidence/`、`reviews/evidence/final_results_20261207/`
 3. 旧版本只归档，不删除；
 4. 每次整理后跑：
 

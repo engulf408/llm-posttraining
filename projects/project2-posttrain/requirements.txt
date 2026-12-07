@@ -1,7 +1,7 @@
 # 项目 2.0 依赖与环境说明（requirements.txt）
 
 > 说明：本项目在 **3 个环境**跑过（本地 CPU / 4090 服务器 / A100 服务器），版本未全量 pin；下表以实际使用环境为准，复现时优先按服务器环境安装。
-> 事实来源：`reports/BUGS_AND_LESSONS.md`（环境行）、`scripts/setup_a100.sh`、`configs/global_frozen.yaml`（评测版本）、`reports/P0*.md`。
+> 事实来源：`reports/evidence/BUGS_AND_LESSONS.md`（环境行）、`scripts/setup_a100.sh`、`configs/global_frozen.yaml`（评测版本）、`reports/P0*.md`。
 
 ## 环境基线（2026-11）
 

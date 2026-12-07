@@ -20,5 +20,5 @@
 
 1. 打开 `../aggregated/FINAL_ALL_RESULTS.json`（主表精选汇总；0.6B 全量数字见 `../aggregated/final_summary.json`）或 `../aggregated/P1_P5_summary.md`（表格）；
 2. 对照 `../../reports/FINAL_RESULTS_20261130.md` 的结论/边界；
-3. 需要原始口径/复算方法时，见 `../../reports/P0_verifier.md`（verifier）与 `../../reports/BUGS_AND_LESSONS.md`（评测坑与修法）。
+3. 需要原始口径/复算方法时，见 `../../reports/P0_verifier.md`（verifier）与 `../../reports/evidence/BUGS_AND_LESSONS.md`（评测坑与修法）。
 4. 若确实需要 raw preds：从 `../../artifacts/MANIFEST.md` 追溯来源，或在服务器上按 `README.md`/`reports/INDEX.md` 的复现路径重跑（需 GPU，当前不计划）。

@@ -34,7 +34,7 @@
 产出：
 
 ```text
-reports/DECISION_MEMO_20261207.md
+reports/final/DECISION_MEMO_20261207.md
 ```
 
 内容：
@@ -94,7 +94,7 @@ repro/MANIFEST.json
 产出：
 
 ```text
-reports/FINAL_REPORT_20261207.md
+reports/final/FINAL_REPORT_20261207.md
 ```
 
 结构：
@@ -126,7 +126,7 @@ reports/FINAL_REPORT_20261207.md
 产出：
 
 ```text
-reports/TRANSFER_ANALYSIS_20261207.md
+reports/final/TRANSFER_ANALYSIS_20261207.md
 ```
 
 内容：
@@ -161,7 +161,7 @@ RL 可能学到训练分布内行为
 产出：
 
 ```text
-reports/VERIFIER_SUBPROCESS_FIX.md
+reports/evidence/VERIFIER_SUBPROCESS_FIX.md
 ```
 
 内容：
@@ -188,7 +188,7 @@ DAPO s42 1 条 timeout 仍按错误计入
 产出：
 
 ```text
-reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx
+reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx
 ```
 
 验收：
@@ -215,8 +215,8 @@ reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx
 产出：
 
 ```text
-reports/PPT_TALK_SCRIPT.md
-reports/INTERVIEW_QA.md
+reports/interview/PPT_TALK_SCRIPT_V2.md
+reports/interview/INTERVIEW_QA.md
 ```
 
 内容：
@@ -285,12 +285,12 @@ P2：Day 6 PPT polish
 
 | Day | 交付 | 状态 |
 |---|---|---|
-| D1 | 决策备忘录 `reports/DECISION_MEMO_20261207.md` | 完成 |
+| D1 | 决策备忘录 `reports/final/DECISION_MEMO_20261207.md` | 完成 |
 | D2 | 可复现包 `repro/README.md` + `repro/MANIFEST.json` | 完成 |
-| D3 | 最终技术报告 `reports/FINAL_REPORT_20261207.md` | 完成 |
-| D4 | 迁移分析 `reports/TRANSFER_ANALYSIS_20261207.md` | 完成 |
-| D5 | verifier 修复说明 `reports/VERIFIER_SUBPROCESS_FIX.md` | 完成 |
+| D3 | 最终技术报告 `reports/final/FINAL_REPORT_20261207.md` | 完成 |
+| D4 | 迁移分析 `reports/final/TRANSFER_ANALYSIS_20261207.md` | 完成 |
+| D5 | verifier 修复说明 `reports/evidence/VERIFIER_SUBPROCESS_FIX.md` | 完成 |
 | D6 | PPT 18 页最终版 | 完成 |
-| D7 | 讲稿 `reports/PPT_TALK_SCRIPT.md` + 追问 `reports/INTERVIEW_QA.md` | 完成 |
+| D7 | 讲稿 `reports/interview/PPT_TALK_SCRIPT_V2.md` + 追问 `reports/interview/INTERVIEW_QA.md` | 完成 |
 
 说明：以上为文档/交付提前完成；Day 7 的“实际练习”仍需本人过一遍讲稿。

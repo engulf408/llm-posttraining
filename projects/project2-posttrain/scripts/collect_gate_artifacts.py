@@ -1,4 +1,4 @@
-"""Collect gate artifacts into reports/gate/ and append runs index (no GPU)."""
+"""Collect gate artifacts into reports/evidence/gate/ and append runs index (no GPU)."""
 from __future__ import annotations
 
 import argparse
@@ -23,7 +23,7 @@ def _git_short() -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True, help="server RL_GATE_OUT")
-    ap.add_argument("--reports", default="reports/gate")
+    ap.add_argument("--reports", default="reports/evidence/gate")
     ap.add_argument("--index", default="results/runs/runs_index.json")
     ap.add_argument("--band-manifest", default=None)
     ap.add_argument("--kind", default="gate")

@@ -1,4 +1,4 @@
-"""Fill gate versions.json with provenance from reports/VERSIONS_MANIFEST.json."""
+"""Fill gate versions.json with provenance from reports/evidence/VERSIONS_MANIFEST.json."""
 from __future__ import annotations
 
 import argparse
@@ -9,7 +9,7 @@ from pathlib import Path
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--versions", required=True)
-    ap.add_argument("--manifest", default="reports/VERSIONS_MANIFEST.json")
+    ap.add_argument("--manifest", default="reports/evidence/VERSIONS_MANIFEST.json")
     args = ap.parse_args()
     vp, mp = Path(args.versions), Path(args.manifest)
     if not vp.exists():

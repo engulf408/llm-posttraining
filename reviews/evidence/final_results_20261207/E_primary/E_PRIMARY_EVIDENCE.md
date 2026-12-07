@@ -3,7 +3,7 @@
 ## 文件
 
 ```text
-reviews/final/final_results_20261207/E_primary/
+reviews/evidence/final_results_20261207/E_primary/
   aggregate_v23.json
   primary_dapo_vs_grpo_2seed.json
   primary_dapo_vs_grpo_s42.json

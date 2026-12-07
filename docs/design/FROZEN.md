@@ -61,7 +61,7 @@ C:\Users\33709\Desktop\大模型后训练实习_archive_20261207
 ```text
 docs/00_index.md
 projects/project2-posttrain/README.md
-projects/project2-posttrain/reports/FINAL_RESULTS_SUMMARY_20261207.md
+projects/project2-posttrain/reports/final/FINAL_RESULTS_SUMMARY_20261207.md
 ```
 
 ---

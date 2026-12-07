@@ -337,7 +337,7 @@
       "data_sha256_16": null,
       "data_hash_status": "server-only; not available after container shutdown",
       "result_jsons": [
-        "reviews/final/final_results_20261207/band_holdout_sft.json",
+        "reviews/evidence/final_results_20261207/band_holdout_sft.json",
         "..._grpo42.json",
         "..._grpo43.json",
         "..._dapo42_safe.json",

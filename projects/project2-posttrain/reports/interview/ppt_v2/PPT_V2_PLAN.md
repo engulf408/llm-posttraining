@@ -2,7 +2,7 @@
 
 > 项目：项目 2 后训练实验（Qwen3-0.6B / 1.7B）
 > 版本：v2（2026-12-07）；旧版 v1 保留在 外部 `大模型后训练实习_archive_20261207/ppt_v1.zip`
-> 输出：`reports/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx`
+> 输出：`reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx`
 > 构建脚本：`projects/project2-posttrain/scripts/build_ppt_v2.py`
 > 读者：后训练 / 算法 / 工程实习面试官、技术评审、导师
 

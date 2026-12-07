@@ -41,8 +41,8 @@
       "trunc_rate_last20": 1.0,
       "last_kl": 0.7296295166015625,
       "note": "implementation unstable; exclude from method conclusions",
-      "record": "reviews/full_monitoring/20261204_0625/ppo_s42_train_record.json",
-      "log": "reviews/full_monitoring/20261204_0625/ppo_s42_train_log_final.jsonl"
+      "record": "reviews/evidence/full_monitoring/20261204_0625/ppo_s42_train_record.json",
+      "log": "reviews/evidence/full_monitoring/20261204_0625/ppo_s42_train_log_final.jsonl"
     },
     {
       "run_id": "grpo_06b_full_s42_52badc0",
@@ -55,8 +55,8 @@
       "eos_rate_last20": 0.93125,
       "trunc_rate_last20": 0.06875,
       "last_kl": 0.004171579523244873,
-      "record": "reviews/full_monitoring/20261204_1022/grpo_s42_train_record.json",
-      "log": "reviews/full_monitoring/20261204_1022/grpo_s42_train_log.jsonl"
+      "record": "reviews/evidence/full_monitoring/20261204_1022/grpo_s42_train_record.json",
+      "log": "reviews/evidence/full_monitoring/20261204_1022/grpo_s42_train_log.jsonl"
     },
     {
       "run_id": "dapo_06b_full_s42_52badc0",
@@ -69,7 +69,7 @@
       "eos_rate_last20": 0.975,
       "trunc_rate_last20": 0.025,
       "last_kl": 0.0,
-      "record": "reviews/full_monitoring/20261204_1822/dapo_s42_train_record.json"
+      "record": "reviews/evidence/full_monitoring/20261204_1822/dapo_s42_train_record.json"
     },
     {
       "run_id": "dpo_06b_full_s43_52badc0",
@@ -79,7 +79,7 @@
       "status": "completed",
       "steps": 62,
       "best_dev_acc": 0.25333333333333335,
-      "record": "reviews/full_monitoring/20261204_1822/dpo_s43_train_record.json"
+      "record": "reviews/evidence/full_monitoring/20261204_1822/dpo_s43_train_record.json"
     },
     {
       "run_id": "ppo_06b_full_s43_52badc0",
@@ -93,10 +93,10 @@
       "last_kl": 0.6361,
       "first_eos_zero_trigger": 93,
       "first_kl_gt_02": 118,
-      "snapshot_log": "reviews/full_monitoring/20261204_1822/ppo_s43_train_log_snapshot.jsonl",
+      "snapshot_log": "reviews/evidence/full_monitoring/20261204_1822/ppo_s43_train_log_snapshot.jsonl",
       "record": "pending/invalid",
       "partial_steps": 312,
-      "partial_log": "reviews/full_monitoring/20261204_2312_hang/ppo_s43_train_log_partial.jsonl",
+      "partial_log": "reviews/evidence/full_monitoring/20261204_2312_hang/ppo_s43_train_log_partial.jsonl",
       "last_step": 312,
       "engine": "killed after no progress >3h"
     },
@@ -122,7 +122,7 @@
       "eos_rate_last20": 0.8875,
       "trunc_rate_last20": 0.1125,
       "last_kl": 0.0,
-      "record": "reviews/full_monitoring/20261205_0622/grpo_kl0_s43_train_record.json"
+      "record": "reviews/evidence/full_monitoring/20261205_0622/grpo_kl0_s43_train_record.json"
     },
     {
       "run_id": "e_eval_v239_2seed_20261206",
@@ -130,8 +130,8 @@
       "status": "completed",
       "e_once": true,
       "marker": "/workspace/logs/rl_eval/E_EVAL_DONE",
-      "aggregate": "reviews/full_monitoring/20261206_0222_eval/aggregate_v23.json",
-      "primary_dapo_vs_grpo_2seed": "reviews/full_monitoring/20261206_0222_eval/primary_dapo_vs_grpo_2seed.json",
+      "aggregate": "reviews/evidence/full_monitoring/20261206_0222_eval/aggregate_v23.json",
+      "primary_dapo_vs_grpo_2seed": "reviews/evidence/full_monitoring/20261206_0222_eval/primary_dapo_vs_grpo_2seed.json",
       "verdict": "DAPO vs GRPO mean -0.22pp, CI crosses 0, not significant"
     }
   ]

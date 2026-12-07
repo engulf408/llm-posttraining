@@ -212,7 +212,7 @@ held-out = E
 
 ### 10 分钟路线
 
-使用 `reports/PPT_TALK_SCRIPT_V2.md` 的 13 页必讲路线；S5/S12/S13/S16/S17 作备用。
+使用 `reports/interview/PPT_TALK_SCRIPT_V2.md` 的 13 页必讲路线；S5/S12/S13/S16/S17 作备用。
 
 ---
 

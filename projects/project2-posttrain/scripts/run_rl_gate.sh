@@ -70,7 +70,7 @@ cat > "$OUT/versions.json" <<EOF
   "gate_configs": "configs/server/tuning/rl_fix"
 }
 EOF
-"$PY" scripts/fill_gate_versions.py --versions "$OUT/versions.json" --manifest "$ROOT/reports/VERSIONS_MANIFEST.json" || fail "fill_gate_versions failed"
+"$PY" scripts/fill_gate_versions.py --versions "$OUT/versions.json" --manifest "$ROOT/reports/evidence/VERSIONS_MANIFEST.json" || fail "fill_gate_versions failed"
 echo "=== [1/6] build/validate GRPO band ==="
 if [ "$BAND_REBUILD" = "1" ]; then
   rm -f "$DATA/B_band.jsonl" "$OUT/band_stats.json"
@@ -185,10 +185,10 @@ echo "=== [6/6] DAPO full gate (40–50 steps, DS fill + token-level + overlong 
 echo "=== gate summary ==="
 "$PY" scripts/make_gate_summary.py --runs "$OUT" --out "$OUT/gate_summary.json"
 if ! "$PY" scripts/check_gate.py --summary "$OUT/gate_summary.json" --out "$OUT/gate_decision.json"; then
-  "$PY" scripts/collect_gate_artifacts.py --runs "$OUT" --reports "$ROOT/reports/gate" --index "$ROOT/results/runs/runs_index.json" --band-manifest "$DATA/manifests/B_band_manifest.json" || true
+  "$PY" scripts/collect_gate_artifacts.py --runs "$OUT" --reports "$ROOT/reports/evidence/gate" --index "$ROOT/results/runs/runs_index.json" --band-manifest "$DATA/manifests/B_band_manifest.json" || true
   fail "gate 判据未通过；见 $OUT/gate_decision.json"
 fi
-"$PY" scripts/collect_gate_artifacts.py --runs "$OUT" --reports "$ROOT/reports/gate" --index "$ROOT/results/runs/runs_index.json" --band-manifest "$DATA/manifests/B_band_manifest.json" || fail "gate artifact collect failed"
+"$PY" scripts/collect_gate_artifacts.py --runs "$OUT" --reports "$ROOT/reports/evidence/gate" --index "$ROOT/results/runs/runs_index.json" --band-manifest "$DATA/manifests/B_band_manifest.json" || fail "gate artifact collect failed"
 echo "=== gate artifacts ==="
 ls -lh "$OUT"
 echo "baseline: $OUT/a2_sft_D.json"

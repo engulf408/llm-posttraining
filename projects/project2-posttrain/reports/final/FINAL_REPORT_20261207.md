@@ -129,7 +129,7 @@ RL 在 B_band 分布内有适配收益，但未迁移到 E
 
 ## 8. 复现
 
-见 `repro/README.md`；结果 JSON 见 `reviews/final/final_results_20261207/`。
+见 `repro/README.md`；结果 JSON 见 `reviews/evidence/final_results_20261207/`。
 
 
 ## 9. DAPO LOO（修正后，1 seed 诊断）

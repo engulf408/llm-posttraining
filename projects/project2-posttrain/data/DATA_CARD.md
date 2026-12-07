@@ -247,7 +247,7 @@ E:\anaconda\envs\qwen\python.exe -m pytest tests\test_splits.py -q
 
 自 2026-12-06 起，文档统一使用 `D-<domain>-<role>-<token>`（token 无连字符）；物理文件名保留 A/B/C/D1/E 等 legacy 名。
 
-唯一机器可读映射：`data/data_aliases.json`。说明：`docs/design/DATA_NAMING.md`；使用表：`reports/DATA_SPLIT_USAGE.md`。
+唯一机器可读映射：`data/data_aliases.json`。说明：`docs/design/DATA_NAMING.md`；使用表：`reports/evidence/DATA_SPLIT_USAGE.md`。
 
 关键派生：`A6P⊂A`、`B_band⊂B`、`DPO pairs derived from BBAND prompts（503 pairs，不是行子集）`、`D1/D2⊂D`、`E_*⊂E`、`E_business⊂E_gsm8k`（不是第二个 test）、`K12⊂A6`（对 A6 非 held-out，业务表排除 A6）。
 
@@ -255,4 +255,4 @@ E:\anaconda\envs\qwen\python.exe -m pytest tests\test_splits.py -q
 ## 13-gram 与业务重叠
 
 - 污染检查：`data/processed/contamination_13gram.json`；A&E 9 个近重复低于警告线，不构成原题泄漏。
-- K12⊂A6、E_business⊂E_gsm8k 的题级重叠见 `reports/RL_DATA_SPLIT_MANIFEST.md` 与 `data/data_aliases.json`。
+- K12⊂A6、E_business⊂E_gsm8k 的题级重叠见 `reports/evidence/RL_DATA_SPLIT_MANIFEST.md` 与 `data/data_aliases.json`。

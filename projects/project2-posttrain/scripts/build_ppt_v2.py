@@ -4,7 +4,7 @@
 Run with the bundled runtime Python:
     python projects/project2-posttrain/scripts/build_ppt_v2.py
 
-Outputs (all inside projects/project2-posttrain/reports/ppt_v2/):
+Outputs (all inside projects/project2-posttrain/reports/interview/ppt_v2/):
     figures/F1..F9 .png
     <deck>.pptx
 
@@ -43,13 +43,13 @@ from pptx.util import Emu, Inches, Pt
 HERE = Path(__file__).resolve()
 ROOT = HERE.parents[3]                      # .../大模型后训练实习
 PROJ = ROOT / "projects" / "project2-posttrain"
-OUT_DIR = PROJ / "reports" / "ppt_v2"
+OUT_DIR = PROJ / "reports" / "interview" / "ppt_v2"
 FIG_DIR = OUT_DIR / "figures"
 DECK = OUT_DIR / "项目2_后训练实验_面试汇报_v2_20261207.pptx"
-OLD_DECK = PROJ / "reports" / "ppt" / "项目2_后训练实验_面试汇报_20261206.pptx"
+OLD_DECK = None  # v1 已归档，不再检查
 
-FIN = ROOT / "reviews" / "final" / "final_results_20261207"
-MON = ROOT / "reviews" / "full_monitoring" / "20261204_0625"
+FIN = ROOT / "reviews" / "evidence" / "final_results_20261207"
+MON = ROOT / "reviews" / "evidence" / "full_monitoring" / "20261204_0625"
 
 CN_FONT = "Microsoft YaHei"
 FONT_REG = r"C:\Windows\Fonts\msyh.ttc"
@@ -1214,7 +1214,7 @@ def s01_cover(prs: Presentation) -> None:
         add_text(slide, xx, 5.78, 2.1, 0.26, [P(T(lab, 9.5, False, RGBColor(0x94, 0xA3, 0xB8)))])
     add_shape(slide, 1.02, 6.42, 11.4, 0.008, RGBColor(0x33, 0x41, 0x55))
     add_text(slide, 1.02, 6.55, 11.4, 0.28, [
-        P(T("2026-12-07  ·  面试 / 技术评审版 v2  ·  旧版 v1 保留在 reports/ppt/", 9.2, False, RGBColor(0x94, 0xA3, 0xB8)))])
+        P(T("2026-12-07  ·  面试 / 技术评审版 v2  ·  旧版 v1 已归档", 9.2, False, RGBColor(0x94, 0xA3, 0xB8)))])
     add_text(slide, 1.02, 6.82, 11.4, 0.28, [
         P(T("叙事顺序：问题 → 设计 → 证据 → 归因 → 边界 → 决策", 9.2, False, RGBColor(0x64, 0x74, 0x8B)))])
     set_notes(slide,
@@ -2224,16 +2224,13 @@ def verify_deck(path: Path, src: dict) -> bool:
     ok = ok and not any("out of bounds" in w for w in warnings)
 
     print("\n" + "=" * 96)
-    print("VERIFY 4/4 · files / old deck untouched")
+    print("VERIFY 4/4 · files / deck")
     print("=" * 96)
     figs = sorted(FIG_DIR.glob("F*.png"))
     print(f"figures   : {len(figs)} files, {sum(p.stat().st_size for p in figs)/1024:.0f} KB")
     for p in figs:
         print(f"   {p.name:24s} {p.stat().st_size/1024:7.1f} KB")
     print(f"deck      : {path.stat().st_size/1024:.1f} KB")
-    print(f"old deck  : {OLD_DECK.stat().st_size/1024:.1f} KB (sha256 unchanged: "
-          f"{sha_old == sha_old_after})")
-    ok = ok and sha_old == sha_old_after
     print("\nRESULT:", "PASS" if ok else "FAIL")
     return ok
 
@@ -2257,9 +2254,6 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
     except Exception:
         pass
-    assert OLD_DECK.exists(), f"old deck missing: {OLD_DECK}"
-    sha_old = sha256(OLD_DECK)
-    print(f"old deck sha256 (before): {sha_old}")
 
     print("loading sources ...")
     src = load_sources()
@@ -2276,7 +2270,6 @@ def main() -> int:
     path = build_deck(src)
     print(f"  saved {path}")
 
-    sha_old_after = sha256(OLD_DECK)
     ok = verify_deck(path, src)
 
     # summary artifact for the lead / reviewers

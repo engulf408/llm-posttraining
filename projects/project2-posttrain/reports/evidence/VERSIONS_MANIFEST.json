@@ -72,9 +72,9 @@
     "tag": "rl-v23.8",
     "commit": "7bfe04ff98cb41e9ece507ff5e58e61488f612a8",
     "release_commit": "52badc027b249d47480f94bdbcdd4c8478ab5f6d",
-    "decision_path": "reports/gate/gate_decision.json",
-    "summary_path": "reports/gate/gate_summary.json",
-    "versions_path": "reports/gate/versions.json",
+    "decision_path": "reports/evidence/gate/gate_decision.json",
+    "summary_path": "reports/evidence/gate/gate_summary.json",
+    "versions_path": "reports/evidence/gate/versions.json",
     "run_id": "gate_gate_s42_7bfe04f_20261204-0112",
     "release_tag": "rl-v23.9"
   },
@@ -89,7 +89,7 @@
     "alert": "PPO seed42 triggered PREREG section 7 at step64 (KL>0.2), reward/EOS trigger 168/170; continued to 500",
     "protocol_deviation": "PPO s42 invalid (KL step64, reward/EOS 168/170); PPO s43 invalid (EOS step93, KL step118); both excluded from method conclusions; other arms unaffected",
     "ppo_s43_decision": "diagnostic only; not replacement; excluded from method conclusions; do not cherry-pick seed",
-    "ppo_alert_evidence": "reviews/full_monitoring/20261204_0625/",
+    "ppo_alert_evidence": "reviews/evidence/full_monitoring/20261204_0625/",
     "ledger_note": "full run used old server snapshot with dpo_pairs_06b.jsonl; after full recompute equal-token ledger with dpo_pairs_06b_band.jsonl (503) and overwrite",
     "ppo_s42_status": "completed degraded/invalid",
     "grpo_s42_status": "completed",
@@ -115,13 +115,13 @@
       "segment2_resume_h": 0.3,
       "note": "wall-clock estimate; update after completion"
     },
-    "resume_evidence": "reviews/full_monitoring/20261204_2320_resume/",
+    "resume_evidence": "reviews/evidence/full_monitoring/20261204_2320_resume/",
     "ledger_policy": "method comparison uses filtered ledger excluding PPO s42/s43 (invalid) and KL0 s43 (unplanned diagnostic); raw ledger only for actual token audit",
     "dapo_s43_status": "completed",
     "grpo_kl0_s43_status": "unplanned diagnostic completed",
     "eval_status": "running SFT s42 E_gsm8k",
     "eval_marker": "/workspace/logs/rl_eval/E_EVAL_DONE",
-    "eval_out": "reviews/full_monitoring/20261206_0222_eval/",
+    "eval_out": "reviews/evidence/full_monitoring/20261206_0222_eval/",
     "primary_dapo_vs_grpo_2seed_mean": -0.002215693707354056,
     "primary_verdict": "not significant; no DAPO advantage"
   },
@@ -129,7 +129,7 @@
     "full_package_gpu_h": "61-79",
     "with_gate_gpu_h": "65-85",
     "cap_gpu_h": 100,
-    "freeze": "reports/BUDGET_FREEZE.md"
+    "freeze": "reports/evidence/BUDGET_FREEZE.md"
   },
   "full_launch": {
     "tag": "rl-v23.9",

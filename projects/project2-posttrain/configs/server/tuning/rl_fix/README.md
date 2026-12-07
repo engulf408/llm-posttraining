@@ -39,7 +39,7 @@ B_band build/validate (kept>=300, zero-var<0.35)
 
 - DPO/PPO/GRPO/DAPO 同 A2 起点、同 B/B_band、同 verifier、同 E；
 - equal generated-token 主口径：在线 rollout + DPO/BC 离线生成 + DAPO 丢弃 token 全部记账；
-- 2 seed 起步；题级 paired bootstrap 95% CI；MDE 见 `reports/PREREGISTRATION_RL_20261202.md`；
+- 2 seed 起步；题级 paired bootstrap 95% CI；MDE 见 `reports/evidence/PREREGISTRATION_RL_20261202.md`；
 - E 只评一次，D2/K12 不反向调 E。
 
 ## 未完成/不要误用

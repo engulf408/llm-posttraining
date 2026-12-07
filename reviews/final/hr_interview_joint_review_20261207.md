@@ -1,7 +1,7 @@
 # task-81 HR / 面试视角联合评审（2026-12-07）
 
 - 评审人：HR / 面试官视角（`hr-interviewer`；**只读**，未跑 GPU，未改代码/数据/PPT）
-- 对象：项目 2 最终交付（`FINAL_RESULTS_SUMMARY_20261207`、`FINAL_REPORT_20261207`、`DECISION_MEMO_20261207`、`TRANSFER_ANALYSIS_20261207`、`repro/`、`ppt_v2/`、`7DAY_IMPROVEMENT_PLAN`、`reviews/final/final_results_20261207/`）
+- 对象：项目 2 最终交付（`FINAL_RESULTS_SUMMARY_20261207`、`FINAL_REPORT_20261207`、`DECISION_MEMO_20261207`、`TRANSFER_ANALYSIS_20261207`、`repro/`、`ppt_v2/`、`7DAY_IMPROVEMENT_PLAN`、`reviews/evidence/final_results_20261207/`）
 - 独立核对：`aggregate_v23.json`、`primary_dapo_vs_grpo_*.json`、held-out/pass@k/k12 JSON、`repro/MANIFEST.json`（逐项 path/sha256 校验）、PPT v2（python-pptx 重新打开：18 页、notes 204–409 字）。
 - 本报告只补充**招聘/面试视角**的增量发现；技术 P0 与 auditor/auditor2/architect 的报告并行，不替代其审计。
 
@@ -29,7 +29,7 @@
 - **端到端不可复现**：数据（B_band/DPO pairs/held-out）与 adapter/ckpt 均 server-only；README 的“复现”实际只能定位文件、不能在新机器重跑出 E 表。**这不是造假，是“可追踪包”被叫作“复现包”**——面试官问“能复现 40.84 吗”时答“不能全量复现，但能给出 aggregate + 部分 preds”，比含糊要好。
 - **repro 自校验失败（我实测）**：`repro/MANIFEST.json` 44 项 → **42 OK / 1 missing / 1 sha mismatch**。missing 是已删除的旧 PPT；mismatch 是 `7DAY_IMPROVEMENT_PLAN.md`（manifest 生成后又被编辑）。`repro/README.md:107` 仍指向旧 `reports/ppt/...20261206.pptx`。
 - **交付树未冻结**：`git status` 有旧 PPT 删除（D）、`run_after_safe_holdout.sh` 修改未提交、`run_after_holdout.sh` untracked、PPT 的 `~$...pptx` 锁文件 untracked。**最终结果依赖未提交脚本**（architect P0-4），面试官若看 repo 会觉得“交付物没收口”。
-- **文档/结果边界混乱**：核心结果 JSON 放在 `reviews/final/final_results_20261207/`（审计目录），`results/` 里不是 canonical 结果；E primary 原始 JSON 不在 repro 包（auditor/architect 已报 P0）。
+- **文档/结果边界混乱**：核心结果 JSON 放在 `reviews/evidence/final_results_20261207/`（审计目录），`results/` 里不是 canonical 结果；E primary 原始 JSON 不在 repro 包（auditor/architect 已报 P0）。
 - **体量失控**：601 tracked files、200 个 md、`reviews/final/` 68 个文件；两个 PPT 版本、多个 12-04 的旧状态文档并存。对面试官来说，“信息量大”会变成“找不到重点”。
 
 **架构 verdict**：方向 B+/A-，当前交付收口 B-；修 P0-3/P0-4 后可给 A-。
@@ -56,10 +56,10 @@
 `data_aliases.json` 的 `D-RL-EVAL-BHOLDOUT` 仍是 `rows: null / status: planned/not_used_yet / server_only`，`RL_DATA_SPLIT_MANIFEST.md:81-86` 明确“使用前必须补与 B/B_band 的题级重叠（目标 0），否则不得用于 held-out 结论”。**面试被问“这 204 条和训练集 overlap 是多少、怎么保证没训过”时，当前答不实**。修：补 canonical manifest（rows/sha/derived_from/overlap=0/split seed/status），或统一改名 “B_band-distribution diagnostic” 并降级，不要把 +5.63pp 当泛化证据。
 
 **（C）LOO 结果已跑但没进最终报告，且“MATH-500 差距异常大”的 caveat 同样来自列错位。**
-`reviews/full_monitoring/20261206_loo/` 有 4 个 LOO 臂（GSM8K/MATH-500）结果：no_ds 61.71/32.2、no_clip 62.32/34.4、no_token 58.61/36.2、no_overlong 63.99/35.2；对照应是 DAPO s42 的 63.31/**34.8**。按正确基线，**MATH-500 差异并不大**（32.2~36.2 vs 34.8），“异常大所以不解释”不成立；GSM8K 上 no_token −4.7pp、no_ds −1.6pp 是单 seed 方向性信号，其余接近 no-op（与审计预判一致）。**当前 final report 完全没写 LOO ⇒ RQ2（机制归因）在最终交付里等于未回答**；面试官问“DAPO 四机制到底哪个有用”时，你其实有数据但没写。
+`reviews/evidence/full_monitoring/20261206_loo/` 有 4 个 LOO 臂（GSM8K/MATH-500）结果：no_ds 61.71/32.2、no_clip 62.32/34.4、no_token 58.61/36.2、no_overlong 63.99/35.2；对照应是 DAPO s42 的 63.31/**34.8**。按正确基线，**MATH-500 差异并不大**（32.2~36.2 vs 34.8），“异常大所以不解释”不成立；GSM8K 上 no_token −4.7pp、no_ds −1.6pp 是单 seed 方向性信号，其余接近 no-op（与审计预判一致）。**当前 final report 完全没写 LOO ⇒ RQ2（机制归因）在最终交付里等于未回答**；面试官问“DAPO 四机制到底哪个有用”时，你其实有数据但没写。
 
 **（D）E primary 原始 JSON 缺失（auditor/architect P0）。**
-`reviews/final/final_results_20261207/` 只有部分 E_math500、held-out、passk、k12；没有 7 臂 × 4 benchmark 的 E 原始 JSON，E macro 只能追到表格/PPT。**面试官说“打开 JSON 给我看 40.84”时，当前只能打开 aggregate + 部分文件**——需要补档或明确“server-only，已归档 aggregate”。
+`reviews/evidence/final_results_20261207/` 只有部分 E_math500、held-out、passk、k12；没有 7 臂 × 4 benchmark 的 E 原始 JSON，E macro 只能追到表格/PPT。**面试官说“打开 JSON 给我看 40.84”时，当前只能打开 aggregate + 部分文件**——需要补档或明确“server-only，已归档 aggregate”。
 
 **（E）符号/estimand 必须写清（auditor P1）。**
 `FINAL_RESULTS_SUMMARY:21` 写 “DAPO vs GRPO -0.22pp”，但表里 DAPO 40.84 > GRPO 40.62；这是 `Δ=GRPO−DAPO`（负值= DAPO 更好），报告必须显式写方向。同理 DAPO vs SFT 表差 1.19 vs paired +1.28（paired benchmark-macro 与表差不同），面试会问“到底哪个数对”——要写清 estimand/聚合公式。
@@ -143,7 +143,7 @@
 **Q5｜“你的 DAPO 四机制到底哪个有用？LOO 跑了吗？为什么最终报告里没有 RQ2？”**
 - 考察：是否有机制归因，还是只跑 full。
 - 过线：LOO 4 臂已跑（GSM8K/MATH-500，单 seed）：去掉 token-level 在 GSM8K 约 −4.7pp、去掉 DS 约 −1.6pp，其余接近 no-op；单 seed 只能写方向性，不能写机制显著；这也是“DAPO 没有稳定优势”的证据之一。承认最终报告漏写，会补 appendix。
-- 红线：说“四机制都有效”；或说 LOO 没跑（数据在 `reviews/full_monitoring/20261206_loo/`）。
+- 红线：说“四机制都有效”；或说 LOO 没跑（数据在 `reviews/evidence/full_monitoring/20261206_loo/`）。
 
 **（附加，HR 必问）**：“这个 repo 有 TEAM.md、审计流水线、PPT agent，项目到底哪些是你亲手做的？能现场讲一段代码吗？”
 - 过线：给“个人贡献地图”（预注册/数据切分/gate+full 编排/E once/verifier 修复/最终报告），并现场打开 `verify_one.py` 或 `gate_decision.json` 讲 2 分钟；AI 用于流程加速与审计，关键判断自己负责。
