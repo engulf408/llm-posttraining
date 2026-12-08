@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-08",
   "project": "project2-posttrain",
-  "note": "14-page concise deck reframed as experiment-system/decision; resume bullets added.",
+  "note": "Technical explainer 23 pages; concise 14-page deck; resume description.",
   "files": [
     {
       "path": "projects/project2-posttrain/reports/CURRENT_STATUS.md",
@@ -200,8 +200,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/INDEX.md",
-      "bytes": 2294,
-      "sha256": "7d6e2f3c70610d7f762aa2f6168045f09f63ce4d8f651e4dee9735838e01a4a4"
+      "bytes": 2390,
+      "sha256": "5e00ab10722bd2acdd02fe7d9d167ec8064cc58223e949dd8e639fc6b0f3b324"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/INTERVIEW_QA.md",
@@ -292,6 +292,11 @@
       "path": "projects/project2-posttrain/reports/ppt_concise/项目2_后训练实验_简洁版_20261208.pptx",
       "bytes": 381033,
       "sha256": "240cc7aec3beccf384761e4a769ed93b0f8cab71ae92f29824ab58207456f08f"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/ppt_explainer/项目2_后训练项目全解_20261208.pptx",
+      "bytes": 360457,
+      "sha256": "a9dbd1905ce15ca0144da89750a5e6bfca0a890295c34333045b61fc46f3bb86"
     },
     {
       "path": "reviews/final/architecture_engineering_review_20261207.md",
@@ -637,6 +642,11 @@
       "path": "projects/project2-posttrain/scripts/build_ppt_concise.py",
       "bytes": 23013,
       "sha256": "4ea84b052a4bf79b7081d99bb7c7bfa34e57450c9448e23c9b88996249fa9567"
+    },
+    {
+      "path": "projects/project2-posttrain/scripts/build_ppt_explainer.py",
+      "bytes": 37680,
+      "sha256": "f658bac06ba9b8cc251e9a02c07c1a6c93db0a1de6072ce66da5e9666502560b"
     },
     {
       "path": "projects/project2-posttrain/scripts/polish_ppt_v2.py",
