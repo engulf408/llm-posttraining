@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-08",
   "project": "project2-posttrain",
-  "note": "Final concise 14-page deck + previous 20-page review deck.",
+  "note": "14-page concise deck reframed as experiment-system/decision; resume bullets added.",
   "files": [
     {
       "path": "projects/project2-posttrain/reports/CURRENT_STATUS.md",
@@ -185,8 +185,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/final/FINAL_REPORT_20261207.md",
-      "bytes": 3524,
-      "sha256": "e80c10530d55004c64c5956ba5c19ef686b6acb62ef5f233678399198409c60b"
+      "bytes": 3373,
+      "sha256": "664f699adac76efe79cf8035dc8652f9c5881e39380f8a65744114a3e5c9e83b"
     },
     {
       "path": "projects/project2-posttrain/reports/final/FINAL_RESULTS_SUMMARY_20261207.md",
@@ -200,13 +200,13 @@
     },
     {
       "path": "projects/project2-posttrain/reports/INDEX.md",
-      "bytes": 2243,
-      "sha256": "bbdb594750c141a6cc49df2dd690f30f2d880b2fc3fff539aca1906eda0a0729"
+      "bytes": 2294,
+      "sha256": "7d6e2f3c70610d7f762aa2f6168045f09f63ce4d8f651e4dee9735838e01a4a4"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/INTERVIEW_QA.md",
-      "bytes": 3337,
-      "sha256": "5d178b2a0fbbcd96f88d20f1313b3b02135f6f7f01f9c948901883ee1c88c434"
+      "bytes": 3263,
+      "sha256": "89b79992588e499b7a76937b2bb0b47099d31946408df10fd494217068798b94"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/PPT_TALK_SCRIPT_V2.md",
@@ -280,13 +280,18 @@
     },
     {
       "path": "projects/project2-posttrain/reports/interview/README.md",
-      "bytes": 890,
-      "sha256": "6fbda95525c914c458c9c514d6562fa3f3921df806d0d2a0fd37905de7f1e7cb"
+      "bytes": 1038,
+      "sha256": "33fcee1673f91d494e955d57835d1b65a26ea7bfdeff77e699bd8127063792ab"
+    },
+    {
+      "path": "projects/project2-posttrain/reports/interview/RESUME_PROJECT2.md",
+      "bytes": 4894,
+      "sha256": "0ef6281697a3d55ebd52808691e7d5f3902b1a40869a90e538ac982bf7f30816"
     },
     {
       "path": "projects/project2-posttrain/reports/ppt_concise/项目2_后训练实验_简洁版_20261208.pptx",
-      "bytes": 381140,
-      "sha256": "1a99e9a0a8fcc6f3a3d5635be7f558bc4bbe355fa611ddfb2b9ae703b00dd69d"
+      "bytes": 381033,
+      "sha256": "240cc7aec3beccf384761e4a769ed93b0f8cab71ae92f29824ab58207456f08f"
     },
     {
       "path": "reviews/final/architecture_engineering_review_20261207.md",
@@ -630,8 +635,8 @@
     },
     {
       "path": "projects/project2-posttrain/scripts/build_ppt_concise.py",
-      "bytes": 23049,
-      "sha256": "e6f0da9b48b7148aeffbc7a76c3b3e49936a4b05ca3e27f393ad9e144524cfc6"
+      "bytes": 23013,
+      "sha256": "4ea84b052a4bf79b7081d99bb7c7bfa34e57450c9448e23c9b88996249fa9567"
     },
     {
       "path": "projects/project2-posttrain/scripts/polish_ppt_v2.py",

@@ -55,7 +55,7 @@ def add_slide(prs, kicker, title, conclusion, notes):
     add_rect(s, 0.62, 1.36, 12.09, 0.62, PANEL)
     add_rect(s, 0.62, 1.36, 0.06, 0.62, TEAL)
     add_text(s, 0.82, 1.36, 11.6, 0.62, conclusion, 11, False, TEAL, anchor=MSO_ANCHOR.MIDDLE)
-    s.notes_slide.notes_text_frame.text = notes + " 数字口径：FINAL_RESULTS_SUMMARY_20261207；完整证据：reports/evidence。"
+    s.notes_slide.notes_text_frame.text = notes + " 数字口径：FINAL_RESULTS_SUMMARY；证据：reports/evidence。"
     return s
 
 
@@ -146,26 +146,25 @@ def build():
     # S1 cover
     s = prs.slides.add_slide(prs.slide_layouts[6])
     add_rect(s, 0, 0, W, H, INK)
-    add_text(s, 0.82, 0.75, 6.0, 0.30, "POST-TRAINING / PROJECT 2 · CONCISE", 10.5, True, RGBColor(0x5E, 0xEA, 0xD4))
-    add_text(s, 0.82, 1.35, 9.0, 1.45, "后训练实验：SFT 选型、RL 方法比较\n与负结果归因", 34, True, WHITE)
+    add_text(s, 0.82, 0.75, 6.0, 0.30, "POST-TRAINING / PROJECT 2 · EXPERIMENT SYSTEM", 10.5, True, RGBColor(0x5E, 0xEA, 0xD4))
+    add_text(s, 0.82, 1.35, 9.0, 1.45, "后训练实验体系：从方法判断\n到 no-go 决策", 34, True, WHITE)
     add_text(s, 0.82, 3.20, 10.8, 0.60,
              "Qwen3-0.6B / 1.7B · E 四 benchmark 只评一次 · 2 seed · 预算 100 GPU h", 12.5, False, RGBColor(0xCB, 0xD5, 0xE1))
     add_rect(s, 0.82, 4.10, 8.4, 0.06, TEAL)
     add_text(s, 0.82, 4.42, 8.9, 0.90,
-             "主结论：DAPO 没有显著优于 GRPO；RL 在 B_band 内有描述性提升，但没有迁移到 E；决策不上线 DAPO。",
+             "建立了可预注册、可复现的 7-arm 跨方法对比；E 上 DAPO 未显著优于 GRPO，B_band 描述性提升未迁移；决策不上线。",
              15, True, RGBColor(0x5E, 0xEA, 0xD4))
     stats = [("4", "benchmark"), ("7", "arms"), ("2", "seed"), ("1×", "E only")]
     for i, (v, k) in enumerate(stats):
         x = 0.82 + i * 2.05
         add_text(s, x, 5.95, 1.2, 0.55, v, 26, True, WHITE)
         add_text(s, x, 6.50, 1.6, 0.25, k, 9.5, False, RGBColor(0x94, 0xA3, 0xB8))
-    add_text(s, 0.82, 6.95, 6.0, 0.22, "2026-12-08 · 面试/技术评审简洁版", 9, False, RGBColor(0x94, 0xA3, 0xB8))
-    s.notes_slide.notes_text_frame.text = "【20s】这不是跑 DAPO 涨点的项目，而是完整后训练实验链、负结果归因和 no-go 决策；先给结论：DAPO 没有显著优于 GRPO，本轮不上线。"
+    s.notes_slide.notes_text_frame.text = "【20s】这不是“跑 DAPO 涨点”的项目，而是可预注册的后训练实验体系与 no-go 决策；先给结论：DAPO 没有显著优于 GRPO，B_band 提升未迁移，本轮不上线。"
 
     # S2 one-page conclusion
-    s = add_slide(prs, "00 / 一页结论", "一页结论：E 上不显著，分布内有信号，决策是不上线",
-                  "三个判断：E primary null；B_band 描述性提升；DAPO 不进入部署候选。",
-                  notes("【45s】先给结论：E 上 Δ=GRPO−DAPO 是 -0.22pp，CI 跨 0，不显著；B_band held-out 有描述性提升，但没有迁移；所以决策是不上线 DAPO。"))
+    s = add_slide(prs, "00 / 一页结论", "一页结论：实验体系给出的三个判断",
+                  "7 arms 同预算 + MDE/CI/E once：E null；B_band 描述性；决策 no-go。",
+                  notes("【45s】先给结论：E 上 Δ=GRPO−DAPO 是 -0.22pp，CI 跨 0，不显著；B_band held-out 有描述性提升，但没有迁移；所以决策是不上线 DAPO。项目的主语是实验体系，而不是单一模型涨点。"))
     cards = [
         ("E PRIMARY", "−0.22pp", "Δ=GRPO−DAPO；DAPO 点估计高 0.22pp；CI 跨 0，不显著。", BLUE),
         ("B_BAND / 迁移", "+5.63pp", "held-out 204 的 DAPO−SFT；到 E 只剩 +1.28pp，CI 跨 0。", TEAL),
@@ -183,7 +182,7 @@ def build():
              "不能写：DAPO 显著优于 GRPO · RL 无效 · 容量是唯一原因 · held-out 提升等于 E 提升",
              10.5, True, AMBER, MSO_ANCHOR.MIDDLE)
     add_text(s, 0.62, 6.05, 12.0, 0.50,
-             "读法：左卡看统计，中卡看迁移，右卡看决策；所有“提升”都带分布与 n 的限定。", 10, False, MUTED)
+             "过程数字：7 arms · 2 seed（关键 RL 方法）· 4 benchmark · E 2,519 题 · held-out 204 · 100 GPU·h", 10, False, MUTED)
 
     # S3 questions
     s = add_slide(prs, "01 / 问题", "三个可证伪问题，先写判定再跑实验",
@@ -373,9 +372,9 @@ def build():
              10.5, False, INK2)
 
     # S14 closing
-    s = add_slide(prs, "05 / 收尾", "负结果项目的价值：避免无效上线 + 可复现评测 + 归因",
-                  "DAPO 没有显著更好；但项目把为什么 null、哪里有效、哪里不能上线讲清楚了。",
-                  notes("【25s】这是一个负结果项目：结论是不上线 DAPO；交付价值是避免一次无效上线、留下可复现的评测包和负结果归因，而不是包装成涨点故事。"))
+    s = add_slide(prs, "05 / 收尾", "项目价值：可预注册实验体系 + 负结果归因 + 可复现工程",
+                  "不是“训了个模型”，而是能判断方法是否值得上线，并把失败变成可复现证据。",
+                  notes("【25s】这是一个方法论项目：用预注册实验体系判断 DAPO 是否值得上线，结论是不上线；交付价值是避免一次无效上线、留下可复现评测包和负结果归因。"))
     add_rect(s, 0.62, 2.25, 12.09, 1.25, INK)
     add_text(s, 0.92, 2.25, 11.5, 1.25,
              "DAPO 没有显著优于 GRPO；B_band 有描述性提升，但没有迁移到 E。",
