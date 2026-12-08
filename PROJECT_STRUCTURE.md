@@ -21,13 +21,11 @@
 ```text
 docs/
 ├── 00_index.md
-├── agents/PPT_AGENT_PROMPT.md
 ├── architecture/check_links.py
 ├── design/
 │   ├── FROZEN.md
 │   ├── DATA_NAMING.md
 │   └── current/
-└── plan/7DAY_IMPROVEMENT_PLAN.md
 ```
 
 ## 3. 项目 2
@@ -53,10 +51,6 @@ projects/project2-posttrain/
 │   │   ├── figures/
 │   │   ├── c/
 │   │   └── ...
-│   └── interview/
-│       ├── PPT_TALK_SCRIPT_V2.md
-│       ├── INTERVIEW_QA.md
-│       └── ppt_v2/
 ├── repro/
 └── results/
 ```
@@ -67,8 +61,6 @@ projects/project2-posttrain/
 
 ```text
 reviews/
-├── INDEX.md
-├── final/          # 当前评审 8 份
 └── evidence/
     ├── final_results_20261207/
     └── full_monitoring/

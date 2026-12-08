@@ -26,7 +26,6 @@ PPO：invalid + protocol deviation，不进方法结论
 reports/
 ├── final/          最终结论
 ├── evidence/       预注册/gate/预算/SFT/verifier/数据/图
-├── interview/      PPT/讲稿/追问
 ├── INDEX.md
 └── CURRENT_STATUS.md
 ```
@@ -41,7 +40,7 @@ final/TRANSFER_ANALYSIS_20261207.md
 evidence/PREREGISTRATION_RL_20261202.md
 evidence/gate/
 evidence/figures/
-interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx
+repro/README.md
 ```
 
 原始结果：

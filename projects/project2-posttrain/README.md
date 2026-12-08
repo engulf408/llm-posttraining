@@ -12,9 +12,6 @@
 | 技术报告 | `reports/final/FINAL_REPORT_20261207.md` |
 | 决策备忘 | `reports/final/DECISION_MEMO_20261207.md` |
 | 迁移分析 | `reports/final/TRANSFER_ANALYSIS_20261207.md` |
-| 最终 PPT | `reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
-| 10 分钟讲稿 | `reports/interview/PPT_TALK_SCRIPT_V2.md` |
-| 面试追问 | `reports/interview/INTERVIEW_QA.md` |
 | 复现包 | `repro/README.md`、`repro/MANIFEST.json` |
 
 ## 2. 主结果
@@ -124,14 +121,13 @@ pass@k 只评 250 条，是 secondary
 
 ```text
 src/         训练/评测/verifier
-scripts/     数据/评测/编排/PPT 构建
+scripts/     数据/评测/编排
 configs/     实验配置
 data/        数据卡 + aliases
 reports/     报告
   final/       最终结论
   evidence/    证据与过程口径
-  interview/   PPT / 讲稿 / 追问
-reviews/     当前评审 + 原始结果
+reviews/     原始结果
 repro/       可复现包
 ```
 

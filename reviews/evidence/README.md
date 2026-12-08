@@ -1,6 +1,6 @@
 # reviews/evidence
 
-当前评审结论在 `../final/`；本目录只放原始结果与监控证据。
+最终结论在 `projects/project2-posttrain/reports/final/`；本目录只放原始结果与监控证据。
 
 ## 1. 最终结果
 
@@ -26,7 +26,7 @@ full_monitoring/
 ## 3. 使用
 
 ```text
-最终结论看 ../final/
+最终结论看 `projects/project2-posttrain/reports/final/`
 数字复核看本目录
 旧评审/旧 gate FAIL 在外部 archive_20261207
 ```

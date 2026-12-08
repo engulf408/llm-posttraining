@@ -80,7 +80,7 @@ python docs/architecture/check_links.py
 
 ```text
 归档位置：C:\Users\33709\Desktop\大模型后训练实习_archive_20261207
-旧设计 / 旧审计 / 旧 gate FAIL / 旧监控 / 旧 PPT
+旧设计 / 旧审计 / 旧 gate FAIL / 旧监控 / 旧汇报材料
 ```
 
 归档不进入当前入口，不作为结论依据。

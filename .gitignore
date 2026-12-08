@@ -44,3 +44,21 @@ projects/project2-posttrain/results/local_metrics.jsonl
 _venv_check.py
 **/_venv_check.py
 *.secret
+
+# ===== 公开仓库排除：面试 / 简历 / 汇报材料 =====
+projects/*/reports/interview/
+projects/*/reports/ppt_*/
+projects/*/resume/
+projects/*/scripts/*ppt*.py
+projects/*/scripts/*interview*.py
+projects/*/scripts/make_resume.py
+projects/*/scripts/fill_resume.py
+projects/*/scripts/localize_dataset_names.py
+docs/agents/
+docs/plan/7DAY_IMPROVEMENT_PLAN.md
+docs/architecture/READABILITY_PROPOSAL_20261207.md
+reviews/final/hr_interview*
+**/.dsh-office-*/
+_resume_texts.json
+reviews/final/
+reviews/INDEX.md

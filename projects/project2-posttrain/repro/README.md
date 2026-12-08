@@ -37,7 +37,6 @@ projects/project2-posttrain/
   scripts/check_data_naming.py          命名/alias 校验
   reports/final/                        最终报告/决策/迁移
   reports/evidence/                     gate/figures/C 证据
-  reports/interview/                    PPT/讲稿/追问
   reviews/evidence/final_results_20261207/ 最终结果 JSON
 ```
 
@@ -106,13 +105,17 @@ bash scripts/run_rl_scale17b.sh
 | 最终报告 | `reports/final/FINAL_REPORT_20261207.md` |
 | 迁移分析 | `reports/final/TRANSFER_ANALYSIS_20261207.md` |
 | verifier 修复 | `reports/evidence/VERIFIER_SUBPROCESS_FIX.md` |
-| PPT（最终） | `reports/interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
-| PPT（v1 归档） | 外部 `大模型后训练实习_archive_20261207/ppt_v1.zip` |
 | E primary 证据 | `reviews/evidence/final_results_20261207/E_primary/` |
 | 1.7B E_math500 JSON | `reviews/evidence/final_results_20261207/{sft17,grpo,dapo}_E_math500.json` |
 | 结果 JSON | `reviews/evidence/final_results_20261207/` |
 
-## 7. 重要边界
+## 7. 公开仓库范围
+
+```text
+本包只保留实验结论 / 证据 / 可复现工程；面试、简历、汇报材料不进入公开仓库。
+```
+
+## 8. 重要边界
 
 ```text
 E 只评一次，不能重评/挑结果
@@ -123,7 +126,7 @@ abstention 的 K12 对 A6 非 held-out
 服务器是容器，无 systemd；内部 shutdown 命令不可用
 ```
 
-## 8. 不可写
+## 9. 不可写
 
 ```text
 DAPO 显著优于 GRPO

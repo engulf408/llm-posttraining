@@ -14,7 +14,7 @@
 | 项目 2 SFT | 训练完成；P5 24/24、A6 4/4；seed43/44 两 seed |
 | 项目 2 RL | v2.3.8：DPO/PPO/GRPO/DAPO 同 B_band；**gate PASS 46/0**；C 14/14 |
 | 项目 2 Full | **已完成**；E primary null；held-out/pass@k/abstention/1.7B 全部完成；最终入口见 `FINAL_RESULTS_SUMMARY_20261207.md` |
-| 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md`；`FINAL_RESULTS_SUMMARY_20261207.md`；`projects/project2-posttrain/repro/README.md`；`projects/project2-posttrain/reports/interview/ppt_v2/` |
+| 当前入口 | `projects/project2-posttrain/reports/CURRENT_STATUS.md`；`FINAL_RESULTS_SUMMARY_20261207.md`；`projects/project2-posttrain/repro/README.md` |
 
 
 ## 关键结果（历史 2026-11-30 批次；当前状态见 CURRENT_STATUS）
@@ -49,8 +49,7 @@
 ├── docs/
 │   ├── 00_index.md
 │   ├── design/{FROZEN.md,current/}
-│   ├── architecture/check_links.py
-│   └── plan/7DAY_IMPROVEMENT_PLAN.md
+│   └── architecture/check_links.py
 ├── projects/
 │   ├── sft-peft-lab/             ← 项目 1（已完成、只读）
 │   │   ├── README.md
@@ -60,15 +59,12 @@
 │       ├── reports/
 │       │   ├── final/            最终结论
 │       │   ├── evidence/         gate/figures/C 证据/预注册
-│       │   ├── interview/        PPT/讲稿/追问
 │       │   ├── INDEX.md
 │       │   └── CURRENT_STATUS.md
 │       ├── repro/
 │       └── results/              raw 说明 + runs 索引
 └── reviews/
-    ├── final/                    当前评审
-    ├── evidence/                 final_results + full_monitoring
-    └── INDEX.md
+    └── evidence/                 final_results + full_monitoring
 ```
 
 ## 当前状态

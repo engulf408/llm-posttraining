@@ -6,8 +6,6 @@
 reports/
 ├── final/          最终结论（先看）
 ├── evidence/       预注册、gate、预算、SFT、verifier、数据、图
-├── interview/      PPT、讲稿、追问
-├── ppt_full/       完整故事版（18 页）
 ├── INDEX.md
 └── CURRENT_STATUS.md
 ```
@@ -40,18 +38,12 @@ reports/
 | 设计原则 | `evidence/EXPERIMENT_DESIGN_PRINCIPLES.md` |
 | 版本清单 | `evidence/VERSIONS_MANIFEST.json` |
 
-## interview/
+## 公开范围
 
-| 内容 | 路径 |
-|---|---|
-| PPT v2 | `interview/ppt_v2/项目2_后训练实验_面试汇报_v2_20261207.pptx` |
-| 10 分钟讲稿 | `interview/PPT_TALK_SCRIPT_V2.md` |
-| 简洁版 PPT（14 页） | `ppt_concise/项目2_后训练实验_简洁版_20261208.pptx` |
-| 简历描述 | `interview/RESUME_PROJECT2.md` |
-| 技术全解 PPT（25 页） | `ppt_explainer/项目2_后训练项目全解_20261208.pptx` |
-| 完整故事版 PPT（18 页） | `ppt_full/项目2_后训练实验_完整版_20261208.pptx` |
-| 完整版事实台账 | `ppt_full/FACT_LEDGER.md` |
-| 面试追问 | `interview/INTERVIEW_QA.md` |
+```text
+本仓库只保留 final / evidence / 复现工程 / 原始结果。
+面试、简历、汇报 PPT 不进入公开仓库。
+```
 
 ## 原始结果
 

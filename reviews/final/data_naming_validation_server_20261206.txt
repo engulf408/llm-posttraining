@@ -1,7 +1,0 @@
-DATA_NAMING_PASS[SCHEMA+FILES]: 22 splits, 6 overlaps
-root=/workspace/project2-posttrain/data/processed
-command=python scripts/check_data_naming.py --data-root data/processed --require-files
-
-date=2026-12-06
-exit_code=0
-commit=f654395
