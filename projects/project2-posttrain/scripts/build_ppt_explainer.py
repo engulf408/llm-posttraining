@@ -131,7 +131,7 @@ def build():
     prs = Presentation()
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
-    N = 24
+    N = 25
 
     # 1 cover
     s = prs.slides.add_slide(prs.slide_layouts[6])
@@ -189,6 +189,46 @@ def build():
     add_text(s, 0.62, 5.55, 12.0, 0.55,
              "必须声明：K12 ⊂ A6（对 A6 不是 held-out）；E_business ⊂ E_GSM8K（业务视图，不是第二个 test）。",
              9.8, False, MUTED)
+
+    # 3b full data pipeline
+    s = add_slide(prs, "01 / 数据 · 完整管线", "完整数据管线：从原始池到 EVAL-E 决策",
+                  "同一套题级互斥 split：SFT 池 → RL 难度带 → DPO 偏好对 → dev/gate → EVAL-E once → secondary 诊断。",
+                  "【60s】这一页把数据流串起来：OT3 训 SFT；DeepMath 选 RL prompt；RL-B 过滤出 RL-BBAND；BBAND 再派生 DPO 偏好对；C/D1 做选型和 gate；EVAL-E 只评一次；held-out/pass@k/abstention/1.7B 只作 secondary。")
+    stages = ["原始池", "切分 / 派生", "训练 / 选型", "评测", "决策 / 用途"]
+    cw = [1.95, 2.10, 2.10, 2.20, 2.55]
+    cx = [0.62]
+    for w in cw[:-1]:
+        cx.append(cx[-1] + w + 0.18)
+    for i, (x, w, stage) in enumerate(zip(cx, cw, stages)):
+        add_rect(s, x, 1.92, w, 0.32, INK)
+        add_text(s, x + 0.08, 1.92, w - 0.16, 0.32, stage, 8.6, True, WHITE, MSO_ANCHOR.MIDDLE)
+        if i < 4:
+            add_text(s, x + w + 0.02, 1.92, 0.14, 0.32, "→", 9, True, MUTED, MSO_ANCHOR.MIDDLE)
+    rows = [
+        ("SFT", "OT3 数学", "SFT-A 10,900", "SFT A2 / A3", "P5 / SFT-C dev", "RL 起点", BLUE),
+        ("RL", "DeepMath", "RL-B 5,000", "RL-BBAND 481", "PPO / GRPO / DAPO", "EVAL-E once", TEAL),
+        ("DPO", "RL-BBAND prompts", "DPO-BBAND 503", "DPO / BC", "EVAL-E", "决策", AMBER),
+        ("DEV", "DEV-D 300", "SFT-C 300 / RL-D1 150", "selection / gate", "early stop", "RL/D1 选择", MUTED),
+        ("EVAL", "GSM8K/MATH/GSM-Sym/LiveMath", "EVAL-E 2,519", "EVAL-E once", "4 benchmark macro", "primary 决策", RED),
+        ("SEC", "RL-B / RL-BBAND cand.", "RL-BHOLDOUT 204", "diagnostic", "无 CI", "不进入 E", MUTED),
+        ("BIZ", "SFT-A6 / GSM8K train", "BIZ-CAL-K12 200", "calibration", "BIZ-TEST-EBUSINESS 500", "abstention", AMBER),
+        ("SCALE", "MATH-500", "MATH-500 250/500", "pass@k / 1.7B", "secondary", "边界", MUTED),
+    ]
+    for ri, (tag, a, b, c, d, e, color) in enumerate(rows):
+        y = 2.30 + ri * 0.55
+        vals = [a, b, c, d, e]
+        for ci, val in enumerate(vals):
+            x, w = cx[ci], cw[ci]
+            add_rect(s, x, y, w, 0.43, PANEL)
+            add_rect(s, x, y, 0.045, 0.43, color)
+            add_text(s, x + 0.12, y, w - 0.18, 0.43, val, 7.8, False, INK2, MSO_ANCHOR.MIDDLE)
+            if ci < 4:
+                add_text(s, x + w + 0.02, y, 0.14, 0.43, "→", 8.5, True, MUTED, MSO_ANCHOR.MIDDLE)
+    add_text(s, 0.62, 6.72, 8.6, 0.30,
+             "另：SFT-A6 / SFT-A6P 为 SFT 数据量/token 对照；D2 为通用 dev；E 子集用于 4 benchmark 分项。",
+             8.2, False, MUTED)
+    add_text(s, 9.5, 6.72, 3.2, 0.30,
+             "颜色：SFT / RL / DPO / DEV / EVAL / BIZ", 8.2, False, MUTED)
 
     # 4 benchmark table
     s = add_slide(prs, "01 / 数据 · Benchmark", "四个 benchmark：从基础算术到新鲜竞赛题",

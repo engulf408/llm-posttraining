@@ -73,8 +73,9 @@ def replace_run(run):
 
 def main():
     prs = Presentation(PPT)
+    last = len(prs.slides)
     for si, slide in enumerate(prs.slides, 1):
-        if si == 24:  # glossary appendix
+        if si in (4, last):  # pipeline slide already uses short names; glossary appendix
             continue
         for sh in slide.shapes:
             if sh.has_text_frame:

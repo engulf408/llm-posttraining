@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-08",
   "project": "project2-posttrain",
-  "note": "Technical explainer 24 pages; dataset short names localized; concise 14-page deck; resume description.",
+  "note": "Technical explainer 25 pages (incl data pipeline + abbreviation glossary); concise 14-page deck; resume description.",
   "files": [
     {
       "path": "projects/project2-posttrain/reports/CURRENT_STATUS.md",
@@ -201,7 +201,7 @@
     {
       "path": "projects/project2-posttrain/reports/INDEX.md",
       "bytes": 2390,
-      "sha256": "d599c643f4d00da4012abd269d262972e4becfa0d9108ed3ff994447b07e8b3c"
+      "sha256": "43505064b62da68ee8c5549ff60130e71296f4a000899e2ef895fde19ef677d1"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/INTERVIEW_QA.md",
@@ -295,8 +295,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/ppt_explainer/项目2_后训练项目全解_20261208.pptx",
-      "bytes": 363479,
-      "sha256": "d16f0c352c9355b5259c1fc94e8f27dfba89c32d19cd662312212b92535fe1f6"
+      "bytes": 370164,
+      "sha256": "c3a88c782be7f5da55b1f2de847bde3061cc0864cce6fb3da41092b46aead9fc"
     },
     {
       "path": "reviews/final/architecture_engineering_review_20261207.md",
@@ -645,13 +645,13 @@
     },
     {
       "path": "projects/project2-posttrain/scripts/build_ppt_explainer.py",
-      "bytes": 39657,
-      "sha256": "a4be107ef9d69fcc677899b017d8b56cfed37303adc3c4ea57745d70873ab8ad"
+      "bytes": 42462,
+      "sha256": "c975bb731c81ede07e69d42e1a1cdc7dc6ca66639bb00d9d5a1f39b1f0b79051"
     },
     {
       "path": "projects/project2-posttrain/scripts/localize_dataset_names.py",
-      "bytes": 4629,
-      "sha256": "6080070920061e42c0e301e838aa2557ac146b6f74abf3bb7dbb4e435028d394"
+      "bytes": 4705,
+      "sha256": "b57972bbf3a807ee101a7d97dad624ce018b189995f4168d2fc2959b8537d0fb"
     },
     {
       "path": "projects/project2-posttrain/scripts/polish_ppt_v2.py",
