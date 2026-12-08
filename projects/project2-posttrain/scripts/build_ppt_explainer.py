@@ -109,10 +109,10 @@ def add_picture(slide, name, x, y, max_w, max_h):
     return w, h
 
 
-def add_slide(prs, kicker, title, conclusion, notes):
+def add_slide(prs, kicker, title, conclusion, notes, title_size=23):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     add_text(s, 0.62, 0.38, 3.2, 0.24, f"■  {kicker}", 9.2, True, TEAL)
-    add_text(s, 0.62, 0.66, 12.0, 0.60, title, 23, True, INK)
+    add_text(s, 0.62, 0.66, 12.0, 0.60, title, title_size, True, INK)
     add_rect(s, 0.62, 1.28, 12.09, 0.56, PANEL)
     add_rect(s, 0.62, 1.28, 0.06, 0.56, TEAL)
     add_text(s, 0.82, 1.28, 11.65, 0.56, conclusion, 10.2, False, TEAL, MSO_ANCHOR.MIDDLE)
@@ -131,7 +131,7 @@ def build():
     prs = Presentation()
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
-    N = 23
+    N = 24
 
     # 1 cover
     s = prs.slides.add_slide(prs.slide_layouts[6])
@@ -314,7 +314,7 @@ def build():
              9.5, False, MUTED)
 
     # 10 DPO principle/application
-    s = add_slide(prs, "03 / DPO · 原理", "DPO：跳过 reward model，直接在偏好对上优化策略",
+    s = add_slide(prs, "03 / DPO · 原理", "DPO（直接偏好优化）：跳过 reward model",
                   "用 reference model 约束；把“chosen 比 rejected 更优”变成可微目标。",
                   "【50s】DPO 不训练 reward model、不做在线采样；它直接在固定偏好对上，用 policy 相对 reference 的 log-prob 差构造 implicit reward。优点是稳定便宜，缺点是没有探索、受离线数据分布限制。")
     add_rect(s, 0.62, 1.95, 6.35, 2.35, PANEL)
@@ -340,7 +340,7 @@ def build():
     add_text(s, 7.25, 2.40, 5.4, 3.40, "\n".join("• " + b for b in bullets), 10.0, False, INK2)
 
     # 11 PPO
-    s = add_slide(prs, "04 / PPO · 原理", "PPO：actor-critic + clipped ratio，在线采样、带 value baseline",
+    s = add_slide(prs, "04 / PPO · 原理", "PPO（近端策略优化）：clipped ratio + value",
                   "优势估计 + 裁剪更新 + KL 约束；本项目 G=4、500 步。",
                   "【55s】PPO 是 on-policy：每个 prompt 采 G=4 条，value model 估 baseline，GAE 算优势，clipped ratio 限制更新幅度，KL 约束 reference。但本项目 PPO s42 在 500 步内崩掉，s43 挂死，最终记为 invalid。")
     add_rect(s, 0.62, 1.95, 6.15, 2.40, PANEL)
@@ -368,7 +368,7 @@ def build():
              10.0, True, AMBER)
 
     # 12 GRPO
-    s = add_slide(prs, "04 / GRPO · 原理", "GRPO：去掉 critic，用 group 内相对优势",
+    s = add_slide(prs, "04 / GRPO · 原理", "GRPO（组相对策略优化）：group 内相对优势",
                   "同一 prompt 采 G=8，组内减均值除标准差；G=8、250 步。",
                   "【50s】GRPO 不做 value model，而是同一 prompt 采 G=8 条，组内 reward 标准化得到 advantage；这样省掉 critic，适合 rule reward。本项目 GRPO 是主要 baseline，E 40.62，B_band held-out 21.81。")
     add_rect(s, 0.62, 1.95, 6.15, 2.40, PANEL)
@@ -392,7 +392,7 @@ def build():
              9.5, False, MUTED)
 
     # 13 DAPO
-    s = add_slide(prs, "04 / DAPO · 原理", "DAPO：GRPO 的四个工程化改动 + KL=0",
+    s = add_slide(prs, "04 / DAPO · 原理", "DAPO（解耦裁剪与动态采样）：四机制 + KL=0",
                   "dynamic sampling / clip-higher / token-level loss / overlong shaping。",
                   "【60s】DAPO 本質还是 GRPO 的 group 相对优势，但加四个机制：动态采样过滤零方差组并补齐 batch；clip-higher 把上界放到 0.28；token-level loss 按 token 归一化；overlong shaping 对超长回答软惩罚；再加 KL=0。本项目都实现了，但 E 上没有显著优于 GRPO。")
     mech = [
@@ -580,6 +580,38 @@ def build():
              "③ 7B：只在 ② 稳定正向后再考虑\n\n"
              "不接受：直接上 7B、用 held-out 替代 E、用 gate +2pp 写 full。",
              9.8, False, INK2)
+
+    # 24 glossary
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    add_text(s, 0.62, 0.38, 3.2, 0.24, "■  附录 / 缩写", 9.2, True, TEAL)
+    add_text(s, 0.62, 0.66, 12.0, 0.60, "英文缩写与中文说明", 24, True, INK)
+    add_rect(s, 0.62, 1.24, 12.09, 0.50, PANEL)
+    add_text(s, 0.82, 1.24, 11.6, 0.50,
+             "正文首次出现通常直接可读；本页作为统一对照，避免面试官/读者对缩写理解不一致。",
+             9.6, False, TEAL, MSO_ANCHOR.MIDDLE)
+    left = [
+        ("SFT", "监督微调"), ("PEFT", "参数高效微调"), ("LoRA", "低秩适配"),
+        ("DoRA", "权重分解低秩适配"), ("QLoRA", "量化低秩适配"), ("RL", "强化学习"),
+        ("RLHF", "基于人类反馈的强化学习"), ("DPO", "直接偏好优化"),
+        ("PPO", "近端策略优化"), ("GRPO", "组相对策略优化"),
+        ("DAPO", "解耦裁剪与动态采样策略优化"), ("MDE", "最小可检测效应"),
+        ("CI", "置信区间"), ("LOO", "留一法消融"), ("pass@k", "前 k 次采样通过率"),
+        ("gate", "放行检查"),
+    ]
+    right = [
+        ("verifier", "答案验证器"), ("token", "词元"), ("actor-critic", "演员—评论家"),
+        ("GAE", "广义优势估计"), ("KL", "KL 散度"), ("reference", "参考模型"),
+        ("reward model", "奖励模型"), ("rollout", "采样轨迹"), ("held-out", "留出集"),
+        ("on-policy", "同策略"), ("off-policy", "异策略"), ("E primary", "主评测"),
+        ("B_band", "训练难度带"), ("secondary", "次要/探索性分析"),
+        ("GPU h", "GPU 小时"), ("BBAND", "B 难度带"),
+    ]
+    def gloss_table(x, entries):
+        rows = [("缩写", "中文说明")] + [(a, b) for a, b in entries]
+        add_table(s, x, 1.95, [1.35, 4.25], [0.30] + [0.29] * 16, rows,
+                  font=9.0, header_font=9.0)
+    gloss_table(0.62, left)
+    gloss_table(6.72, right)
 
     for i, slide in enumerate(prs.slides, 1):
         footer(slide, i, N)
