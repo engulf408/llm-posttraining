@@ -47,6 +47,7 @@ reports/
 | 10 分钟讲稿 | `interview/PPT_TALK_SCRIPT_V2.md` |
 | 简洁版 PPT（14 页） | `ppt_concise/项目2_后训练实验_简洁版_20261208.pptx` |
 | 简历描述 | `interview/RESUME_PROJECT2.md` |
+| 技术全解 PPT（23 页） | `ppt_explainer/项目2_后训练项目全解_20261208.pptx` |
 | 面试追问 | `interview/INTERVIEW_QA.md` |
 
 ## 原始结果
