@@ -575,7 +575,7 @@ def fig_holdout(src: dict, path: Path) -> Path:
         f.line([(gx, y0), (gx, y1)], LINE_HEX, 0.9)
         f.text(gx, H - bottom + 0.14, f"{gv}", 6.8, False, MUTED_HEX, "mm")
     f.line([(x0, y1), (x1, y1)], "CBD5E1", 1.1)
-    f.text((x0 + x1) / 2, H - bottom + 0.31, "pass@1（%），B_band held-out n=204", 6.6, False, MUTED_HEX, "mm")
+    f.text((x0 + x1) / 2, H - bottom + 0.31, "pass@1（%），RL-BHOLDOUT n=204", 6.6, False, MUTED_HEX, "mm")
 
     rows = [("SFT", GRAY_HEX), ("GRPO", BLUE_HEX), ("DAPO", TEAL_HEX)]
     n = 3

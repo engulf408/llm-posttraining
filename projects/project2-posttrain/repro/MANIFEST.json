@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-08",
   "project": "project2-posttrain",
-  "note": "Technical explainer 24 pages including abbreviation glossary; concise 14-page deck; resume description.",
+  "note": "Technical explainer 24 pages; dataset short names localized; concise 14-page deck; resume description.",
   "files": [
     {
       "path": "projects/project2-posttrain/reports/CURRENT_STATUS.md",
@@ -230,8 +230,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F4_holdout.png",
-      "bytes": 63567,
-      "sha256": "e2ddc40b4d1680ccec5fd4179439f111ac873a2f33701f8f60b2fe516f376521"
+      "bytes": 63370,
+      "sha256": "3d67ffdd6233369c0839597007a20860ba11ffb441ee98f8f53b287edad32a11"
     },
     {
       "path": "projects/project2-posttrain/reports/interview/ppt_v2/figures/F5_transfer.png",
@@ -295,8 +295,8 @@
     },
     {
       "path": "projects/project2-posttrain/reports/ppt_explainer/项目2_后训练项目全解_20261208.pptx",
-      "bytes": 363332,
-      "sha256": "ae2d93994f75add7c0a29bba5265b44352d4f4b7e3d09d185cfc0441bc389594"
+      "bytes": 363479,
+      "sha256": "d16f0c352c9355b5259c1fc94e8f27dfba89c32d19cd662312212b92535fe1f6"
     },
     {
       "path": "reviews/final/architecture_engineering_review_20261207.md",
@@ -635,8 +635,8 @@
     },
     {
       "path": "projects/project2-posttrain/scripts/build_ppt_v2.py",
-      "bytes": 123238,
-      "sha256": "478bed4d2a6bc6ca06ac80d8b561dbd51eb2e5123ba1872fcdb60c45bcb37109"
+      "bytes": 123234,
+      "sha256": "4319e80786ec8022e36d99ab7b199f4645ba099cbe64c290a88a1b73cf546d5d"
     },
     {
       "path": "projects/project2-posttrain/scripts/build_ppt_concise.py",
@@ -647,6 +647,11 @@
       "path": "projects/project2-posttrain/scripts/build_ppt_explainer.py",
       "bytes": 39657,
       "sha256": "a4be107ef9d69fcc677899b017d8b56cfed37303adc3c4ea57745d70873ab8ad"
+    },
+    {
+      "path": "projects/project2-posttrain/scripts/localize_dataset_names.py",
+      "bytes": 4629,
+      "sha256": "6080070920061e42c0e301e838aa2557ac146b6f74abf3bb7dbb4e435028d394"
     },
     {
       "path": "projects/project2-posttrain/scripts/polish_ppt_v2.py",
