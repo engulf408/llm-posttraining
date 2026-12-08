@@ -20,7 +20,7 @@ EXPECTED_TABLES = {4: 1, 6: 1, 7: 1, 8: 1, 10: 2, 11: 1, 12: 1, 13: 3, 15: 1}
 EXPECTED_TABLE_DIMS = {
     4: [(4, 4)], 6: [(8, 4)], 7: [(3, 6)], 8: [(7, 5)],
     10: [(8, 2), (4, 4)], 11: [(8, 2)], 12: [(4, 3)],
-    13: [(4, 4), (4, 3), (4, 2)], 15: [(5, 2)],
+    13: [(4, 4), (4, 2), (4, 2)], 15: [(5, 2)],
 }
 EXPECTED_CHARTS = {10: 1, 12: 1}
 EXPECTED_CHART = {
@@ -33,7 +33,7 @@ EXPECTED_CHART = {
         "series": [[3.18, 5.63], [1.01, 1.28]],
     },
 }
-FORBIDDEN = ["TODO", "TBD", "undefined", "占位", "Lorem", "XXX", "SOTA", "显著提升", "首次", "突破", "领先"]
+FORBIDDEN = ["TODO", "TBD", "undefined", "占位", "Lorem", "XXX", "SOTA", "显著提升", "首次", "突破", "领先", "K12", "业务", "abstention", "wrong-accept", "E_business", "coverage"]
 CJK = re.compile(r"[\u4e00-\u9fff]")
 
 

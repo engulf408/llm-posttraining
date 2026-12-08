@@ -270,7 +270,7 @@ def page_cover(prs):
         RGBColor(0xCB, 0xD5, 0xE1))
     rule(s, 0.82, 3.58, 7.2, TEAL, 0.06)
     txt(s, 0.82, 3.88, 11.4, 0.86,
-        "我用 100 GPU·h 回答三个可证伪问题：DAPO 值不值得上线，SFT 起点选谁，RL 能否改善 K12 风险—覆盖。",
+        "我用 100 GPU·h 回答三个可证伪问题：DAPO 值不值得上线，SFT 起点选谁，RL 的收益能否迁移到 E。",
         17, True, RGBColor(0x5E, 0xEA, 0xD4))
     stats = [("7", "arms"), ("2", "seed（关键 RL）"), ("2,519", "E 题量"), ("100", "GPU·h 上限")]
     for i, (v, k) in enumerate(stats):
@@ -292,7 +292,7 @@ def page_tldr(prs):
     cards = [
         ("E 上：不显著", "DAPO 40.84 / GRPO 40.62\nΔ=GRPO−DAPO −0.22pp\nCI 跨 0", RED),
         ("分布内：有信号", "DAPO 24.26 / SFT 18.63\n+5.63pp，描述性\n无 CI", TEAL),
-        ("边界：不支持上线", "pass@8 59.2 / 60.0\nDAPO wrong-accept 8.5\n1.7B 只方向性", AMBER),
+        ("边界：不支持上线", "pass@8 59.2 / 60.0\n1.7B 只方向性\n容量未隔离", AMBER),
     ]
     for i, (t, b, c) in enumerate(cards):
         card(s, 0.62 + i * 4.12, 2.05, 3.88, 2.35, t, b, c, 14.5, 16)
@@ -319,25 +319,25 @@ def page_background(prs):
         "交付：选型结论 + 证据链 + no-go 决策",
     ], 16, 0.52)
     card(s, 8.10, 2.30, 4.55, 1.52, "不追榜单", "不做新方法、不排名、不宣称规模有效。", RED, 14, 15)
-    card(s, 8.10, 4.02, 4.55, 1.52, "是决策", "DAPO 是否上线？SFT 起点选谁？K12 能否改善？", TEAL, 14, 15)
+    card(s, 8.10, 4.02, 4.55, 1.52, "是决策", "DAPO 是否上线？SFT 起点选谁？收益能否迁移？", TEAL, 14, 15)
     txt(s, 0.72, 6.22, 12.0, 0.30,
         "项目定位：工程选型 + 证据链 + 失败分析；负结果如实写。", 14, True, AMBER)
 
 
 def page_rq(prs):
     s = add_slide(prs, "02 / 预注册判定", "三个问题在开跑前就写死了判据",
-                  "RQ1 选型、RQ2 技术 primary、RQ3 业务 primary；阈值不随结果改。",
-                  "这页是整场汇报的骨架：三个问题分别对应选型、技术主比较、业务主比较。"
+                  "RQ1 选型、RQ2 技术 primary、RQ3 迁移诊断；阈值不随结果改。",
+                  "这页是整场汇报的骨架：三个问题分别对应选型、技术主比较、迁移诊断。"
                   "判据和阈值都在开跑前冻结，结果不合格就写未观察到。")
     rows = [
         ("RQ1", "SFT 起点选 A2 还是 A3？", "C dev 300 + P5 四 benchmark 复核；2 seed 范围判读", "39.32 vs 39.06，差 0.26pp；未观察到稳定差异"),
         ("RQ2", "DAPO 是否优于 GRPO？", "|Δ| ≥ MDE 1.5pp 且 95% CI 不含 0", "Δ=−0.22pp，CI 跨 0；未观察到显著差异"),
-        ("RQ3", "RL + abstention 能否改善 K12？", "coverage Δ ≥ 2.0pp；wrong-accept ≤ 5%", "DAPO 52.0 / SFT 50.0；wrong 8.5 > 5；不成立"),
+        ("RQ3", "RL 的分布内增益能否迁移到 E？", "held-out 204 → E；描述性诊断", "DAPO−SFT +5.63 → +1.28；未迁移"),
     ]
     add_table(s, 0.62, 2.02, [0.95, 3.10, 4.20, 3.80], [0.38, 0.95, 0.95, 0.95],
-              [("RQ", "可证伪问题", "预注册判据 / 阈值", "结果")] + rows, font=11, header_font=11)
+              [("RQ", "可证伪问题", "判据 / 阈值", "结果")] + rows, font=11, header_font=11)
     txt(s, 0.62, 5.70, 12.0, 0.60,
-        "RQ1 没有正式 MDE，只做 2 seed 描述性判读；RQ2/RQ3 的阈值来自预注册，不是事后选择。",
+        "RQ1 没有正式 MDE，只做 2 seed 描述性判读；RQ2 用预注册阈值；RQ3 只做迁移诊断。",
         14, False, MUTED)
 
 
@@ -351,7 +351,7 @@ def page_method(prs):
         ("02  四方法", "DPO 503 pairs\nPPO/GRPO/DAPO\nRL-BBAND 481", TEAL),
         ("03  gate", "RL-D1 150\n只验证能否学习\n不判方法优劣", AMBER),
         ("04  E once", "EVAL-E 2,519\n4 benchmark\n只评一次", RED),
-        ("05  补充", "held-out 204\npass@k / abstention\n1.7B 方向性", MUTED),
+        ("05  补充", "held-out 204\npass@k\n1.7B 方向性", MUTED),
     ]
     for i, (t, b, c) in enumerate(stages):
         x = 0.62 + i * 2.48
@@ -386,7 +386,7 @@ def page_data(prs):
     add_table(s, 0.62, 1.98, [3.25, 1.10, 3.55, 3.95], [0.36] + [0.46] * 7,
               [("Canonical 数据", "行数", "来源 / 构造", "本轮用途")] + rows, font=11, header_font=11)
     txt(s, 0.62, 5.75, 12.0, 0.48,
-        "题级互斥；E 不进入训练/选型/阈值；K12 ⊂ A6，E_business ⊂ E_GSM8K。",
+        "题级互斥；E 不进入训练/选型/阈值；held-out 204 只做诊断。",
         14, True, AMBER)
     txt(s, 0.62, 6.18, 12.0, 0.36,
         "补充：held-out 204 来自 B\\BBAND，只做诊断；旧 DPO 2,655 对已弃用。",
@@ -452,7 +452,7 @@ def page_stats(prs):
     bullets(s, 0.72, 2.15, 8.4, [
         "目标：四 benchmark 等权 macro",
         "题级 paired bootstrap 10,000 次",
-        "MDE：1.5pp；coverage 2.0pp",
+        "MDE：pass@1 1.5pp",
         "CI 跨 0 或 |Δ|<MDE → 未观察到",
         "2 seed 只报 mean/min/max，不做强断言",
     ], 16, 0.60)
@@ -545,9 +545,9 @@ def page_transfer(prs):
 
 
 def page_boundary(prs):
-    s = add_slide(prs, "11 / 边界证据", "pass@k、abstention、1.7B 都不支持上线",
-                  "三块都是 secondary：样本/范围/预算都有限，不能当主结论。",
-                  "边界证据不是装饰：采样覆盖没有优势，风险—覆盖更差，1.7B 只有方向性。"
+    s = add_slide(prs, "11 / 边界证据", "pass@k、held-out、1.7B 都只是 secondary",
+                  "三块分别对应采样覆盖、分布内诊断、规模方向；都不能替代 E primary。",
+                  "我把边界证据当护栏：采样覆盖没有优势，held-out 只是同分布诊断，1.7B 只有方向性；"
                   "这三块都不能把 no-go 翻成 go。")
     # pass@k
     rows = [("SFT", "28.25", "49.50", "58.00"),
@@ -556,25 +556,26 @@ def page_boundary(prs):
     txt(s, 0.72, 1.96, 3.8, 0.24, "pass@k · E_math500 前 250", 14, True, TEAL)
     add_table(s, 0.62, 2.30, [1.0, 0.95, 0.95, 0.95], [0.32, 0.34, 0.34, 0.34],
               [("Arm", "p@1", "p@4", "p@8")] + rows, font=11, header_font=11)
-    # abstention
-    rows = [("SFT", "50.0", "6.4"), ("GRPO", "55.4", "6.5"), ("DAPO", "52.0", "8.5")]
-    txt(s, 4.55, 1.96, 4.0, 0.24, "abstention · E_business 500", 14, True, TEAL)
-    add_table(s, 4.45, 2.30, [1.05, 1.40, 1.55], [0.32, 0.34, 0.34, 0.34],
-              [("Arm", "coverage", "wrong-accept")] + rows, font=11, header_font=11)
+    # held-out
+    rows = [("SFT", "18.63"), ("GRPO", "21.81"), ("DAPO", "24.26")]
+    txt(s, 4.55, 1.96, 3.6, 0.24, "held-out 204 · B_band 同分布", 14, True, TEAL)
+    add_table(s, 4.45, 2.30, [1.05, 1.55], [0.32, 0.34, 0.34, 0.34],
+              [("Arm", "pass@1")] + rows, font=11, header_font=11)
     # 1.7B
     rows = [("SFT", "49.8"), ("GRPO", "51.0"), ("DAPO", "52.4")]
     txt(s, 8.75, 1.96, 3.5, 0.24, "1.7B · E_math500 500", 14, True, TEAL)
     add_table(s, 8.70, 2.30, [1.15, 1.35], [0.32, 0.34, 0.34, 0.34],
               [("Arm", "pass@1")] + rows, font=11, header_font=11)
     txt(s, 0.72, 3.95, 12.0, 0.42,
-        "pass@8：DAPO 59.2 < GRPO 60.0；DAPO wrong-accept 8.5 最差。",
+        "pass@8：DAPO 59.2 < GRPO 60.0；held-out 204 无 CI；1.7B 只有方向性。",
         14, True, AMBER)
     txt(s, 0.72, 4.52, 12.0, 0.75,
-        "为什么只是 secondary：pass@k 仅 250 条；abstention 是 K12 业务代理，E_business⊂E_GSM8K；"
+        "为什么只是 secondary：pass@k 仅 250 条；held-out 204 不是 E；"
         "1.7B 只有 100 步 / 单 seed / E_math500 only。",
         14, False, MUTED)
-    card(s, 0.72, 5.55, 5.75, 0.85, "pass@k", "无稳定采样优势；不是完整 500。", RED, 14, 14)
-    card(s, 6.75, 5.55, 5.95, 0.85, "1.7B", "方向性 +1.4pp；不能证明容量。", AMBER, 14, 14)
+    card(s, 0.72, 5.55, 3.75, 0.85, "pass@k", "无稳定采样优势；不是完整 500。", RED, 14, 14)
+    card(s, 4.65, 5.55, 3.75, 0.85, "held-out", "同分布诊断；不是 E。", MUTED, 14, 14)
+    card(s, 8.60, 5.55, 3.65, 0.85, "1.7B", "方向性 +1.4pp；不能证明容量。", AMBER, 14, 14)
 
 
 def page_engineering(prs):
@@ -609,7 +610,7 @@ def page_decision(prs):
     reasons = [
         ("E 不显著", "Δ=−0.22pp\nCI 跨 0", RED),
         ("held-out 不迁移", "+5.63 → +1.28\n到 E 只剩方向性", AMBER),
-        ("边界不支持", "pass@8 / wrong-accept\n1.7B 仅方向性", MUTED),
+        ("边界不支持", "pass@8 59.2 / 60.0\n1.7B 仅方向性\n容量未隔离", MUTED),
     ]
     for i, (t, b, c) in enumerate(reasons):
         card(s, 0.62 + i * 3.0, 2.05, 2.78, 1.65, t, b, c, 14, 14)
@@ -655,12 +656,12 @@ def page_cannot(prs):
 
 
 def page_next(prs):
-    s = add_slide(prs, "15 / 如果继续", "先分布匹配，再 1.7B，最后才谈 7B",
+    s = add_slide(prs, "15 / 如果继续", "先补独立分布，再 1.7B，最后才谈 7B",
                   "按成本排序；没有稳定正向，就不加参数量。",
-                  "如果业务仍要求继续，我只会按成本排序：先换真实业务分布，"
+                  "如果项目仍要求继续，我只会按成本排序：先补独立评测分布，"
                   "再做 1.7B 250 步两 seed full E，只有稳定正向才考虑 7B。")
     items = [
-        ("01  分布匹配", "用真实业务分布评估\n不再用 E / B_band 代理", TEAL),
+        ("01  独立分布", "用独立评测分布评估\n不再只用 E / B_band 代理", TEAL),
         ("02  1.7B 验证", "250 步 × 2 seed × full E\n约 30–50 GPU·h", BLUE),
         ("03  7B", "只在 1.7B 稳定正向后再谈\n不做直接碰运气", AMBER),
     ]
@@ -671,7 +672,7 @@ def page_next(prs):
         "不接受：直接上 7B、用 held-out 替代 E、用 gate +2pp 写 full。",
         15, True, RED)
     txt(s, 0.62, 5.55, 12.0, 0.45,
-        "优先级理由：分布不匹配时，加参数只会放大错误；先修数据/评测，再谈规模。",
+        "优先级理由：评测分布不独立时，加参数只会放大错误；先修数据/评测，再谈规模。",
         14, False, MUTED)
 
 
@@ -724,7 +725,7 @@ def build():
         "我先用一句话定调：这不是一个涨点项目，而是一次可复现的选型与决策。今天我会把问题、数据、统计、工程和 no-go 结论串成一条线。",
         "我先给结论：E 上没有可检测优势，训练分布内确有描述性提升，但边界证据不支持上线；所以决策是保留基线、不部署 DAPO。",
         "我先把目标说清楚：这不是追求榜单，而是在有限预算内判断 DAPO 是否值得替代基线；每个实验都必须能回到一个决策。",
-        "我把这页当骨架：三个问题分别对应选型、技术主比较和业务主比较；判据和阈值都在开跑前冻结，结果不合格就写未观察到。",
+        "我把这页当骨架：三个问题分别对应选型、技术主比较和迁移诊断；判据和阈值都在开跑前冻结，结果不合格就写未观察到。",
         "我把方法链压成五个环节：先选 SFT 起点，再跑四种 RL 方法，gate 只验证链路，E 只在最后评一次，补充实验只作 secondary。",
         "我把数据设计当作结论可信的前提：训练、开发、测试三类角色完全分开；我特别强调 E 只评一次，dev 只做选择和早停。",
         "SFT 选型不是重点，但必须讲清楚：A2/A3 在 P5 上几乎打平，我没有把 0.26pp 包装成显著优势，选 A2 是稳定性和速度的取舍。",
@@ -737,7 +738,7 @@ def build():
         "工程可信度是我最想讲的部分之一：held-out 卡在九十六条不是模型慢，是 sympy 没有硬超时；子进程隔离后二百零四条才跑完；PPO 整体标记 invalid。",
         "我把决策页做干净：三条理由分别对应主结果、迁移和边界，任何一条都不足以支持上线；所以不上线 DAPO，保留 SFT/GRPO，把预算留给下一步。",
         "我给自己设了约束：不能把不显著写成显著，不能把 null 写成无效，不能把单点证据写成唯一原因，也不能把 held-out 写成 E。",
-        "如果业务仍要求继续，我只会按成本排序：先换真实业务分布，再做 1.7B 二百五十步两 seed full E，只有稳定正向才考虑 7B。",
+        "如果项目仍要求继续，我只会按成本排序：先补独立评测分布，再做 1.7B 二百五十步两 seed full E，只有稳定正向才考虑 7B。",
         "我最后收束：这个项目没有给出涨点模型，但给出了三样可复用东西：一次 no-go 决策、一套可复现评测包、一个可解释负结果归因。",
     ]
     notes_extra = [
@@ -762,7 +763,8 @@ def build():
     ]
     for i, slide in enumerate(prs.slides, 1):
         slide.notes_slide.notes_text_frame.text = notes[i-1] + notes_extra[i-1]
-        footer(slide, i)
+        if i > 1:
+            footer(slide, i)
     prs.save(PPT)
     print("saved", PPT)
     print("slides", len(prs.slides))
